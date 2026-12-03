@@ -126,6 +126,19 @@
 		var/atom/A = get_turf(src)
 		for(var/obj/item/weapon/folder/Folder in A.contents)
 			Folder.forceMove(src)
+
+		if(!contents.len)
+			return
+
+		var/obj/item/weapon/folder/Folder = contents[1]
+		for(var/obj/item/I in A.contents)
+			if(istype(I, /obj/item/weapon/paper) || istype(I, /obj/item/weapon/photo) || istype(I, /obj/item/weapon/paper_bundle))
+				I.forceMove(Folder)
+
+		if(Folder.contents.len)
+			Folder.name = "folder - 'важная документация'"
+			Folder.update_icon()
+
 		update_icon()
 
 /obj/item/folder_holder/update_icon()
@@ -152,7 +165,7 @@
 /obj/item/folder_holder/attack_hand(mob/user)
 	if(contents.len)
 		var/list/folders = list()
-		for(var/obj/item/weapon/folder in contents)
+		for(var/obj/item/weapon/folder/folder in contents)
 			folders[folder] = image(icon = folder.icon, icon_state = folder.icon_state)
 
 		var/obj/item/weapon/folder/selection = show_radial_menu(user, src, folders, require_near = TRUE, tooltips = TRUE)
