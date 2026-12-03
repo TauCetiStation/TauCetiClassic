@@ -47,7 +47,10 @@
 
 	var/temperature_range = list(0, INFINITY)
 
-/proc/getGasTileOverlay(icon_state, layer)
+	var/overlay_particle_type = null
+	var/overlay_particle_flags = NONE
+
+/proc/getGasTileOverlay(icon_state, layer, overlay_particle_type, overlay_particle_flags)
 	var/atom/movable/AM = new(null)
 	AM.simulated = FALSE
 
@@ -57,6 +60,10 @@
 	I.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 	AM.appearance = I
+
+	if(ispath(overlay_particle_type))
+		AM.add_shared_particles(overlay_particle_type, null, overlay_particle_flags)
+
 	return AM
 
 /proc/generateGasData()
@@ -87,7 +94,7 @@
 	for(var/p in subtypesof(/datum/xgm_temperature_overlay))
 		var/datum/xgm_temperature_overlay/overlay = new p
 
-		gas_data.tile_overlay[overlay.id] = getGasTileOverlay(overlay.icon_state, overlay.layer)
+		gas_data.tile_overlay[overlay.id] = getGasTileOverlay(overlay.icon_state, overlay.layer, overlay.overlay_particle_type, overlay.overlay_particle_flags)
 		gas_data.temperature_range[overlay.id] = overlay.temperature_range
 
 	return gas_data
