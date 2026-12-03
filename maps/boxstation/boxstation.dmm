@@ -3105,9 +3105,6 @@
 /area/station/maintenance/eva)
 "afh" = (
 /obj/structure/table/woodentable,
-/obj/item/weapon/paper_bin,
-/obj/item/weapon/folder/red,
-/obj/item/weapon/pen,
 /obj/machinery/alarm{
 	pixel_y = 28
 	},
@@ -3117,6 +3114,17 @@
 /obj/item/weapon/book/manual/wiki/security_space_law,
 /obj/item/weapon/book/manual/wiki/possible_threats,
 /obj/item/bust,
+/obj/item/folder_holder{
+	pixel_y = 12
+	},
+/obj/item/weapon/folder/red,
+/obj/item/weapon/folder/red,
+/obj/item/weapon/folder/red,
+/obj/item/weapon/folder/red,
+/obj/item/weapon/folder/blue,
+/obj/item/weapon/paper/depacc{
+	department_name = "Security"
+	},
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
@@ -3793,7 +3801,6 @@
 	},
 /area/station/security/warden)
 "ags" = (
-/obj/structure/filingcabinet/chestdrawer/black,
 /obj/machinery/camera{
 	c_tag = "Security Warden Office";
 	desc = "Used to monitor areas of the Security Division and Prison Cells.";
@@ -3808,6 +3815,14 @@
 /obj/effect/decal/turf_decal/alpha/gray{
 	icon_state = "bot"
 	},
+/obj/structure/table,
+/obj/item/folder_holder{
+	pixel_y = 12
+	},
+/obj/item/weapon/folder/red,
+/obj/item/weapon/folder/red,
+/obj/item/weapon/folder/red,
+/obj/item/weapon/paper/inventory/brig_armoury,
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
@@ -4074,7 +4089,6 @@
 /obj/item/toy/cards{
 	layer = 4.1
 	},
-/obj/item/weapon/paper/inventory/brig_armoury,
 /obj/item/device/megaphone,
 /obj/item/weapon/storage/box/handcuffs{
 	pixel_y = 3
@@ -4828,7 +4842,8 @@
 /area/station/security/armoury)
 "ahX" = (
 /obj/structure/table/woodentable,
-/obj/machinery/computer/security/bodycam,
+/obj/item/weapon/paper_bin,
+/obj/item/weapon/pen,
 /turf/simulated/floor/carpet/red,
 /area/station/security/hos)
 "ahY" = (
@@ -5405,7 +5420,6 @@
 /obj/structure/table,
 /obj/item/weapon/paper_bin,
 /obj/item/weapon/pen,
-/obj/item/weapon/folder/red,
 /obj/machinery/light/smart{
 	dir = 4
 	},
@@ -5495,16 +5509,11 @@
 /turf/simulated/floor,
 /area/station/security/interrogation)
 "ajf" = (
-/obj/structure/filingcabinet{
-	dir = 8;
-	req_access = list(58)
-	},
 /obj/machinery/keycard_auth{
 	pixel_x = 26
 	},
-/obj/item/weapon/paper/depacc{
-	department_name = "Security"
-	},
+/obj/machinery/computer/security/bodycam,
+/obj/structure/table/woodentable,
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
@@ -8260,7 +8269,15 @@
 	c_tag = "Forensic's Office";
 	network = list("SS13","Security")
 	},
-/obj/structure/filingcabinet/chestdrawer,
+/obj/structure/table/glass,
+/obj/item/folder_holder{
+	pixel_y = 12
+	},
+/obj/item/weapon/folder/red,
+/obj/item/weapon/folder/red,
+/obj/item/weapon/folder/red,
+/obj/item/weapon/folder/red,
+/obj/item/weapon/folder/red,
 /turf/simulated/floor{
 	dir = 5;
 	icon_state = "whitered"
@@ -10628,9 +10645,6 @@
 /obj/item/weapon/paper_bin{
 	pixel_y = 4
 	},
-/obj/item/weapon/folder/blue{
-	pixel_y = 4
-	},
 /obj/item/weapon/pen{
 	pixel_y = 4
 	},
@@ -11214,7 +11228,6 @@
 /obj/item/weapon/storage/fancy/vials{
 	pixel_x = 18
 	},
-/obj/item/weapon/folder/red,
 /turf/simulated/floor{
 	dir = 10;
 	icon_state = "whitered"
@@ -11523,9 +11536,21 @@
 /turf/simulated/wall/r_wall,
 /area/station/security/lobby)
 "asZ" = (
-/obj/structure/filingcabinet,
 /obj/machinery/newscaster{
 	pixel_x = 28
+	},
+/obj/item/folder_holder{
+	pixel_y = 12
+	},
+/obj/structure/table/reinforced,
+/obj/item/weapon/folder/blue{
+	pixel_y = 4
+	},
+/obj/item/weapon/folder/blue{
+	pixel_y = 4
+	},
+/obj/item/weapon/folder/blue{
+	pixel_y = 4
 	},
 /turf/simulated/floor{
 	dir = 4;
@@ -13762,8 +13787,13 @@
 /turf/simulated/wall,
 /area/station/security/range)
 "axc" = (
-/obj/machinery/computer/cargo/qm{
-	dir = 1
+/obj/structure/table,
+/obj/item/globe/venus{
+	pixel_x = 8;
+	pixel_y = 2
+	},
+/obj/item/weapon/paper_bin{
+	pixel_x = -7
 	},
 /turf/simulated/floor{
 	dir = 9;
@@ -14102,24 +14132,12 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/auxsolarstarboard)
 "axI" = (
-/obj/structure/table,
 /obj/machinery/computer/shop{
 	department = "Cargo";
 	pixel_y = 24
 	},
-/obj/item/folder_holder{
-	pixel_y = 12
-	},
-/obj/item/weapon/folder/brown{
-	pixel_x = -7
-	},
-/obj/item/weapon/folder/brown,
-/obj/item/weapon/folder,
-/obj/item/weapon/folder/yellow,
-/obj/item/weapon/folder/red,
-/obj/item/globe/venus{
-	pixel_x = 8;
-	pixel_y = 2
+/obj/machinery/computer/cargo/qm{
+	dir = 1
 	},
 /turf/simulated/floor{
 	dir = 1;
@@ -14363,16 +14381,6 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/eva)
 "aym" = (
-/obj/item/weapon/book/manual/wiki/security_space_law{
-	pixel_x = 4;
-	pixel_y = 3
-	},
-/obj/item/weapon/book/manual/wiki/possible_threats,
-/obj/item/weapon/book/manual/wiki/sop{
-	pixel_x = -7;
-	pixel_y = 6
-	},
-/obj/structure/bookcase,
 /obj/machinery/door_control{
 	id = "lawyer_blast";
 	name = "Privacy Shutters";
@@ -15102,7 +15110,16 @@
 /obj/machinery/camera{
 	c_tag = "Internal Affairs"
 	},
-/obj/structure/closet/secure_closet/iaa,
+/obj/structure/bookcase,
+/obj/item/weapon/book/manual/wiki/sop{
+	pixel_x = -7;
+	pixel_y = 6
+	},
+/obj/item/weapon/book/manual/wiki/possible_threats,
+/obj/item/weapon/book/manual/wiki/security_space_law{
+	pixel_x = 4;
+	pixel_y = 3
+	},
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
@@ -16442,18 +16459,13 @@
 /turf/simulated/floor,
 /area/station/security/prison)
 "aCa" = (
-/obj/structure/filingcabinet{
-	req_access = list(41)
-	},
-/obj/item/weapon/paper/depacc{
-	department_name = "Cargo"
-	},
 /obj/machinery/firealarm{
 	pixel_y = 24
 	},
 /obj/item/portrait/captain{
 	pixel_x = 32
 	},
+/obj/item/weapon/flora/pottedplant/ficus,
 /turf/simulated/floor{
 	dir = 5;
 	icon_state = "brown"
@@ -16513,6 +16525,20 @@
 	},
 /obj/machinery/light/smart{
 	dir = 8
+	},
+/obj/structure/table,
+/obj/item/folder_holder{
+	pixel_y = 12
+	},
+/obj/item/weapon/folder/brown{
+	pixel_x = -7
+	},
+/obj/item/weapon/folder/red,
+/obj/item/weapon/folder/yellow,
+/obj/item/weapon/folder,
+/obj/item/weapon/folder/brown,
+/obj/item/weapon/paper/depacc{
+	department_name = "Cargo"
 	},
 /turf/simulated/floor{
 	dir = 8;
@@ -20290,12 +20316,12 @@
 	pixel_x = -28;
 	pixel_y = 15
 	},
-/obj/item/clothing/glasses/meson{
-	pixel_y = 4
-	},
-/obj/structure/closet/secure_closet/engineering_chief,
 /obj/machinery/keycard_auth{
 	pixel_x = -27
+	},
+/obj/structure/closet/secure_closet/engineering_chief,
+/obj/item/clothing/glasses/meson{
+	pixel_y = 4
 	},
 /turf/simulated/floor{
 	dir = 8;
@@ -21602,16 +21628,13 @@
 /area/station/cargo/recycleroffice)
 "aLW" = (
 /obj/structure/table,
-/obj/item/weapon/paper_bin{
-	pixel_x = -7
-	},
 /obj/item/ashtray/plastic{
 	pixel_x = 7;
 	pixel_y = -3
 	},
 /obj/item/weapon/flora/deskleaf{
-	pixel_x = 7;
-	pixel_y = 10
+	pixel_x = -5;
+	pixel_y = 16
 	},
 /turf/simulated/floor{
 	dir = 8;
@@ -22728,7 +22751,7 @@
 	},
 /obj/item/weapon/pen/blue,
 /obj/item/device/flashlight/lamp/small{
-	pixel_x = -16;
+	pixel_x = -29;
 	pixel_y = 10
 	},
 /obj/item/weapon/clipboard{
@@ -23061,7 +23084,6 @@
 	dir = 8;
 	pixel_x = 24
 	},
-/obj/item/weapon/flora/pottedplant/ficus,
 /turf/simulated/floor{
 	dir = 4;
 	icon_state = "brown"
@@ -23967,25 +23989,20 @@
 	},
 /area/station/gateway)
 "aQt" = (
-/obj/structure/table,
-/obj/item/device/taperecorder{
-	pixel_x = -3
-	},
-/obj/item/device/paicard{
-	pixel_x = 4
-	},
-/obj/item/weapon/storage/secure/briefcase,
-/obj/item/weapon/changeling_test,
-/obj/item/portrait/captain{
-	pixel_y = 32
-	},
 /obj/structure/bookcase/shelf{
 	pixel_y = 32
 	},
-/obj/item/weapon/book/manual/wiki/possible_threats,
-/obj/item/weapon/book/manual/wiki/guide_to_telescience,
-/obj/item/weapon/book/manual/wiki/guide_to_xenobiology,
+/obj/item/portrait/captain{
+	pixel_y = 32
+	},
 /obj/item/weapon/book/manual/anomaly_testing,
+/obj/item/weapon/book/manual/wiki/guide_to_xenobiology,
+/obj/item/weapon/book/manual/wiki/guide_to_telescience,
+/obj/item/weapon/book/manual/wiki/possible_threats,
+/obj/structure/disposalpipe/segment{
+	dir = 4;
+	icon_state = "pipe-c"
+	},
 /turf/simulated/floor{
 	dir = 5;
 	icon_state = "cafeteria"
@@ -24004,19 +24021,16 @@
 /obj/machinery/requests_console/rd{
 	pixel_x = 32
 	},
-/obj/structure/filingcabinet/chestdrawer/black{
-	dir = 8;
-	req_access = list(30)
-	},
-/obj/item/weapon/paper/depacc{
-	department_name = "Science"
-	},
 /obj/machinery/firealarm{
 	pixel_x = -13;
 	pixel_y = 28
 	},
 /obj/machinery/alarm{
 	pixel_y = 26
+	},
+/obj/machinery/disposal,
+/obj/structure/disposalpipe/trunk{
+	dir = 8
 	},
 /turf/simulated/floor{
 	dir = 5;
@@ -24522,10 +24536,9 @@
 	},
 /area/station/rnd/hor)
 "aRr" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on,
-/obj/structure/disposalpipe/segment{
-	dir = 4;
-	icon_state = "pipe-c"
+/obj/structure/disposalpipe/segment,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
 	},
 /turf/simulated/floor{
 	dir = 5;
@@ -24562,10 +24575,7 @@
 	},
 /area/station/civilian/chapel)
 "aRu" = (
-/obj/machinery/disposal,
-/obj/structure/disposalpipe/trunk{
-	dir = 8
-	},
+/obj/item/weapon/flora/random,
 /turf/simulated/floor{
 	dir = 5;
 	icon_state = "cafeteria"
@@ -25366,11 +25376,15 @@
 	},
 /area/station/rnd/hor)
 "aSU" = (
-/obj/structure/closet/secure_closet/RD,
 /obj/machinery/windowtint{
 	id = "RD";
 	pixel_x = 28
 	},
+/obj/structure/table,
+/obj/item/device/binary_decoder{
+	pixel_y = 11
+	},
+/obj/item/stack/sheet/mineral/diamond,
 /turf/simulated/floor{
 	dir = 5;
 	icon_state = "cafeteria"
@@ -26681,9 +26695,6 @@
 /obj/item/weapon/paper_bin{
 	pixel_x = 6
 	},
-/obj/item/weapon/folder/white{
-	pixel_x = -10
-	},
 /obj/item/weapon/stickers{
 	pixel_x = -9;
 	pixel_y = 12
@@ -27191,6 +27202,16 @@
 	pixel_x = 24;
 	pixel_y = -4
 	},
+/obj/structure/table,
+/obj/item/device/paicard{
+	pixel_x = 4
+	},
+/obj/item/device/taperecorder{
+	pixel_x = -3
+	},
+/obj/item/weapon/storage/secure/briefcase,
+/obj/item/weapon/changeling_test,
+/obj/item/device/megaphone,
 /turf/simulated/floor{
 	dir = 5;
 	icon_state = "cafeteria"
@@ -28044,7 +28065,6 @@
 	},
 /area/station/rnd/hor)
 "aXt" = (
-/obj/item/weapon/flora/random,
 /obj/structure/cable{
 	d2 = 8;
 	icon_state = "0-8"
@@ -28057,6 +28077,13 @@
 	dir = 4;
 	name = "RnD right APC";
 	pixel_x = 27
+	},
+/obj/structure/table,
+/obj/item/borg/upgrade/security,
+/obj/item/weapon/circuitboard/teleporter,
+/obj/item/weapon/circuitboard/aicore{
+	pixel_x = -2;
+	pixel_y = 4
 	},
 /turf/simulated/floor{
 	dir = 5;
@@ -28923,9 +28950,17 @@
 	},
 /area/station/hallway/secondary/entry)
 "aYV" = (
-/obj/machinery/suit_storage_unit/engine/chief{
-	filled = 1
+/obj/structure/bookcase/shelf{
+	pixel_y = 32
 	},
+/obj/item/portrait/captain{
+	pixel_y = 32
+	},
+/obj/item/weapon/book/manual/wiki/atmospipes,
+/obj/item/weapon/book/manual/wiki/engineering_tesla,
+/obj/item/weapon/book/manual/wiki/engineering_singularity,
+/obj/item/weapon/book/manual/wiki/possible_threats,
+/obj/item/globe,
 /turf/simulated/floor{
 	dir = 1;
 	icon_state = "darkyellow"
@@ -31707,9 +31742,6 @@
 "bdL" = (
 /obj/structure/table/woodentable,
 /obj/item/device/microphone/cap,
-/obj/item/weapon/folder/blue{
-	pixel_x = -13
-	},
 /turf/simulated/floor/wood,
 /area/station/bridge/captain_quarters)
 "bdM" = (
@@ -33721,9 +33753,15 @@
 	},
 /area/station/hallway/secondary/entry)
 "bhe" = (
-/obj/structure/filingcabinet/chestdrawer/black{
-	dir = 4
+/obj/structure/table/woodentable,
+/obj/item/folder_holder{
+	pixel_y = 12
 	},
+/obj/item/weapon/folder,
+/obj/item/weapon/folder,
+/obj/item/weapon/folder,
+/obj/item/weapon/folder,
+/obj/item/weapon/folder/red,
 /turf/simulated/floor/wood,
 /area/station/security/vacantoffice)
 "bhf" = (
@@ -35266,11 +35304,11 @@
 /turf/simulated/floor/plating,
 /area/station/engineering/chiefs_office)
 "bkq" = (
-/obj/structure/filingcabinet{
-	dir = 8
-	},
 /obj/machinery/alarm{
 	pixel_y = 23
+	},
+/obj/machinery/computer/secure_data{
+	dir = 8
 	},
 /turf/simulated/floor{
 	dir = 5;
@@ -35317,9 +35355,15 @@
 /obj/machinery/requests_console/captain{
 	pixel_x = -30
 	},
-/obj/structure/filingcabinet{
-	dir = 4
+/obj/structure/table/woodentable,
+/obj/item/folder_holder{
+	pixel_y = 12
 	},
+/obj/item/weapon/folder/blue,
+/obj/item/weapon/folder/blue,
+/obj/item/weapon/folder/blue,
+/obj/item/weapon/folder/red,
+/obj/item/weapon/folder/green,
 /turf/simulated/floor/wood,
 /area/station/bridge/captain_quarters)
 "bkw" = (
@@ -35456,9 +35500,13 @@
 /obj/machinery/light/smart{
 	dir = 8
 	},
-/obj/structure/filingcabinet/filingcabinet{
-	dir = 4
+/obj/item/folder_holder{
+	pixel_y = 12
 	},
+/obj/structure/table,
+/obj/item/weapon/folder/brown,
+/obj/item/weapon/folder/brown,
+/obj/item/weapon/folder/brown,
 /turf/simulated/floor{
 	dir = 8;
 	icon_state = "brown"
@@ -37331,9 +37379,7 @@
 /obj/machinery/light/smart{
 	dir = 4
 	},
-/obj/machinery/computer/secure_data{
-	dir = 8
-	},
+/obj/item/weapon/flora/random,
 /turf/simulated/floor{
 	dir = 4;
 	icon_state = "red"
@@ -38518,7 +38564,6 @@
 /turf/simulated/floor,
 /area/station/hallway/primary/central)
 "bqb" = (
-/obj/item/weapon/flora/random,
 /obj/structure/reagent_dispensers/peppertank{
 	pixel_x = 30
 	},
@@ -40651,9 +40696,6 @@
 	},
 /area/station/hallway/primary/central)
 "btP" = (
-/obj/structure/filingcabinet{
-	dir = 8
-	},
 /turf/simulated/floor{
 	dir = 4;
 	icon_state = "red"
@@ -41834,16 +41876,22 @@
 	name = "Station Intercom (General)";
 	pixel_x = -28
 	},
-/obj/structure/filingcabinet/chestdrawer/black{
-	dir = 4;
-	req_access = list(57)
-	},
 /obj/item/weapon/paper/depacc{
 	department_name = "Civilian"
 	},
 /obj/machinery/recharger/wallcharger{
 	pixel_y = -30
 	},
+/obj/structure/table,
+/obj/item/folder_holder{
+	pixel_y = 12
+	},
+/obj/item/weapon/folder/blue,
+/obj/item/weapon/folder/blue,
+/obj/item/weapon/folder/blue,
+/obj/item/weapon/folder/green,
+/obj/item/weapon/folder/red,
+/obj/item/weapon/paper/cmf_manual,
 /turf/simulated/floor{
 	dir = 10;
 	icon_state = "blue"
@@ -44146,7 +44194,6 @@
 	pixel_x = -9;
 	pixel_y = 12
 	},
-/obj/item/weapon/paper/cmf_manual,
 /obj/item/pens_bin{
 	pixel_x = 8;
 	pixel_y = 16
@@ -45709,25 +45756,26 @@
 /area/station/storage/tech)
 "bCJ" = (
 /obj/structure/table,
-/obj/item/weapon/folder/white,
 /obj/item/weapon/stamp/sci/rd{
 	pixel_x = 3;
 	pixel_y = -2
-	},
-/obj/item/weapon/paper/monitorkey,
-/obj/item/stack/sheet/mineral/diamond{
-	layer = 4.1;
-	pixel_x = -6;
-	pixel_y = 6
 	},
 /obj/structure/cable{
 	d1 = 2;
 	d2 = 8;
 	icon_state = "2-8"
 	},
-/obj/item/device/binary_decoder{
-	pixel_x = 10;
-	pixel_y = 8
+/obj/item/folder_holder{
+	pixel_y = 12
+	},
+/obj/item/weapon/folder/purple,
+/obj/item/weapon/folder/purple,
+/obj/item/weapon/folder/purple,
+/obj/item/weapon/folder/blue,
+/obj/item/weapon/folder/red,
+/obj/item/weapon/paper/monitorkey,
+/obj/item/weapon/paper/depacc{
+	department_name = "Science"
 	},
 /turf/simulated/floor{
 	dir = 5;
@@ -47362,7 +47410,6 @@
 /obj/structure/table,
 /obj/item/weapon/paper_bin,
 /obj/item/weapon/pen,
-/obj/item/device/megaphone,
 /obj/item/device/microphone/rd{
 	pixel_x = -16;
 	pixel_y = 4
@@ -47373,6 +47420,9 @@
 	},
 /area/station/rnd/hor)
 "bFC" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
+	dir = 4
+	},
 /turf/simulated/floor{
 	dir = 5;
 	icon_state = "cafeteria"
@@ -47385,13 +47435,7 @@
 	},
 /area/station/rnd/lab)
 "bFE" = (
-/obj/structure/table,
-/obj/item/weapon/circuitboard/aicore{
-	pixel_x = -2;
-	pixel_y = 4
-	},
-/obj/item/weapon/circuitboard/teleporter,
-/obj/item/borg/upgrade/security,
+/obj/structure/closet/secure_closet/RD,
 /turf/simulated/floor{
 	dir = 5;
 	icon_state = "cafeteria"
@@ -48035,12 +48079,14 @@
 /turf/simulated/floor,
 /area/station/cargo/storage)
 "bGJ" = (
-/obj/structure/filingcabinet/chestdrawer{
-	dir = 8
-	},
 /obj/effect/decal/turf_decal/alpha/yellow{
 	icon_state = "delivery"
 	},
+/obj/structure/table,
+/obj/item/folder_holder,
+/obj/item/weapon/folder/purple,
+/obj/item/weapon/folder/purple,
+/obj/item/weapon/folder/purple,
 /turf/simulated/floor,
 /area/station/rnd/robotics)
 "bGK" = (
@@ -50621,9 +50667,7 @@
 	dir = 1;
 	pixel_y = -24
 	},
-/obj/structure/filingcabinet/chestdrawer/black{
-	dir = 1
-	},
+/obj/structure/closet/secure_closet/iaa,
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
@@ -62778,10 +62822,6 @@
 	pixel_x = -6;
 	pixel_y = 4
 	},
-/obj/item/weapon/folder/blue{
-	pixel_x = 8;
-	pixel_y = 2
-	},
 /turf/simulated/floor{
 	dir = 8;
 	icon_state = "blue"
@@ -64307,6 +64347,31 @@
 	pixel_y = -28
 	},
 /obj/structure/cable,
+/obj/structure/table,
+/obj/item/station_map/box{
+	pixel_x = 4;
+	pixel_y = -2
+	},
+/obj/item/station_map/box{
+	pixel_x = 4;
+	pixel_y = -2
+	},
+/obj/item/station_map/box{
+	pixel_x = 4;
+	pixel_y = -2
+	},
+/obj/item/station_map/box{
+	pixel_x = 4;
+	pixel_y = -2
+	},
+/obj/item/device/megaphone{
+	pixel_x = 10;
+	pixel_y = 7
+	},
+/obj/item/weapon/packageWrap{
+	pixel_y = 8;
+	pixel_x = -9
+	},
 /turf/simulated/floor{
 	dir = 0;
 	icon_state = "blue"
@@ -64385,13 +64450,6 @@
 /area/station/bridge/hop_office)
 "cvn" = (
 /obj/structure/table,
-/obj/machinery/door_control{
-	id = "HoP_private";
-	name = "Security Shutters";
-	pixel_x = -7;
-	pixel_y = 6;
-	req_access = list(57)
-	},
 /obj/machinery/requests_console/hop{
 	pixel_y = -30
 	},
@@ -64399,28 +64457,12 @@
 	c_tag = "Head of Personnel's Office";
 	dir = 10
 	},
-/obj/item/device/megaphone{
-	pixel_x = 6;
-	pixel_y = 12
-	},
-/obj/item/weapon/packageWrap{
-	pixel_y = 16
-	},
-/obj/item/station_map/box{
-	pixel_x = 4;
-	pixel_y = -2
-	},
-/obj/item/station_map/box{
-	pixel_x = 4;
-	pixel_y = -2
-	},
-/obj/item/station_map/box{
-	pixel_x = 4;
-	pixel_y = -2
-	},
-/obj/item/station_map/box{
-	pixel_x = 4;
-	pixel_y = -2
+/obj/machinery/door_control{
+	id = "HoP_private";
+	name = "Security Shutters";
+	pixel_x = -7;
+	pixel_y = 6;
+	req_access = list(57)
 	},
 /turf/simulated/floor{
 	dir = 0;
@@ -69845,7 +69887,6 @@
 /area/station/bridge/hop_office)
 "cMW" = (
 /obj/structure/table/woodentable,
-/obj/item/weapon/folder/red,
 /obj/item/weapon/stamp/sec/hos,
 /obj/item/clothing/head/beret/sec/hos,
 /obj/structure/cable{
@@ -71815,9 +71856,6 @@
 /turf/simulated/floor,
 /area/station/engineering/engine)
 "eJb" = (
-/obj/structure/table/glass,
-/obj/item/weapon/reagent_containers/spray/cleaner,
-/obj/item/weapon/packageWrap,
 /turf/simulated/floor{
 	icon_state = "blue"
 	},
@@ -73292,13 +73330,18 @@
 /area/shuttle/supply/station)
 "gpb" = (
 /obj/structure/table/reinforced,
-/obj/item/weapon/rcd,
-/obj/item/weapon/rcd_ammo/small,
-/obj/item/weapon/rcd_ammo/small,
-/obj/item/weapon/rcd_ammo/small,
-/obj/item/weapon/rcd_ammo/small,
-/obj/item/weapon/rcd_ammo/small,
-/obj/item/weapon/rcd_ammo/small,
+/obj/item/weapon/paper/wires,
+/obj/item/weapon/paper/depacc{
+	department_name = "Engineering"
+	},
+/obj/item/folder_holder{
+	pixel_y = 12
+	},
+/obj/item/weapon/folder/yellow,
+/obj/item/weapon/folder/yellow,
+/obj/item/weapon/folder/yellow,
+/obj/item/weapon/folder/blue,
+/obj/item/weapon/folder/red,
 /turf/simulated/floor{
 	dir = 5;
 	icon_state = "darkyellow"
@@ -73425,7 +73468,8 @@
 /obj/item/weapon/storage/lockbox/anti_singulo,
 /obj/item/weapon/stock_parts/cell/super,
 /obj/item/weapon/stock_parts/cell/super,
-/obj/item/clothing/glasses/welding/superior/cheif_eng,
+/obj/item/weapon/lighter/zippo,
+/obj/item/weapon/storage/fancy/cigarettes,
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
@@ -73511,7 +73555,6 @@
 "gxb" = (
 /obj/structure/table/reinforced,
 /obj/item/weapon/folder/yellow,
-/obj/item/weapon/paper/wires,
 /obj/item/device/megaphone,
 /obj/structure/cable/yellow{
 	d1 = 4;
@@ -73565,6 +73608,15 @@
 	name = "Engineering right APC";
 	pixel_x = 27
 	},
+/obj/structure/table/reinforced,
+/obj/item/clothing/glasses/welding/superior/cheif_eng,
+/obj/item/weapon/rcd,
+/obj/item/weapon/rcd_ammo/small,
+/obj/item/weapon/rcd_ammo/small,
+/obj/item/weapon/rcd_ammo/small,
+/obj/item/weapon/rcd_ammo/small,
+/obj/item/weapon/rcd_ammo/small,
+/obj/item/weapon/rcd_ammo/small,
 /turf/simulated/floor{
 	dir = 4;
 	icon_state = "darkyellow"
@@ -74018,12 +74070,12 @@
 /obj/structure/extinguisher_cabinet{
 	pixel_y = 30
 	},
-/obj/structure/filingcabinet/chestdrawer/black{
-	req_access = list(40)
-	},
-/obj/item/weapon/paper/depacc{
-	department_name = "Medical"
-	},
+/obj/structure/table/glass,
+/obj/item/clothing/glasses/sunglasses/hud/med,
+/obj/item/clothing/accessory/stethoscope,
+/obj/item/weapon/defibrillator/compact/loaded,
+/obj/item/device/megaphone,
+/obj/item/device/sensor_device,
 /turf/simulated/floor{
 	dir = 8;
 	icon_state = "barber"
@@ -77728,9 +77780,17 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/chapel)
 "kpb" = (
-/obj/item/weapon/paper_bin,
+/obj/item/weapon/paper_bin{
+	pixel_y = -7
+	},
 /obj/item/weapon/pen,
 /obj/structure/table/glass,
+/obj/item/folder_holder{
+	pixel_y = 12
+	},
+/obj/item/weapon/folder/white,
+/obj/item/weapon/folder/white,
+/obj/item/weapon/folder/white,
 /turf/simulated/floor{
 	icon_state = "vaultfull"
 	},
@@ -79317,18 +79377,20 @@
 /area/station/engineering/break_room)
 "lSb" = (
 /obj/structure/table/glass,
-/obj/item/weapon/cartridge/medical{
-	pixel_x = -4;
-	pixel_y = 6
-	},
-/obj/item/weapon/cartridge/medical,
-/obj/item/weapon/cartridge/chemistry{
-	pixel_x = 4;
-	pixel_y = 3
-	},
 /obj/machinery/computer/shop{
 	department = "Medical";
 	pixel_y = 24
+	},
+/obj/item/folder_holder{
+	pixel_y = 12
+	},
+/obj/item/weapon/folder/white,
+/obj/item/weapon/folder/white,
+/obj/item/weapon/folder/white,
+/obj/item/weapon/folder/blue,
+/obj/item/weapon/folder/red,
+/obj/item/weapon/paper/depacc{
+	department_name = "Medical"
 	},
 /turf/simulated/floor{
 	dir = 8;
@@ -79516,14 +79578,9 @@
 /obj/machinery/light/smart{
 	dir = 1
 	},
-/obj/item/device/megaphone,
-/obj/item/weapon/defibrillator/compact/loaded,
 /obj/item/portrait/captain{
 	pixel_y = 32
 	},
-/obj/item/device/sensor_device,
-/obj/item/clothing/glasses/sunglasses/hud/med,
-/obj/item/clothing/accessory/stethoscope,
 /obj/structure/bookcase/shelf{
 	pixel_y = 32
 	},
@@ -79531,6 +79588,15 @@
 /obj/item/globe/yargon,
 /obj/item/weapon/book/manual/wiki/medical_virology,
 /obj/item/weapon/book/manual/wiki/medical_genetics,
+/obj/item/weapon/cartridge/chemistry{
+	pixel_x = 4;
+	pixel_y = 3
+	},
+/obj/item/weapon/cartridge/medical{
+	pixel_x = -4;
+	pixel_y = 6
+	},
+/obj/item/weapon/cartridge/medical,
 /turf/simulated/floor{
 	dir = 8;
 	icon_state = "barber"
@@ -79695,26 +79761,12 @@
 	},
 /area/station/medical/reception)
 "mih" = (
-/obj/structure/filingcabinet/chestdrawer/black{
-	req_access = list(56)
-	},
-/obj/item/weapon/paper/depacc{
-	department_name = "Engineering"
-	},
-/obj/item/weapon/book/manual/wiki/possible_threats,
-/obj/item/globe,
-/obj/item/weapon/book/manual/wiki/engineering_singularity,
-/obj/item/weapon/book/manual/wiki/engineering_tesla,
-/obj/item/weapon/book/manual/wiki/atmospipes,
-/obj/item/portrait/captain{
-	pixel_y = 32
-	},
-/obj/structure/bookcase/shelf{
-	pixel_y = 32
-	},
 /obj/machinery/alarm{
 	pixel_x = -28;
 	pixel_y = -6
+	},
+/obj/machinery/suit_storage_unit/engine/chief{
+	filled = 1
 	},
 /turf/simulated/floor{
 	dir = 8;
@@ -83292,8 +83344,6 @@
 "qgp" = (
 /obj/structure/table/reinforced,
 /obj/machinery/computer/skills,
-/obj/item/weapon/lighter/zippo,
-/obj/item/weapon/storage/fancy/cigarettes,
 /obj/item/weapon/storage/secure/safe{
 	pixel_y = 32
 	},
@@ -86207,9 +86257,6 @@
 	},
 /area/station/cargo/office)
 "sNb" = (
-/obj/structure/filingcabinet/chestdrawer{
-	dir = 4
-	},
 /turf/simulated/floor{
 	dir = 8;
 	icon_state = "whitegreen"
@@ -86350,18 +86397,24 @@
 /area/station/medical/virology)
 "sUb" = (
 /obj/structure/table/glass,
-/obj/item/weapon/paper_bin,
+/obj/item/weapon/paper_bin{
+	pixel_x = -15
+	},
 /obj/machinery/camera{
 	c_tag = "Virology South";
 	dir = 1;
 	network = list("SS13","Medical")
 	},
-/obj/item/weapon/folder/white,
-/obj/item/weapon/pen,
 /obj/machinery/firealarm{
 	dir = 1;
 	pixel_y = -24
 	},
+/obj/item/folder_holder{
+	pixel_x = 3
+	},
+/obj/item/weapon/folder/white,
+/obj/item/weapon/folder/white,
+/obj/item/weapon/folder/white,
 /turf/simulated/floor{
 	dir = 6;
 	icon_state = "whitegreen"
@@ -86513,6 +86566,7 @@
 	},
 /obj/item/weapon/storage/box/syringes,
 /obj/structure/table/glass,
+/obj/item/weapon/pen,
 /turf/simulated/floor{
 	dir = 3;
 	icon_state = "whitegreen"
@@ -87147,9 +87201,9 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/disposal)
 "ucb" = (
-/obj/structure/filingcabinet/chestdrawer{
-	dir = 1
-	},
+/obj/structure/table/glass,
+/obj/item/weapon/reagent_containers/spray/cleaner,
+/obj/item/weapon/packageWrap,
 /turf/simulated/floor{
 	dir = 10;
 	icon_state = "blue"
@@ -128770,7 +128824,7 @@ aLe
 aMu
 aNL
 bAU
-aQt
+aQu
 bFC
 bFE
 aUq
@@ -129027,7 +129081,7 @@ aLf
 aMv
 aNM
 bAU
-aQu
+aQt
 aRr
 aST
 aST
