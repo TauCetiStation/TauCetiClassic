@@ -7,7 +7,7 @@
 	switch (tagname)
 		if("bloodyspai")
 			new /obj/item/clothing/under/chameleon(src)
-			new /obj/item/clothing/mask/gas/voice(src)
+			new /obj/item/clothing/mask/breath/gas/voice(src)
 			new /obj/item/weapon/card/id/syndicate(src)
 			new /obj/item/clothing/shoes/syndigaloshes(src)
 			new /obj/item/weapon/melee/powerfist(src)
@@ -33,6 +33,7 @@
 		if("guns")
 			new /obj/item/weapon/gun/projectile/revolver/syndie(src)
 			new /obj/item/ammo_box/speedloader/a357(src)
+			new /obj/item/weapon/grenade/frag(src)
 			new /obj/item/weapon/card/emag(src)
 			new /obj/item/weapon/card/id/syndicate(src)
 			new /obj/item/weapon/plastique(src)
@@ -84,7 +85,7 @@
 			new /obj/item/clothing/under/color/black(src)
 			new /obj/item/clothing/head/chaplain_hood(src)
 			new /obj/item/clothing/glasses/thermal/syndi(src)
-			new /obj/item/clothing/mask/gas/voice(src)
+			new /obj/item/clothing/mask/breath/gas/voice(src)
 			new /obj/item/clothing/gloves/black/strip(src)
 			new /obj/item/clothing/shoes/syndigaloshes(src)
 			new /obj/item/weapon/storage/backpack/satchel/flat(src)
@@ -198,7 +199,6 @@
 	new /obj/item/weapon/reagent_containers/glass/beaker/vial/romerol(src)
 	new /obj/item/weapon/reagent_containers/syringe(src)
 	new /obj/item/weapon/reagent_containers/dropper(src)
-	new /obj/item/weapon/reagent_containers/hypospray/combat/zombie(src)
 
 	var/garanted_item = pick(/obj/item/weapon/reagent_containers/hypospray/autoinjector/romerol, /obj/item/weapon/grenade/chem_grenade/romerol, /obj/item/weapon/implanter/zombie)
 	new garanted_item (src)
@@ -228,7 +228,6 @@
 /obj/item/weapon/storage/box/syndie_kit/rig/atom_init()
 	. = ..()
 
-	new /obj/item/clothing/head/helmet/space/rig/syndi(src)
 	new /obj/item/clothing/suit/space/rig/syndi(src)
 	make_exact_fit()
 
@@ -238,7 +237,6 @@
 /obj/item/weapon/storage/box/syndie_kit/heavy_rig/atom_init()
 	. = ..()
 
-	new /obj/item/clothing/head/helmet/space/rig/syndi/heavy(src)
 	new /obj/item/clothing/suit/space/rig/syndi/heavy(src)
 	make_exact_fit()
 
@@ -363,6 +361,7 @@
 	/obj/item/weapon/gun/projectile/automatic/a74,
 	/obj/item/weapon/shield/energy,
 	/obj/item/weapon/grenade/flashbang = 4,
+	/obj/item/weapon/grenade/frag = 2,
 	/obj/item/weapon/storage/firstaid/small_firstaid_kit/space,
 	/obj/item/weapon/plastique = 2,
 	)
@@ -410,6 +409,7 @@
 	/obj/item/weapon/gun/projectile/automatic/drozd,
 	/obj/item/weapon/plastique = 4,
 	/obj/item/weapon/grenade/syndieminibomb = 2,
+	/obj/item/weapon/grenade/frag = 3,
 	/obj/item/device/radio/beacon/syndicate_bomb,
 	)
 
@@ -456,7 +456,6 @@
 	/obj/item/weapon/grenade/chem_grenade/acid = 3,
 	/obj/item/weapon/grenade/chem_grenade/incendiary = 2,
 	/obj/item/weapon/card/emag,
-	/obj/item/clothing/head/helmet/space/rig/syndi/hazmat,
 	/obj/item/clothing/suit/space/rig/syndi/hazmat,
 	)
 
