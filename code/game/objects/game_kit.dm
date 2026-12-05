@@ -11,12 +11,13 @@
 	force = 8
 	m_amt = 2000
 	g_amt = 1000
-	item_state = "sheet-metal"
+	item_state = "chessboard"
 	w_class = SIZE_SMALL
 
 /obj/item/weapon/game_kit/chaplain
 	desc = "Allows you to play chess, checkers, or whichever game involving those pieces, even from beyond our world!"
 	icon_state = "chessboard_chaplain"
+	item_state = "chessboard_chaplain"
 
 /obj/item/weapon/game_kit/atom_init()
 	. = ..()
@@ -80,6 +81,13 @@
 
 /obj/item/weapon/game_kit/update_icon()
 	cut_overlays()
+
+	if((flags_2 & IN_INVENTORY || flags_2 & IN_STORAGE))
+		icon_state = "[initial(icon_state)]_inventory"
+		return
+	else
+		icon_state = initial(icon_state)
+
 	for (var/y = 1 to 8)
 		for (var/x = 1 to 8)
 			var/piece = copytext(board_stat, ((y - 1) * 8 + x) * 2 - 1, ((y - 1) * 8 + x) * 2 + 1)
@@ -90,7 +98,13 @@
 			piece_appearance.pixel_y = 22 - ((y - 1) * 2)
 			add_overlay(piece_appearance)
 
+/obj/item/weapon/game_kit/update_world_icon()
+	update_icon()
+
 /obj/item/weapon/game_kit/interact(mob/user)
+	if(!isturf(loc))
+		return
+
 	user.machine = src
 	var/datum/asset/assets = get_asset_datum(/datum/asset/simple/chess)		//Sending pictures to the client
 	assets.send(user)
@@ -108,7 +122,7 @@
 		if(!isobserver(usr) || !istype(src, /obj/item/weapon/game_kit/chaplain))
 			return
 
-	if (usr.contents.Find(src) || (Adjacent(usr) && istype(loc, /turf)))
+	if (isturf(loc) && Adjacent(usr))
 		if (href_list["s_piece"])
 			selected = href_list["s_piece"]
 		else if (href_list["mode"])
