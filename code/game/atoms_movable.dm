@@ -299,9 +299,7 @@
 		SpinAnimation(5, 1)
 
 	if(parabola)
-		var/old_pixel_y = pixel_y
-		animate(src, pixel_y = pixel_y + 12, time = 2, easing = SINE_EASING|EASE_OUT)
-		animate(pixel_y = old_pixel_y, time = 2, easing = SINE_EASING|EASE_IN)
+		do_throw_animation()
 
 	SSthrowing.processing[src] = TT
 	if (SSthrowing.state == SS_PAUSED && length(SSthrowing.currentrun))
