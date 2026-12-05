@@ -234,7 +234,7 @@
 
 	return hit_atom.hitby(src, throwingdatum)
 
-/atom/movable/proc/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, datum/callback/early_callback)
+/atom/movable/proc/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, datum/callback/early_callback, parabola = TRUE)
 	if (!target || speed <= 0)
 		return
 
@@ -297,6 +297,11 @@
 	throwing = TRUE
 	if(spin)
 		SpinAnimation(5, 1)
+
+	if(parabola)
+		var/old_pixel_y = pixel_y
+		animate(src, pixel_y = pixel_y + 12, time = 2, easing = SINE_EASING|EASE_OUT)
+		animate(pixel_y = old_pixel_y, time = 2, easing = SINE_EASING|EASE_IN)
 
 	SSthrowing.processing[src] = TT
 	if (SSthrowing.state == SS_PAUSED && length(SSthrowing.currentrun))
