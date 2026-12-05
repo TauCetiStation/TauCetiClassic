@@ -29,7 +29,7 @@
 		if(!do_after(user, 2 SECONDS, TRUE, src, particle_type = /particles/tool/digging/snow))
 			return
 		var/obj/item/weapon/reagent_containers/food/snacks/snowball/snowball = W
-		if(!snowball.gry_grow())
+		if(!snowball.try_grow())
 			return
 		user.drop_from_inventory(snowball, get_turf(src))
 		health -= 2
