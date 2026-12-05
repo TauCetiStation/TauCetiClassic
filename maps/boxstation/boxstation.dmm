@@ -11344,7 +11344,7 @@
 /area/station/hallway/secondary/entry)
 "asE" = (
 /obj/structure/table/woodentable/poker,
-/obj/item/weapon/game_kit/random{
+/obj/item/weapon/game_kit{
 	pixel_y = 2
 	},
 /turf/simulated/floor/carpet/black,
@@ -84265,7 +84265,7 @@
 /area/station/civilian/garden)
 "rbb" = (
 /obj/structure/table/glass,
-/obj/item/weapon/game_kit/orange,
+/obj/item/weapon/game_kit,
 /turf/simulated/floor,
 /area/station/engineering/break_room)
 "rby" = (

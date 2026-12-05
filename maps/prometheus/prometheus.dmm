@@ -48449,7 +48449,7 @@
 /area/station/engineering/atmos)
 "liu" = (
 /obj/structure/table/woodentable/poker,
-/obj/item/weapon/game_kit/random,
+/obj/item/weapon/game_kit,
 /turf/simulated/floor{
 	dir = 6;
 	icon_state = "black"
@@ -62160,7 +62160,7 @@
 /area/station/security/secconfhall)
 "oBr" = (
 /obj/structure/table,
-/obj/item/weapon/game_kit/random,
+/obj/item/weapon/game_kit,
 /turf/simulated/floor,
 /area/station/security/prison)
 "oBK" = (
@@ -73907,7 +73907,7 @@
 /area/station/rnd/mixing)
 "rCb" = (
 /obj/structure/table/woodentable/poker,
-/obj/item/weapon/game_kit/random{
+/obj/item/weapon/game_kit{
 	pixel_y = 2
 	},
 /turf/simulated/floor/carpet/black,
@@ -74688,7 +74688,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
 "rNE" = (
-/obj/item/weapon/game_kit/orange,
+/obj/item/weapon/game_kit,
 /obj/structure/table/glass,
 /turf/simulated/floor,
 /area/station/engineering/break_room)
