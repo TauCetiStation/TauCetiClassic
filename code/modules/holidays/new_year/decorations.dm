@@ -312,7 +312,7 @@
 		return ..()
 	visible_message("<span class='warning'>[src] is destroyed!</span>")
 	for(var/i in 1 to 6)
-		new /obj/item/snowball(loc)
+		new /obj/item/weapon/reagent_containers/food/snacks/snowball(loc)
 	if(icon_state == "snowman_hat")
 		new /obj/item/clothing/head/that(loc)
 	..()
