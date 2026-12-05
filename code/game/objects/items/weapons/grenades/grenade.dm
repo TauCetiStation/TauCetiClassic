@@ -19,7 +19,7 @@
 /datum/action/item_action/hands_free/activate_grenade
 	name = "Activate Grenade"
 
-/obj/item/weapon/grenade/throw_at(atom/target, range, speed, mob/thrower, spin, diagonals_first, datum/callback/callback)
+/obj/item/weapon/grenade/throw_at(atom/target, range, speed, mob/thrower, spin, diagonals_first, datum/callback/callback, parabola)
 	. = ..()
 	pixel_x = rand(-10, 10)
 	pixel_y = rand(-10, 10)
