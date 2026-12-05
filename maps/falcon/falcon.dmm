@@ -16960,7 +16960,7 @@
 /area/station/maintenance/science)
 "hbt" = (
 /obj/structure/table/woodentable,
-/obj/item/weapon/game_kit/random,
+/obj/item/weapon/game_kit,
 /turf/simulated/floor/garden,
 /area/station/hallway/secondary/arrival)
 "hbS" = (

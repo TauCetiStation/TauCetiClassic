@@ -1,10 +1,10 @@
 //After lying in a trash pile for countless millenniums, this wonderful thing from Goonstation finally comes back.
 
 /obj/item/weapon/game_kit
-	name = "gaming kit"
+	name = "chessboard"
 	desc = "Allows you play chess, checkers, or whichever game involving those pieces."
-	icon = 'icons/obj/items.dmi'
-	icon_state = "game_kit_red"
+	icon = 'icons/obj/chessboard.dmi'
+	icon_state = "chessboard"
 	var/selected = null
 	var/board_stat = null		//Core string
 	var/data = ""
@@ -14,31 +14,9 @@
 	item_state = "sheet-metal"
 	w_class = SIZE_SMALL
 
-/obj/item/weapon/game_kit/red
-	icon_state = "game_kit_red"
-	name = "red gaming kit"
-
-/obj/item/weapon/game_kit/blue
-	icon_state = "game_kit_blue"
-	name = "blue gaming kit"
-
-/obj/item/weapon/game_kit/purple
-	icon_state = "game_kit_purple"
-	name = "purple gaming kit"
-
-/obj/item/weapon/game_kit/orange
-	icon_state = "game_kit_orange"
-	name = "orange gaming kit"
-
-/obj/item/weapon/game_kit/random/atom_init()
-	. = ..()
-	var/colour = pick("red", "blue", "purple", "orange")
-	icon_state = "game_kit_[colour]"
-	name = "[colour] gaming kit"
-
 /obj/item/weapon/game_kit/chaplain
 	desc = "Allows you to play chess, checkers, or whichever game involving those pieces, even from beyond our world!"
-	icon_state = "game_kit_chaplain"
+	icon_state = "chessboard_chaplain"
 
 /obj/item/weapon/game_kit/atom_init()
 	. = ..()
@@ -99,6 +77,18 @@
 		to_chat(user, "<span class='notice'>[src] has been succesfully scanned by [OS]</span>")
 	else
 		return ..()
+
+/obj/item/weapon/game_kit/update_icon()
+	cut_overlays()
+	for (var/y = 1 to 8)
+		for (var/x = 1 to 8)
+			var/piece = copytext(board_stat, ((y - 1) * 8 + x) * 2 - 1, ((y - 1) * 8 + x) * 2 + 1)
+			if (piece == "BB")
+				continue
+			var/mutable_appearance/piece_appearance = mutable_appearance(icon = icon, icon_state = piece)
+			piece_appearance.pixel_x = 4 + ((x - 1) * 3)
+			piece_appearance.pixel_y = 22 - ((y - 1) * 2)
+			add_overlay(piece_appearance)
 
 /obj/item/weapon/game_kit/interact(mob/user)
 	user.machine = src
@@ -192,6 +182,7 @@
 							playsound(src, 'sound/misc/chess_move.ogg', VOL_EFFECTS_MASTER)
 		add_fingerprint(usr)
 		update()
+		update_icon()
 		for(var/mob/M in viewers(1, src.loc))		//If someone is playing with us - they would see that we made a move.
 			if ((M.client && M.machine == src))
 				interact(M)

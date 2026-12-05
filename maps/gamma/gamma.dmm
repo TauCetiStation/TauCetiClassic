@@ -571,7 +571,7 @@
 /obj/effect/decal/turf_decal/wood{
 	icon_state = "spline_fancy"
 	},
-/obj/item/weapon/game_kit/random,
+/obj/item/weapon/game_kit,
 /turf/simulated/floor/grass,
 /area/station/civilian/garden)
 "aaZ" = (
@@ -886,7 +886,7 @@
 	name = "Bar Shutters";
 	opacity = 0
 	},
-/obj/item/weapon/game_kit/random,
+/obj/item/weapon/game_kit,
 /obj/item/toy/cards,
 /obj/effect/decal/turf_decal/metal{
 	dir = 8;
@@ -7297,7 +7297,7 @@
 /area/station/maintenance/medbay)
 "aQE" = (
 /obj/structure/table/woodentable,
-/obj/item/weapon/game_kit/random{
+/obj/item/weapon/game_kit{
 	pixel_y = 2
 	},
 /turf/simulated/floor/wood{
@@ -82342,7 +82342,7 @@
 /area/station/medical/surgery)
 "pwS" = (
 /obj/structure/table/glass,
-/obj/item/weapon/game_kit/orange,
+/obj/item/weapon/game_kit,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -117142,7 +117142,7 @@
 /area/station/engineering/singularity)
 "wjo" = (
 /obj/structure/table,
-/obj/item/weapon/game_kit/random,
+/obj/item/weapon/game_kit,
 /turf/simulated/floor{
 	dir = 5;
 	icon_state = "cafeteria"
