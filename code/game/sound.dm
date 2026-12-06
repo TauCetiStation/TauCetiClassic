@@ -229,7 +229,7 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 
 		src << S
 
-/mob/living/parasite/playsound_local(turf/turf_source, soundin, volume_channel = NONE, vol = 100, vary = TRUE, frequency = null, falloff, channel, repeat, wait, ignore_environment = FALSE, voluminosity = TRUE, use_reverb = TRUE, distance_multiplier = 1, list/sound_params)
+/mob/living/parasite/playsound_local(turf/turf_source, soundin, volume_channel = NONE, vol = 100, vary = TRUE, frequency = null, falloff, channel, repeat, wait, ignore_environment = FALSE, voluminosity = TRUE, use_reverb = TRUE, distance_multiplier = 1, list/sound_params, pitch = 1)
 	if(!host || host.ear_deaf > 0)
 		return
 	return ..()
@@ -417,6 +417,7 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 			"Voice" = "[VOL_EFFECTS_VOICE_ANNOUNCEMENT]",
 			"Misc" = "[VOL_EFFECTS_MISC]",
 			"Music Instruments" = "[VOL_EFFECTS_INSTRUMENT]"
+			"Characters' Voices" = "[VOL_VOICE]"
 			),
 		"Notifications" = list(
 			"Master" = "[VOL_NOTIFICATIONS]"
@@ -426,9 +427,6 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 			),
 		"Jukebox" = list(
 			"Master" = "[VOL_JUKEBOX]"
-			),
-		"Voices" = list(
-			"Master" = "[VOL_VOICE]"
 			)
 		)
 
