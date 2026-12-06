@@ -128,6 +128,12 @@ var/global/list/department_radio_keys = list(
 			last_phrase = message
 			return 1
 
+		if(!(speaking.flags & SIGNLANG) && !(speaking.flags & NONVERBAL) && !speech_sound)
+			sing_voice(message, speaking.voice_path)
+
+	else if(!speech_sound)
+		sing_voice(message)
+
 	//speaking into radios
 	if(used_radios.len)
 		italics = 1
@@ -229,3 +235,43 @@ var/global/list/department_radio_keys = list(
 
 		for(var/sound in L.approximations)
 			add_approximation(sound, L.approximations[sound])
+
+/mob/living/proc/sing_voice(message, new_voice_path = null)
+	if(!voice_player)
+		return
+	voice_player.sound_path = new_voice_path ? new_voice_path : voice_path
+
+	var/voice_speed = 400
+	if(ishuman(src))
+		var/mob/living/carbon/human/H = src
+		if(H.species)
+			voice_speed = H.species.voice_speed
+
+	if(!voice_player.sound_path)
+		return
+	var/list/char_2_note_list
+	switch(copytext(message, -1))
+		if("!")
+			char_2_note_list = global.voice_shout
+			voice_player.volume = 50
+		if("?")
+			char_2_note_list = global.voice_ask
+			voice_player.volume = 40
+		else
+			char_2_note_list = global.voice_calm
+			voice_player.volume = 30
+
+	var/new_message = "BPM:[voice_speed]\n"
+	var/letter = ""
+	message = lowertext(message)
+	for(var/i = 1, i <= length(message), i += length(letter))
+		letter = message[i]
+		if(char_2_note_list[letter])
+			var/new_char = char_2_note_list[letter]
+			if((length(new_message) + length(new_char)) > 100)
+				break
+			new_message += "[new_char],"
+
+	voice_player.parse_song_text(new_message)
+	voice_player.playing = TRUE
+	INVOKE_ASYNC(voice_player, TYPE_PROC_REF(/datum/music_player, playsong), null)

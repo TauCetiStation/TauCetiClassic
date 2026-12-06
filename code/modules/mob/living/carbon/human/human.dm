@@ -28,6 +28,8 @@
 
 	appearance_flags = TILE_BOUND|PIXEL_SCALE|KEEP_TOGETHER
 
+	voice_path = "sound/musical_instruments/synth/robot"
+
 /mob/living/carbon/human/atom_init(mapload, new_species)
 	bodytype_object = global.bodytypes_list[/datum/preferences::bodytype_name]
 
@@ -2348,6 +2350,11 @@
 		bodytype_object = global.bodytypes_list[species.females_standard_bodytype]
 	else
 		bodytype_object = global.bodytypes_list[AVERAGE_BODYTYPE]
+
+
+/mob/living/carbon/human/proc/update_voice()
+	if(voice_player)
+		voice_player.basic_pitch = (gender == MALE) ? rand(4, 12)/10 : rand(10, 18)/10
 
 // switch to fat, remembering the previous bodytype so we can restore it later
 /mob/living/carbon/human/proc/set_bodytype_fat()

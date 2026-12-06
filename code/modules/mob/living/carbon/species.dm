@@ -207,6 +207,8 @@
 
 	var/surgery_icobase = 'icons/mob/surgery.dmi'
 
+	var/voice_speed = 400
+
 /datum/species/New()
 	unarmed = new unarmed_type()
 
@@ -458,6 +460,8 @@
 
 	is_common = TRUE
 
+	voice_speed = 300
+
 /datum/species/pluvian/on_loose(mob/living/M, new_species)
 	if(global.pluvia_religion?.is_member(M)) // skip lobby dummy
 		global.pluvia_religion.remove_member(M, HOLY_ROLE_PRIEST)
@@ -584,6 +588,8 @@
 		SPRITE_SHEET_SUIT     = 'icons/mob/species/unathi/suit.dmi',
 		SPRITE_SHEET_SUIT_FAT = 'icons/mob/species/unathi/suit_fat.dmi'
 	)
+
+	voice_speed = 200
 
 /datum/species/unathi/New()
 	. = ..()
@@ -745,6 +751,8 @@
 		SPRITE_SHEET_SUIT = 'icons/mob/species/skrell/suit.dmi'
 	)
 
+	voice_speed = 300
+
 /datum/species/skrell/call_species_equip_proc(mob/living/carbon/human/H, datum/outfit/O)
 	return O.skrell_equip(H)
 
@@ -835,6 +843,8 @@
 			)
 
 	prothesis_icobase = 'icons/mob/human/robotic_vox.dmi'
+
+	voice_speed = 450
 
 /datum/species/vox/New()
 	. = ..()
@@ -1047,6 +1057,8 @@
 		/obj/item/weapon/flora/pottedplant/stoutbush,
 		/obj/item/weapon/flora/pottedplant/thinbush,
 		/obj/item/weapon/flora/pottedplant/tropical_2)
+
+	voice_speed = 150
 
 /datum/species/diona/on_gain(mob/living/carbon/human/H)
 	..()
@@ -1335,6 +1347,8 @@
 		/obj/machinery/telecomms/relay,
 		/obj/machinery/portable_atmospherics/powered/pump,
 		/obj/machinery/chem_master)
+
+	voice_speed = 250
 
 /datum/species/machine/on_gain(mob/living/carbon/human/H)
 	..()

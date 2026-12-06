@@ -25,6 +25,14 @@
 		spawner_args.Insert(1, /datum/component/logout_spawner)
 		AddComponent(arglist(spawner_args))
 
+	if(voice_path)
+		voice_player = new(src, voice_path)
+		voice_player.music_particle_path = null
+		voice_player.playing_sound_channel = VOL_VOICE
+
+/mob/living/unable_to_play(mob/living/user)
+	return FALSE
+
 /mob/living/proc/metabolism_debug()
 	var/print = "<hr>Debug metabolism data:<br><br>"
 	print += "<b>Nutrition</b>: [nutrition] ([PERCENT(nutrition/NUTRITION_LEVEL_FAT)]%)<br>"

@@ -433,6 +433,8 @@
 	if(key)
 		new_character.key = key		//Manually transfer the key to log them in
 
+	new_character.update_voice()
+
 	return new_character
 
 /mob/dead/new_player/proc/ViewManifest()
