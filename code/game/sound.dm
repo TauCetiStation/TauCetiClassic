@@ -102,7 +102,7 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 			cache_new_sound = FALSE
 		else
 			if(voluminosity)
-				if(sound_x && sound_y && sound_falloff)
+				if(sound_x && sound_z && sound_falloff)
 					S.x = sound_x
 					S.z = sound_z
 					S.y = 1
