@@ -2351,6 +2351,8 @@
 	else
 		bodytype_object = global.bodytypes_list[AVERAGE_BODYTYPE]
 
+
+/mob/living/carbon/human/proc/update_voice()
 	if(voice_player)
 		voice_player.basic_pitch = (gender == MALE) ? rand(4, 12)/10 : rand(10, 18)/10
 

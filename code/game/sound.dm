@@ -146,8 +146,9 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 			sound_params["time"] = world.time
 			sound_params["basic_volume"] = vol
 
-			sound_params["x"] = turf_source.x
-			sound_params["y"] = turf_source.y
+			if(isturf(turf_source))
+				sound_params["x"] = turf_source.x
+				sound_params["y"] = turf_source.y
 
 		if(frequency)
 			S.frequency = frequency
@@ -416,7 +417,7 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 			"Master" = "[VOL_EFFECTS_MASTER]",
 			"Voice" = "[VOL_EFFECTS_VOICE_ANNOUNCEMENT]",
 			"Misc" = "[VOL_EFFECTS_MISC]",
-			"Music Instruments" = "[VOL_EFFECTS_INSTRUMENT]"
+			"Music Instruments" = "[VOL_EFFECTS_INSTRUMENT]",
 			"Characters' Voices" = "[VOL_VOICE]"
 			),
 		"Notifications" = list(

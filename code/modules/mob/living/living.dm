@@ -28,6 +28,7 @@
 	if(voice_path)
 		voice_player = new(src, voice_path)
 		voice_player.music_particle_path = null
+		voice_player.playing_sound_channel = VOL_VOICE
 
 /mob/living/unable_to_play(mob/living/user)
 	return FALSE

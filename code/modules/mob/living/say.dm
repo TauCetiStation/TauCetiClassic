@@ -253,13 +253,13 @@ var/global/list/department_radio_keys = list(
 	switch(copytext(message, -1))
 		if("!")
 			char_2_note_list = global.voice_shout
-			voice_player.volume = 20
+			voice_player.volume = 50
 		if("?")
 			char_2_note_list = global.voice_ask
-			voice_player.volume = 15
+			voice_player.volume = 40
 		else
 			char_2_note_list = global.voice_calm
-			voice_player.volume = 10
+			voice_player.volume = 30
 
 	var/new_message = "BPM:[voice_speed]\n"
 	var/letter = ""
