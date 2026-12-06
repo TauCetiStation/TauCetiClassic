@@ -61,6 +61,7 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 			var/list/sound_params = sound_cache[M]
 			if(world.time - sound_params["time"] < 1 SECOND)
 				M.playsound_local(turf_source, soundin, volume_channel, vol, vary, frequency, falloff, channel, null, wait, ignore_environment, use_reverb, sound_params = sound_params)
+				new_sound_cache[M] = sound_params
 				continue
 
 		var/turf/T = get_turf(M)
