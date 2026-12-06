@@ -145,8 +145,7 @@ var/global/datum/notes_storage/note_cache_storage = new
 
 	if(instrument.Adjacent(usr) && isliving(usr) && !isAI(usr) && !isdrone(usr))
 		if(href_list["newsong"])
-			playing = FALSE
-			SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_END, FALSE)
+			stop_playing()
 			song_lines.len = 0
 
 		else if(href_list["show_help"])
@@ -172,7 +171,7 @@ var/global/datum/notes_storage/note_cache_storage = new
 			if(!instrument.Adjacent(usr))
 				return
 
-			song_tempo = clamp(new_tempo, 1, MAX_TEMPO_RATE)
+			song_tempo = clamp(new_tempo, 10, MAX_TEMPO_RATE)
 			SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_TEMPO_CHANGE, src)
 
 		else if(href_list["play"])
@@ -205,8 +204,7 @@ var/global/datum/notes_storage/note_cache_storage = new
 			song_lines[line_num] = content
 
 		else if(href_list["stop"])
-			playing = FALSE
-			SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_END, FALSE)
+			stop_playing()
 
 		else if(href_list["import"])
 			var/song_text = sanitize(input("Please, paste the entire song formatted: ") as message|null, MAX_SONG_SIZE, extra = FALSE, ascii_only = TRUE)
@@ -214,9 +212,8 @@ var/global/datum/notes_storage/note_cache_storage = new
 			if (!song_text || !instrument.Adjacent(usr))
 				return
 
+			stop_playing()
 			parse_song_text(song_text)
-			playing = FALSE
-			SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_END, FALSE)
 
 		interact(usr)
 
@@ -239,6 +236,9 @@ var/global/datum/notes_storage/note_cache_storage = new
 			// Use new BPM for the songlines
 			if(find_and_set_tempo(line))
 				continue
+
+			var/note_offset = 0
+			var/list/sound_cache = list()
 			for(var/beat in splittext(lowertext(line), ","))
 
 				// Some browsers may delete last space on line when copying text in buffer,
@@ -247,12 +247,10 @@ var/global/datum/notes_storage/note_cache_storage = new
 					beat = " "
 
 				var/list/notes = splittext(beat, "/")
-
+				var/list/chord = list()
 				for(var/note in splittext(notes[1], "-"))
 					if(!playing || instrument.unable_to_play(musician))
-						playing = FALSE
-						SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_END, FALSE)
-						Particle.delete_particle()
+						stop_playing()
 						return
 
 					if(length(note) == 0)
@@ -284,22 +282,34 @@ var/global/datum/notes_storage/note_cache_storage = new
 						var/sound/S = global.note_cache_storage.instrument_sound_notes["[sound_path]/[current_note]"]
 						if(!S)
 							S = global.note_cache_storage.instrument_sound_notes["[sound_path]/[current_note]"] = sound("[sound_path]/[current_note].ogg")
-						playsound(instrument, S, VOL_EFFECTS_INSTRUMENT, volume, FALSE, null, null, falloff = 5)
+
+						chord += S
 
 				var/pause_time = COUNT_PAUSE(song_tempo)
 
 				if(notes.len >= 2 && text2num(notes[2]))
 					pause_time /= text2num(notes[2])
 
+				if(chord.len)
+					sound_cache = playsound(instrument, chord, VOL_EFFECTS_INSTRUMENT, volume, FALSE, null, null, falloff = 5, sound_cache = sound_cache)
+
+				note_offset += pause_time
+
 				sleep(pause_time)
+
 		SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_REPEAT, TRUE)
 	while(repeat-- > 0)
 
 	repeat = 0
+	stop_playing()
+	interact(musician)
+
+/datum/music_player/proc/stop_playing()
 	playing = FALSE
 	SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_END, TRUE)
-	Particle.delete_particle()
-	interact(musician)
+	if(Particle)
+		Particle.delete_particle()
+		Particle = null
 
 /datum/music_player/proc/parse_song_text(song_text)
 	if(!song_text)

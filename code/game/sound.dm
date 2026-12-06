@@ -39,7 +39,7 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 /turf
 	var/sound_coefficient = 1.0
 
-/proc/playsound(atom/source, soundin, volume_channel = NONE, vol = 100, vary = TRUE, frequency = null, extrarange = 0, falloff, channel, wait, ignore_environment = FALSE, voluminosity = TRUE, use_reverb = TRUE)
+/proc/playsound(atom/source, soundin, volume_channel = NONE, vol = 100, vary = TRUE, frequency = null, extrarange = 0, falloff, channel, wait, ignore_environment = FALSE, voluminosity = TRUE, use_reverb = TRUE, list/sound_cache = null)
 	if(isarea(source))
 		CRASH("[source] is an area and is trying to make the sound: [soundin]")
 
@@ -49,18 +49,33 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 
 	var/max_distance = (world.view + extrarange) * 3
 
+	var/list/new_sound_cache = list()
+
 	// Looping through the player list has the added bonus of working for mobs inside containers
 	for (var/P in player_list)
 		var/mob/M = P
 		if(!M || !M.client)
 			continue
 
+		if(sound_cache && sound_cache[M])
+			var/list/sound_params = sound_cache[M]
+			if(world.time - sound_params["time"] < 1 SECOND)
+				M.playsound_local(turf_source, soundin, volume_channel, vol, vary, frequency, falloff, channel, null, wait, ignore_environment, use_reverb, sound_params = sound_params)
+				continue
+
+		var/turf/T = get_turf(M)
+		if(!T || (T.z != turf_source.z))
+			continue
+
 		var/distance = get_dist(M, turf_source)
 		if(distance <= max_distance)
-			var/turf/T = get_turf(M)
-
-			if(T && T.z == turf_source.z)
+			if(sound_cache)
+				new_sound_cache[M] = M.playsound_local(turf_source, soundin, volume_channel, vol, vary, frequency, falloff, channel, null, wait, ignore_environment, use_reverb)
+			else
 				M.playsound_local(turf_source, soundin, volume_channel, vol, vary, frequency, falloff, channel, null, wait, ignore_environment, use_reverb)
+
+	if(sound_cache)
+		return new_sound_cache
 
 // little helper for timed sounds, because we can't use named arguments in callback and it's hard to track all these null, null, null...
 /mob/proc/playsound_local_timed(delay, turf/turf_source, soundin, volume_channel, vol, vary, frequency, falloff, channel, repeat, wait, ignore_environment, voluminosity, use_reverb, distance_multiplier)
@@ -68,7 +83,7 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 
 // todo: inconsistent behaviour and meaning of first parameter in playsound/playsound_local
 // we have different arguments order compared to tg or other codebases, keep it in mind while porting stuff
-/mob/proc/playsound_local(turf/turf_source, soundin, volume_channel = NONE, vol = 100, vary = TRUE, frequency = null, falloff, channel, repeat, wait, ignore_environment = FALSE, voluminosity = TRUE, use_reverb = TRUE, distance_multiplier = 1)
+/mob/proc/playsound_local(turf/turf_source, soundin, volume_channel = NONE, vol = 100, vary = TRUE, frequency = null, falloff, channel, repeat, wait, ignore_environment = FALSE, voluminosity = TRUE, use_reverb = TRUE, distance_multiplier = 1, list/sound_params)
 	if(!client || !client.prefs_ready || !ignore_environment && ear_deaf > 0)
 		return
 
@@ -77,87 +92,124 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 	if(!vol)
 		return
 
-	var/sound/S = sound(soundin)
-	S.repeat = repeat
-	S.wait = wait
-	S.channel = channel // Note. Channel 802 is busy with sound of automatic AI announcements
-	S.volume = vol
-	S.environment = SOUND_AREA_DEFAULT // this is the default environment and should not ever be ignored or overwrited (this exact line).
-	S.frequency = 1
+	var/list/sounds = islist(soundin) ? soundin : list(soundin)
 
-	if(frequency)
-		S.frequency = frequency
-	if(playsound_frequency_admin)
-		S.frequency *= playsound_frequency_admin
-	if(vary)
-		S.frequency *= rand(8, 12) * 0.1
+	for(var/sound_file in sounds)
+		var/sound/S = sound(sound_file)
+		S.repeat = repeat
+		S.wait = wait
+		S.channel = channel // Note. Channel 802 is busy with sound of automatic AI announcements
+		S.volume = vol
+		S.environment = SOUND_AREA_DEFAULT // this is the default environment and should not ever be ignored or overwrited (this exact line).
+		S.frequency = 1
 
-	if(isturf(turf_source))
-		// 3D sounds, the technology is here!
-		var/turf/T = get_turf(src)
+		if(frequency)
+			S.frequency = frequency
+		if(playsound_frequency_admin)
+			S.frequency *= playsound_frequency_admin
+		if(vary)
+			S.frequency *= rand(8, 12) * 0.1
 
-		//sound volume falloff with distance
-		var/distance = get_dist(T, turf_source) * distance_multiplier
+		if(sound_params && sound_params.len)
+			if(sound_params["volume"])
+				S.volume = sound_params["volume"]
 
-		S.volume -= max(distance - world.view, 0) * 2 //multiplicative falloff to add on top of natural audio falloff.
+			if(sound_params["environment"])
+				S.environment = sound_params["environment"]
 
-		if (S.volume <= 0) // no volume means no sound, early check to save on atmos calls
-			return
+			if(sound_params["x"])
+				S.x = sound_params["x"]
 
-		//sound volume falloff with pressure
-		var/pressure_factor = 1.0
+			if(sound_params["y"])
+				S.y = sound_params["y"]
 
-		var/datum/gas_mixture/hearer_env = T.return_air()
-		var/datum/gas_mixture/source_env = turf_source.return_air()
+			if(sound_params["falloff"])
+				S.falloff = sound_params["falloff"]
 
-		if (hearer_env && source_env)
-			var/pressure = min(hearer_env.return_pressure(), source_env.return_pressure())
+			if(sound_params["echo"])
+				S.echo = sound_params["echo"]
 
-			if (pressure < ONE_ATMOSPHERE)
-				pressure_factor = max((pressure - SOUND_MINIMUM_PRESSURE) / (ONE_ATMOSPHERE - SOUND_MINIMUM_PRESSURE), 0)
-		else //in space
-			pressure_factor = 0
+			src << S
+			continue
 
-		if (distance <= 1)
-			pressure_factor = max(pressure_factor, 0.15)	//hearing through contact
+		if(isturf(turf_source))
+			// 3D sounds, the technology is here!
+			var/turf/T = get_turf(src)
 
-		S.volume *= pressure_factor
-		S.volume *= turf_source.sound_coefficient
-		S.volume *= max(T.sound_coefficient, 0.0)
+			//sound volume falloff with distance
+			var/distance = get_dist(T, turf_source) * distance_multiplier
 
-		if (S.volume <= 0)
-			return	//no volume means no sound
+			S.volume -= max(distance - world.view, 0) * 2 //multiplicative falloff to add on top of natural audio falloff.
 
-		if(voluminosity)
-			var/dx = turf_source.x - T.x // Hearing from the right/left
-			S.x = dx * distance_multiplier
-			var/dz = turf_source.y - T.y // Hearing from infront/behind
-			S.z = dz * distance_multiplier
-			// The y value is for above your head, but there is no ceiling in 2d spessmens.
-			S.y = 1
-			S.falloff = (falloff ? falloff : 0.5)
+			if (S.volume <= 0) // no volume means no sound, early check to save on atmos calls
+				return
 
-	if(!ignore_environment)
-		var/area/A = get_area(src)
-		S.environment = A.sound_environment // area's defaults is SOUND_AREA_DEFAULT
+			//sound volume falloff with pressure
+			var/pressure_factor = 1.0
 
-		if(stat == UNCONSCIOUS) // unconscious people will hear illegible sounds
-			S.volume *= 0.3
-			S.environment = SOUND_ENVIRONMENT_HANGAR
-		else
-			if(is_dizzy == TRUE || is_jittery == TRUE)
-				S.environment = SOUND_ENVIRONMENT_PSYCHOTIC
+			var/datum/gas_mixture/hearer_env = T.return_air()
+			var/datum/gas_mixture/source_env = turf_source.return_air()
+
+			if (hearer_env && source_env)
+				var/pressure = min(hearer_env.return_pressure(), source_env.return_pressure())
+
+				if (pressure < ONE_ATMOSPHERE)
+					pressure_factor = max((pressure - SOUND_MINIMUM_PRESSURE) / (ONE_ATMOSPHERE - SOUND_MINIMUM_PRESSURE), 0)
+			else //in space
+				pressure_factor = 0
+
+			if (distance <= 1)
+				pressure_factor = max(pressure_factor, 0.15)	//hearing through contact
+
+			S.volume *= pressure_factor
+			S.volume *= turf_source.sound_coefficient
+			S.volume *= max(T.sound_coefficient, 0.0)
+
+			if (S.volume <= 0)
+				return	//no volume means no sound
+
+			if(voluminosity)
+				var/dx = turf_source.x - T.x // Hearing from the right/left
+				S.x = dx * distance_multiplier
+				var/dz = turf_source.y - T.y // Hearing from infront/behind
+				S.z = dz * distance_multiplier
+				// The y value is for above your head, but there is no ceiling in 2d spessmens.
+				S.y = 1
+				S.falloff = (falloff ? falloff : 0.5)
+
+		if(!ignore_environment)
+			var/area/A = get_area(src)
+			S.environment = A.sound_environment // area's defaults is SOUND_AREA_DEFAULT
+
+			if(stat == UNCONSCIOUS) // unconscious people will hear illegible sounds
+				S.volume *= 0.3
+				S.environment = SOUND_ENVIRONMENT_HANGAR
 			else
-				if(isliving(src))
-					var/mob/living/L = src
-					if(L.drunkenness >= DRUNKENNESS_BLUR || druggy > 0 && get_species(L) != SKRELL)
-						S.environment = SOUND_ENVIRONMENT_DRUGGED
+				if(is_dizzy == TRUE || is_jittery == TRUE)
+					S.environment = SOUND_ENVIRONMENT_PSYCHOTIC
+				else
+					if(isliving(src))
+						var/mob/living/L = src
+						if(L.drunkenness >= DRUNKENNESS_BLUR || druggy > 0 && get_species(L) != SKRELL)
+							S.environment = SOUND_ENVIRONMENT_DRUGGED
 
-		if(use_reverb && S.environment != SOUND_AREA_DEFAULT) // We have reverb, reset our echo setting
-			S.echo[3] = 0 //Room setting, 0 means normal reverb
-			S.echo[4] = 0 //RoomHF setting, 0 means normal reverb.
+			if(use_reverb && S.environment != SOUND_AREA_DEFAULT) // We have reverb, reset our echo setting
+				S.echo[3] = 0 //Room setting, 0 means normal reverb
+				S.echo[4] = 0 //RoomHF setting, 0 means normal reverb.
 
-	src << S
+
+		sound_params = list(
+			"volume" = S.volume,
+			"x" = S.x,
+			"y" = S.y,
+			"falloff" = S.falloff,
+			"environment" = S.environment,
+			"echo" = S.echo,
+			"time" = world.time
+		)
+		src << S
+
+	return sound_params
 
 /mob/living/parasite/playsound_local(turf/turf_source, soundin, volume_channel = NONE, vol = 100, vary = TRUE, frequency = null, falloff, channel, repeat, wait, ignore_environment = FALSE, voluminosity = TRUE, use_reverb = TRUE, distance_multiplier = 1)
 	if(!host || host.ear_deaf > 0)
