@@ -81,4 +81,7 @@
 
 	var/list/spawner_args = null
 
+	var/voice_path
+	var/datum/music_player/voice_player
+
 	COOLDOWN_DECLARE(wc_use_cooldown)

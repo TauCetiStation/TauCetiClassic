@@ -47,7 +47,7 @@ var/global/datum/notes_storage/note_cache_storage = new
  * > /obj/entity/unable_to_play(mob/living/user)
  * > 	return ..() || ...conditions
  */
-/obj/proc/unable_to_play(mob/living/user)
+/atom/proc/unable_to_play(mob/living/user)
 	return user.incapacitated() || user.lying
 
 
@@ -64,6 +64,7 @@ var/global/datum/notes_storage/note_cache_storage = new
 	var/repeat    = 0
 	var/volume    = DEFAULT_VOLUME
 
+	var/music_particle_path = /particles/tool/signal/music
 	var/obj/effect/abstract/particle_holder/Particle
 
 /datum/music_player/New(instrument, sound_path)
@@ -222,7 +223,8 @@ var/global/datum/notes_storage/note_cache_storage = new
 		usr.unset_machine(instrument)
 
 /datum/music_player/proc/playsong(mob/living/musician)
-	Particle = new /obj/effect/abstract/particle_holder(instrument, /particles/tool/signal/music, PARTICLE_FADEOUT|PARTICLE_NO_TRANSFORM|PARTICLE_ATTACH_MOB)
+	if(music_particle_path)
+		Particle = new /obj/effect/abstract/particle_holder(instrument, music_particle_path, PARTICLE_FADEOUT|PARTICLE_NO_TRANSFORM|PARTICLE_ATTACH_MOB)
 
 	do
 		var/cur_oct[7]

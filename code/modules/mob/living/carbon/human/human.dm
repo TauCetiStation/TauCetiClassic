@@ -28,6 +28,8 @@
 
 	appearance_flags = TILE_BOUND|PIXEL_SCALE|KEEP_TOGETHER
 
+	voice_path = "sound/musical_instruments/synth/robot"
+
 /mob/living/carbon/human/atom_init(mapload, new_species)
 	bodytype_object = global.bodytypes_list[/datum/preferences::bodytype_name]
 

@@ -30,6 +30,8 @@
 	// What species can speak(and thus understand). Is used in loadout language choosing.
 	var/list/allowed_speak
 
+	var/voice_path = null
+
 /datum/language/Topic(href, href_list)
 	var/mob/M = locate(href_list["usr"])
 	if(!istype(M))
@@ -132,6 +134,8 @@
 	)
 	allowed_speak = list(IPC)
 
+	voice_path = "sound/musical_instruments/synth/groove"
+
 /datum/language/tajaran
 	name = LANGUAGE_SIIKMAAS
 	desc = "The traditionally employed tongue of Ahdomai, composed of expressive yowls and chirps. Native to the Tajaran."
@@ -158,6 +162,8 @@
 	accents = list(
 		"р" = "рр",
 	)
+
+	voice_path = "sound/musical_instruments/violin"
 
 /datum/language/tajaran/accentuate(input, datum/language/speaking)
 	if(speaking && speaking.name == LANGUAGE_SIIKTAJR)
@@ -186,6 +192,8 @@
 	allowed_speak = list(IPC)
 	syllables = list("qr","qrr","xuq","qil","quun","xuqn","rol","xrin","zaoo","qu-uu","qix","qoo","zix","*","!","♭","♮","♯")
 
+	voice_path = "sound/musical_instruments/synth/space"
+
 /datum/language/vox
 	name = LANGUAGE_VOXPIDGIN
 	desc = "The common tongue of the various Vox ships making up the Shoal. It sounds like chaotic shrieking to everyone else."
@@ -198,6 +206,8 @@
 	"SKRE","AHK","EHK","RAWK","KRA","AAA","EEE","KI","II","KRI","KA")
 	allowed_speak = list(IPC)
 
+	voice_path = "sound/musical_instruments/guitar"
+
 /datum/language/diona
 	name = LANGUAGE_ROOTSPEAK
 	desc = "A creaking, subvocal language spoken instinctively by the Dionaea. Due to the unique makeup of the average Diona, a phrase of Rootspeak can be a combination of anywhere from one to twelve individual voices and notes."
@@ -208,6 +218,8 @@
 	colour = "soghun"
 	key = list("q", "й")
 	syllables = list("hs","zt","kr","st","sh")
+
+	voice_path = "sound/musical_instruments/synth/reverse"
 
 /datum/language/diona_space
 	name = LANGUAGE_ROOTSONG
@@ -226,6 +238,8 @@
 	allowed_speak = list(IPC, DIONA, SKRELL, UNATHI, TAJARAN, VOX)
 	syllables = list("tao","shi","tzu","yi","com","be","is","i","op","vi","ed","lec","mo","cle","te","dis","e")
 
+	voice_path = "sound/musical_instruments/piano"
+
 /datum/language/ipc
 	name = LANGUAGE_TRINARY
 	desc = "A modified binary fuzzy logic based language spoken by IPC. Basically, is just a sequence of zeros, ones and twos."
@@ -235,6 +249,8 @@
 	colour = "ipc"
 	key = list("p", "з")
 	syllables = list("000", "111", "222", "001", "010", "100", "002", "020", "200", "011", "101", "110", "022", "202", "220", "112", "121", "211", "122", "212", "221", "012", "021", "120", "210", "102", "201")
+
+	voice_path = "sound/musical_instruments/pda"
 
 // Galactic common languages (systemwide accepted standards).
 /datum/language/trader
