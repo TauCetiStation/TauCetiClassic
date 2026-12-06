@@ -201,7 +201,7 @@
 	else if(cell)
 		cell.loc = loc
 		cell.add_fingerprint(user)
-		cell.updateicon()
+		cell.update_icon()
 
 		if(anchored)
 			icon_state = "suspension_no_cell_anchored"
@@ -294,6 +294,11 @@
 	//safety checks: clear the field and drop anything it's holding
 	deactivate()
 	return ..()
+
+/obj/machinery/suspension_gen/AltClick(mob/user)
+	if(!user || !Adjacent(user))
+		return
+	rotate_ccw()
 
 /obj/machinery/suspension_gen/verb/rotate_ccw()
 	set src in view(1)
