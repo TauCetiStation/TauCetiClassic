@@ -238,7 +238,6 @@ var/global/datum/notes_storage/note_cache_storage = new
 				continue
 
 			var/note_offset = 0
-			var/list/sound_cache = list()
 			for(var/beat in splittext(lowertext(line), ","))
 
 				// Some browsers may delete last space on line when copying text in buffer,
@@ -291,7 +290,7 @@ var/global/datum/notes_storage/note_cache_storage = new
 					pause_time /= text2num(notes[2])
 
 				if(chord.len)
-					sound_cache = playsound(instrument, chord, VOL_EFFECTS_INSTRUMENT, volume, FALSE, null, null, falloff = 5, sound_cache = sound_cache)
+					playsound(instrument, chord, VOL_EFFECTS_INSTRUMENT, volume, FALSE, null, null, falloff = 5)
 
 				note_offset += pause_time
 
