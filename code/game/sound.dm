@@ -114,17 +114,14 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 					continue
 				var/list/sound_cache = sounds_cache[cache_index]
 				if((world.time - sound_cache["time"]) > 1 SECOND)
-					world.log << "expired cache"
 					break
 				if((abs(turf_source.x - sound_cache["x"]) < 3) && (abs(turf_source.y - sound_cache["y"]) < 3))
 					sound_params = sounds_cache["[turf_source.x]_[turf_source.y]"]
 					cache_new_sound = FALSE
-					world.log << "using cache"
 					if(cache_index != sounds_cache.len)
 						var/new_cache = sounds_cache.Copy(1, cache_index) + sounds_cache.Copy(cache_index + 1, 0)
 						new_cache += list(sound_params)
 						sounds_cache = new_cache
-						world.log << "moving cache"
 					break
 				cache_index++
 
@@ -213,7 +210,6 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 			var/new_cache = sounds_cache.Copy(2, 0)
 			new_cache += list(sound_params)
 			sounds_cache = new_cache
-			world.log << "writing cache"
 
 		src << S
 
