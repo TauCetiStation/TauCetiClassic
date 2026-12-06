@@ -241,21 +241,27 @@ var/global/list/department_radio_keys = list(
 		return
 	voice_player.sound_path = new_voice_path ? new_voice_path : voice_path
 
+	var/voice_speed = 400
+	if(ishuman(src))
+		var/mob/living/carbon/human/H = src
+		if(H.species)
+			voice_speed = H.species.voice_speed
+
 	if(!voice_player.sound_path)
 		return
 	var/list/char_2_note_list
 	switch(copytext(message, -1))
 		if("!")
 			char_2_note_list = global.voice_shout
-			voice_player.volume = 25
+			voice_player.volume = 20
 		if("?")
 			char_2_note_list = global.voice_ask
-			voice_player.volume = 20
+			voice_player.volume = 15
 		else
 			char_2_note_list = global.voice_calm
-			voice_player.volume = 15
+			voice_player.volume = 10
 
-	var/new_message = "BPM:400\n"
+	var/new_message = "BPM:[voice_speed]\n"
 	var/letter = ""
 	message = lowertext(message)
 	for(var/i = 1, i <= length(message), i += length(letter))

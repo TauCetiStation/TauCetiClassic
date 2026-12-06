@@ -14,6 +14,8 @@
 // jukebox not a VOL_MUSIC sub category because jukebox plays thru javascript, which is not boynd's sound datum.
 #define VOL_JUKEBOX (1<<8)
 
+#define VOL_VOICE (1<<9)
+
 //Misc
 #define VOL_LINEAR_TO_NON(vol_raw) ((20 ** clamp(vol_raw * 0.01, 0, 1.0)) - 0.99) / (20 - 0.99) // this converts byond's linear volume into non linear (don't change anything without heavy testing with debug, even 0.01 difference may break the sound or functions that connects with this).
 #define SANITIZE_VOL(vol) vol * 0.5 // environment setting can overload sound that use 100% volume (0.5 actually is max, if you want pure sound with anything).

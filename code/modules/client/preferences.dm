@@ -78,6 +78,7 @@ var/global/list/datum/preferences/preferences_datums = list()
 	var/snd_notifications_vol = 100
 	var/snd_admin_vol = 100
 	var/snd_jukebox_vol = 100
+	var/snd_voice_vol = 100
 
 	var/snd_jukebox_mediaserver
 

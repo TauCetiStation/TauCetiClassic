@@ -64,6 +64,10 @@ var/global/datum/notes_storage/note_cache_storage = new
 	var/repeat    = 0
 	var/volume    = DEFAULT_VOLUME
 
+	var/playing_sound_channel = VOL_EFFECTS_INSTRUMENT
+
+	var/basic_pitch = 1
+
 	var/music_particle_path = /particles/tool/signal/music
 	var/obj/effect/abstract/particle_holder/Particle
 
@@ -292,7 +296,7 @@ var/global/datum/notes_storage/note_cache_storage = new
 					pause_time /= text2num(notes[2])
 
 				if(chord.len)
-					playsound(instrument, chord, VOL_EFFECTS_INSTRUMENT, volume, FALSE, null, null, falloff = 5)
+					playsound(instrument, chord, playing_sound_channel, volume, FALSE, null, null, falloff = 5, pitch = basic_pitch)
 
 				note_offset += pause_time
 

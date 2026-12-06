@@ -39,7 +39,7 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 /turf
 	var/sound_coefficient = 1.0
 
-/proc/playsound(atom/source, soundin, volume_channel = NONE, vol = 100, vary = TRUE, frequency = null, extrarange = 0, falloff, channel, wait, ignore_environment = FALSE, voluminosity = TRUE, use_reverb = TRUE)
+/proc/playsound(atom/source, soundin, volume_channel = NONE, vol = 100, vary = TRUE, frequency = null, extrarange = 0, falloff, channel, wait, ignore_environment = FALSE, voluminosity = TRUE, use_reverb = TRUE, pitch = 1)
 	if(isarea(source))
 		CRASH("[source] is an area and is trying to make the sound: [soundin]")
 
@@ -61,18 +61,18 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 
 		var/distance = get_dist(M, turf_source)
 		if(distance <= max_distance)
-			M.playsound_local(turf_source, soundin, volume_channel, vol, vary, frequency, falloff, channel, null, wait, ignore_environment, use_reverb)
+			M.playsound_local(turf_source, soundin, volume_channel, vol, vary, frequency, falloff, channel, null, wait, ignore_environment, use_reverb, pitch = pitch)
 
 // little helper for timed sounds, because we can't use named arguments in callback and it's hard to track all these null, null, null...
-/mob/proc/playsound_local_timed(delay, turf/turf_source, soundin, volume_channel, vol, vary, frequency, falloff, channel, repeat, wait, ignore_environment, voluminosity, use_reverb, distance_multiplier)
-	addtimer(CALLBACK(src, TYPE_PROC_REF(/mob, playsound_local), turf_source, soundin, volume_channel, vol, vary, frequency, falloff, channel, repeat, wait, ignore_environment, voluminosity, use_reverb, distance_multiplier), delay)
+/mob/proc/playsound_local_timed(delay, turf/turf_source, soundin, volume_channel, vol, vary, frequency, falloff, channel, repeat, wait, ignore_environment, voluminosity, use_reverb, distance_multiplier, pitch = 1)
+	addtimer(CALLBACK(src, TYPE_PROC_REF(/mob, playsound_local), turf_source, soundin, volume_channel, vol, vary, frequency, falloff, channel, repeat, wait, ignore_environment, voluminosity, use_reverb, distance_multiplier, pitch), delay)
 
 /mob
 	var/list/sounds_cache[5]
 
 // todo: inconsistent behaviour and meaning of first parameter in playsound/playsound_local
 // we have different arguments order compared to tg or other codebases, keep it in mind while porting stuff
-/mob/proc/playsound_local(turf/turf_source, soundin, volume_channel = NONE, vol = 100, vary = TRUE, frequency = null, falloff, channel, repeat, wait, ignore_environment = FALSE, voluminosity = TRUE, use_reverb = TRUE, distance_multiplier = 1)
+/mob/proc/playsound_local(turf/turf_source, soundin, volume_channel = NONE, vol = 100, vary = TRUE, frequency = null, falloff, channel, repeat, wait, ignore_environment = FALSE, voluminosity = TRUE, use_reverb = TRUE, distance_multiplier = 1, pitch = 1)
 	if(!client || !client.prefs_ready || !ignore_environment && ear_deaf > 0)
 		return
 
@@ -95,6 +95,7 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 		S.volume = vol
 		S.environment = SOUND_AREA_DEFAULT // this is the default environment and should not ever be ignored or overwrited (this exact line).
 		S.frequency = 1
+		S.pitch = pitch
 
 		var/list/sound_params
 		var/cache_new_sound = TRUE
@@ -317,6 +318,8 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 		. = prefs.snd_admin_vol
 	else if(volume_channel & VOL_JUKEBOX)
 		. = prefs.snd_jukebox_vol
+	else if(volume_channel & VOL_VOICE)
+		. = prefs.snd_voice_vol
 	else
 		CRASH("unknown volume_channel: [volume_channel]")
 
@@ -359,6 +362,8 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 					media.stop_music()
 				else if(vol && !old_vol)
 					media.update_music()
+		if(VOL_VOICE)
+			prefs.snd_voice_vol = vol
 
 /client/proc/update_volume(href_list)
 	var/slider
@@ -421,6 +426,9 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 			),
 		"Jukebox" = list(
 			"Master" = "[VOL_JUKEBOX]"
+			),
+		"Voices" = list(
+			"Master" = "[VOL_VOICE]"
 			)
 		)
 
@@ -433,7 +441,8 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 		"[VOL_EFFECTS_INSTRUMENT]" = prefs.snd_effects_instrument_vol,
 		"[VOL_NOTIFICATIONS]" = prefs.snd_notifications_vol,
 		"[VOL_ADMIN]" = prefs.snd_admin_vol,
-		"[VOL_JUKEBOX]" = prefs.snd_jukebox_vol
+		"[VOL_JUKEBOX]" = prefs.snd_jukebox_vol,
+		"[VOL_VOICE]" = prefs.snd_voice_vol
 		)
 
 	var/media_server = prefs.snd_jukebox_mediaserver
@@ -447,7 +456,8 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 		"[VOL_EFFECTS_INSTRUMENT]" = "Music instruments.",
 		"[VOL_NOTIFICATIONS]" = "OOC notifications such as admin PM, cloning.",
 		"[VOL_ADMIN]" = "Admin sounds and music.",
-		"[VOL_JUKEBOX]" = "In-game jukebox's volume."
+		"[VOL_JUKEBOX]" = "In-game jukebox's volume.",
+		"[VOL_VOICE]" = "Characters' voices"
 		)
 
 	var/mediaserver_hint = "If you have problems loading jukebox music, try switching the server."
