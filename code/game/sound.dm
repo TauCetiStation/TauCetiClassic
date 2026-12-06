@@ -83,6 +83,10 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 
 	var/list/sounds = islist(soundin) ? soundin : list(soundin)
 
+	var/sound_x
+	var/sound_z
+	var/sound_falloff
+
 	for(var/sound_file in sounds)
 		var/sound/S = sound(sound_file)
 		S.repeat = repeat
@@ -98,15 +102,26 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 			cache_new_sound = FALSE
 		else
 			if(voluminosity)
-				var/turf/T = get_turf(src)
+				if(sound_x && sound_y && sound_falloff)
+					S.x = sound_x
+					S.z = sound_z
+					S.y = 1
+					S.falloff = (falloff ? falloff : sound_falloff)
+				else
+					var/turf/T = get_turf(src)
 
-				var/dx = turf_source.x - T.x // Hearing from the right/left
-				S.x = dx * distance_multiplier
-				var/dz = turf_source.y - T.y // Hearing from infront/behind
-				S.z = dz * distance_multiplier
-				// The y value is for above your head, but there is no ceiling in 2d spessmens.
-				S.y = 1
-				S.falloff = (falloff ? falloff : 0.5)
+					var/dx = turf_source.x - T.x // Hearing from the right/left
+					S.x = dx * distance_multiplier
+					sound_x = S.x
+
+					var/dz = turf_source.y - T.y // Hearing from infront/behind
+					S.z = dz * distance_multiplier
+					sound_z = S.z
+
+					// The y value is for above your head, but there is no ceiling in 2d spessmens.
+					S.y = 1
+					S.falloff = (falloff ? falloff : 0.5)
+					sound_falloff = S.falloff
 
 			var/cache_index = 1
 			for(cache_index in sounds_cache.len to 1 step -1)
