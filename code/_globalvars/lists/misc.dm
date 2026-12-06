@@ -204,7 +204,7 @@ var/global/list/virus_types_by_pool
 var/global/list/package_wrap_by_type
 
 // один голос, длинные гласные, нижняя половина октавы
-var/alist/voice_calm = alist(
+var/global/alist/voice_calm = alist(
 	"у" = "C5/2",   "ю" = "C#5/2",  "ы" = "D5/2",   "о" = "D#5/2",  "ё" = "E5/2",
 	"а" = "F5/2",   "я" = "F#5/2",  "э" = "G5/2",   "е" = "G#5/2",  "и" = "A5/2",
 
@@ -230,7 +230,7 @@ var/alist/voice_calm = alist(
 )
 
 // ============ ВОПРОСИТЕЛЬНАЯ РЕЧЬ ============
-var/alist/voice_ask = alist(
+var/global/alist/voice_ask = alist(
 	"у" = "C5-F5/3",    "ю" = "C#5-F#5/3",  "ы" = "D5-G5/3",    "о" = "D#5-G#5/3",  "ё" = "E5-A5/3",
 	"а" = "F5-A#5/3",   "я" = "F#5-B5/3",   "э" = "E5-G5/3",    "е" = "F5-A5/3",    "и" = "F#5-A5/3",
 
@@ -252,7 +252,7 @@ var/alist/voice_ask = alist(
 )
 
 // ============ ВОСКЛИЦАТЕЛЬНАЯ РЕЧЬ ============
-var/alist/voice_shout = alist(
+var/global/alist/voice_shout = alist(
 	"у" = "C5-D#5-G5/2",    "ю" = "C#5-E5-G#5/2",   "ы" = "D5-F5-A5/2",
 	"о" = "D#5-F#5-A#5/2",  "ё" = "E5-G5-B5/2",     "а" = "C5-F5-A5/2",
 	"я" = "C#5-F#5-A#5/2",  "э" = "D5-G5-B5/2",     "е" = "E5-G#5-B5/2",    "и" = "C#5-E5-A5/2",
