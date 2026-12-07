@@ -15,13 +15,14 @@ var/global/list/shared_particles = list()
 	/// Holds info about how this particle emitter works
 	/// See \code\__DEFINES\particles.dm
 	var/particle_flags = NONE
+	var/obj/effect/abstract/particle_holder/Holder
 
 /obj/effect/abstract/shared_particle_holder/atom_init(mapload, particle_path = /particles/smoke, particle_flags = NONE)
 	. = ..()
 	// Shouldn't exist outside of nullspace
 	loc = null
 	src.particle_flags = particle_flags
-	particles = new particle_path()
+	Holder = new /obj/effect/abstract/particle_holder(src, particle_path, particle_flags)
 
 	if(particle_flags & PARTICLE_DISPLACE_EFFECT)
 		vis_flags &= ~VIS_INHERIT_PLANE
@@ -31,7 +32,8 @@ var/global/list/shared_particles = list()
 		appearance_flags |= RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM
 
 /obj/effect/abstract/shared_particle_holder/Destroy(force)
-	QDEL_NULL(particles)
+	Holder.delete_particle()
+	Holder = null
 	return ..()
 
 /* Adds (or creates and adds) a shared particle holder

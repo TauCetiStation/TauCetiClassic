@@ -176,7 +176,6 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 	icon_state = "blank"
 	light_color = LIGHT_COLOR_FIRE
 	layer = OBJ_LAYER
-	plane = LIGHTING_LAMPS_PLANE
 	flags = ABSTRACT
 
 	var/firelevel = 1 //Calculated by gas_mixture.calculate_firelevel()
@@ -272,15 +271,15 @@ If it gains pressure too slowly, it may leak or just rupture instead of explodin
 	if(particle_fire_key)
 		remove_shared_particles(particle_fire_key, delete_on_empty = FALSE)
 	particle_fire_key = new_particle_fire_key
-	add_shared_particles(particle_fire_key, pool_size = 5)
+	add_shared_particles(particle_fire_key, particle_flags = PARTICLE_LIGHT, pool_size = 5)
 
 /obj/fire/proc/add_smoke()
 	if(has_shared_particles(/particles/turf_smoke))
 		return
 
-	var/obj/effect/abstract/shared_particle_holder/Holder = add_shared_particles(/particles/turf_smoke, pool_size = 5)
-	Holder.vis_flags &= ~VIS_INHERIT_PLANE
-	Holder.plane = ABOVE_LIGHTING_PLANE
+	var/obj/effect/abstract/shared_particle_holder/shared_holder = add_shared_particles(/particles/turf_smoke, pool_size = 5)
+	shared_holder.Holder.vis_flags &= ~VIS_INHERIT_PLANE
+	shared_holder.Holder.plane = ABOVE_LIGHTING_PLANE
 
 /obj/fire/proc/handle_particles(env_temperature)
 	switch(env_temperature)

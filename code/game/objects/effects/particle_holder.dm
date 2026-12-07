@@ -27,6 +27,10 @@
 		vis_flags &= ~VIS_INHERIT_PLANE
 		plane = DISTORTION_PLANE
 
+	if(particle_flags & PARTICLE_LIGHT)
+		plane = LIGHTING_LAMPS_PLANE
+		vis_flags &= ~VIS_INHERIT_PLANE
+
 	// We nullspace ourselves because some objects use their contents (e.g. storage) and some items may drop everything in their contents on deconstruct.
 	parent = loc
 	loc = null
