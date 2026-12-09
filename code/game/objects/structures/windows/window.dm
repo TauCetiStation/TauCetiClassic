@@ -34,18 +34,18 @@
 	switch(damage_type)
 		if(BRUTE)
 			if(damage_amount)
-				playsound(loc, 'sound/effects/Glasshit.ogg', VOL_EFFECTS_MASTER, 90)
+				playsound(loc, 'sound/effects/Glasshit.ogg', VOL_EFFECTS_MASTER, 90, cache = TRUE)
 			else
-				playsound(loc, 'sound/weapons/tap.ogg', VOL_EFFECTS_MASTER, 50, TRUE)
+				playsound(loc, 'sound/weapons/tap.ogg', VOL_EFFECTS_MASTER, 50, TRUE, cache = TRUE)
 		if(BURN)
-			playsound(loc, 'sound/items/welder.ogg', VOL_EFFECTS_MASTER, 100, TRUE)
+			playsound(loc, 'sound/items/welder.ogg', VOL_EFFECTS_MASTER, 100, TRUE, cache = TRUE)
 
 /obj/structure/window/deconstruct(disassembled)
 	if(flags & NODECONSTRUCT)
 		return ..()
 
 	if(!disassembled) // disassembled == true is handled by tools in /thin/ and own deconstruct in /fulltile/
-		playsound(src, pick(SOUNDIN_SHATTER), VOL_EFFECTS_MASTER)
+		playsound(src, pick(SOUNDIN_SHATTER), VOL_EFFECTS_MASTER, cache = TRUE)
 		visible_message("[src] shatters!")
 
 		for(var/path in drops)
@@ -192,7 +192,7 @@
 
 /obj/structure/window/attack_tk(mob/user)
 	user.visible_message("<span class='notice'>Something knocks on [src].</span>")
-	playsound(src, 'sound/effects/Glasshit.ogg', VOL_EFFECTS_MASTER)
+	playsound(src, 'sound/effects/Glasshit.ogg', VOL_EFFECTS_MASTER, cache = TRUE)
 	return TRUE
 
 /obj/structure/window/attack_paw(mob/user)

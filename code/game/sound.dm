@@ -39,7 +39,9 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 /turf
 	var/sound_coefficient = 1.0
 
-/proc/playsound(atom/source, soundin, volume_channel = NONE, vol = 100, vary = TRUE, frequency = null, extrarange = 0, falloff, channel, wait, ignore_environment = FALSE, voluminosity = TRUE, use_reverb = TRUE)
+var/global/list/cached_sounds = list()
+
+/proc/playsound(atom/source, soundin, volume_channel = NONE, vol = 100, vary = TRUE, frequency = null, extrarange = 0, falloff, channel, wait, ignore_environment = FALSE, voluminosity = TRUE, use_reverb = TRUE, cache = FALSE)
 	if(isarea(source))
 		CRASH("[source] is an area and is trying to make the sound: [soundin]")
 
@@ -82,8 +84,15 @@ voluminosity = if FALSE, removes the difference between left and right ear.
 			S.wait = wait
 			S.channel = channel
 			S.volume = SANITIZE_VOL(vol)
+		else if(cache && cached_sounds[sound_path])
+			S = cached_sounds[sound_path]
+			S.wait = wait
+			S.channel = channel
+			S.volume = SANITIZE_VOL(vol)
 		else
-			S = sound(soundin, wait = wait, channel = channel, volume = SANITIZE_VOL(vol))
+			S = sound(sound_path, wait = wait, channel = channel, volume = SANITIZE_VOL(vol))
+			if(cache)
+				cached_sounds[sound_path] = S
 
 		var/datum/gas_mixture/source_env = turf_source.return_air()
 		if(!source_env)
