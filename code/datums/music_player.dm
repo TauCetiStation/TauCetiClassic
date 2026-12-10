@@ -172,7 +172,7 @@ var/global/datum/notes_storage/note_cache_storage = new
 			if(!instrument.Adjacent(usr))
 				return
 
-			song_tempo = clamp(new_tempo, 1, MAX_TEMPO_RATE)
+			song_tempo = clamp(new_tempo, 10, MAX_TEMPO_RATE)
 			SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_TEMPO_CHANGE, src)
 
 		else if(href_list["play"])
@@ -305,6 +305,8 @@ var/global/datum/notes_storage/note_cache_storage = new
 	if(!song_text)
 		return
 
+	song_tempo = DEFAULT_TEMPO
+
 	var/list/lines = splittext(song_text, "\n")
 
 	if(find_and_set_tempo(lines[1]) && !has_multiple_matches(song_text, "BPM:"))
@@ -321,9 +323,60 @@ var/global/datum/notes_storage/note_cache_storage = new
 
 /datum/music_player/proc/find_and_set_tempo(song_line)
 	if(copytext(song_line, 1, 5) == "BPM:")
-		song_tempo = clamp(text2num(copytext(song_line, 5)), 1, MAX_TEMPO_RATE)
+		song_tempo = clamp(text2num(copytext(song_line, 5)), 10, MAX_TEMPO_RATE)
 		return TRUE
 	return FALSE
+
+/proc/sanitize_music(song_text, max_note_count, max_song_length)
+	var/note_count = 0
+	var/song_length = 0
+	var/tempo = DEFAULT_TEMPO
+
+	if(!(max_note_count || max_song_length))
+		return ""
+
+	if(!song_text)
+		return ""
+
+	var/list/lines = splittext(song_text, "\n")
+
+	if(lines.len > MAX_LINES_COUNT)
+		lines.Cut(MAX_LINES_COUNT + 1)
+
+	for(var/line_num in 1 to lines.len)
+		if(length(lines[line_num]) > MAX_LINE_SIZE)
+			lines[line_num] = copytext(lines[line_num], 1, MAX_LINE_SIZE)
+
+	var/new_lines = ""
+	for(var/line in lines)
+		if(copytext(line, 1, 5) == "BPM:")
+			tempo = clamp(text2num(copytext(line, 5)), 10, MAX_TEMPO_RATE)
+			new_lines += "[line]\n"
+			continue
+		var/new_line = ""
+		for(var/beat in splittext(line, ","))
+			if(!beat)
+				beat = " "
+
+			var/list/notes = splittext(beat, "/")
+
+			var/pause_time = COUNT_PAUSE(tempo)
+
+			if(notes.len >= 2 && text2num(notes[2]))
+				pause_time /= text2num(notes[2])
+
+			song_length += pause_time
+			note_count++
+
+			if((max_note_count && (note_count > max_note_count)) || (max_song_length && (song_length > max_song_length)))
+				new_lines += new_line
+				return new_lines
+
+			new_line += "[beat],"
+
+		new_lines += "[new_line]\n"
+
+	return new_lines
 
 #undef COUNT_PAUSE
 #undef DEFAULT_TEMPO
