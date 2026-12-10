@@ -1,9 +1,7 @@
 /datum/surgery_step/cut
 	name = "Cut"
-	allowed_qualities = list(
-		QUALITY_SURGERY_CUTTING,
-		QUALITY_SCREWING // for ipc, burn it
-		)
+	organic_allowed_qualities = list(QUALITY_SURGERY_CUTTING)
+	synth_allowed_qualities   = list(QUALITY_SCREWING)// for ipc, burn it
 
 	allowed_species = null // allowed for all species
 	var/plastic_new_name = null

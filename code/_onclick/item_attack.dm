@@ -55,7 +55,7 @@
 	if(ishuman(target) && length(qualities))
 		var/mob/living/carbon/human/H = target
 		var/obj/item/organ/external/BP = H.get_bodypart(user.get_targetzone())
-		if(BP && can_operate(H, user)) // Checks if mob is lying down on table for surgery and have mob needle bodypart
+		if(BP && can_operate(H, user) && user.a_intent != INTENT_HARM) // Checks if mob is lying down on table for surgery and have mob needle bodypart
 			do_surgery(H, user, src)
 			return TRUE
 		else

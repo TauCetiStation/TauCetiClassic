@@ -1,8 +1,6 @@
 /datum/surgery_step/fix_veins
 	name = "FixOvein"
-	allowed_qualities = list(
-		QUALITY_SURGERY_FIXVEIN
-		)
+	organic_allowed_qualities = list(QUALITY_SURGERY_FIXVEIN)
 
 	allowed_species = list("exclude", DIONA, IPC)
 	min_duration = 8 SECONDS

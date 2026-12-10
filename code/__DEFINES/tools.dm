@@ -29,4 +29,3 @@
 #define QUALITY_SURGERY_DROP_LIQUID   "drop_liquid"      // for reaget_containers
 
 #define QUALITY_SURGERY_OPERATE_TABLE "operate_table"    // for surgery tables
-

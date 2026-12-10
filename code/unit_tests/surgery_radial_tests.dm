@@ -42,7 +42,7 @@
 /datum/surgery_step/surgery_radial_test/quality
 	name = "Surgery Quality Tool Test"
 	allowed_tools = null
-	allowed_qualities = list(QUALITY_SURGERY_CUTTING)
+	organic_allowed_qualities = list(QUALITY_SURGERY_CUTTING)
 
 /datum/surgery_step/surgery_radial_test/quality/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	executions++
@@ -124,7 +124,7 @@
 
 
 	if(!result || !quality_srt.executions)
-		fail("SOME QUALITY NOT ALLOWED TO USE HERE, IT`s [tool::name] : [tool.qualities[1]] BUT STEP MAY ALLOW : [quality_srt.allowed_qualities[1]]")
+		fail("SOME QUALITY NOT ALLOWED TO USE HERE, IT`s [tool::name] : [tool.qualities[1]] BUT STEP MAY ALLOW : [quality_srt.organic_allowed_qualities[1]]")
 	else
 		pass("SOME QUALITY ALLOWED TO USE HERE")
 

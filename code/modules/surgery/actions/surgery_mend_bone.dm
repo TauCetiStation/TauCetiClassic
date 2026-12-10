@@ -1,9 +1,7 @@
 /datum/surgery_step/mend_bones
 	name = "Glue bone"
-	allowed_qualities = list(
-		QUALITY_SURGERY_MENDINGBONE,
-		QUALITY_MENDING_IPC
-		)
+	organic_allowed_qualities = list(QUALITY_SURGERY_MENDINGBONE)
+	synth_allowed_qualities   = list(QUALITY_MENDING_IPC)
 
 	allowed_species = list("exclude", DIONA)
 	min_duration = 4 SECONDS

@@ -1029,47 +1029,7 @@
 /obj/proc/get_quality(quality)
 	if(!qualities)
 		return 0
-	if(!(check_quality(quality)))
-		return 0
 	return qualities[quality]
-
-/obj/proc/check_quality(needed_quality)
-	if(needed_quality in qualities)
-		return TRUE
-	return FALSE
-
-/proc/get_technic_quality(quality)
-	var/technic_quality = list(
-		QUALITY_CUTTING,
-		QUALITY_PRYING,
-		QUALITY_WRENCHING,
-		QUALITY_SCREWING,
-		QUALITY_WELDING,
-		QUALITY_PULSING,
-		QUALITY_ROCK_DRILL
-	)
-	if(!(quality in technic_quality))
-		return FALSE
-	else
-		return quality
-
-/proc/get_surg_quality(quality)
-	var/surg_qualites = list(
-		QUALITY_SURGERY_CUTTING,
-		QUALITY_SURGERY_CLAMP,
-		QUALITY_SURGERY_RETRACT,
-		QUALITY_SURGERY_SAW,
-		QUALITY_SURGERY_DRILL,
-		QUALITY_SURGERY_BONESET,
-		QUALITY_SURGERY_MENDINGBONE,
-		QUALITY_SURGERY_FIXVEIN,
-		QUALITY_SURGERY_CAUTER,
-		QUALITY_SURGERY_DROP_LIQUID
-	)
-	if(!(quality in surg_qualites))
-		return FALSE
-	else
-		return quality
 
 /obj/item/proc/get_dye_type(w_color)
 	if(!dyed_type)

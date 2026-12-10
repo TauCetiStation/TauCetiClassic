@@ -34,9 +34,7 @@
 
 /datum/surgery_step/surgery_drill/make_space
 	name = "Make cavity in victim"
-	allowed_qualities = list(
-		QUALITY_SURGERY_DRILL
-	)
+	organic_allowed_qualities = list(QUALITY_SURGERY_DRILL)
 
 	min_duration = 6 SECONDS
 	max_duration = 8 SECONDS
@@ -84,10 +82,12 @@
 	max_duration = 10 SECONDS
 
 /datum/surgery_step/surgery_drill/place_item/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/I)
+	var/obj/item/organ/external/BP = target.get_bodypart(target_zone)
+	if(!BP.cavity)
+		return FALSE //to prevert random tryes to push sometghing into body or trigger checks
 	if(!..())
 		return FALSE
 
-	var/obj/item/organ/external/BP = target.get_bodypart(target_zone)
 	if(!BP.hidden && BP.cavity && I.w_class <= get_max_wclass(BP))
 		return TRUE
 

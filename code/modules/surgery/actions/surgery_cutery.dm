@@ -1,8 +1,6 @@
 /datum/surgery_step/cutery
 	name = "Cauterize"
-	allowed_qualities = list(
-		QUALITY_SURGERY_CAUTER
-		)
+	organic_allowed_qualities = list(QUALITY_SURGERY_CAUTER)
 
 	min_duration = 6 SECONDS
 	max_duration = 8 SECONDS

@@ -1,9 +1,8 @@
 /datum/surgery_step/clamp
 	name = "Clamp"
-	allowed_qualities = list(
-		QUALITY_SURGERY_CLAMP,
-		QUALITY_WRENCHING
-		)
+
+	organic_allowed_qualities = list(QUALITY_SURGERY_CLAMP)
+	synth_allowed_qualities   = list(QUALITY_WRENCHING)
 
 	allowed_species = list("exclude", DIONA)
 	min_duration = 6 SECONDS

@@ -1,9 +1,7 @@
 /datum/surgery_step/surgery_saw
 	name = "Saw"
-	allowed_qualities = list(
-		QUALITY_SURGERY_SAW,
-		QUALITY_PRYING
-		)
+	organic_allowed_qualities = list(QUALITY_SURGERY_SAW)
+	synth_allowed_qualities	  = list(QUALITY_PRYING)
 
 	allowed_species = null //all species
 

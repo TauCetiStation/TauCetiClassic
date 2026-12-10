@@ -1,9 +1,8 @@
 /datum/surgery_step/retract
 	name = "Retract"
-	allowed_qualities = list(
-		QUALITY_SURGERY_RETRACT,
-		QUALITY_PRYING
-		)
+	organic_allowed_qualities = list(QUALITY_SURGERY_RETRACT)
+	synth_allowed_qualities   = list(QUALITY_PRYING)
+
 	allowed_species = list("exclude", DIONA)
 	min_duration = 6 SECONDS
 	max_duration = 8 SECONDS

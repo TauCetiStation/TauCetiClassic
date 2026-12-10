@@ -370,9 +370,7 @@
 
 /datum/surgery_step/ribcage/fix_chest_internal_robot //For artificial organs
 	name = "Mend artificial organs"
-	allowed_qualities = list(
-	QUALITY_MENDING_IPC
-	)
+	synth_allowed_qualities = list(QUALITY_MENDING_IPC)
 	allowed_species = null
 
 	min_duration = 8 SECONDS
@@ -478,9 +476,7 @@
 
 /datum/surgery_step/ipc/ribcage/take_accumulator
 	name = "Take accumulator"
-	allowed_qualities = list(
-	QUALITY_SCREWING
-	)
+	synth_allowed_qualities = list(QUALITY_SCREWING)
 
 	min_duration = 6 SECONDS
 	max_duration = 8 SECONDS
@@ -708,9 +704,7 @@
 	name = "Treat organ necrosis"
 	priority = 0
 
-	allowed_qualities = list(
-		QUALITY_SURGERY_DROP_LIQUID
-	)
+	organic_allowed_qualities = list(QUALITY_SURGERY_DROP_LIQUID)
 
 	min_duration = 12 SECONDS
 	max_duration = 16 SECONDS

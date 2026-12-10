@@ -9,7 +9,8 @@
 
 	//type path referencing tools that can be used for this step, and how well are they suited for it
 	var/list/allowed_tools = null
-	var/list/allowed_qualities = null
+	var/list/organic_allowed_qualities = null
+	var/list/synth_allowed_qualities   = null
 	// type paths referencing mutantraces that this step applies to.
 	var/list/allowed_species = list("exclude", IPC)
 
@@ -27,24 +28,28 @@
 	var/msg = null
 	var/self_msg = null
 	var/cp_msg = null
+
 // returns how well I is suited for this step
 /datum/surgery_step/proc/tool_quality(obj/item/I, mob/living/carbon/C, target_zone)
-	for(var/quality in allowed_qualities)
-		if(get_suiteble_quality(quality, allowed_qualities, C, target_zone))
+	if((!organic_allowed_qualities && !synth_allowed_qualities) || !length(I.qualities))
+		return FALSE
+	
+	for(var/quality in I.qualities)
+		if(get_suiteble_quality(quality, C, target_zone))
 			return I.get_quality(quality)
 
 	return FALSE
 
-/datum/surgery_step/proc/get_suiteble_quality(quality, list/allowed_qualities, mob/living/carbon/C, target_zone)
+/datum/surgery_step/proc/get_suiteble_quality(quality, mob/living/carbon/C, target_zone)
 	if(isslime(C))
-		return get_surg_quality(quality)
-
+		return quality in organic_allowed_qualities
+		
 	var/mob/living/carbon/human/H = C
 	var/obj/item/organ/external/bodypart = H.get_bodypart(target_zone)
 	if(bodypart.controller.bodypart_type == BODYPART_ROBOTIC)
-		return get_technic_quality(quality)
+		return quality in synth_allowed_qualities
 	else
-		return get_surg_quality(quality)
+		return quality in organic_allowed_qualities
 
 /datum/surgery_step/proc/tool_allowed(obj/item/I)
 	for(var/T in allowed_tools)
@@ -71,7 +76,7 @@
 	var/obj/item/organ/external/bodypart = target.get_bodypart(target_zone)
 	if(!bodypart)
 		return FALSE
-	if(bodypart.status & ORGAN_BLEEDING && !I.get_quality(QUALITY_SURGERY_CLAMP))
+	if(bodypart.status & ORGAN_BLEEDING && !I.get_quality(QUALITY_SURGERY_CLAMP) && !I.get_quality(QUALITY_SURGERY_CAUTER))
 		msg = "<span class='warning'>[target]`s [bodypart.name] bleeding!</span>"
 		self_msg = "<span class='warning'>You try to reach operation zone, but [target]`s [bodypart.name] bleeding!</span>"
 		user.visible_message(msg, self_msg)

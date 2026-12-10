@@ -1,8 +1,6 @@
 /datum/surgery_step/bone_set
 	name = "Set bone"
-	allowed_qualities = list(
-		QUALITY_SURGERY_BONESET
-		)
+	organic_allowed_qualities = list(QUALITY_SURGERY_BONESET)
 
 	allowed_species = list("exclude", IPC, DIONA)
 	min_duration = 8 SECONDS
