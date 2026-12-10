@@ -29,24 +29,26 @@
 		"sound/musical_instruments/synth/space" = "Space",
 	)
 
-	var/static/list/range_by_soundpath = list(
-		"sound/musical_instruments/synth/default" = list("Cn2", "Cn9"),
-		"sound/musical_instruments/synth/cyber" = list("Cn2", "Cn9"),
-		"sound/musical_instruments/synth/groove" = list("Cn2", "Cn9"),
-		"sound/musical_instruments/synth/reverse" = list("Cn2", "Cn8"),
-		"sound/musical_instruments/synth/robot" = list("Cn2", "Cn9"),
-		"sound/musical_instruments/synth/space" = list("En2", "Cn9"),
+	var/static/list/range_by_soundname = list(
+		"Default" = list("Cn2", "Cn9"),
+		"Cyber" = list("Cn2", "Cn9"),
+		"Groove" = list("Cn2", "Cn9"),
+		"Reverse" = list("Cn2", "Cn8"),
+		"Robot" = list("Cn2", "Cn9"),
+		"Space" = list("En2", "Cn9"),
 	)
 
-/obj/item/device/synth/atom_init()
+/obj/item/device/synth/atom_init(mapload, sound_name)
 	. = ..()
 
-	var/soundpath_name = pick(available_soundpaths)
+	var/soundpath_name = sound_name
+	if(!soundpath_name)
+		soundpath_name = pick(available_soundpaths)
 
 	MP = new(
 		src,
 		available_soundpaths[soundpath_name],
-		range_by_soundpath[soundpath_name],
+		range_by_soundname[soundpath_name],
 	)
 
 /obj/item/device/synth/Destroy()
