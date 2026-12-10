@@ -29,6 +29,15 @@
 		"sound/musical_instruments/synth/space" = "Space",
 	)
 
+	var/static/list/range_by_soundpath = list(
+		"sound/musical_instruments/synth/default" = list("Cn2", "Cn9"),
+		"sound/musical_instruments/synth/cyber" = list("Cn2", "Cn9"),
+		"sound/musical_instruments/synth/groove" = list("Cn2", "Cn9"),
+		"sound/musical_instruments/synth/reverse" = list("Cn2", "Cn8"),
+		"sound/musical_instruments/synth/robot" = list("Cn2", "Cn9"),
+		"sound/musical_instruments/synth/space" = list("En2", "Cn9"),
+	)
+
 /obj/item/device/synth/atom_init()
 	. = ..()
 
@@ -37,6 +46,7 @@
 	MP = new(
 		src,
 		available_soundpaths[soundpath_name],
+		range_by_soundpath[soundpath_name],
 	)
 
 /obj/item/device/synth/Destroy()

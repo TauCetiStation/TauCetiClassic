@@ -30,6 +30,9 @@
 #define MAX_REPEAT_COUNT 10
 #define MAX_TEMPO_RATE   600
 
+var/global/list/octave = list("Cn", "C#", "Dn", "D#", "En", "Fn", "F#", "Gn", "G#", "An", "A#", "Bn")
+var/global/list/scale_cmaj = list("C" = 1, "D" = 3, "E" = 5, "F" = 6, "G" = 8, "A" = 10, "B" = 12)
+
 // Cache holder for sound() instances.
 var/global/datum/notes_storage/note_cache_storage = new
 
@@ -63,15 +66,23 @@ var/global/datum/notes_storage/note_cache_storage = new
 	var/show_edit = TRUE
 	var/repeat    = 0
 	var/volume    = DEFAULT_VOLUME
+	var/list/instrument_range = list("Cn1", "Bn8")
 
 	var/obj/effect/abstract/particle_holder/Particle
+	var/particle_path = /particles/tool/signal/music
 
-/datum/music_player/New(instrument, sound_path)
+/datum/music_player/New(instrument, sound_path, new_range = null)
 	..()
 	src.instrument = instrument
 	src.sound_path = sound_path
 
+	if(new_range)
+		src.instrument_range = new_range
+
+	instrument_range = list(list(octave.Find(copytext(instrument_range[1], 1, 3)), text2num(copytext(instrument_range[1], -1))), list(octave.Find(copytext(instrument_range[2], 1, 3)), text2num(copytext(instrument_range[2], -1))))
+
 /datum/music_player/Destroy()
+	Particle?.delete_particle()
 	instrument = null
 	return ..()
 
@@ -146,6 +157,8 @@ var/global/datum/notes_storage/note_cache_storage = new
 	if(instrument.Adjacent(usr) && isliving(usr) && !isAI(usr) && !isdrone(usr))
 		if(href_list["newsong"])
 			playing = FALSE
+			Particle?.delete_particle()
+			Particle = null
 			SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_END, FALSE)
 			song_lines.len = 0
 
@@ -206,6 +219,8 @@ var/global/datum/notes_storage/note_cache_storage = new
 
 		else if(href_list["stop"])
 			playing = FALSE
+			Particle?.delete_particle()
+			Particle = null
 			SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_END, FALSE)
 
 		else if(href_list["import"])
@@ -216,6 +231,8 @@ var/global/datum/notes_storage/note_cache_storage = new
 
 			parse_song_text(song_text)
 			playing = FALSE
+			Particle?.delete_particle()
+			Particle = null
 			SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_END, FALSE)
 
 		interact(usr)
@@ -225,21 +242,22 @@ var/global/datum/notes_storage/note_cache_storage = new
 		usr.unset_machine(instrument)
 
 /datum/music_player/proc/playsong(mob/living/musician)
-	Particle = new /obj/effect/abstract/particle_holder(instrument, /particles/tool/signal/music, PARTICLE_FADEOUT|PARTICLE_NO_TRANSFORM|PARTICLE_ATTACH_MOB)
+	if(particle_path)
+		Particle = new /obj/effect/abstract/particle_holder(instrument, particle_path, PARTICLE_FADEOUT|PARTICLE_NO_TRANSFORM|PARTICLE_ATTACH_MOB)
 
 	do
 		var/cur_oct[7]
 		var/cur_acc[7]
 
 		for(var/i in 1 to 7)
-			cur_oct[i] = "3"
-			cur_acc[i] = "n"
+			cur_oct[scale_cmaj[i]] = 3
+			cur_acc[scale_cmaj[i]] = 0
 
 		for(var/line in song_lines)
 			// Use new BPM for the songlines
 			if(find_and_set_tempo(line))
 				continue
-			for(var/beat in splittext(lowertext(line), ","))
+			for(var/beat in splittext(uppertext(line), ","))
 
 				// Some browsers may delete last space on line when copying text in buffer,
 				// so it result into runtime error in case like that `A5-F5-D5, `
@@ -249,42 +267,66 @@ var/global/datum/notes_storage/note_cache_storage = new
 				var/list/notes = splittext(beat, "/")
 
 				for(var/note in splittext(notes[1], "-"))
+					note = trimtext(note)
 					if(!playing || instrument.unable_to_play(musician))
 						playing = FALSE
 						SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_END, FALSE)
-						Particle.delete_particle()
+						Particle?.delete_particle()
 						return
 
 					if(length(note) == 0)
 						continue
 
-					var/cur_note = text2ascii(note) - 96
-					if(cur_note < 1 || cur_note > 7)
+					var/note_type = copytext(note, 1, 2)
+					if(!scale_cmaj[note_type])
 						continue
 
 					for(var/i in 2 to length(note))
-						var/ni = copytext(note,i,i+1)
+						var/part = copytext(note, i, i+1)
+						switch(part)
+							if("#", "S")
+								cur_acc[note_type] = 1
+							if("B")
+								cur_acc[note_type] = -1
+							if("N")
+								cur_acc[note_type] = 0
+							else
+								if(text2num(part))
+									cur_oct[note_type] = text2num(part)
 
-						if(!text2num(ni))
-							if(ni == "#" || ni == "b" || ni == "n")
-								cur_acc[cur_note] = ni
-							else if(ni == "s")
-								cur_acc[cur_note] = "#"
-						else
-							cur_oct[cur_note] = ni
+					var/note_num = scale_cmaj[note_type]
+					if(!note_num)
+						continue
 
-					var/current_note = uppertext(copytext(note, 1, 2)) + cur_acc[cur_note] + cur_oct[cur_note]
+					note_num += cur_acc[note_type]
+					var/note_octave = cur_oct[note_type]
 
-					if(fexists("[sound_path]/[current_note].ogg"))
-						// ^ Since this is dynamic path, no point in running playsound without file (since it will play even "no file" and eat cpu for nothing)
-						// and no point in integrating this into playsound itself,
-						// because this is the only case where we use dynamic path for sounds, as they should be avoided normally.
-						// Without cache dynamic paths eat 10~ times more CPU than doing same with hardcoded paths, so cache is required.
+					if(note_num > 12)
+						note_num = note_num - 12
+						note_octave++
 
-						var/sound/S = global.note_cache_storage.instrument_sound_notes["[sound_path]/[current_note]"]
-						if(!S)
-							S = global.note_cache_storage.instrument_sound_notes["[sound_path]/[current_note]"] = sound("[sound_path]/[current_note].ogg")
-						playsound(instrument, S, VOL_EFFECTS_INSTRUMENT, volume, FALSE, null, null, falloff = 5)
+					if(note_num < 1)
+						note_num = note_num + 12
+						note_octave--
+
+					if(!note_octave)
+						continue
+
+					if((note_octave < instrument_range[1][2]) || (note_octave > instrument_range[2][2]))
+						continue
+
+					if(note_octave == instrument_range[1][2] && note_num < instrument_range[1][1])
+						continue
+
+					if(note_octave == instrument_range[2][2] && note_num > instrument_range[2][1])
+						continue
+
+					var/current_note = "[octave[note_num]][note_octave]"
+
+					var/sound/S = global.note_cache_storage.instrument_sound_notes["[sound_path]/[current_note]"]
+					if(!S)
+						S = global.note_cache_storage.instrument_sound_notes["[sound_path]/[current_note]"] = sound("[sound_path]/[current_note].ogg")
+					playsound(instrument, S, VOL_EFFECTS_INSTRUMENT, volume, FALSE, null, null, falloff = 5)
 
 				var/pause_time = COUNT_PAUSE(song_tempo)
 
@@ -298,7 +340,8 @@ var/global/datum/notes_storage/note_cache_storage = new
 	repeat = 0
 	playing = FALSE
 	SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_END, TRUE)
-	Particle.delete_particle()
+	Particle?.delete_particle()
+	Particle = null
 	interact(musician)
 
 /datum/music_player/proc/parse_song_text(song_text)
