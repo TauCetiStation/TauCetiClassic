@@ -138,7 +138,7 @@
 		qdel(O)
 	else if(istype(O, /obj/item/weapon/game_kit/chaplain))
 		var/obj/item/weapon/game_kit/chaplain/G = O
-		var/obj/item/weapon/game_kit/random/cleansed = new /obj/item/weapon/game_kit/random(G.loc)
+		var/obj/item/weapon/game_kit/cleansed = new /obj/item/weapon/game_kit(G.loc)
 		if(isliving(O.loc))
 			var/mob/living/M = O.loc
 			M.drop_from_inventory(cleansed)
@@ -221,7 +221,7 @@
 		qdel(O)
 	else if(istype(O, /obj/item/weapon/game_kit) && !istype(O, /obj/item/weapon/game_kit/chaplain))
 		var/obj/item/weapon/game_kit/N = O
-		var/obj/item/weapon/game_kit/random/cursed = new /obj/item/weapon/game_kit/chaplain(N.loc)
+		var/obj/item/weapon/game_kit/cursed = new /obj/item/weapon/game_kit/chaplain(N.loc)
 		cursed.board_stat = N.board_stat
 		if(isliving(O.loc))
 			var/mob/living/M = O.loc

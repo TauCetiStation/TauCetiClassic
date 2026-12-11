@@ -1000,7 +1000,7 @@
 /area/space_structures/space_villa)
 "Kx" = (
 /obj/structure/table/woodentable,
-/obj/item/weapon/game_kit/random,
+/obj/item/weapon/game_kit,
 /obj/effect/decal/turf_decal/set_damaged,
 /turf/simulated/floor/wood,
 /area/space_structures/space_villa)

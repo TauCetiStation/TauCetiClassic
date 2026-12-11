@@ -57,17 +57,8 @@
 
 /datum/gear/game_kit
 	display_name = "Gaming Kit Selection"
-	path = /obj/item/weapon/game_kit/red
+	path = /obj/item/weapon/game_kit
 	cost = 3
-
-/datum/gear/game_kit/New()
-	..()
-	var/game_kits = list()
-	game_kits["red"] = /obj/item/weapon/game_kit/red
-	game_kits["blue"] = /obj/item/weapon/game_kit/blue
-	game_kits["purple"] = /obj/item/weapon/game_kit/purple
-	game_kits["orange"] = /obj/item/weapon/game_kit/orange
-	gear_tweaks += new/datum/gear_tweak/path(game_kits)
 
 /datum/gear/game_kitchaplain
 	display_name = "Ghostly Gaming Kit"

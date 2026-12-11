@@ -12625,7 +12625,7 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
 	},
-/obj/item/weapon/game_kit/purple,
+/obj/item/weapon/game_kit,
 /turf/simulated/floor/carpet,
 /area/asteroid/research_outpost/hallway)
 "Px" = (
