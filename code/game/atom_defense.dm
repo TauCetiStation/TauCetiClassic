@@ -82,11 +82,11 @@
 	switch(damage_type)
 		if(BRUTE)
 			if(damage_amount)
-				playsound(src, 'sound/weapons/smash.ogg', VOL_EFFECTS_MASTER, 50, TRUE)
+				playsound(src, 'sound/weapons/smash.ogg', VOL_EFFECTS_MASTER, 50, TRUE, cache = TRUE)
 			else
-				playsound(src, 'sound/weapons/tap.ogg', VOL_EFFECTS_MASTER, 50, TRUE)
+				playsound(src, 'sound/weapons/tap.ogg', VOL_EFFECTS_MASTER, 50, TRUE, cache = TRUE)
 		if(BURN)
-			playsound(src, 'sound/items/welder.ogg', VOL_EFFECTS_MASTER, 100, TRUE)
+			playsound(src, 'sound/items/welder.ogg', VOL_EFFECTS_MASTER, 100, TRUE, cache = TRUE)
 
 /atom/proc/play_attack_particle(attack_dir)
 	var/obj/effect/abstract/particle_holder/Particle = new(get_turf(src), hit_particle_type, PARTICLE_FADEOUT|PARTICLE_FLICK)

@@ -142,7 +142,7 @@
 
 /obj/structure/window/thin/Destroy()
 	density = FALSE
-	playsound(src, pick(SOUNDIN_SHATTER), VOL_EFFECTS_MASTER)
+	playsound(src, pick(SOUNDIN_SHATTER), VOL_EFFECTS_MASTER, cache = TRUE)
 	return ..()
 
 /obj/structure/window/thin/Move(NewLoc, Dir = 0, step_x = 0, step_y = 0)
