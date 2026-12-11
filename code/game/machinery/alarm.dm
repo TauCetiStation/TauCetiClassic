@@ -107,15 +107,18 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 		update_icon()
 		return // not sure about this, is constructing initializing it same as first_run()?
 
-	if (!master_is_operating())
+	if(!master_is_operating())
 		elect_master()
 	first_run()
 	update_icon()
 
 /obj/machinery/alarm/proc/first_run()
 	alarm_area = get_area(src)
+	if(!alarm_area)
+		warning("Some atmos alarm not in area!")
+		QDEL_IN(src, 0)
 	area_uid = alarm_area.uid
-	if (name == "alarm")
+	if(name == "alarm")
 		name = "[alarm_area.name] Air Alarm"
 	if(!wires)
 		wires = new(src)
@@ -317,7 +320,7 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 		return
 
 	var/icon_level = danger_level
-	if (alarm_area.atmosalm)
+	if(alarm_area.atmosalm)
 		icon_level = max(icon_level, 1)	//if there's an atmos alarm but everything is okay locally, no need to go past yellow
 	icon_state = "alarm[icon_level]"
 	emissive_overlay = get_emissive_overlay('icons/obj/monitors_emissive.dmi', icon_state)
