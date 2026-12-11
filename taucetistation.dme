@@ -2637,6 +2637,7 @@
 #include "code\unit_tests\chemistry_tests.dm"
 #include "code\unit_tests\clothing_traits_tests.dm"
 #include "code\unit_tests\emissive_tests.dm"
+#include "code\unit_tests\music_instruments_tests.dm"
 #include "code\unit_tests\power_tests.dm"
 #include "code\unit_tests\regex_tests.dm"
 #include "code\unit_tests\revolver_tests.dm"
