@@ -123,6 +123,10 @@ var/global/list/cached_sounds = list()
 	for(var/mob/M in send_to)
 		M.playsound_datum(turf_source, sound_datums, volume_channel, ignore_environment, use_reverb)
 
+	for(var/sound/S in sound_datums)
+		S.atom = null
+		S.falloff = 1
+
 // little helper for timed sounds, because we can't use named arguments in callback and it's hard to track all these null, null, null...
 /mob/proc/playsound_local_timed(delay, turf/turf_source, soundin, volume_channel, vol, vary, frequency, falloff, channel, repeat, wait, ignore_environment, voluminosity, use_reverb, distance_multiplier)
 	addtimer(CALLBACK(src, TYPE_PROC_REF(/mob, playsound_local), turf_source, soundin, volume_channel, vol, vary, frequency, falloff, channel, repeat, wait, ignore_environment, voluminosity, use_reverb, distance_multiplier), delay)
