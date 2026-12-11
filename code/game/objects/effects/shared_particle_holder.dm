@@ -24,6 +24,13 @@ var/global/list/shared_particles = list()
 	src.particle_flags = particle_flags
 	Holder = new /obj/effect/abstract/particle_holder(src, particle_path, particle_flags)
 
+	if(particle_flags & PARTICLE_DISPLACE_EFFECT)
+		vis_flags &= ~VIS_INHERIT_PLANE
+		plane = DISTORTION_PLANE
+
+	if(particle_flags & PARTICLE_NO_TRANSFORM)
+		appearance_flags |= RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM
+
 /obj/effect/abstract/shared_particle_holder/Destroy(force)
 	Holder.delete_particle()
 	Holder = null
@@ -37,7 +44,17 @@ var/global/list/shared_particles = list()
  * custom_key can be used to create a new pool of already existing particle type in case you're planning to edit holder's color or properties
  * pool_size controls how many particle holders per type are created. Any objects over this cap will pick an existing holder from the pool
  */
+var/global/list/delayed_shared_particles = list()
+/proc/add_delayed_particles()
+	for(var/list/particle_params in delayed_shared_particles)
+		var/atom/movable/AM = particle_params[1]
+		AM.add_shared_particles(particle_params[2], particle_params[3], particle_params[4], particle_params[5])
+
 /atom/movable/proc/add_shared_particles(particle_type, custom_key = null, particle_flags = NONE, pool_size = 3)
+	if(SSticker.current_state < GAME_STATE_PLAYING)
+		global.delayed_shared_particles += list(list(src, particle_type, custom_key, particle_flags, pool_size))
+		return
+
 	var/particle_key = custom_key || "[particle_type]"
 	if (!global.shared_particles[particle_key])
 		global.shared_particles[particle_key] = list(list(new /obj/effect/abstract/shared_particle_holder(null, particle_type, particle_flags)), 1)
