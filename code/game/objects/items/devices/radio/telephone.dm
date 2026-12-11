@@ -341,7 +341,7 @@ ADD_TO_GLOBAL_LIST(/obj/item/device/telephone, telephones)
 
 	var/ringtone_name = telephone_ringtones[ringtone]
 
-	var/datum/ringtone/Ring = global.ringtones_by_names[ringtone_name]
+	var/datum/music_composition/ringtone/Ring = global.ringtones_by_names[ringtone_name]
 	if(!Ring)
 		return
 
