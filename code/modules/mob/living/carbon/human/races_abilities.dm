@@ -62,7 +62,7 @@
 				if(V.on)
 					INVOKE_ASYNC(V, TYPE_PROC_REF(/obj/item/clothing/suit/space/vox/stealth, overload))
 
-		H.throw_at(target, MAX_LEAP_DIST, 2, null, FALSE, TRUE, CALLBACK(src, PROC_REF(leap_end), prev_intent))
+		H.throw_at(target, MAX_LEAP_DIST, 2, null, FALSE, TRUE, TRUE, CALLBACK(src, PROC_REF(leap_end), prev_intent))
 		RegisterSignal(H, COMSIG_ATOM_PREHITBY, PROC_REF(impact))
 		return COMPONENT_CANCEL_CLICK
 
