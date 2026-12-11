@@ -190,7 +190,7 @@
 		return null
 
 	apply_focus_overlay()
-	focus.throw_at(target, 10, 1, user)
+	focus.throw_at(target, 10, 1, user, parabola = FALSE)
 	update_icon()
 
 	return null

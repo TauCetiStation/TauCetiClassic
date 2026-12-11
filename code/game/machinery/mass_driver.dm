@@ -36,7 +36,7 @@
 					to_chat(M, "<span class='notice'>The mass driver lets out a screech, it mustn't be able to handle any more items.</span>")
 				break
 			use_power(500)
-			O.throw_at(target, drive_range * power, power)
+			O.throw_at(target, drive_range * power, power, parabola = FALSE)
 	flick("mass_driver1", src)
 	return
 
