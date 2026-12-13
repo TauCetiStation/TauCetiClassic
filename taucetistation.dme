@@ -321,7 +321,6 @@
 #include "code\datums\music_player.dm"
 #include "code\datums\mutable_appearance.dm"
 #include "code\datums\particool.dm"
-#include "code\datums\primitives.dm"
 #include "code\datums\progressbar.dm"
 #include "code\datums\proximity_monitor.dm"
 #include "code\datums\recipe.dm"
