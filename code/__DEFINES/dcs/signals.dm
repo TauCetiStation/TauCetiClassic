@@ -104,6 +104,8 @@
 #define COMSIG_AREA_EXITED "area_exited"
 
 // /atom signals
+///from SSatoms InitAtom - Only if the  atom was not deleted or failed initialization
+#define COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZE "atom_init_success"
 ///from base of atom/Click(): (location, control, params, mob/user)
 #define COMSIG_CLICK "atom_click"
 /// from base of atom/AltClick(): (mob/user)
