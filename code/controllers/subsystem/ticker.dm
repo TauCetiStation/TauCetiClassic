@@ -612,7 +612,7 @@ SUBSYSTEM_DEF(ticker)
 	if(SSjunkyard)
 		SSjunkyard.save_stats()
 
-	SScontinuity.continuity_save_things()
+	SScontinuity.save_all()
 
 	//Ask the event manager to print round end information
 	SSevents.RoundEnd()
