@@ -717,7 +717,13 @@ ADD_TO_GLOBAL_LIST(/mob/living/simple_animal/parrot/Poly, chief_animal_list)
 	if(mapload && type == /mob/living/simple_animal/parrot/Poly)
 		SScontinuity.register(src, key = "[type]", version = 1)
 
-	. = ..()
+	..()
+
+	return INITIALIZE_HINT_LATELOAD
+
+/mob/living/simple_animal/parrot/Poly/atom_init_late()
+	// continuity cache should be already loaded at this moment
+	populate_speak()
 
 /mob/living/simple_animal/parrot/Poly/death(gibbed)
 	var/go_ghost = FALSE
@@ -741,8 +747,6 @@ ADD_TO_GLOBAL_LIST(/mob/living/simple_animal/parrot/Poly, chief_animal_list)
 	// manually save before destroy, so stats not lost
 	if(SScontinuity.is_registred(src))
 		SScontinuity.save(src)
-
-	populate_speak()
 
 	..(gibbed)
 
@@ -787,10 +791,10 @@ ADD_TO_GLOBAL_LIST(/mob/living/simple_animal/parrot/Poly, chief_animal_list)
 	longest_survival = data.get_value("longest_survival") || 0
 	longest_deathstreak = data.get_value("longest_deathstreak") || 0
 
+/mob/living/simple_animal/parrot/Poly/proc/populate_speak()
 	if(speech_buffer.len)
 		speak += pick(speech_buffer)
 
-/mob/living/simple_animal/parrot/Poly/proc/populate_speak()
 	if(rounds_survived == longest_survival || rounds_survived > 10)
 		speak += pick("...[longest_survival].", "Чего я только не видал!", "Я прожил так много жизней!", "Что ты предо мной?")
 		desc += " Старый как грех, и такой же громкий. Утверждал, что пережил [rounds_survived] [pluralize_russian(rounds_survived, "смену", "смены", "смен")]."
