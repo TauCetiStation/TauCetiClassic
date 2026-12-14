@@ -6,8 +6,6 @@
 	VAR_PRIVATE/list/blacklist
 
 /datum/validator/typepath/New(subtypeof, list/whitelist, list/blacklist)
-	SHOULD_CALL_PARENT(TRUE)
-
 	if(ispath(subtypeof))
 		src.subtypeof = subtypeof
 
@@ -29,8 +27,6 @@
 	return my_type
 
 /datum/validator/typepath/validate(my_type)
-	SHOULD_CALL_PARENT(TRUE)
-
 	if(!ispath(my_type))
 		return FALSE
 

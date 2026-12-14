@@ -1,14 +1,12 @@
 /datum/validator/text
 	/// max string length in unicode characters (length_char)
-	/// message will be decoded for comparison so 
+	/// message will be decoded for comparison so
 	/// encoded symbols like "&amp;" (&) calculated as one character
 	VAR_PROTECTED/max_length
 
 	VAR_PROTECTED/allow_newline = FALSE
 
 /datum/validator/text/New(max_length, allow_newline)
-	SHOULD_CALL_PARENT(TRUE)
-
 	if(isnum(max_length))
 		src.max_length = max_length
 
@@ -16,8 +14,6 @@
 		src.allow_newline = allow_newline
 
 /datum/validator/text/validate(data)
-	SHOULD_CALL_PARENT(TRUE)
-
 	if(!istext(data) || !length(data))
 		return FALSE
 

@@ -3,8 +3,6 @@
 	VAR_PROTECTED/max
 
 /datum/validator/num/New(min, max)
-	SHOULD_CALL_PARENT(TRUE)
-
 	if(!isnull(min))
 		src.min = min
 
@@ -12,8 +10,6 @@
 		src.max = max
 
 /datum/validator/num/validate(my_num)
-	SHOULD_CALL_PARENT(TRUE)
-
 	if(!isnum(my_num))
 		return FALSE
 

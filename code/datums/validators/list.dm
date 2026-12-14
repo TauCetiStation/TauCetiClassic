@@ -20,8 +20,6 @@
 	VAR_PROTECTED/max_length
 
 /datum/validator/array/New(datum/validator/key_validator, datum/validator/element_validator, max_length, strict_not_associative)
-	SHOULD_CALL_PARENT(TRUE)
-
 	if(istype(key_validator))
 		src.key_validator = key_validator
 
