@@ -53,10 +53,10 @@
 		toggle_breath(user)
 		update_action_icons(user, FALSE)
 
-/obj/item/clothing/mask/breath/proc/toggle_breath(mob/user = usr)
+/obj/item/clothing/mask/breath/proc/toggle_breath(mob/user = usr, obj/item/weapon/tank/forced_tank = null)
 	active = !active
 	if(active)
-		connect_tank(user)
+		connect_tank(user, forced_tank)
 	else
 		detach_tank()
 	if(adjustible)
@@ -80,28 +80,33 @@
 
 	update_inv_mob()
 
-/obj/item/clothing/mask/breath/proc/connect_tank(mob/user)
+/obj/item/clothing/mask/breath/proc/connect_tank(mob/user, obj/item/weapon/tank/forced_tank = null)
 	var/list/tanks = list()
-	for(var/obj/item/I in user.contents)
-		if(istank(I))
-			tanks[I] += I.appearance
 
-	if(!length(tanks))
-		to_chat(user, "You didn`t have some tank.")
-		return FALSE
-
-	var/choose
-
-	if(tanks.len == 1)
-		choose = tanks[1]
+	if(forced_tank)
+		attached_tank = forced_tank
 	else
-		choose = show_radial_menu(user, user, tanks)
+		for(var/obj/item/I in user.contents)
+			if(istank(I))
+				tanks[I] += I.appearance
 
-	if(!choose)
-		to_chat(user, "You didn`t choose some tank.")
-		return FALSE
+		if(!length(tanks))
+			to_chat(user, "You didn`t have some tank.")
+			return FALSE
 
-	attached_tank = choose
+		var/obj/item/weapon/tank/choose = null
+
+		if(tanks.len == 1)
+			choose = tanks[1]
+		else
+			choose = show_radial_menu(user, user, tanks)
+
+		if(!choose)
+			to_chat(user, "You didn`t choose some tank.")
+			return FALSE
+
+		attached_tank = choose
+
 	open_internals()
 	return TRUE
 
