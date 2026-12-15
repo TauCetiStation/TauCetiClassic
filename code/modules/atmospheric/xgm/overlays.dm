@@ -10,7 +10,9 @@
 
 	temperature_range = list(0, T0C - 75)
 
-	overlay_particle_type = /particles/mist/turf
+	overlay_particle_type = /particles/mist/turf_mist
+
+	variations = 5
 
 /datum/xgm_temperature_overlay/hot
 	id = "hot"
@@ -20,6 +22,8 @@
 	overlay_particle_type = /particles/turf_smoke/heatwave
 	overlay_particle_flags = PARTICLE_DISPLACE_EFFECT
 
+	variations = 5
+
 /datum/xgm_temperature_overlay/hotter
 	id = "hotter"
 
@@ -28,6 +32,8 @@
 	overlay_particle_type = /particles/turf_smoke/heatwave/hotter
 	overlay_particle_flags = PARTICLE_DISPLACE_EFFECT
 
+	variations = 3
+
 /datum/xgm_temperature_overlay/hottest
 	id = "hottest"
 
@@ -35,3 +41,5 @@
 
 	overlay_particle_type = /particles/turf_smoke/heatwave/hottest
 	overlay_particle_flags = PARTICLE_DISPLACE_EFFECT
+
+	variations = 3

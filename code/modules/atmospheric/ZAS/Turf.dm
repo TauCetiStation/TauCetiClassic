@@ -12,9 +12,23 @@
 
 /turf/simulated/proc/update_graphic(list/graphic_add = null, list/graphic_remove = null)
 	if(graphic_add && graphic_add.len)
-		vis_contents += graphic_add
+		for(var/graphic_id in graphic_add)
+			if(!global.tile_overlays_cache[graphic_id])
+				continue
+
+			vis_contents += pick(global.tile_overlays_cache[graphic_id])
+
 	if(graphic_remove && graphic_remove.len)
-		vis_contents -= graphic_remove
+		for(var/graphic_id in graphic_remove)
+			if(!global.tile_overlays_cache[graphic_id])
+				continue
+
+			for(var/graphic_variation in global.tile_overlays_cache[graphic_id])
+				if(!(graphic_variation in vis_contents))
+					continue
+
+				vis_contents -= graphic_variation
+				break
 
 /turf/proc/update_air_properties()
 	var/block = FAST_C_AIRBLOCK(src, src)

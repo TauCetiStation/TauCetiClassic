@@ -165,10 +165,12 @@
 /particles/mist/fridge
 	position = generator("box", list(-12, -14), list(12, 8), "UNIFORM_RAND")
 
-/particles/mist/turf
-	spawning = 1
+/particles/mist/turf_mist
+	spawning = 0.25
 	lifespan = 15
-	gravity = list(0, 2)
+	fade = 42
+	gravity = list(0, 3)
+	friction = 2
 	position = generator("box", list(-16, -16), list(16, 16), UNIFORM_RAND)
 
 /particles/mist/canister
