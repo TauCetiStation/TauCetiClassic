@@ -27,21 +27,28 @@
 	if(!user.Adjacent(src))
 		return
 
+	if(user.is_busy() || isAI(user))
+		return
+
 	flick("composter_opening", src)
 	if(do_after(user, 1 SECONDS, target = src))
 		to_chat(user, "Высота компоста примерно [round(compost_amount / 5)]%.[contents.len ? " Сверху лежит начавшая гнить еда." : ""]")
 
-/obj/structure/composter/atom_init()
+/obj/structure/composter/atom_init(mapload)
 	. = ..()
 
-	AddComponent(/datum/component/continuity_object, CALLBACK(src, PROC_REF(Write_Memory)), CALLBACK(src, PROC_REF(Read_Memory)), "/objects/composters/composter_[save_id]", list(
-			"compost_amount" = new /datum/continuity_field/int(
-				min_num = 0,
-				max_num = 500
-			)
-		))
+	if(mapload)
+		SScontinuity.register(src, key = "[type][save_id]", version = 1)
 
-/obj/structure/composter/proc/Write_Memory()
+/obj/structure/composter/continuity_scheme()
+	return new /datum/validated_set(list(
+			"compost_amount" = new /datum/validator/num(
+				min = 0,
+				max = 500
+			)
+	))
+
+/obj/structure/composter/continuity_save(datum/validated_set/data)
 	var/list/preserved_reagents = list()
 
 	for(var/obj/item/weapon/reagent_containers/food/snacks/to_compost in contents)
@@ -59,10 +66,11 @@
 
 	compost_amount += round((nutriment_amount - protein_amount * 2 + plantmatter_amount * 2 - dairy_amount) * COMPOST_PER_REAGENT) //nutriment and plantmatter is good, protein and diary is bad
 
-	return list("compost_amount" = clamp(compost_amount, 0, 500))
+	data.set_raw_value("compost_amount", clamp(compost_amount, 0, 500))
+	return data
 
-/obj/structure/composter/proc/Read_Memory(list/save_data)
-	compost_amount = save_data["compost_amount"]
+/obj/structure/composter/continuity_load(datum/validated_set/data)
+	compost_amount = data.get_value("compost_amount") || 0
 
 /obj/structure/composter/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/weapon/reagent_containers/food/snacks) || istype(I, /obj/item/nutrient/compost))
