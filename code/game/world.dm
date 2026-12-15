@@ -200,6 +200,10 @@ var/global/world_topic_spam_protect_time = world.timeofday
 
 /world/proc/PreShutdown(end_state)
 
+	// todo: define end state reasons
+	if(end_state != "immediate restart")
+		Master.Shutdown() //run SS shutdowns
+
 	if(establish_db_connection("erro_round"))
 		end_state = end_state ? end_state : "undefined"
 		var/DBQuery/query_round_shutdown = dbcon.NewQuery("UPDATE erro_round SET shutdown_datetime = Now(), end_state = '[sanitize_sql(end_state)]' WHERE id = [global.round_id]")
@@ -214,39 +218,14 @@ var/global/world_topic_spam_protect_time = world.timeofday
 	if(initlog)
 		log_initialization(initlog)
 
-	// Adds the del() log to world.log in a format condensable by the runtime condenser found in tools
-	var/list/dellog = list()
-
-	//sort by how long it's wasted hard deleting
-	sortTim(SSgarbage.items, cmp=GLOBAL_PROC_REF(cmp_qdel_item_time), associative = TRUE)
-	for(var/path in SSgarbage.items)
-		var/datum/qdel_item/I = SSgarbage.items[path]
-		dellog += "Path: [path]"
-		if (I.failures)
-			dellog += "\tFailures: [I.failures]"
-		dellog += "\tqdel() Count: [I.qdels]"
-		dellog += "\tDestroy() Cost: [I.destroy_time]ms"
-		if (I.hard_deletes)
-			dellog += "\tTotal Hard Deletes [I.hard_deletes]"
-			dellog += "\tTime Spent Hard Deleting: [I.hard_delete_time]ms"
-		if (I.slept_destroy)
-			dellog += "\tSleeps: [I.slept_destroy]"
-		if (I.no_respect_force)
-			dellog += "\tIgnored force: [I.no_respect_force] times"
-		if (I.no_hint)
-			dellog += "\tNo hint: [I.no_hint] times"
-	if(dellog.len)
-		log_qdel(dellog.Join("\n"))
-
-
-
 var/global/shutdown_processed = FALSE
 
 /world/Reboot(reason = 0, end_state)
-	PreShutdown(end_state)
-
-	for(var/client/C in clients)
+	for(var/client/C in clients) 
+		// note: after this tgui subsystem also force closes all tgui in /Shutdown
 		C.tgui_panel?.send_roundrestart()
+
+	PreShutdown(end_state)
 
 	round_log("Reboot [end_state ? ", [end_state]" : ""]")
 	shutdown_processed = TRUE

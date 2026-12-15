@@ -838,6 +838,7 @@ var/global/BSACooldown = 0
 		return
 	to_chat(world, "<span class='warning'><b>Rebooting world!</b> <span class='notice'>Initiated by [usr.client.holder.fakekey ? "Admin" : usr.key]!</span></span>")
 	log_admin("[key_name(usr)] initiated an immediate reboot.")
+	round_log("Immediate admin reboot requested by [usr.key]")
 
 	feedback_set_details("end_error","immediate admin reboot - by [usr.key] [usr.client.holder.fakekey ? "(stealth)" : ""]")
 	feedback_add_details("admin_verb","IR") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
@@ -845,7 +846,7 @@ var/global/BSACooldown = 0
 	if(blackbox)
 		blackbox.save_all_data_to_sql()
 
-	world.Reboot(end_state = "immediate admin reboot - by [usr.key]")
+	world.Reboot(end_state = "immediate restart")
 
 /datum/admins/proc/toggle_job_restriction()
 	set category = "Server"

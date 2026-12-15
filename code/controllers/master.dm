@@ -189,6 +189,17 @@ var/global/datum/controller/master/Master = new()
 	// Loop.
 	Master.StartProcessing(0)
 
+/datum/controller/master/Shutdown()
+	processing = FALSE
+	sortTim(subsystems, GLOBAL_PROC_REF(cmp_subsystem_init))
+	reverse_range(subsystems)
+	for(var/datum/controller/subsystem/ss in subsystems)
+		log_initialization("Shutting down [ss.name] subsystem...")
+		if (ss.slept_count > 0)
+			log_initialization("Warning: Subsystem `[ss.name]` slept [ss.slept_count] times.")
+		ss.Shutdown()
+	log_initialization("Shutdown complete")
+
 /datum/controller/master/proc/SetRunLevel(new_runlevel)
 	var/old_runlevel = current_runlevel
 	if(isnull(old_runlevel))

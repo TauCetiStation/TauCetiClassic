@@ -6,7 +6,6 @@ SUBSYSTEM_DEF(profiler)
 	name = "Profiler"
 	init_order = SS_INIT_PROFILER
 	runlevels = RUNLEVELS_DEFAULT | RUNLEVEL_LOBBY
-	flags = SS_SHOW_IN_MC_TAB
 	wait = 3000
 	var/fetch_cost = 0
 	var/write_cost = 0
