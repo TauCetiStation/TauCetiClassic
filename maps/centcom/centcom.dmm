@@ -12720,7 +12720,7 @@
 /turf/unsimulated/floor/carpet/black,
 /area/custom/wizard_station)
 "aDe" = (
-/obj/item/snowball,
+/obj/item/weapon/reagent_containers/food/snacks/snowball,
 /obj/effect/decal/cleanable/blood/drip,
 /turf/unsimulated/floor/snow{
 	nitrogen = 100;
@@ -20922,7 +20922,7 @@
 /turf/unsimulated/floor,
 /area/centcom/specops)
 "bbd" = (
-/obj/item/snowball,
+/obj/item/weapon/reagent_containers/food/snacks/snowball,
 /turf/unsimulated/floor/snow{
 	nitrogen = 100;
 	oxygen = 25;
