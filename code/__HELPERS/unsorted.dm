@@ -1254,7 +1254,7 @@ var/global/list/WALLITEMS = typecacheof(list(
 	return FALSE
 
 /proc/params2turf(scr_loc, turf/origin)
-	if(!scr_loc)
+	if(!scr_loc || !origin)
 		return null
 	var/tX = splittext(scr_loc, ",")
 	var/tY = splittext(tX[2], ":")
