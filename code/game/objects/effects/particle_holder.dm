@@ -23,6 +23,10 @@
 	if(loc.plane == FLOOR_PLANE)
 		vis_flags &= ~VIS_INHERIT_PLANE // don't yoink the floor plane. we'll just sit on game plane, it's fine
 
+	if(particle_flags & PARTICLE_LIGHT)
+		plane = LIGHTING_LAMPS_PLANE
+		vis_flags &= ~VIS_INHERIT_PLANE
+
 	// We nullspace ourselves because some objects use their contents (e.g. storage) and some items may drop everything in their contents on deconstruct.
 	parent = loc
 	loc = null
@@ -42,6 +46,9 @@
 
 	if(particle_flags & PARTICLE_FLICK)
 		addtimer(CALLBACK(src, PROC_REF(delete_particle)), isnum(particles.lifespan) ? particles.lifespan - 1 : 0.5 SECONDS) //Stopping the spawning right before the first particle dies. Doesn't work with generators.
+
+	if(particle_flags & PARTICLE_NO_TRANSFORM)
+		appearance_flags |= RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM
 
 /obj/effect/abstract/particle_holder/proc/set_particle_effect(particle_path)
 	return new particle_path()

@@ -37,16 +37,19 @@
 	name = "shotgun slug"
 	damage = 30
 	armor_multiplier = 0.4
+	close_range_impact_force = 1
 
 /obj/item/projectile/bullet/pellet
 	name = "pellet"
 	damage = 14
 	dispersion = 2.5
 	armor_multiplier = 1.25
+	close_range_impact_force = 1
 
 /obj/item/projectile/bullet/weakbullet/beanbag		//because beanbags are not bullets
 	name = "beanbag"
 	agony = 95
+	close_range_impact_force = 1
 
 /obj/item/projectile/bullet/weakbullet/rubber
 	name = "rubber bullet"
@@ -142,6 +145,13 @@
 	proj_act_sound = SOUNDIN_WEAKBULLETACT
 
 
+/obj/item/projectile/bullet/fragment
+	damage = 25
+	flag = BOMB
+
+/obj/item/projectile/bullet/fragment/small
+	damage = 15
+
 /obj/item/projectile/bullet/grenade/explosive
 	name = "grenade"
 	damage = 10
@@ -149,12 +159,16 @@
 	sharp = 0
 
 /obj/item/projectile/bullet/grenade/explosive/on_hit(atom/target, def_zone = BP_CHEST, blocked = 0)
-	explosion(target, 0, 1, 2)
-	return 1
+	explosion(target, 0, 0, 2)
+	var/turf/epicenter = get_turf(get_step(src, turn(dir, 180))) //so that fragments do not appear inside dense objects (such as walls)
+	create_blast_of_frags(14, epicenter, /obj/item/projectile/bullet/fragment)
+	return TRUE
 
 /obj/item/projectile/bullet/grenade/explosive/light/on_hit(atom/target, def_zone = BP_CHEST, blocked = 0)
-	explosion(target, 0, 0, 5)
-	return 1
+	explosion(target, 0, 0, 1)
+	var/turf/epicenter = get_turf(get_step(src, turn(dir, 180))) //so that fragments do not appear inside dense objects (such as walls)
+	create_blast_of_frags(7, epicenter, /obj/item/projectile/bullet/fragment/small)
+	return TRUE
 
 /obj/item/projectile/bullet/chem
 	damage = 5
@@ -273,6 +287,7 @@
 	damage = 7
 	incendiary = 2
 	dispersion = 2.0
+	close_range_impact_force = 1
 
 /obj/item/projectile/bullet/chameleon
 	damage = 1 // stop trying to murderbone with a fake gun dumbass!!!

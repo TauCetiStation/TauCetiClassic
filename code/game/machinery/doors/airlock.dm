@@ -82,6 +82,7 @@ var/global/list/airlock_overlays = list()
 	..()
 	airlock_list += src
 	wires = new(src)
+
 	if(glass && !inner_material)
 		inner_material = "glass"
 	if(dir)
@@ -96,6 +97,11 @@ var/global/list/airlock_overlays = list()
 			if(A.closeOtherId == closeOtherId && A != src)
 				closeOther = A
 				break
+
+/obj/machinery/door/airlock/set_dir(new_dir)
+	. = ..()
+	if(.)
+		update_icon()
 
 /obj/machinery/door/airlock/Destroy()
 	airlock_list -= src
@@ -171,6 +177,15 @@ var/global/list/airlock_overlays = list()
 /obj/machinery/door/airlock/proc/regainMainPower()
 	if(secondsMainPowerLost > 0)
 		secondsMainPowerLost = 0
+
+/obj/machinery/door/airlock/proc/copy_electronics_access_to(obj/item/weapon/airlock_electronics/target)
+	if(!req_access)
+		check_access()
+	if(req_access.len)
+		target.conf_access = req_access
+	else if (req_one_access.len)
+		target.conf_access = req_one_access
+		target.one_access = 1
 
 /obj/machinery/door/airlock/proc/loseMainPower()
 	if(secondsMainPowerLost <= 0)
@@ -270,7 +285,8 @@ var/global/list/airlock_overlays = list()
 	if(wedged_item)
 		generate_wedge_overlay()
 
-	SSdemo.mark_dirty(src)
+	// Replace old animation overlays before the icon_state change reaches the client.
+	COMPILE_OVERLAYS(src)
 
 /obj/machinery/door/airlock/proc/set_airlock_overlays(state)
 	. = list()
@@ -314,11 +330,11 @@ var/global/list/airlock_overlays = list()
 
 	var/has_power = hasPower()
 	if(light_state && lights && has_power)
-		. += get_airlock_overlay("lights_[light_state]", overlays_file, TRUE)
+		. += get_airlock_overlay("lights_[light_state]", overlays_file, TRUE, dir)
 
 		var/light_color
 		switch(state)
-			if(OPEN, CLOSED)
+			if(AIRLOCK_OPEN, AIRLOCK_CLOSED)
 				if(locked)
 					light_color = AIRLOCK_BOLTS_LIGHT_COLOR
 				else if(emergency)
@@ -339,18 +355,18 @@ var/global/list/airlock_overlays = list()
 		. += get_airlock_overlay("welded", overlays_file)
 
 	if(state == AIRLOCK_EMAG)
-		. += get_airlock_overlay("sparks", overlays_file, TRUE)
+		. += get_airlock_overlay("sparks", overlays_file, TRUE, dir)
 
 	if(has_power)
 		switch(frame_state) // TODO ADD SPARKS OVERLAYS to files // why the fuck it sould be in every file????
 			if(AIRLOCK_FRAME_CLOSED)
 				if(stat & BROKEN)
-					. += get_airlock_overlay("sparks_broken", overlays_file, TRUE)
+					. += get_airlock_overlay("sparks_broken", overlays_file, TRUE, dir)
 				else if(atom_integrity < (0.75 * max_integrity))
-					. += get_airlock_overlay("sparks_damaged", overlays_file, TRUE)
+					. += get_airlock_overlay("sparks_damaged", overlays_file, TRUE, dir)
 			if(AIRLOCK_FRAME_OPEN)
 				if(atom_integrity < (0.75 * max_integrity))
-					. += get_airlock_overlay("sparks_open", overlays_file, TRUE)
+					. += get_airlock_overlay("sparks_open", overlays_file, TRUE, dir)
 
 	if(hasPower() && unres_sides)
 		for(var/heading in list(NORTH,SOUTH,EAST,WEST))
@@ -371,12 +387,14 @@ var/global/list/airlock_overlays = list()
 	cut_overlays()
 	add_overlay(.)
 
-/proc/get_airlock_overlay(icon_state, icon_file, light_source=FALSE)
-	var/iconkey = "[icon_state][icon_file]"
+/proc/get_airlock_overlay(icon_state, icon_file, light_source = FALSE, direction = SOUTH)
+	var/iconkey = "[icon_state][icon_file][light_source]"
+	if(light_source)
+		iconkey += "[direction]"
 	if(!(. = airlock_overlays[iconkey]))
 		var/mutable_appearance/MA
 		if(light_source)
-			MA = mutable_appearance(icon_file, icon_state, 1, LIGHTING_LAMPS_PLANE)
+			MA = emissive_appearance(icon_file, icon_state, dir = direction)
 		else
 			MA = mutable_appearance(icon_file, icon_state)
 		. = airlock_overlays[iconkey] = MA
@@ -1171,6 +1189,17 @@ var/global/list/airlock_overlays = list()
 	assembly.created_name = name
 	assembly.update_state()
 
+/obj/machinery/door/airlock/proc/drop_electronics()
+	if(!electronics)
+		var/obj/item/weapon/airlock_electronics/AE = new (loc)
+		copy_electronics_access_to(AE)
+		return AE
+
+	var/obj/item/weapon/airlock_electronics/AE = electronics
+	electronics = null
+	AE.forceMove(loc)
+	return AE
+
 /obj/machinery/door/airlock/deconstruct(disassembled = TRUE, mob/user)
 	if(flags & NODECONSTRUCT)
 		return ..()
@@ -1180,31 +1209,19 @@ var/global/list/airlock_overlays = list()
 
 	if(!disassembled)
 		A.update_integrity(A.max_integrity * 0.5)
+		if(prob(75))
+			var/obj/item/weapon/airlock_electronics/AE = drop_electronics()
+			if(prob(25))
+				AE.make_broken()
 		return ..()
 
 	if(user)
 		to_chat(user, "<span class='notice'>You remove the airlock electronics.</span>")
 
-	var/obj/item/weapon/airlock_electronics/ae
-	if(electronics)
-		ae = electronics
-		electronics = null
-		ae.loc = loc
-	else
-		ae = new /obj/item/weapon/airlock_electronics(loc)
-		if(!req_access)
-			check_access()
-		if(req_access.len)
-			ae.conf_access = req_access
-		else if (req_one_access.len)
-			ae.conf_access = req_one_access
-			ae.one_access = 1
+	var/obj/item/weapon/airlock_electronics/AE = drop_electronics()
 
 	if(operating == -1)
-		ae.icon_state = "door_electronics_smoked"
-		ae.item_state_inventory = "door_electronics_smoked"
-		ae.item_state_world = "door_electronics_smoked_w"
-		ae.broken = TRUE
+		AE.make_broken()
 		operating = 0
 	..()
 

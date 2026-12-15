@@ -212,7 +212,7 @@
 			to_chat(N, text("<span class='notice'>You are unable to nibble away at \the [src] while being hidden.</span>"))
 
 /obj/item/weapon/reagent_containers/food/snacks/fire_act(datum/gas_mixture/air, exposed_temperature, exposed_volume)
-	if(exposed_temperature >= 400)
+	if(exposed_temperature >= T0C+100)
 		cookingProgress++
 
 	if(cookingProgress >= cookingThreshold)
@@ -2377,6 +2377,9 @@
 	filling_color = "#baa14c"
 	bitesize = 2
 
+/obj/item/weapon/reagent_containers/food/snacks/sliceable/pizza/try_wrap_up(wrap_type, wrap_icon_state = "deliverypizzaround")
+	. = ..()
+
 /obj/item/weapon/reagent_containers/food/snacks/pizzaslice
 	filling_color = "#baa14c"
 	bitesize = 2
@@ -2589,16 +2592,8 @@
 		return
 	return ..()
 
-/obj/item/pizzabox/try_wrap_up(texture_name = "cardboard", details_name = null)
-	var/obj/item/smallDelivery/P = new /obj/item/smallDelivery(get_turf(loc))	//Aaannd wrap it up!
-	P.w_class = w_class
-	P.icon_state = "deliverypizza[length(boxes)]"
-
-	P.add_texture(texture_name, details_name)
-
-	forceMove(P)
-
-	return P
+/obj/item/pizzabox/try_wrap_up(wrap_type, wrap_icon_state = null)
+	. = ..(wrap_type, wrap_icon_state = "deliverypizza[length(boxes)]")
 
 /obj/item/pizzabox/margherita/atom_init()
 	. = ..()

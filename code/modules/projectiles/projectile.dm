@@ -15,6 +15,7 @@
 	var/mob/firer = null // who shot it, can be changed after reflecs/redirects
 	var/redirected = FALSE // if projectile was redirected and firer changed
 	var/silenced = 0	//Attack message
+	var/pass_laying_mobs = TRUE
 	var/yo = null
 	var/xo = null
 	var/current = null
@@ -48,6 +49,7 @@
 	var/incendiary = 0
 	var/embed = 0 // whether or not the projectile can embed itself in the mob
 	var/impact_force = 0
+	var/close_range_impact_force = 0 // impact_force at a distance of two tiles, for shotguns projectiles
 
 	var/hitscan = 0	// whether the projectile should be hitscan
 	var/step_delay = 1	// the delay between iterations if not a hitscan projectile
@@ -382,3 +384,37 @@ var/global/static/list/taser_projectiles = list(
 	/obj/item/projectile/beam/stun,
 	/obj/item/ammo_casing/energy/electrode
 )
+
+/obj/item/projectile/proc/get_full_impact_force(mob/living/target)
+	var/full_impact_force = impact_force
+	var/distance = get_dist(starting, target.loc)
+	if(distance <= 2)
+		full_impact_force += close_range_impact_force
+	if(isreplicator(target))
+		full_impact_force *= 0.1
+		if(damage_type == BRUTE)
+			damage += damage * 0.1
+	return full_impact_force
+
+
+/proc/create_blast_of_frags(radius, turf/epicenter, obj/item/projectile/projectile_type)
+	var/list/all_the_turfs_were_gonna_lacerate = BORDER_TURFS(radius, epicenter)
+	for(var/T in all_the_turfs_were_gonna_lacerate)
+		var/turf/shootat_turf = T
+		var/obj/item/projectile/pellet = new projectile_type(epicenter)
+		if(prob(30)) // you can't dodge all the shrapnel just by crawling.
+			pellet.pass_laying_mobs = FALSE
+		pellet.dispersion = rand(5, 25) * 0.1 // shrapnel should not always fly in the same strictly defined direction.
+		pellet.original = shootat_turf
+		pellet.yo = shootat_turf.y - epicenter.y
+		pellet.xo = shootat_turf.x - epicenter.x
+		pellet.def_zone = ran_zone()
+		pellet.current = epicenter
+		pellet.starting = epicenter
+		pellet.muzzle_type = null
+		pellet.process()
+		for(var/mob/M in epicenter) // the hero who will absorb all fragments
+			if((M.stat != DEAD) && (prob(75)))
+				M.bullet_act(pellet, pellet.def_zone)
+				qdel(pellet)
+
