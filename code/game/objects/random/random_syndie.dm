@@ -33,6 +33,7 @@
 	prob(14);/obj/item/device/healthanalyzer/rad_laser,\
 	prob(16);/obj/item/weapon/gun/projectile/automatic/pistol/stechkin,\
 	prob(16);/obj/item/weapon/grenade/syndieminibomb,\
+	prob(16);/obj/item/weapon/grenade/frag,\
 	prob(16);/obj/item/weapon/storage/box/syndie_kit/throwing_weapon,\
 	prob(16);/obj/item/weapon/card/emag,\
 	prob(20);/obj/item/weapon/storage/box/emps,\
@@ -56,7 +57,7 @@
 	prob(33);/obj/item/ammo_box/magazine/borg45,\
 	prob(33);/obj/item/ammo_box/speedloader/a357,\
 	prob(33);/obj/item/device/encryptionkey/binary,\
-	prob(33);/obj/item/clothing/mask/gas/voice,\
+	prob(33);/obj/item/clothing/mask/breath/gas/voice,\
 	prob(33);/obj/item/clothing/gloves/black/silence,\
 	prob(33);/obj/item/clothing/gloves/black/strip,\
 	prob(50);/obj/item/device/encryptionkey/syndicate,\
