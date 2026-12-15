@@ -35,12 +35,11 @@
 	desc = "Charred-looking feet. They have minature hooks that latch onto flooring."
 	icon_state = "shadowling_shoes"
 	unacidable = 1
-	flags = ABSTRACT | DROPDEL
-	clothing_traits = list(TRAIT_NOSLIP)
+	flags = NOSLIP | ABSTRACT | DROPDEL
 	canremove = 0
 
 
-/obj/item/clothing/mask/breath/gas/shadowling
+/obj/item/clothing/mask/gas/shadowling
 	name = "chitin mask"
 	desc = "A mask-like formation with slots for facial features. A red film covers the eyes."
 	icon_state = "golem"

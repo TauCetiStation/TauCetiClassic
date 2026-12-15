@@ -35,7 +35,8 @@
 
 /obj/machinery/light_switch/proc/updateicon()
 	if(!overlay)
-		overlay = emissive_appearance(icon, "light1-overlay")
+		overlay = image(icon, "light1-overlay", layer = ABOVE_LIGHTING_LAYER)
+		overlay.plane = LIGHTING_LAMPS_PLANE
 
 	cut_overlays()
 	if(stat & (NOPOWER|BROKEN))

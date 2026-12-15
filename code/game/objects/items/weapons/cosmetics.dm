@@ -321,7 +321,7 @@
 
 	if(!MA)
 		var/mob/living/carbon/human/dummy/mannequin = make_mannequin(barbertarget)
-		MA = mannequin.get_preview_appearance()
+		MA = new /mutable_appearance(mannequin)
 		unset_busy_human_dummy(DUMMY_HUMAN_SLOT_BARBER)
 		LAZYSET(scissors_icon_cache, hash, MA)
 

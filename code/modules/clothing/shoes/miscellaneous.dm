@@ -4,7 +4,7 @@
 	icon_state = "brown"
 	item_state = "brown"
 	permeability_coefficient = 0.05
-	clothing_traits = list(TRAIT_NOSLIP)
+	flags = NOSLIP
 	origin_tech = "syndicate=3"
 	var/list/clothing_choices = list()
 	siemens_coefficient = 0.8
@@ -18,8 +18,7 @@
 	desc = "A pair of running shoes. Excellent for running and even better for smashing skulls."
 	icon_state = "s-ninja"
 	permeability_coefficient = 0.01
-	flags = AIR_FLOW_PROTECT
-	clothing_traits = list(TRAIT_NOSLIP)
+	flags = NOSLIP | AIR_FLOW_PROTECT
 	siemens_coefficient = 0.2
 
 	cold_protection = LEGS
@@ -169,7 +168,7 @@
 	desc = "Help you swim good."
 	name = "swimming fins"
 	icon_state = "flippers"
-	clothing_traits = list(TRAIT_NOSLIP)
+	flags = NOSLIP
 	slowdown = SHOES_SLOWDOWN+0.5
 
 /obj/item/clothing/shoes/centcom
@@ -219,14 +218,14 @@
 /obj/item/clothing/shoes/boots/nt_pmc_boots
 	name = "NT PMC Boots"
 	desc = "Private security boots. Now with extra grip."
-	clothing_traits = list(TRAIT_NOSLIP)
+	flags = NOSLIP
 	icon_state = "nt_pmc_boots"
 	item_state = "r_feet"
 
 /obj/item/clothing/shoes/boots/lizard_boots
 	name = "Lizard Boots"
 	desc = "Private security boots for Unathi."
-	clothing_traits = list(TRAIT_NOSLIP)
+	flags = NOSLIP
 	icon_state = "Lizard_Boots"
 	item_state = "r_feet"
 	species_restricted = list(UNATHI)

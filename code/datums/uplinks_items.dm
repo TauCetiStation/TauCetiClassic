@@ -334,13 +334,6 @@
 	if(HAS_ROUND_ASPECT(ROUND_ASPECT_MECHAS))
 		cost = 2
 
-/datum/uplink_item/dangerous/frag
-	name = "M69 Fragmentation Grenade"
-	desc = "Fragmentation grenade designed to kill personnel."
-	item = /obj/item/weapon/grenade/frag
-	cost = 2
-	uplink_types = list(UPLINK_TYPE_NUCLEAR)
-
 /datum/uplink_item/dangerous/syndicate_minibomb
 	name = "Syndicate Minibomb"
 	desc = "The Minibomb is a grenade with a five-second fuse."
@@ -719,7 +712,7 @@
 
 /datum/uplink_item/stealthy_tools/voice_changer
 	name = "Voice Changer"
-	item = /obj/item/clothing/mask/breath/gas/voice
+	item = /obj/item/clothing/mask/gas/voice
 	desc = "A conspicuous gas mask that mimics the voice named on your identification card. When no identification is worn, the mask will render your voice unrecognizable."
 	cost = 3
 
@@ -862,7 +855,7 @@
 
 /datum/uplink_item/device_tools/thermal
 	name = "Thermal Imaging Glasses"
-	desc = "These glasses are thermals disguised as engineers' optical meson scanners, fitted with a chameleon dial that lets you re-disguise them as any other eyewear. \
+	desc = "These glasses are thermals disguised as engineers' optical meson scanners. \
 	They allow you to see organisms through walls by capturing the upper portion of the infrared light spectrum, emitted as heat and light by objects. \
 	Hotter objects, such as warm bodies, cybernetic organisms and artificial intelligence cores emit more of this light than cooler objects like walls and airlocks."
 	item = /obj/item/clothing/glasses/thermal/syndi

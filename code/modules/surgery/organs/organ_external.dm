@@ -266,11 +266,8 @@
 
 /obj/item/organ/external/proc/get_icon_state(gender_state = TRUE, fat_state = TRUE, pump_state = TRUE)
 	var/gender_suffix
-	var/bodytype_suffix = ""
+	var/fat_suffix
 	var/pump_suffix
-
-	if(fat_state && owner && owner.bodytype_object)
-		bodytype_suffix = owner.bodytype_object.external_organs_suffix
 
 	if(gender_state)
 		var/gender_icon = FALSE
@@ -287,11 +284,16 @@
 		if(gender_icon)
 			gender_suffix = (owner_gender == FEMALE ? "_f" : "_m")
 
-	// only the fat bodytype lacks pumped sprites; average and slim have them
-	if(pump_state && bodytype_suffix != "_fat" && pumped > pumped_threshold)
+	if(fat_state && owner && HAS_TRAIT(owner, TRAIT_FAT))
+		if(body_zone == BP_CHEST)
+			fat_suffix = "_fat"
+		else if(species.fat_limb_icons == TRUE && (body_zone in list(BP_GROIN, BP_HEAD, BP_R_ARM, BP_L_ARM, BP_R_LEG, BP_L_LEG)))
+			fat_suffix = "_fat"
+
+	if(pump_state && !fat_suffix && pumped > pumped_threshold)
 		pump_suffix = "_pumped"
 
-	return "[body_zone][organ_suffix][gender_suffix][bodytype_suffix][pump_suffix]"
+	return "[body_zone][organ_suffix][gender_suffix][fat_suffix][pump_suffix]"
 
 // generates list of (mutable) appearances
 // should work even without owner
@@ -1153,11 +1155,11 @@ Note that amputating the affected organ does in fact remove the infection from t
 		. += eyes_static_layer
 
 	if(species.eyes_colorable_layer)
-		var/mutable_appearance/eyes_colorable_layer
-		if(owner && HAS_TRAIT(owner, TRAIT_GLOWING_EYES))
-			eyes_colorable_layer = emissive_appearance(species.eyes_icon, species.eyes_colorable_layer, ABOVE_LIGHTING_LAYER)
-		else
-			eyes_colorable_layer = mutable_appearance(species.eyes_icon, species.eyes_colorable_layer, -EYES_LAYER)
+		var/mutable_appearance/eyes_colorable_layer = mutable_appearance(
+			species.eyes_icon,
+			species.eyes_colorable_layer,
+			-EYES_LAYER
+		)
 
 		eyes_colorable_layer.color = rgb(r_eyes, g_eyes, b_eyes)
 		if(owner)
@@ -1165,6 +1167,10 @@ Note that amputating the affected organ does in fact remove the infection from t
 				eyes_colorable_layer.color = "#00ffff"
 			else if((HULK in owner.mutations) || (LASEREYES in owner.mutations) || iszombie(owner) || HAS_TRAIT(owner, TRAIT_CULT_EYES)) // todo: red eyes trait
 				eyes_colorable_layer.color = "#ff0000"
+
+			if(HAS_TRAIT(owner, TRAIT_GLOWING_EYES))
+				eyes_colorable_layer.plane = LIGHTING_LAMPS_PLANE
+				eyes_colorable_layer.layer = ABOVE_LIGHTING_LAYER
 
 		. += eyes_colorable_layer
 
@@ -1237,17 +1243,10 @@ Note that amputating the affected organ does in fact remove the infection from t
 					hair_appearance.appearance_flags = KEEP_TOGETHER
 					hair_appearance.add_overlay(list(main_color, gradient))
 
-			if(is_hair_emissive())
-				hair_appearance.appearance_flags |= KEEP_APART
-				hair_appearance.add_overlay(get_emissive_overlay(hair_style.icon, "[hair_style.icon_state]_s", mask_only = TRUE))
-
 			hair_appearance.pixel_x = species.offset_features[OFFSET_HAIR][1]
 			hair_appearance.pixel_y = species.offset_features[OFFSET_HAIR][2]
 
 			. += hair_appearance
-
-/obj/item/organ/external/head/proc/is_hair_emissive()
-	return FALSE
 
 /obj/item/organ/external/head/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/weapon/scalpel) || istype(I, /obj/item/weapon/kitchenknife) || istype(I, /obj/item/weapon/shard))

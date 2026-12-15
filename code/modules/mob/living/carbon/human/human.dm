@@ -29,8 +29,6 @@
 	appearance_flags = TILE_BOUND|PIXEL_SCALE|KEEP_TOGETHER
 
 /mob/living/carbon/human/atom_init(mapload, new_species)
-	bodytype_object = global.bodytypes_list[/datum/preferences::bodytype_name]
-
 	AddComponent(/datum/component/mood)
 
 	dna = new
@@ -82,7 +80,6 @@
 	QDEL_LIST(bodyparts)
 	QDEL_LIST(organs)
 	QDEL_NULL(vessel)
-	QDEL_NULL(interaction_panel)
 	return ..()
 
 
@@ -234,12 +231,11 @@
 
 	var/weapon_message = "Explosive Blast"
 	var/bomb_protection = run_armor_check(null, BOMB)
-	var/brute_damge
-	var/fire_damge
+	var/b_loss = null //brute damage
+	var/f_loss = null //burn (fire) damage
 	switch (severity)
 		if(EXPLODE_DEVASTATE)
-			brute_damge = 150
-			fire_damge = 200
+			b_loss += 500
 			if(!prob(bomb_protection))
 				gib()
 				return
@@ -248,8 +244,8 @@
 				throw_at(target, 200, 4)
 
 		if(EXPLODE_HEAVY)
-			brute_damge = 15
-			fire_damge = 30
+			b_loss += 60
+			f_loss += 60
 
 			if (!istype(l_ear, /obj/item/clothing/ears/earmuffs) && !istype(r_ear, /obj/item/clothing/ears/earmuffs))
 				ear_damage += 30
@@ -258,36 +254,23 @@
 				Paralyse(10)
 
 		if(EXPLODE_LIGHT)
-			brute_damge = 5
-			fire_damge = 10
+			b_loss += 30
 			if (!istype(l_ear, /obj/item/clothing/ears/earmuffs) && !istype(r_ear, /obj/item/clothing/ears/earmuffs))
 				ear_damage += 15
 				ear_deaf += 60
 			if(prob(50) && !prob(bomb_protection))
 				Paralyse(10)
 
-	var/list/selecteble_bodyparts = bodyparts.Copy()
-	for(var/i = 0; i < 3; i++)
-		var/obj/item/organ/external/BP = pick(selecteble_bodyparts)
-
-		apply_damage(fire_damge * rand(50, 100) * 0.01, BURN, BP, run_armor_check(BP, BOMB), used_weapon = weapon_message)
-		apply_damage(brute_damge * rand(50, 100) * 0.01, BRUTE, BP, run_armor_check(BP, BOMB), used_weapon = weapon_message)
-		var/BP_bomb_protection = run_armor_check(BP, BOMB)
-		if(!prob(BP_bomb_protection) && severity <= EXPLODE_HEAVY)
-			if(BP)
-				if(prob(50) && !BP.is_broken())
-					BP.fracture()
-					BP.sever_artery()
-				else if(prob(50))
-					BP.droplimb()
-
-		selecteble_bodyparts -= BP
+	for(var/i in 1 to 3)
+		var/obj/item/organ/external/BP = pick(bodyparts)
+		apply_damage(b_loss * rand(25, 100) * 0.01, BRUTE, BP, run_armor_check(BP, BOMB), used_weapon = weapon_message)
+		apply_damage(f_loss * rand(25, 100) * 0.01, BURN, BP, run_armor_check(BP, BOMB), used_weapon = weapon_message)
 
 	// minor "behind the armor" damage from the blast wave across the entire body
-	brute_damge *= 0.25
-	fire_damge *= 0.25
+	b_loss *= 0.25
+	f_loss *= 0.25
 
-	take_overall_damage(brute_damge, fire_damge, used_weapon = weapon_message)
+	take_overall_damage(b_loss, f_loss, used_weapon = weapon_message)
 
 /mob/living/carbon/human/airlock_crush_act()
 	..()
@@ -641,21 +624,6 @@
 /mob/living/carbon/human/proc/get_idcard()
 	if(wear_id)
 		return wear_id.GetID()
-
-/mob/living/carbon/human/proc/get_pda_or_null()
-	if(istype(wear_id, /obj/item/device/pda))
-		return wear_id
-
-	if(istype(belt, /obj/item/device/pda))
-		return belt
-
-	if(istype(r_store, /obj/item/device/pda))
-		return r_store
-
-	if(istype(l_store, /obj/item/device/pda))
-		return l_store
-
-	return null
 
 //Removed the horrible safety parameter. It was only being used by ninja code anyways.
 //Now checks siemens_coefficient of the affected area by default
@@ -1151,7 +1119,6 @@
 			gender = MALE
 		else
 			gender = FEMALE
-		set_bodytype_for_gender()
 	regenerate_icons(update_body_preferences = TRUE)
 	check_dna()
 
@@ -2331,34 +2298,16 @@
 		return
 	return md5(dna.uni_identity)
 
-/mob/living/carbon/human/try_wrap_up(wrap_type, wrap_icon_state = "deliveryhuman")
-	var/obj/structure/bigDelivery/P = ..()
-	if(!P)
-		return
+/mob/living/carbon/human/try_wrap_up(wrap_type)
+	var/obj/structure/bigDelivery/P = new /obj/structure/bigDelivery(get_turf(loc))
+	P.icon_state = "deliveryhuman"
+
+	P.add_texture(wrap_type)
 
 	if(client)
 		client.perspective = EYE_PERSPECTIVE
 		client.eye = P
 
+	forceMove(P)
+
 	return P
-
-// keeps bodytype in sync with the current gender/species (males have no slim sprites)
-/mob/living/carbon/human/proc/set_bodytype_for_gender()
-	if(gender == FEMALE && species)
-		bodytype_object = global.bodytypes_list[species.females_standard_bodytype]
-	else
-		bodytype_object = global.bodytypes_list[AVERAGE_BODYTYPE]
-
-// switch to fat, remembering the previous bodytype so we can restore it later
-/mob/living/carbon/human/proc/set_bodytype_fat()
-	if(bodytype_object.name != FAT_BODYTYPE)
-		prefat_bodytype_name = bodytype_object.name
-	bodytype_object = global.bodytypes_list[FAT_BODYTYPE]
-
-// restore the bodytype we had before getting fat (fallback to gender default)
-/mob/living/carbon/human/proc/restore_bodytype_after_fat()
-	if(prefat_bodytype_name && prefat_bodytype_name != FAT_BODYTYPE)
-		bodytype_object = global.bodytypes_list[prefat_bodytype_name]
-		prefat_bodytype_name = null
-	else
-		set_bodytype_for_gender()

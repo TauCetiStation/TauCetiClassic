@@ -241,11 +241,10 @@
 	add_overlay(crayon_overlays)
 	return
 
-/obj/item/weapon/storage/fancy/crayons/can_be_inserted(obj/item/I, stop_messages = FALSE)
+/obj/item/weapon/storage/fancy/crayons/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/toy/crayon/chalk) || istype(I, /obj/item/toy/crayon/spraycan))
-		if(!stop_messages)
-			to_chat(usr, "\The [I] is too bulky to be contained in [src].")
-		return FALSE
+		to_chat(user, "\The [I] is too bulky to be contained in [src].")
+		return
 	return ..()
 
 /*

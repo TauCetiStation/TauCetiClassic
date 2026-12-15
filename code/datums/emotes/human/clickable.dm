@@ -25,7 +25,7 @@
 	if(c.incapacitated() || c.crawling || c.is_busy() || c.get_active_hand() || !c.Adjacent(t))
 		return
 
-	INVOKE_ASYNC(src, PROC_REF(on_cloud_click), t, c)
+	on_cloud_click(t, c)
 
 /datum/emote/clickable/proc/on_cloud_click(mob/living/carbon/target, mob/living/carbon/clicker)
 	return

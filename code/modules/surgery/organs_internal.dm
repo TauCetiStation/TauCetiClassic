@@ -5,7 +5,6 @@
 //////////////////////////////////////////////////////////////////
 
 /datum/surgery_step/organ_manipulation
-	name = "Organ manipulation"
 	priority = 2
 	allowed_species = list("exclude", IPC, DIONA, PODMAN)
 	var/obj/item/organ/internal/I = null
@@ -21,14 +20,13 @@
 	return BP && BP.open >= 2 && !(BP.status & ORGAN_BLEEDING) && (target_zone != BP_CHEST || target.op_stage.ribcage == 2)
 
 /datum/surgery_step/organ_manipulation/place
-	name = "Place organ"
 	priority = 0
 	allowed_tools = list(/obj/item/organ/internal = 100)
 
 	min_duration = 50
 	max_duration = 50
 
-/datum/surgery_step/organ_manipulation/place/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool, silent = FALSE)
+/datum/surgery_step/organ_manipulation/place/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(!ishuman(target))
 		return FALSE
 
@@ -37,28 +35,23 @@
 
 	var/obj/item/organ/internal/I = tool
 	if(I.requires_robotic_bodypart)
-		if(!silent)
-			user.visible_message ("<span class='warning'>[I] is an organ that requires a robotic interface! [target]'s [parse_zone(target_zone)] does not have one.</span>")
+		user.visible_message ("<span class='warning'>[I] is an organ that requires a robotic interface! [target]'s [parse_zone(target_zone)] does not have one.</span>")
 		return FALSE
 
 	if(target_zone != I.parent_bodypart)
-		if(!silent)
-			user.visible_message ( "<span class='notice'>There is no room for [I] in [target]'s [parse_zone(target_zone)]!</span>")
+		user.visible_message ( "<span class='notice'>There is no room for [I] in [target]'s [parse_zone(target_zone)]!</span>")
 		return FALSE
 
 	if(I.damage > (I.max_damage * 0.75))
-		if(!silent)
-			user.visible_message ( "<span class='notice'> \The [I] is in no state to be transplanted.</span>")
+		user.visible_message ( "<span class='notice'> \The [I] is in no state to be transplanted.</span>")
 		return FALSE
 
 	if(target.get_int_organ(I))
-		if(!silent)
-			user.visible_message ( "<span class='warning'> \The [target] already has [I].</span>")
+		user.visible_message ( "<span class='warning'> \The [target] already has [I].</span>")
 		return FALSE
 
 	if(!(target.get_species() in I.compability))
-		if(!silent)
-			user.visible_message ( "<span class='warning'> \The [I] not compability to [target]</span>")
+		user.visible_message ( "<span class='warning'> \The [I] not compability to [target]</span>")
 		return FALSE
 
 	return TRUE
@@ -89,7 +82,6 @@
 
 
 /datum/surgery_step/organ_manipulation/remove
-	name = "Remove organ"
 	allowed_tools = list(
 	/obj/item/weapon/scalpel = 100,		\
 	/obj/item/weapon/kitchenknife = 75,	\
@@ -148,7 +140,6 @@
 
 
 /datum/surgery_step/organ_manipulation/treat_necrosis
-	name = "Treat necrosis"
 	priority = 0
 
 	allowed_tools = list(
@@ -163,15 +154,14 @@
 	min_duration = 110
 	max_duration = 150
 
-/datum/surgery_step/organ_manipulation/treat_necrosis/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool, silent = FALSE)
+/datum/surgery_step/organ_manipulation/treat_necrosis/can_use(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	if(..())
 		var/obj/item/weapon/reagent_containers/C = tool
 		if(!C.reagents.has_reagent("peridaxon"))
-			if(!silent)
-				user.visible_message(
-					"[user] looks at \the [tool] and ponders.",
-					"You are not sure if \the [tool] contains the peridaxon necessary to treat the necrosis.",
-				)
+			user.visible_message(
+				"[user] looks at \the [tool] and ponders.",
+				"You are not sure if \the [tool] contains the peridaxon necessary to treat the necrosis.",
+			)
 			return FALSE
 
 		var/obj/item/organ/external/BP = target.get_bodypart(target_zone)

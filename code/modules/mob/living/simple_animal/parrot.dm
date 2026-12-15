@@ -700,115 +700,84 @@ ADD_TO_GLOBAL_LIST(/mob/living/simple_animal/parrot/Poly, chief_animal_list)
 		":e Мы - инженерр.",
 	)
 	speak_chance = 3
-
-	/// how many rounds survived in a row
+	var/memory_saved = 0
 	var/rounds_survived = 0
-	/// how many rounds died in a row
-	var/rounds_deathstreak = 0
-	/// longest rounds we survived in a row
 	var/longest_survival = 0
-	/// longest rounds we died in a row
 	var/longest_deathstreak = 0
 
-/mob/living/simple_animal/parrot/Poly/atom_init(mapload)
+/mob/living/simple_animal/parrot/Poly/atom_init()
 	ears = new /obj/item/device/radio/headset/headset_eng(src)
 	available_channels = list(":e")
-
-	if(mapload && type == /mob/living/simple_animal/parrot/Poly)
-		SScontinuity.register(src, key = "[type]", version = 1)
-
-	..()
-
-	return INITIALIZE_HINT_LATELOAD
-
-/mob/living/simple_animal/parrot/Poly/atom_init_late()
-	// continuity cache should be already loaded at this moment
-	populate_speak()
-
-/mob/living/simple_animal/parrot/Poly/death(gibbed)
-	var/go_ghost = FALSE
-
-	if(rounds_survived == longest_survival || rounds_survived > 10)
-		go_ghost = TRUE
-
-	else if(rounds_deathstreak == longest_deathstreak || rounds_deathstreak > 10)
-		go_ghost = TRUE
-
-	rounds_survived = 0
-	rounds_deathstreak += 1
-
-	if(go_ghost)
-		var/mob/living/simple_animal/parrot/Poly/ghost/G = new(loc)
-		if(mind)
-			mind.transfer_to(G)
-		else
-			G.key = key
-
-	// manually save before destroy, so stats not lost
-	if(SScontinuity.is_registred(src))
-		SScontinuity.save(src)
-
-	..(gibbed)
-
-/mob/living/simple_animal/parrot/Poly/continuity_scheme()
-	return new /datum/validated_set(list(
-		"speech_buffer" = new /datum/validator/array(
-			key_validator = new /datum/validator/text/message
-		),
-		"rounds_survived" = new /datum/validator/num(
-			min = 0
-		),
-		"rounds_deathstreak" = new /datum/validator/num(
-			min = 0
-		),
-		"longest_survival" = new /datum/validator/num(
-			min = 0
-		),
-		"longest_deathstreak" = new /datum/validator/num(
-			min = 0
-		),
-	))
-
-/mob/living/simple_animal/parrot/Poly/continuity_save(datum/validated_set/data)
-	if(SSticker?.current_state >= GAME_STATE_FINISHED)
-		rounds_survived += 1
-
-	longest_survival = max(longest_survival, rounds_survived)
-	longest_deathstreak = max(longest_deathstreak, rounds_deathstreak)
-
-	data.set_raw_value("speech_buffer", speech_buffer)
-	data.set_raw_value("rounds_survived", rounds_survived)
-	data.set_raw_value("rounds_deathstreak", rounds_deathstreak)
-	data.set_raw_value("longest_survival", longest_survival)
-	data.set_raw_value("longest_deathstreak", longest_deathstreak)
-
-	return data
-
-/mob/living/simple_animal/parrot/Poly/continuity_load(datum/validated_set/data)
-	speech_buffer = data.get_value("speech_buffer") || list()
-	rounds_survived = data.get_value("rounds_survived") || 0
-	rounds_deathstreak = data.get_value("rounds_deathstreak") || 0
-	longest_survival = data.get_value("longest_survival") || 0
-	longest_deathstreak = data.get_value("longest_deathstreak") || 0
-
-/mob/living/simple_animal/parrot/Poly/proc/populate_speak()
-	if(speech_buffer.len)
-		speak += pick(speech_buffer)
-
-	if(rounds_survived == longest_survival || rounds_survived > 10)
+	Read_Memory()
+	if(rounds_survived == longest_survival)
 		speak += pick("...[longest_survival].", "Чего я только не видал!", "Я прожил так много жизней!", "Что ты предо мной?")
 		desc += " Старый как грех, и такой же громкий. Утверждал, что пережил [rounds_survived] [pluralize_russian(rounds_survived, "смену", "смены", "смен")]."
 		speak_chance = 20 //His hubris has made him more annoying/easier to justify killing
 		color = "#eeee22"
-	else if(rounds_deathstreak == longest_deathstreak || rounds_deathstreak > 10)
+	else if(rounds_survived == longest_deathstreak)
 		speak += pick("Чего же ты ждёшь!?", "Насилие поррождает насилие!", "Крровь! Кровь!", "Убей меня, если посмеешь!")
-		desc += " В ушах звенят крики [rounds_deathstreak] [pluralize_russian(rounds_deathstreak, "мертвого попугая", "мертвых попугаев", "мертвых попугаев")]..."
+		desc += " В ушах звенят крики [-rounds_survived] [pluralize_russian(-rounds_survived, "мертвого попугая", "мертвых попугаев", "мертвых попугаев")]..."
 		color = "#bb7777"
 	else if(rounds_survived > 0)
 		speak += pick("...снова?", "Нет, всё было кончено!", "Выпустите меня!", "Это никогда не закончится!")
 		desc += " Он провел [rounds_survived] [pluralize_russian(rounds_survived, "смену", "смены", "смен")] без \"ужасных\" \"инцидентов\"!"
 	else
 		speak += pick("...я жив?", "Это не птичий ррай!", "Я живу, умирраю, и снова живу!", "Пустота исчезает!")
+	. = ..()
+
+/mob/living/simple_animal/parrot/Poly/Life()
+	if(stat == CONSCIOUS && SSticker.current_state == GAME_STATE_FINISHED && !memory_saved)
+		rounds_survived = max(++rounds_survived,1)
+		if(rounds_survived > longest_survival)
+			longest_survival = rounds_survived
+		Write_Memory()
+	..()
+
+/mob/living/simple_animal/parrot/Poly/death(gibbed)
+	if(!memory_saved)
+		var/go_ghost = 0
+		if(rounds_survived == longest_survival || rounds_survived == longest_deathstreak)
+			go_ghost = 1
+		rounds_survived = min(--rounds_survived,0)
+		if(rounds_survived < longest_deathstreak)
+			longest_deathstreak = rounds_survived
+		Write_Memory()
+		if(go_ghost)
+			var/mob/living/simple_animal/parrot/Poly/ghost/G = new(loc)
+			if(mind)
+				mind.transfer_to(G)
+			else
+				G.key = key
+	..(gibbed)
+
+/mob/living/simple_animal/parrot/Poly/proc/Read_Memory()
+	var/savefile/S = new /savefile("data/npc_saves/Poly.sav")
+	S["phrases"] 			>> speech_buffer
+	S["roundssurvived"]		>> rounds_survived
+	S["longestsurvival"]	>> longest_survival
+	S["longestdeathstreak"] >> longest_deathstreak
+
+	if(isnull(speech_buffer))
+		speech_buffer = list()
+	else
+		if(speech_buffer.len)
+			speak += pick(speech_buffer)
+
+/mob/living/simple_animal/parrot/Poly/proc/Write_Memory()
+	var/savefile/S = new /savefile("data/npc_saves/Poly.sav")
+	if(length(speech_buffer))
+		for(var/text in speech_buffer)
+			if(!istext(text))
+				speech_buffer = null // omg we somehow corrupted
+
+	S["phrases"] 			<< speech_buffer
+	if(isnum(rounds_survived))
+		S["roundssurvived"]		<< rounds_survived
+	if(isnum(longest_survival))
+		S["longestsurvival"]	<< longest_survival
+	if(isnum(longest_deathstreak))
+		S["longestdeathstreak"] << longest_deathstreak
+	memory_saved = 1
 
 /mob/living/simple_animal/parrot/Poly/ghost
 	name = "The Ghost of Poly"
@@ -819,6 +788,7 @@ ADD_TO_GLOBAL_LIST(/mob/living/simple_animal/parrot/Poly, chief_animal_list)
 	butcher_results = list(/obj/item/weapon/reagent_containers/food/snacks/ectoplasm = 1)
 
 /mob/living/simple_animal/parrot/Poly/ghost/atom_init()
+	memory_saved = 1 //At this point nothing is saved
 	. = ..()
 	ADD_TRAIT(src, ELEMENT_TRAIT_GODMODE, INNATE_TRAIT)
 

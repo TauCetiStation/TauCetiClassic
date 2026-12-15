@@ -7,7 +7,7 @@
 	switch (tagname)
 		if("bloodyspai")
 			new /obj/item/clothing/under/chameleon(src)
-			new /obj/item/clothing/mask/breath/gas/voice(src)
+			new /obj/item/clothing/mask/gas/voice(src)
 			new /obj/item/weapon/card/id/syndicate(src)
 			new /obj/item/clothing/shoes/syndigaloshes(src)
 			new /obj/item/weapon/melee/powerfist(src)
@@ -33,7 +33,6 @@
 		if("guns")
 			new /obj/item/weapon/gun/projectile/revolver/syndie(src)
 			new /obj/item/ammo_box/speedloader/a357(src)
-			new /obj/item/weapon/grenade/frag(src)
 			new /obj/item/weapon/card/emag(src)
 			new /obj/item/weapon/card/id/syndicate(src)
 			new /obj/item/weapon/plastique(src)
@@ -85,7 +84,7 @@
 			new /obj/item/clothing/under/color/black(src)
 			new /obj/item/clothing/head/chaplain_hood(src)
 			new /obj/item/clothing/glasses/thermal/syndi(src)
-			new /obj/item/clothing/mask/breath/gas/voice(src)
+			new /obj/item/clothing/mask/gas/voice(src)
 			new /obj/item/clothing/gloves/black/strip(src)
 			new /obj/item/clothing/shoes/syndigaloshes(src)
 			new /obj/item/weapon/storage/backpack/satchel/flat(src)
@@ -361,7 +360,6 @@
 	/obj/item/weapon/gun/projectile/automatic/a74,
 	/obj/item/weapon/shield/energy,
 	/obj/item/weapon/grenade/flashbang = 4,
-	/obj/item/weapon/grenade/frag = 2,
 	/obj/item/weapon/storage/firstaid/small_firstaid_kit/space,
 	/obj/item/weapon/plastique = 2,
 	)
@@ -409,7 +407,6 @@
 	/obj/item/weapon/gun/projectile/automatic/drozd,
 	/obj/item/weapon/plastique = 4,
 	/obj/item/weapon/grenade/syndieminibomb = 2,
-	/obj/item/weapon/grenade/frag = 3,
 	/obj/item/device/radio/beacon/syndicate_bomb,
 	)
 

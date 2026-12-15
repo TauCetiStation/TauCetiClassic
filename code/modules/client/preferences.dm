@@ -127,7 +127,6 @@ var/global/list/datum/preferences/preferences_datums = list()
 	var/species = HUMAN
 	var/language = "None"				//Secondary language
 	var/insurance = INSURANCE_NONE
-	var/bodytype_name = AVERAGE_BODYTYPE
 
 	//Some faction information.
 	var/home_system = "None"            //System of birth.
@@ -182,7 +181,6 @@ var/global/list/datum/preferences/preferences_datums = list()
 	var/auto_fit_viewport = TRUE
 	var/lobbyanimation = FALSE
 	// lighting settings
-	var/emissive_lighting = TRUE
 	var/glowlevel = GLOW_MED // or bloom
 	var/lampsexposure = TRUE // idk how we should name it
 	var/lampsglare = FALSE // aka lens flare
@@ -473,7 +471,6 @@ var/global/list/datum/preferences/preferences_datums = list()
 	character.h_style = h_style
 	character.grad_style = grad_style
 	character.f_style = f_style
-	character.bodytype_object = global.bodytypes_list[bodytype_name]
 
 	character.home_system = home_system
 	character.citizenship = citizenship

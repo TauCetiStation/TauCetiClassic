@@ -28,9 +28,6 @@
 		/datum/tgui_list_input,\
 		/datum/tgui_modal,\
 		/datum/map_module,\
-		/datum/controller/subsystem/continuity,\
-		/datum/validator,\
-		/datum/validated_set,\
 	)
 
 /* protected variables */
