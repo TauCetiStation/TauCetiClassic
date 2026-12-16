@@ -302,8 +302,19 @@
 	..()
 
 /obj/structure/picture_frame/attack_hand(mob/user)
-	if(framed_weakref)
-		user.examinate(src)
+	if(!framed_weakref)
+		return ..()
+
+	var/obj/item/I = framed_weakref?.resolve()
+	if(!I)
+		return
+
+	I.forceMove(get_turf(src))
+	framed_weakref = null
+	user.put_in_hands(I)
+
+	update_icon()
+	update_name()
 
 /obj/structure/picture_frame/update_icon()
 	cut_overlays()
