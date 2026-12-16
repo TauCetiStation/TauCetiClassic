@@ -129,6 +129,15 @@
 /particles/tool/digging/glass/phoron
 	icon_state = list("phoronglass1", "phoronglass2", "phoronglass3")
 
+/particles/tool/digging/snow
+	icon = 'icons/effects/particles/clouds.dmi'
+	icon_state = list("cloud1", "cloud2", "cloud3")
+
+	count = 10
+	spawning = 10
+
+	scale = 0.4
+
 /particles/tool/signal/music
 	icon = 'icons/effects/particles/music.dmi'
 	icon_state = list("1", "2", "3", "4")

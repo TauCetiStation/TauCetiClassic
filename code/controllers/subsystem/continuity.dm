@@ -9,7 +9,7 @@
  */
 SUBSYSTEM_DEF(continuity)
 	name = "Continuity"
-	init_order = SS_INIT_CONTINUITY
+	init_order = SS_INIT_DEFAULT
 	flags = SS_NO_FIRE
 
 	/// objects we will try to save / load, and their continuity keys and fields
