@@ -35,9 +35,9 @@
 			return
 
 		if(istype(I, /obj/item/canvas))
-			var/obj/item/canvas/Canvas = I
-			if(!Canvas.finalized)
-				to_chat(user, "<span class='notice'>[C_CASE(Canvas, NOMINATIVE_CASE)] не завершён.</span>")
+			var/obj/item/canvas/target_canvas = I
+			if(!target_canvas.finalized)
+				to_chat(user, "<span class='notice'>[C_CASE(target_canvas, NOMINATIVE_CASE)] не завершён.</span>")
 				return
 
 		if(!user.drop_from_inventory(I, src))
@@ -53,8 +53,8 @@
 			new /obj/item/stack/sheet/wood(src.loc)
 		else
 			new /obj/item/stack/sheet/metal(src.loc)
-		for(var/obj/C in contents)
-			C.forceMove(get_turf(src))
+		for(var/obj/item in contents)
+			item.forceMove(get_turf(src))
 		qdel(src)
 		return
 
@@ -78,9 +78,9 @@
 	user.examinate(src)
 
 /obj/item/weapon/picture_frame/examine(mob/user)
-	var/obj/item/canvas/Canvas = displayed_weakref?.resolve()
-	if(Canvas && (user.r_hand == src || user.l_hand == src))
-		Canvas.show(user)
+	var/obj/item/canvas/target_canvas = displayed_weakref?.resolve()
+	if(target_canvas && (user.r_hand == src || user.l_hand == src))
+		target_canvas.show(user)
 	else
 		..()
 
@@ -91,15 +91,11 @@
 		return
 
 	var/obj/item/I = displayed_weakref?.resolve()
+	var/obj/item/canvas/target_canvas = I
 	if(istype(I, /obj/item/canvas))
-		var/obj/item/canvas/Canvas = I
-		icon_state = "[initial(icon_state)]_[Canvas.width]x[Canvas.height]"
-		var/mutable_appearance/MA = mutable_appearance(Canvas.generated_icon)
-		MA.pixel_x = Canvas.framed_offset_x
-		MA.pixel_y = Canvas.framed_offset_y
-		add_overlay(MA)
-	else
-		add_overlay(image(I.icon, "photo"))
+		icon_state = "[initial(icon_state)]_[target_canvas.width]x[target_canvas.height]"
+
+	add_overlay(target_canvas.get_framed_picture())
 
 /obj/item/weapon/picture_frame/proc/try_build(turf/on_wall)
 	if (!Adjacent(on_wall))
@@ -122,15 +118,16 @@
 		return
 
 
-	var/obj/structure/picture_frame/PF = new frame_type(T, reverse_dir[ndir], 1)
+	var/obj/structure/picture_frame/target_frame = new frame_type(T, reverse_dir[ndir], 1)
 	if(displayed_weakref)
 		var/obj/item/I = displayed_weakref?.resolve()
 		displayed_weakref = null
-		I.forceMove(PF)
-		PF.framed_weakref = WEAKREF(I)
-	PF.set_dir(ndir)
-	PF.update_icon()
-	PF.update_name()
+		I.forceMove(target_frame)
+		target_frame.framed_weakref = WEAKREF(I)
+
+	target_frame.set_dir(ndir)
+	target_frame.update_icon()
+	target_frame.update_name()
 	qdel(src)
 
 /obj/structure/picture_frame
@@ -147,85 +144,12 @@
 	var/datum/weakref/framed_weakref
 	var/frame_type = /obj/item/weapon/picture_frame/wooden
 
-	var/continuity_tag
-
 /obj/structure/picture_frame/atom_init(mapload, ndir, building = 0)
 	. = ..()
 	if(building)
 		pixel_x = (ndir & 3)? 0 : (ndir == 4 ? 28 : -28)
 		pixel_y = (ndir & 3)? (ndir == 1 ? 28 : -30) : 0
 	update_icon()
-
-	if(mapload && continuity_tag)
-		AddComponent(/datum/component/continuity_object, CALLBACK(src, PROC_REF(Write_Memory)), CALLBACK(src, PROC_REF(Read_Memory)), "/objects/picture_frames/[SSmapping.config.map_name]/[continuity_tag]", list(
-			"canvas_size" = new /datum/continuity_field/string(
-				in_list = list("11x11", "19x19", "23x19", "23x23", null)
-			),
-			"canvas_grid" = new /datum/continuity_field/listfield(
-				can_be_null = TRUE,
-				entry_config = new /datum/continuity_field/listfield(
-					entry_config = new /datum/continuity_field/string(
-						regex = @"^#[0-9a-f]{6}$"
-					)
-				)
-			),
-			"canvas_name" = new /datum/continuity_field/string(
-				can_be_null = TRUE,
-				max_length = 100
-			),
-		))
-
-/obj/structure/picture_frame/proc/Read_Memory(list/save_data)
-	var/can_size = save_data["canvas_size"]
-	var/can_grid = save_data["canvas_grid"]
-	var/can_name = save_data["canvas_name"]
-
-	if(!(can_size && can_grid))
-		return
-
-	var/canvas_type = /obj/item/canvas/twentythree_twentythree
-	switch(can_size)
-		if("11x11")
-			canvas_type = /obj/item/canvas
-		if("19x19")
-			canvas_type = /obj/item/canvas/nineteen_nineteen
-		if("23x19")
-			canvas_type = /obj/item/canvas/twentythree_nineteen
-		if("23x23")
-			canvas_type = /obj/item/canvas/twentythree_twentythree
-
-	var/obj/item/canvas/Canvas = new canvas_type
-	Canvas.grid = can_grid
-	Canvas.painting_name = can_name
-	Canvas.finalized = TRUE
-	Canvas.generate_proper_overlay()
-
-	Canvas.forceMove(src)
-	framed_weakref = WEAKREF(Canvas)
-	update_icon()
-	update_name()
-
-
-/obj/structure/picture_frame/proc/Write_Memory()
-	var/list/data = list(
-		"canvas_size" = null,
-		"canvas_grid" = null,
-		"canvas_name" = null,
-	)
-
-	if(!framed_weakref)
-		return data
-
-	var/obj/item/I = framed_weakref?.resolve()
-	if(!istype(I, /obj/item/canvas))
-		return data
-
-	var/obj/item/canvas/Canvas = I
-	data["canvas_size"] = "[Canvas.width]x[Canvas.height]"
-	data["canvas_grid"] = Canvas.grid
-	data["canvas_name"] = Canvas.painting_name
-
-	return data
 
 /obj/structure/picture_frame/Destroy()
 	. = ..()
@@ -245,9 +169,9 @@
 	max_integrity = 100
 
 /obj/structure/picture_frame/examine(mob/user)
-	var/obj/item/canvas/Canvas = framed_weakref?.resolve()
-	if(Canvas && in_range(src, user))
-		Canvas.show(user)
+	var/obj/item/canvas/target_canvas = framed_weakref?.resolve()
+	if(target_canvas && in_range(src, user))
+		target_canvas.show(user)
 	else
 		..()
 
@@ -258,9 +182,9 @@
 			return
 
 		if(istype(O, /obj/item/canvas))
-			var/obj/item/canvas/Canvas = O
-			if(!Canvas.finalized)
-				to_chat(user, "<span class='notice'>[C_CASE(Canvas, NOMINATIVE_CASE)] не завершён.</span>")
+			var/obj/item/canvas/target_canvas = O
+			if(!target_canvas.finalized)
+				to_chat(user, "<span class='notice'>[C_CASE(target_canvas, NOMINATIVE_CASE)] не завершён.</span>")
 				return
 
 		if(!user.drop_from_inventory(O, src))
@@ -308,15 +232,15 @@
 	if(flags & NODECONSTRUCT)
 		return ..()
 	if(disassembled)
-		var/obj/item/weapon/picture_frame/F = new frame_type(T)
+		var/obj/item/weapon/picture_frame/target_frame = new frame_type(T)
 		if(framed_weakref)
 			var/obj/item/I = framed_weakref?.resolve()
-			F.displayed_weakref = WEAKREF(I)
-			I.forceMove(F)
+			target_frame.displayed_weakref = WEAKREF(I)
+			I.forceMove(target_frame)
 			framed_weakref = null
-		F.update_icon()
+		target_frame.update_icon()
 		if(user && !issilicon(user))
-			user.put_in_hands(F)
+			user.put_in_hands(target_frame)
 	else
 		if(frame_type == /obj/item/weapon/picture_frame/wooden)
 			new /obj/item/stack/sheet/wood(T)
@@ -331,25 +255,22 @@
 /obj/structure/picture_frame/update_icon()
 	cut_overlays()
 	icon_state = initial(icon_state)
-	if(framed_weakref)
-		var/obj/item/I = framed_weakref?.resolve()
-		var/mutable_appearance/MA
-		if(istype(I, /obj/item/canvas))
-			var/obj/item/canvas/Canvas = I
-			icon_state = "[initial(icon_state)]_[Canvas.width]x[Canvas.height]"
-			MA = mutable_appearance(Canvas.generated_icon)
-			MA.pixel_x = Canvas.framed_offset_x
-			MA.pixel_y = Canvas.framed_offset_y
-		else
-			MA = mutable_appearance(I.icon, "photo")
-		add_overlay(MA)
+	if(!framed_weakref)
+		return
+
+	var/obj/item/I = framed_weakref?.resolve()
+	var/obj/item/canvas/target_canvas = I
+	if(istype(I, /obj/item/canvas))
+		icon_state = "[initial(icon_state)]_[target_canvas.width]x[target_canvas.height]"
+
+	add_overlay(target_canvas.get_framed_picture())
 
 /obj/structure/picture_frame/proc/update_name()
 	if(framed_weakref)
 		var/obj/item/I = framed_weakref?.resolve()
 		if(istype(I, /obj/item/canvas))
-			var/obj/item/canvas/Canvas = I
-			name = "painting - [Canvas.painting_name]"
+			var/obj/item/canvas/target_canvas = I
+			name = "painting - [target_canvas.painting_name]"
 		else
 			name = "photo - [I.name]"
 	else
