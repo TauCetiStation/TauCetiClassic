@@ -49,7 +49,7 @@ SUBSYSTEM_DEF(economy)
 			continue
 
 		var/tax_percent = round(continuity_tax_percent[department_name] / 100, 0.01)
-		var/money_saved = round(min(MAX_CONTINUITY_DEPARTMENT_FUNDS, max(MIN_CONTINUITY_DEPARTMENT_FUNDS, department_account.money)) * (tax_percent ? 1 - tax_percent : 1))
+		var/money_saved = round(clamp(department_account.money, MIN_CONTINUITY_DEPARTMENT_FUNDS, MAX_CONTINUITY_DEPARTMENT_FUNDS) * (tax_percent ? 1 - tax_percent : 1))
 		if(!money_saved)
 			continue
 
@@ -57,7 +57,7 @@ SUBSYSTEM_DEF(economy)
 
 	if(station_account)
 		var/tax_percent = round(continuity_tax_percent["Station"] / 100, 0.01)
-		var/money_saved = round(min(MAX_CONTINUITY_DEPARTMENT_FUNDS, max(MIN_CONTINUITY_DEPARTMENT_FUNDS, station_account.money)) * (tax_percent ? 1 - tax_percent : 1))
+		var/money_saved = round(clamp(station_account.money, MIN_CONTINUITY_DEPARTMENT_FUNDS, MAX_CONTINUITY_DEPARTMENT_FUNDS) * (tax_percent ? 1 - tax_percent : 1))
 		if(money_saved)
 			continued_department_funds["Station"] = money_saved
 
