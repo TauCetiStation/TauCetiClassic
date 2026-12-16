@@ -86799,7 +86799,9 @@
 /turf/simulated/floor/grid_floor,
 /area/station/maintenance/science)
 "qpi" = (
-/obj/structure/elevator/cargo,
+/obj/structure/elevator{
+	save_id = "cargo"
+	},
 /obj/effect/decal/turf_decal/alpha/yellow{
 	icon_state = "bot"
 	},

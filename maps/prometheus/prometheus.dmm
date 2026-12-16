@@ -48272,7 +48272,9 @@
 /obj/item/weapon/minihoe{
 	pixel_x = 3
 	},
-/obj/structure/elevator/cargo,
+/obj/structure/elevator{
+	save_id = "cargo"
+	},
 /obj/effect/decal/turf_decal/alpha/yellow{
 	icon_state = "bot"
 	},
@@ -59891,7 +59893,9 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/engineering)
 "nZu" = (
-/obj/structure/elevator/cargo,
+/obj/structure/elevator{
+	save_id = "cargo"
+	},
 /obj/effect/decal/turf_decal/alpha/yellow{
 	icon_state = "bot"
 	},
@@ -85962,7 +85966,9 @@
 /obj/machinery/light/smart{
 	dir = 1
 	},
-/obj/structure/elevator/cargo,
+/obj/structure/elevator{
+	save_id = "cargo"
+	},
 /obj/effect/decal/turf_decal/alpha/yellow{
 	icon_state = "bot"
 	},

@@ -19,36 +19,39 @@
 	var/contents_max_amount = 500
 	var/mutable_appearance/contents_image
 
-	var/save_id
+	var/save_id = "commonid"
 
-/obj/structure/elevator/cargo
-	save_id = "cargo"
-
-/obj/structure/elevator/atom_init()
+/obj/structure/elevator/atom_init(mapload)
 	. = ..()
 
-	AddComponent(/datum/component/continuity_object, CALLBACK(src, PROC_REF(Write_Memory)), CALLBACK(src, PROC_REF(Read_Memory)), "/objects/elevators/[SSmapping.config.map_name]/[save_id]", list(
-			"contents_type" = new /datum/continuity_field/type(
-				in_list = global.elevator_saveables_list + null,
+	if(mapload)
+		SScontinuity.register(src, key = "[type][save_id]", version = 1, map_specific = TRUE)
+
+/obj/structure/elevator/continuity_scheme()
+	return new /datum/validated_set(list(
+			"contents_type" = new /datum/validator/one_of(
+				allowed_values = global.elevator_saveables_list
 			),
-			"contents_amount" = new /datum/continuity_field/int(
-				min_num = 0,
-				max_num = contents_max_amount
-			),
-		))
+			"contents_amount" = new /datum/validator/num(
+				min = 0,
+				max = contents_max_amount
+			)
+	))
+
+/obj/structure/elevator/continuity_save(datum/validated_set/data)
+	data.set_value("contents_type", contents_type)
+	data.set_raw_value("contents_amount", contents_amount)
+	return data
+
+/obj/structure/elevator/continuity_load(datum/validated_set/data)
+	contents_type = data.get_value("compost_amount") || null
+	contents_amount = data.get_value("contents_amount") || 0
+
+	update_icon()
 
 /obj/structure/elevator/Destroy()
 	unload_ore(contents_amount)
 	..()
-
-/obj/structure/elevator/proc/Write_Memory()
-	return list("contents_type" = contents_type, "contents_amount" = contents_amount)
-
-/obj/structure/elevator/proc/Read_Memory(list/save_data)
-	contents_type = save_data["contents_type"]
-	contents_amount = save_data["contents_amount"]
-
-	update_icon()
 
 /obj/structure/elevator/examine(mob/user)
 	..()

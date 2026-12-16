@@ -72070,7 +72070,9 @@
 "eVv" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/elevator/cargo,
+/obj/structure/elevator{
+	save_id = "cargo"
+	},
 /obj/effect/decal/turf_decal/alpha/yellow{
 	icon_state = "bot"
 	},
@@ -73142,7 +73144,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/elevator/cargo,
+/obj/structure/elevator{
+	save_id = "cargo"
+	},
 /obj/effect/decal/turf_decal/alpha/yellow{
 	icon_state = "bot"
 	},
