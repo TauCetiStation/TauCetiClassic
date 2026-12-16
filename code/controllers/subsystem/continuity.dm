@@ -1,7 +1,7 @@
-#define CONTINUITY_CACHE_PATH(key) "[PERSISTENT_CACHE_FOLDER]/continuity/[ckey(key)].json"
+#define CONTINUITY_CACHE_PATH(key) "[PERSISTENT_CACHE_FOLDER]/continuity/[key].json"
 
 /**
- * Subsystem for transferring object (atoms, datums) progression between rounds. 
+ * Subsystem for transferring object (atoms, datums) progression between rounds.
  * Continuity object should have [/datum/proc/continuity_save], [/datum/proc/continuity_load] and [/datum/proc/continuity_scheme] redefined.
  *
  * Be aware that data transfer is not guaranteed and data may be lost because of premature object destruction,
@@ -32,13 +32,21 @@ SUBSYSTEM_DEF(continuity)
  * * version - Cache version number. Defaults to 1. Increment this to invalidate old cache data.
  * * handle_load - If TRUE, we will attempt to load cached data right away. Set to FALSE if you want to control it on the object side.
  */
-/datum/controller/subsystem/continuity/proc/register(datum/source, key, version = 1, handle_load = TRUE)
+/datum/controller/subsystem/continuity/proc/register(datum/source, key, version = 1, handle_load = TRUE, map_specific = FALSE)
 	if(!source || !length(key) || !version)
 		stack_trace("Can't register continuity object, invalid arguments.")
 		return
 
 	// "vvv" is version separator we need to keep within filename after ckey()
-	continuity_sources[source] = "[key]vvv[version]"
+	var/key_path = ckey("[key]vvv[version]")
+	if(map_specific)
+		if(isatom(source))
+			var/atom/A = source
+			key_path = "[A.x]_[A.y]_[A.z]_[key_path]"
+
+		key_path = "[ckey(SSmapping.config.map_name)]/[key_path]"
+
+	continuity_sources[source] = key_path
 
 	if(handle_load)
 		if(!isatom(source) || astype(source, /atom).initialized)

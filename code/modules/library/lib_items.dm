@@ -26,7 +26,7 @@
 
 	var/max_books = 5
 
-/obj/structure/bookcase/atom_init()
+/obj/structure/bookcase/atom_init(mapload)
 	. = ..()
 	for(var/obj/item/I in loc)
 		if(!can_place_a_book())
@@ -37,37 +37,50 @@
 
 	update_icon()
 
-	var/area/A = get_area(get_turf(src))
-	if(!istype(A, /area/station/civilian/library))
-		return
+	if(mapload)
+		var/area/A = get_area(get_turf(src))
+		if(!istype(A, /area/station/civilian/library))
+			return
 
-	AddComponent(/datum/component/continuity_object, CALLBACK(src, PROC_REF(Write_Memory)), CALLBACK(src, PROC_REF(Read_Memory)), "/objects/library_bookcases/[SSmapping.config.map_name]", list(
-		"bookcase_name" = new /datum/primitive_field/text(
-			can_be_null = TRUE,
-			max_length = 100
-		),
-		"book_types" = new /datum/primitive_field/listfield(
-			can_be_null = TRUE,
-			entry_config = new /datum/primitive_field/type(
-				can_be_null = TRUE,
-				in_list = subtypesof(/obj/item/weapon/book)
+		SScontinuity.register(src, key = "[type]", version = 1, map_specific = TRUE)
+
+/obj/structure/bookcase/continuity_scheme()
+	return new /datum/validated_set(list(
+			"bookcase_name" = new /datum/validator/text(
+				max_length = 100
+			),
+			"book_types" = new /datum/validator/array(
+				element_validator = new /datum/validator/one_of(
+					allowed_values = subtypesof(/obj/item/weapon/book)
+				)
+			),
+			"book_ids" = new /datum/validator/array(
+				element_validator = new /datum/validator/num()
 			)
-		),
-		"book_ids" = new /datum/primitive_field/listfield(
-			can_be_null = TRUE,
-			entry_config = new /datum/primitive_field/num(
-				can_be_null = TRUE
-			)
-		)
 	))
 
-/obj/structure/bookcase/proc/Read_Memory(list/save_data)
-	var/new_name = save_data["bookcase_name"]
-	var/list/book_types = save_data["book_types"]
-	var/list/book_ids = save_data["book_ids"]
+/obj/structure/bookcase/continuity_save(datum/validated_set/data)
+	var/list/book_types = list()
+	var/list/book_ids = list()
 
-	if(new_name)
-		name = new_name
+	for(var/obj/item/weapon/book/B in contents)
+		if(B.carved)
+			continue
+
+		if(B.db_id)
+			book_ids += B.db_id
+		else
+			book_types += B.type
+
+	data.set_raw_value("bookcase_name", sanitize(name, max_length = 100))
+	data.set_raw_value("book_types", book_types)
+	data.set_raw_value("book_ids", book_ids)
+	return data
+
+/obj/structure/bookcase/continuity_load(datum/validated_set/data)
+	name = data.get_value("compost_amount") || name
+	var/list/book_types = data.get_value["book_types"]
+	var/list/book_ids = data.get_value["book_ids"]
 
 	for(var/book_type in book_types)
 		new book_type(src)
@@ -97,27 +110,6 @@
 		B.item_state_world = "[B.icon_state]_world"
 		B.item_state_inventory = B.icon_state
 		B.update_world_icon()
-
-/obj/structure/bookcase/proc/Write_Memory()
-	var/list/book_types = list()
-	var/list/book_ids = list()
-
-	for(var/obj/item/weapon/book/B in contents)
-		if(B.carved)
-			continue
-
-		if(B.db_id)
-			book_ids += B.db_id
-		else
-			book_types += B.type
-
-	var/list/data = list(
-		"bookcase_name" = sanitize(name, max_length = 100),
-		"book_types" = book_types,
-		"book_ids" = book_ids
-	)
-
-	return data
 
 /obj/structure/bookcase/attackby(obj/O, mob/user)
 	if(istype(O, /obj/item/weapon/book) && can_place_a_book())
