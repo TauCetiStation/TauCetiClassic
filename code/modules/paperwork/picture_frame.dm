@@ -183,7 +183,8 @@
 		return
 
 	var/can_width = can_grid.len
-	var/can_height = can_grid[1].len
+	var/list/can_col = can_grid[1]
+	var/can_height = can_col.len
 
 	var/obj/item/canvas/canvas_type
 	for(canvas_type as anything in typesof(/obj/item/canvas))
