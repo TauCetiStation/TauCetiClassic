@@ -18,9 +18,6 @@
 	var/save_id = "commonid"
 	var/compost_amount = 0
 
-/obj/structure/composter/botany
-	save_id = "botany"
-
 /obj/structure/composter/examine(mob/user)
 	..()
 

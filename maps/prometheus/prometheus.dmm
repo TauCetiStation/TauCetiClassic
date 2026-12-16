@@ -56475,7 +56475,9 @@
 /obj/structure/flora/ausbushes/sparsegrass{
 	layer = 2.7
 	},
-/obj/structure/composter/botany,
+/obj/structure/composter{
+	save_id = "botany"
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/hydroponics)
 "nfy" = (

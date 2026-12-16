@@ -47234,7 +47234,9 @@
 	name = "Station Intercom (General)";
 	pixel_y = 22
 	},
-/obj/structure/composter/botany,
+/obj/structure/composter{
+	save_id = "botany"
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/kitchen)
 "hMC" = (
@@ -51466,7 +51468,9 @@
 	},
 /area/station/tcommsat/chamber)
 "iNc" = (
-/obj/structure/flora/junglebush/large,
+/obj/structure/composter{
+	save_id = "botany"
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/kitchen)
 "iNg" = (
@@ -110568,6 +110572,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/structure/flora/ausbushes/sunnybush{
+	pixel_x = -12;
+	pixel_y = 16
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/kitchen)
 "xoQ" = (
@@ -113371,11 +113379,7 @@
 /obj/machinery/alarm{
 	pixel_y = -32
 	},
-/obj/structure/flora/ausbushes/sunnybush{
-	pixel_x = -12;
-	pixel_y = 16
-	},
-/obj/structure/flora/ausbushes/leafybush,
+/obj/structure/flora/junglebush/large,
 /turf/simulated/floor/grass,
 /area/station/civilian/kitchen)
 "xVp" = (
