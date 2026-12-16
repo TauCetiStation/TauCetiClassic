@@ -34,6 +34,40 @@
 		)
 
 	var/rig_variant = "engineering"
+	var/mutable_appearance/emissive_overlay
+
+/obj/item/clothing/head/helmet/space/rig/atom_init(mapload)
+	. = ..()
+	update_world_icon()
+
+/obj/item/clothing/head/helmet/space/rig/proc/build_light_overlay(_icon, _state)
+	var/emissive_state = "[_state]_emissive"
+	if(icon_exists(_icon, emissive_state))
+		return get_emissive_overlay(_icon, emissive_state)
+
+/obj/item/clothing/head/helmet/space/rig/update_world_icon()
+	. = ..()
+	cut_overlay(emissive_overlay)
+	emissive_overlay = null
+	if(on && isturf(loc))
+		emissive_overlay = build_light_overlay(icon, icon_state)
+		if(emissive_overlay)
+			add_overlay(emissive_overlay)
+
+/obj/item/clothing/head/helmet/space/rig/refit_for_species(target_species)
+	. = ..()
+	update_world_icon()
+	update_inv_mob()
+
+/obj/item/clothing/head/helmet/space/rig/get_standing_overlay(mob/living/carbon/human/H, def_icon_path, sprite_sheet_slot, layer, bloodied_icon_state = null, icon_state_appendix = null, spare_icon_path = FALSE)
+	var/mutable_appearance/standing = ..()
+	if(!on || !standing)
+		return standing
+	var/mutable_appearance/light_overlay = build_light_overlay(standing.icon, standing.icon_state)
+	if(light_overlay)
+		standing.appearance_flags |= KEEP_APART
+		standing.add_overlay(light_overlay)
+	return standing
 
 /datum/action/item_action/hands_free/toggle_helmet_light
 	name = "Toggle Helmet Light"
@@ -44,6 +78,7 @@
 		return
 	on = !on
 	icon_state = "rig[on]-[rig_variant]"
+	update_world_icon()
 //	item_state = "rig[on]-[color]"
 	update_inv_mob()
 	update_item_actions()
@@ -74,6 +109,7 @@
 		/obj/item/weapon/tank,
 		/obj/item/device/suit_cooling_unit,
 		/obj/item/weapon/storage/bag/ore,
+		/obj/item/weapon/storage/bag/holding,
 		/obj/item/device/t_scanner,
 		/obj/item/weapon/rcd
 	)
@@ -488,21 +524,23 @@
 	H.update_gravity(H.mob_has_gravity())
 
 /obj/item/clothing/suit/space/rig/proc/enable_magpulse(mob/user)
-		flags |= NOSLIP | AIR_FLOW_PROTECT
+		attach_clothing_traits(TRAIT_NOSLIP)
+		flags |= AIR_FLOW_PROTECT
 		slowdown += boots.slowdown_off
 		magpulse = TRUE
 		to_chat(user, "You enable \the [src] the mag-pulse traction system.")
 		playsound(src, pick(SOUNDIN_MAGBOOTS_TOGGLE), VOL_EFFECTS_MASTER, 100)
 
 /obj/item/clothing/suit/space/rig/proc/disable_magpulse(mob/user)
-		flags &= ~(NOSLIP | AIR_FLOW_PROTECT)
+		detach_clothing_traits(TRAIT_NOSLIP)
+		flags &= ~AIR_FLOW_PROTECT
 		slowdown = initial(slowdown)
 		magpulse = FALSE
 		to_chat(user, "You disable \the [src] the mag-pulse traction system.")
 		playsound(src, 'sound/effects/magb4.ogg', VOL_EFFECTS_MASTER, 100)
 
 /obj/item/clothing/suit/space/rig/negates_gravity()
-	return flags & NOSLIP
+	return magpulse
 
 /obj/item/clothing/suit/space/rig/examine(mob/user)
 	..()
@@ -666,7 +704,7 @@
 	item_state = "eng_hardsuit"
 	slowdown = 1.5
 	armor = list(melee = 50, bullet = 5, laser = 10,energy = 5, bomb = 65, bio = 100, rad = 80)
-	allowed = list(/obj/item/device/flashlight,/obj/item/weapon/tank,/obj/item/device/suit_cooling_unit,/obj/item/weapon/storage/bag/ore,/obj/item/device/t_scanner,/obj/item/weapon/pickaxe, /obj/item/weapon/rcd)
+	allowed = list(/obj/item/device/flashlight,/obj/item/weapon/tank,/obj/item/device/suit_cooling_unit,/obj/item/weapon/storage/bag/ore,/obj/item/weapon/storage/bag/holding,/obj/item/device/t_scanner,/obj/item/weapon/pickaxe, /obj/item/weapon/rcd)
 	siemens_coefficient = 0
 	max_mounted_devices = 4
 	initial_modules = list(/obj/item/rig_module/simple_ai, /obj/item/rig_module/device/extinguisher, /obj/item/rig_module/cooling_unit, /obj/item/rig_module/metalfoam_spray)
@@ -731,7 +769,7 @@
 	item_state = "RedMiner"
 	rig_variant = "RedMiner"
 	armor = list(melee = 40, bullet = 11, laser = 10,energy = 5, bomb = 50, bio = 100, rad = 50)
-	allowed = list(/obj/item/device/flashlight,/obj/item/weapon/tank,/obj/item/weapon/storage/bag/ore,/obj/item/weapon/pickaxe)
+	allowed = list(/obj/item/device/flashlight,/obj/item/weapon/tank,/obj/item/weapon/storage/bag/ore,/obj/item/weapon/storage/bag/holding,/obj/item/weapon/pickaxe)
 	helmet_type = /obj/item/clothing/head/helmet/space/rig/RF_mining
 
 //Syndicate rig
@@ -791,12 +829,10 @@
 	if(user)
 		user.cut_overlay(lamp)
 		if(equipped_on_head && camera && on)
-			lamp = image(icon = 'icons/mob/nuclear_helm_overlays.dmi', icon_state = "[glowtype][combat_mode ? "_combat" : ""]_glow")
+			lamp = emissive_appearance('icons/mob/nuclear_helm_overlays.dmi', "[glowtype][combat_mode ? "_combat" : ""]_glow")
 			if(ishuman(user)) //Lets Update Lamps offset because human have height
 				var/mob/living/carbon/human/H = user
 				H.human_update_offset(lamp, TRUE)
-			lamp.plane = LIGHTING_LAMPS_PLANE
-			lamp.layer = ABOVE_LIGHTING_LAYER
 			lamp.alpha = 255
 			user.add_overlay(lamp)
 		update_inv_mob()
@@ -939,7 +975,8 @@
 		update_item_actions()
 
 /obj/item/clothing/suit/space/rig/syndi/disable_magpulse(mob/user)
-	flags &= ~(NOSLIP | AIR_FLOW_PROTECT)
+	detach_clothing_traits(TRAIT_NOSLIP)
+	flags &= ~AIR_FLOW_PROTECT
 	if(combat_mode)
 		slowdown = combat_slowdown
 	else

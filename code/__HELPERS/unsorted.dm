@@ -1245,7 +1245,7 @@ var/global/list/WALLITEMS = typecacheof(list(
 	/obj/machinery/computer/security/telescreen,
 	/obj/item/weapon/storage/secure/safe, /obj/machinery/door_timer, /obj/machinery/flasher, /obj/machinery/keycard_auth,
 	/obj/structure/mirror, /obj/structure/closet/fireaxecabinet, /obj/machinery/computer/security/telescreen/entertainment,
-	/obj/structure/sign/painting,
+	/obj/structure/picture_frame,
 ))
 /proc/gotwallitem(loc, dir)
 	for(var/obj/O in loc)
@@ -1276,7 +1276,7 @@ var/global/list/WALLITEMS = typecacheof(list(
 	return FALSE
 
 /proc/params2turf(scr_loc, turf/origin)
-	if(!scr_loc)
+	if(!scr_loc || !origin)
 		return null
 	var/tX = splittext(scr_loc, ",")
 	var/tY = splittext(tX[2], ":")

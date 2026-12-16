@@ -1,4 +1,5 @@
 /obj/item
+	blocks_emissive = TRUE
 	name = "item"
 	icon = 'icons/obj/items.dmi'
 	w_class = SIZE_SMALL
@@ -135,6 +136,8 @@
 		var/datum/action/B = new path (src)
 		item_actions += B
 
+	INIT_EMISSIVE_BLOCKER(src)
+
 	return INITIALIZE_HINT_NORMAL
 
 /obj/item/proc/check_allowed_items(atom/target, not_inside, target_self)
@@ -250,7 +253,7 @@
 	if(freeze_movement || !user.can_pickup(src))
 		return
 
-	remove_outline()
+	remove_outline(user)
 	add_fingerprint(user)
 
 	if(!pickup(user))
@@ -337,7 +340,7 @@
 		to_chat(user, "<span class='notice'>Your claws aren't capable of such fine manipulation!</span>")
 		return
 
-	remove_outline()
+	remove_outline(user)
 	if(!pickup(user))
 		return
 	user.put_in_active_hand(src)
@@ -1098,15 +1101,14 @@
 	var/mob/living/carbon/human/H = user
 	SEND_SIGNAL(H, COMSIG_CLICK_CTRL_SHIFT, src)
 
-/obj/item/try_wrap_up(wrap_type)
+/obj/item/try_wrap_up(wrap_type, wrap_icon_state = null)
 	var/size = round(w_class)
 	if(size < SIZE_MINUSCULE || size > SIZE_BIG)
 		return null
 
 	var/obj/item/smallDelivery/P = new /obj/item/smallDelivery(get_turf(loc))	//Aaannd wrap it up!
 	P.w_class = w_class
-	P.icon_state = "deliverycrate[size]"
-
+	P.icon_state = wrap_icon_state ? wrap_icon_state : "deliverycrate[size]"
 	P.add_texture(wrap_type)
 
 	forceMove(P)

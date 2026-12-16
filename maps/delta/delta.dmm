@@ -186,11 +186,11 @@
 /area/station/security/checkpoint/escape)
 "aap" = (
 /obj/structure/rack,
-/obj/item/clothing/mask/gas/sechailer{
+/obj/item/clothing/mask/breath/gas/sechailer{
 	pixel_y = 3
 	},
-/obj/item/clothing/mask/gas/sechailer,
-/obj/item/clothing/mask/gas/sechailer{
+/obj/item/clothing/mask/breath/gas/sechailer,
+/obj/item/clothing/mask/breath/gas/sechailer{
 	pixel_y = -2
 	},
 /obj/effect/decal/turf_decal/alpha/yellow{
@@ -618,7 +618,7 @@
 /area/station/medical/morgue)
 "abe" = (
 /obj/structure/closet/l3closet/general,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /turf/simulated/floor{
 	icon_state = "whitechoco"
 	},
@@ -4883,6 +4883,7 @@
 	dir = 6;
 	icon_state = "warn"
 	},
+/obj/structure/closet/secure_closet/tactical_armor,
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
@@ -5839,7 +5840,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/brig)
 "ajI" = (
-/obj/item/clothing/mask/gas/sechailer,
+/obj/item/clothing/mask/breath/gas/sechailer,
 /obj/structure/table,
 /turf/simulated/floor{
 	icon_state = "redfull"
@@ -6707,14 +6708,14 @@
 	pixel_y = -26;
 	req_access = list(3)
 	},
-/obj/item/clothing/mask/gas/sechailer,
-/obj/item/clothing/mask/gas/sechailer,
-/obj/item/clothing/mask/gas/sechailer,
-/obj/item/clothing/mask/gas/sechailer,
-/obj/item/clothing/mask/gas/sechailer,
-/obj/item/clothing/mask/gas/sechailer,
-/obj/item/clothing/mask/gas/sechailer,
-/obj/item/clothing/mask/gas/sechailer,
+/obj/item/clothing/mask/breath/gas/sechailer,
+/obj/item/clothing/mask/breath/gas/sechailer,
+/obj/item/clothing/mask/breath/gas/sechailer,
+/obj/item/clothing/mask/breath/gas/sechailer,
+/obj/item/clothing/mask/breath/gas/sechailer,
+/obj/item/clothing/mask/breath/gas/sechailer,
+/obj/item/clothing/mask/breath/gas/sechailer,
+/obj/item/clothing/mask/breath/gas/sechailer,
 /turf/simulated/floor,
 /area/station/security/armoury)
 "alc" = (
@@ -24080,7 +24081,7 @@
 "ciQ" = (
 /obj/structure/table,
 /obj/item/clothing/gloves/latex,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /obj/item/clothing/glasses/science,
 /obj/item/device/radio/intercom{
 	name = "Station Intercom (General)";
@@ -35002,7 +35003,7 @@
 /area/station/rnd/lab)
 "eSX" = (
 /obj/structure/closet/l3closet/virology,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /turf/simulated/floor{
 	dir = 10;
 	icon_state = "whitegreen"
@@ -38627,7 +38628,7 @@
 /area/station/hallway/secondary/mine_sci_shuttle)
 "fOY" = (
 /obj/structure/table/reinforced,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /obj/item/clothing/glasses/material,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -42690,7 +42691,7 @@
 /obj/structure/rack,
 /obj/item/clothing/suit/fire/firefighter,
 /obj/item/weapon/tank/oxygen,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /obj/item/weapon/reagent_containers/spray/extinguisher,
 /obj/item/clothing/head/hardhat/red,
 /obj/item/clothing/glasses/meson,
@@ -49895,7 +49896,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/table/woodentable,
 /obj/item/clothing/under/owl,
-/obj/item/clothing/mask/gas/owl_mask,
+/obj/item/clothing/mask/breath/gas/owl_mask,
 /turf/simulated/floor/wood,
 /area/station/maintenance/chapel)
 "itC" = (
@@ -51171,7 +51172,7 @@
 /area/station/engineering/break_room)
 "iIJ" = (
 /obj/structure/table/reinforced,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
@@ -58424,7 +58425,7 @@
 	},
 /area/station/civilian/library)
 "ksc" = (
-/obj/structure/sign/painting{
+/obj/structure/picture_frame{
 	pixel_y = -30
 	},
 /turf/simulated/floor{
@@ -66663,7 +66664,7 @@
 /obj/structure/rack,
 /obj/item/weapon/reagent_containers/spray/extinguisher,
 /obj/item/weapon/storage/belt/utility,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /turf/simulated/floor/plating,
 /area/station/maintenance/cargo)
 "mre" = (
@@ -68803,7 +68804,7 @@
 /obj/structure/table,
 /obj/effect/spawner/lootdrop/gloves,
 /obj/item/clothing/suit/storage/hazardvest,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /obj/effect/decal/turf_decal{
 	dir = 8;
 	icon_state = "warn_corner"
@@ -81855,7 +81856,7 @@
 	pixel_x = -28;
 	pixel_y = -5
 	},
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /turf/simulated/floor{
 	dir = 4;
 	icon_state = "yellow"
@@ -83126,7 +83127,7 @@
 "qsr" = (
 /obj/structure/table,
 /obj/effect/spawner/lootdrop/gloves,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /turf/simulated/floor,
 /area/station/maintenance/chapel)
 "qsy" = (
@@ -84030,7 +84031,7 @@
 /area/station/civilian/chapel/mass_driver)
 "qDW" = (
 /obj/machinery/light/smart,
-/obj/structure/sign/painting{
+/obj/structure/picture_frame{
 	pixel_y = -30
 	},
 /turf/simulated/floor{
@@ -98417,7 +98418,7 @@
 /area/station/medical/morgue)
 "uhT" = (
 /obj/structure/table,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /obj/item/device/radio/intercom{
 	name = "Station Intercom (General)";
 	pixel_x = 28;
@@ -103254,7 +103255,7 @@
 /area/station/maintenance/science)
 "vuU" = (
 /obj/structure/rack,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /obj/effect/spawner/lootdrop/maintenance,
 /turf/simulated/floor/plating,
 /area/station/maintenance/brig)
@@ -110724,7 +110725,7 @@
 /turf/simulated/floor/engine/oxygen,
 /area/station/engineering/atmos)
 "xqm" = (
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /obj/structure/rack,
 /obj/item/weapon/crowbar/red,
 /turf/simulated/floor/plating,
