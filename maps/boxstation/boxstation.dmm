@@ -15430,10 +15430,10 @@
 /turf/simulated/floor/plating,
 /area/station/storage/tech/north)
 "aAf" = (
-/obj/machinery/vending/wallmed1{
-	pixel_y = 30
-	},
 /obj/structure/flora/ausbushes/palebush,
+/obj/structure/elevator{
+	save_id = "botany"
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/hydroponics)
 "aAg" = (
@@ -21523,6 +21523,9 @@
 	dir = 4
 	},
 /obj/structure/flora/ausbushes/fullgrass,
+/obj/machinery/vending/wallmed1{
+	pixel_x = 28
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/hydroponics)
 "aLL" = (
