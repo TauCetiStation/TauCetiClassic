@@ -15,16 +15,18 @@ var/global/list/shared_particles = list()
 	/// Holds info about how this particle emitter works
 	/// See \code\__DEFINES\particles.dm
 	var/particle_flags = NONE
+	var/obj/effect/abstract/particle_holder/Holder
 
 /obj/effect/abstract/shared_particle_holder/atom_init(mapload, particle_path = /particles/smoke, particle_flags = NONE)
 	. = ..()
 	// Shouldn't exist outside of nullspace
 	loc = null
 	src.particle_flags = particle_flags
-	particles = new particle_path()
+	Holder = new /obj/effect/abstract/particle_holder(src, particle_path, particle_flags)
 
 /obj/effect/abstract/shared_particle_holder/Destroy(force)
-	QDEL_NULL(particles)
+	Holder.delete_particle()
+	Holder = null
 	return ..()
 
 /* Adds (or creates and adds) a shared particle holder
@@ -58,6 +60,17 @@ var/global/list/shared_particles = list()
 	vis_contents += particle_holder
 	global.shared_particles[particle_key][SHARED_PARTICLE_USER_NUM_INDEX] += 1
 	return particle_holder
+
+/atom/movable/proc/has_shared_particles(particle_type, custom_key = null)
+	var/particle_key = custom_key || "[particle_type]"
+	if (!global.shared_particles[particle_key])
+		return FALSE
+
+	var/list/type_holders = global.shared_particles[particle_key][SHARED_PARTICLE_HOLDER_INDEX]
+	for (var/obj/effect/abstract/shared_particle_holder/particle_holder as anything in type_holders)
+		if (particle_holder in vis_contents)
+			return TRUE
+	return FALSE
 
 /* Removes shared particles from object's vis_contents and disposes of it if nothing uses that type/key of particle
  * particle_key can be either a type (if no custom_key was passed) or said custom_key

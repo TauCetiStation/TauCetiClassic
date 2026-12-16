@@ -1,56 +1,141 @@
+#define CONTINUITY_CACHE_PATH(key) "[PERSISTENT_CACHE_FOLDER]/continuity/[ckey(key)].json"
+
+/**
+ * Subsystem for transferring object (atoms, datums) progression between rounds. 
+ * Continuity object should have [/datum/proc/continuity_save], [/datum/proc/continuity_load] and [/datum/proc/continuity_scheme] redefined.
+ *
+ * Be aware that data transfer is not guaranteed and data may be lost because of premature object destruction,
+ * map changes, technical server restarts, version bumps, etc. You better to use mysql for any important data.
+ */
 SUBSYSTEM_DEF(continuity)
 	name = "Continuity"
 	init_order = SS_INIT_CONTINUITY
 	flags = SS_NO_FIRE
 
-	var/list/continuity_objects = list()
+	/// objects we will try to save / load, and their continuity keys and fields
+	var/list/continuity_sources = list()
 
-/datum/controller/subsystem/continuity/Initialize()
-	continuity_load_things()
+	var/saved = 0
+	var/saved_errors = 0
+	var/loaded = 0
+	var/loaded_errors = 0
 
-	return ..()
+/datum/controller/subsystem/continuity/stat_entry(msg)
+	..("Sources:[length(continuity_sources)] | Saved:[saved] ([saved_errors] errors) | Loaded:[loaded] ([loaded_errors] errors)")
 
-/datum/controller/subsystem/continuity/proc/add_object(object, save_path)
-	LAZYADDASSOCLIST(continuity_objects, save_path, object)
+/**
+ * Registers object (atom, datum) within the subsystem as a continuity source.
+ *
+ * Arguments:
+ * * source - datum to register as a continuity source.
+ * * key - Cache key. Ideally should be unique, but it's not forced, last one wins.
+ * * version - Cache version number. Defaults to 1. Increment this to invalidate old cache data.
+ * * handle_load - If TRUE, we will attempt to load cached data right away. Set to FALSE if you want to control it on the object side.
+ */
+/datum/controller/subsystem/continuity/proc/register(datum/source, key, version = 1, handle_load = TRUE)
+	if(!source || !length(key) || !version)
+		stack_trace("Can't register continuity object, invalid arguments.")
+		return
 
-/datum/controller/subsystem/continuity/proc/remove_object(object, save_path)
-	LAZYREMOVEASSOC(continuity_objects, save_path, object)
+	// "vvv" is version separator we need to keep within filename after ckey()
+	continuity_sources[source] = "[key]vvv[version]"
 
-/datum/controller/subsystem/continuity/proc/continuity_save_things()
-	for(var/save_path in continuity_objects)
-		var/list/objects_list = continuity_objects[save_path]
-		var/list/datalist = list()
+	if(handle_load)
+		if(!isatom(source) || astype(source, /atom).initialized)
+			load(source)
+		else
+			RegisterSignal(source, COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZE, PROC_REF(load))
 
-		for(var/thing in objects_list)
-			if(islist(thing))
-				datalist += list(thing)
-				continue
+	RegisterSignal(source, COMSIG_PARENT_QDELETING, PROC_REF(on_destroy))
 
-			var/datum/component/continuity_object/object = thing
-			var/objectlist = object.save()
-			if(isnull(objectlist))
-				continue
-			datalist += list(objectlist)
+/**
+ * Unregisters object (atom, datum) from the subsystem. This does not deletes existing cache file.
+ */
+/datum/controller/subsystem/continuity/proc/unregister(datum/source)
+	UnregisterSignal(source, COMSIG_PARENT_QDELETING)
+	UnregisterSignal(source, COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZE)
+	continuity_sources -= source
 
-		if(!datalist.len)
-			continue
+/datum/controller/subsystem/continuity/proc/is_registred(datum/source)
+	return continuity_sources[source] ? TRUE : FALSE
 
-		var/file = file("[PERSISTENT_CACHE_FOLDER]/[save_path].json")
-		fdel(file)
-		WRITE_FILE(file, json_encode(datalist))
+/**
+ * Signal handler for source destroy. Deletes the cache file associated with the source and unregisters it.
+ */
+/datum/controller/subsystem/continuity/proc/on_destroy(datum/source)
+	SIGNAL_HANDLER
 
-/datum/controller/subsystem/continuity/proc/continuity_load_things()
-	for(var/save_path in continuity_objects)
-		var/list/objects_list = continuity_objects[save_path]
-		var/file = file("[PERSISTENT_CACHE_FOLDER]/[save_path].json")
-		var/filetext = file2text(file)
-		if(!filetext)
-			continue
-		var/list/datalist = json_decode(filetext)
+	var/key = continuity_sources[source]
+	if(fexists(CONTINUITY_CACHE_PATH(key)))
+		fdel(CONTINUITY_CACHE_PATH(key))
 
-		if(!datalist || !datalist.len)
-			continue
+	unregister(source)
 
-		for(var/datum/component/continuity_object/object in objects_list)
-			var/objectparams = pick_n_take(datalist)
-			object.load(objectparams)
+/**
+ * Loads cached data for the continuity source if cache exists.
+ * Subsystem handles loading at [proc/register()].
+ *
+ * To control loading manually you should pass corresponding arg to [proc/register()].
+ */
+/datum/controller/subsystem/continuity/proc/load(datum/source)
+	SIGNAL_HANDLER
+
+	if(!continuity_sources[source])
+		stack_trace("Attempted to load [source] ([source.type]) but it's not registered as continuity source!")
+		return
+
+	UnregisterSignal(source, COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZE)
+
+	var/key = continuity_sources[source]
+
+	if(!fexists(CONTINUITY_CACHE_PATH(key)))
+		return
+
+	var/datum/validated_set/payload
+
+	try
+		payload = source.continuity_scheme()
+		// todo: cache file is kept in case of round crash
+		// can cause some inconsistency as most cache updated at the end of the round, but destroy and save() can be called during round
+		var/list/data_list = json_decode(file2text(CONTINUITY_CACHE_PATH(key)))
+		for(var/variable_name in data_list)
+			payload.set_raw_value(variable_name, data_list[variable_name])
+		source.continuity_load(payload)
+		loaded++
+	catch(var/exception/e)
+		stack_trace("Can't load [source] ([source.type]) from the continuity cache ([CONTINUITY_CACHE_PATH(key)]): [e]")
+		loaded_errors++
+
+	qdel(payload)
+
+
+/**
+ * Saves continuity source data to the cache, and unregisters source from the subsystem.
+ * Subsystem handles saving for all registered sources at the end of the round.
+ * You can call it manually for preliminary data save, for example, if you want to persist data of the atom before it destroyed.
+ */
+/datum/controller/subsystem/continuity/proc/save(datum/source)
+	if(!continuity_sources[source])
+		stack_trace("Attempted to save [source] ([source.type]) but it's not registered as continuity source!")
+		return
+
+	var/key = continuity_sources[source]
+	var/datum/validated_set/payload
+
+	try
+		payload = source.continuity_save(source.continuity_scheme())
+		fdel(CONTINUITY_CACHE_PATH(key))
+		text2file(json_encode(payload.get_all_values()), CONTINUITY_CACHE_PATH(key))
+		saved++
+	catch(var/exception/e)
+		stack_trace("Can't save [source] ([source.type]) to the the continuity cache ([CONTINUITY_CACHE_PATH(key)]): [e]")
+		saved_errors++
+
+	qdel(payload)
+	unregister(source)
+
+/datum/controller/subsystem/continuity/proc/save_all()
+	for(var/datum/source as anything in continuity_sources.Copy())
+		save(source)
+
+#undef CONTINUITY_CACHE_PATH
