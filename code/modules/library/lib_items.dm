@@ -79,8 +79,8 @@
 
 /obj/structure/bookcase/continuity_load(datum/validated_set/data)
 	name = data.get_value("compost_amount") || name
-	var/list/book_types = data.get_value["book_types"]
-	var/list/book_ids = data.get_value["book_ids"]
+	var/list/book_types = data.get_value("book_types")
+	var/list/book_ids = data.get_value("book_ids")
 
 	for(var/book_type in book_types)
 		new book_type(src)
