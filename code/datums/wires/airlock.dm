@@ -50,9 +50,10 @@ var/global/const/AIRLOCK_WIRE_UNRES_SIDE    = 4096
 	. = ..()
 	if(.)
 		return
-	if(action == "buffer")
-		var/obj/item/I = usr.get_active_hand()
-		if(I && ispulsing(I))
+
+	var/obj/item/I = usr.get_active_hand()
+	if(action == "buffer" && I)
+		if(ispulsing(I))
 			var/obj/item/device/multitool/M = I
 			if(holder in M.doors_buffer)
 				to_chat(usr, "<span class='warning'>This <i>door</i> is already in the buffer!</span>")
