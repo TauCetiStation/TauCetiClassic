@@ -151,6 +151,58 @@
 		pixel_y = (ndir & 3)? (ndir == 1 ? 28 : -30) : 0
 	update_icon()
 
+	if(mapload)
+		SScontinuity.register(src, key = "[type]", version = 1, map_specific = TRUE)
+
+/obj/structure/picture_frame/continuity_scheme()
+	return new /datum/validated_set(list(
+			"canvas_grid" = new /datum/validator/canvas_grid(),
+			"canvas_name" = new /datum/validator/text(
+				max_length = 100
+			)
+	))
+
+/obj/structure/picture_frame/continuity_save(datum/validated_set/data)
+	if(!framed_weakref)
+		return data
+
+	var/obj/item/I = framed_weakref?.resolve()
+	if(!istype(I, /obj/item/canvas))
+		return data
+
+	var/obj/item/canvas/canvas = I
+	data.set_raw_value("canvas_grid", canvas.grid)
+	data.set_raw_value("canvas_name", canvas.painting_name)
+
+	return data
+
+/obj/structure/picture_frame/continuity_load(datum/validated_set/data)
+	var/list/can_grid = data.get_value("canvas_grid")
+
+	if(!can_grid || !can_grid.len)
+		return
+
+	var/can_width = can_grid.len
+	var/can_height = can_grid[1].len
+
+	var/obj/item/canvas/canvas_type
+	for(canvas_type as anything in typesof(/obj/item/canvas))
+		if((canvas_type::width != can_width) || (canvas_type::height != can_height))
+			continue
+		break
+
+	var/obj/item/canvas/canvas = new canvas_type
+	canvas.grid = can_grid
+	canvas.painting_name = data.get_value("canvas_name") || initial(canvas.painting_name)
+	canvas.finalized = TRUE
+	canvas.generate_proper_overlay()
+
+	canvas.forceMove(src)
+	framed_weakref = WEAKREF(canvas)
+
+	update_icon()
+	update_name()
+
 /obj/structure/picture_frame/Destroy()
 	. = ..()
 	if(framed_weakref)
