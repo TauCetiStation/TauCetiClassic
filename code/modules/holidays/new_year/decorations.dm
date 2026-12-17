@@ -391,8 +391,8 @@
 	var/obj/effect/abstract/particle_holder/Holder_2
 
 /obj/item/weapon/sparkler/Destroy()
-	Holder_1.delete_particle()
-	Holder_2.delete_particle()
+	QDEL_NULL(Holder_1)
+	QDEL_NULL(Holder_2)
 	return ..()
 
 /obj/item/weapon/sparkler/attack_self(mob/user)
