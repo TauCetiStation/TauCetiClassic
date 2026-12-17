@@ -1,4 +1,5 @@
 /obj/item
+	blocks_emissive = TRUE
 	name = "item"
 	icon = 'icons/obj/items.dmi'
 	w_class = SIZE_SMALL
@@ -134,6 +135,8 @@
 	for(var/path in item_action_types)
 		var/datum/action/B = new path (src)
 		item_actions += B
+
+	INIT_EMISSIVE_BLOCKER(src)
 
 	return INITIALIZE_HINT_NORMAL
 
@@ -366,9 +369,9 @@
 			return FALSE
 	return ..()
 
-/obj/item/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback)
+/obj/item/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, parabola = TRUE, datum/callback/callback)
 	callback = CALLBACK(src, PROC_REF(after_throw), callback) // Replace their callback with our own.
-	. = ..(target, range, speed, thrower, spin, diagonals_first, callback)
+	. = ..(target, range, speed, thrower, spin, diagonals_first, parabola, callback)
 
 /obj/item/proc/after_throw(datum/callback/callback)
 	if (callback) //call the original callback
@@ -1098,15 +1101,14 @@
 	var/mob/living/carbon/human/H = user
 	SEND_SIGNAL(H, COMSIG_CLICK_CTRL_SHIFT, src)
 
-/obj/item/try_wrap_up(wrap_type)
+/obj/item/try_wrap_up(wrap_type, wrap_icon_state = null)
 	var/size = round(w_class)
 	if(size < SIZE_MINUSCULE || size > SIZE_BIG)
 		return null
 
 	var/obj/item/smallDelivery/P = new /obj/item/smallDelivery(get_turf(loc))	//Aaannd wrap it up!
 	P.w_class = w_class
-	P.icon_state = "deliverycrate[size]"
-
+	P.icon_state = wrap_icon_state ? wrap_icon_state : "deliverycrate[size]"
 	P.add_texture(wrap_type)
 
 	forceMove(P)
