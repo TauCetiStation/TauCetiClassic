@@ -37,8 +37,7 @@ SUBSYSTEM_DEF(continuity)
 		stack_trace("Can't register continuity object, invalid arguments.")
 		return
 
-	// "vvv" is version separator we need to keep within filename after ckey()
-	var/key_path = "[key]vvv[version]"
+	var/key_path = "[key]__[version]"
 	if(map_specific)
 		if(isatom(source))
 			var/atom/A = source
