@@ -8,9 +8,9 @@
 
 /obj/effect/ebeam/tinsel/chinese
 	name = "chinese tinsel"
+	cases = list("китайская гирлянда", "китайской гирлянды", "китайской гирлянде", "китайскую гирлянду", "китайской гирляндой", "китайской гирлянде")
 	icon = 'icons/holidays/chinese_new_year/decorations.dmi'
 	icon_state = "tinsel"
-	cases = list("китайская гирлянда", "китайской гирлянды", "китайской гирлянде", "китайскую гирлянду", "китайской гирляндой", "китайской гирлянде")
 
 	taperoll = /obj/item/taperoll/tinsel/chinese
 	decoration_icon = 'icons/holidays/chinese_new_year/tinsel.dmi'
