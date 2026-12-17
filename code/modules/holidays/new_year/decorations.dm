@@ -410,7 +410,10 @@
 /obj/item/weapon/sparkler/proc/stop_sparkler()
 	icon_state = "sparkler_1"
 	Holder_1.delete_particle()
+	Holder_1 = null
+
 	Holder_2.delete_particle()
+	Holder_2 = null
 
 #undef FLICKER_CD_MAX
 #undef FLICKER_CD_MIN
