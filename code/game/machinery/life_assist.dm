@@ -36,7 +36,7 @@
 /obj/machinery/life_assist/proc/attach(mob/living/carbon/human/H)
 	attached = H
 	AddComponent(/datum/component/bounded, H, 0, 1, CALLBACK(src, PROC_REF(resolve_stranded)))
-	cord = Beam(H, icon_state = "life_assist_cord", time = INFINITY, maxdistance = 2, beam_type = /obj/effect/ebeam/life_assist_cord, origin_additional_pixel_x = cord_pixel_x, origin_additional_pixel_y = cord_pixel_y, loose = TRUE)
+	cord = Beam(H, icon_state = "life_assist_cord", time = INFINITY, maxdistance = 2, beam_type = /obj/effect/ebeam/life_assist_cord, origin_additional_pixel_x = cord_pixel_x, origin_additional_pixel_y = cord_pixel_y, loose_factor = 0.5)
 	visible_message("<span class='notice'>[usr] подключает трубки [CASE(src, GENITIVE_CASE)] к [H].</span>")
 	assist(H)
 	update_icon()
