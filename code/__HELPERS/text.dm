@@ -292,6 +292,10 @@
 	var/static/regex/non_ascii_regex = regex(@"[^\x00-\x7F]+", "g")
 	return non_ascii_regex.Replace(text, "")
 
+/proc/sanitize_filename(text)
+	var/static/regex/non_filename_regex = regex(@"[^a-zA-Z0-9_]+", "g")
+	return non_filename_regex.Replace(lowertext(text), "")
+
 //This proc strips html properly, remove < > and all text between
 //for complete text sanitizing should be used sanitize()
 /proc/strip_html_properly(input)
