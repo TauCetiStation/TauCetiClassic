@@ -189,6 +189,7 @@ SUBSYSTEM_DEF(throwing)
 		thrownthing.newtonian_move(init_dir)
 
 	if(AM)
+		animate(thrownthing, tag = "throw_movement")
 		thrownthing.throw_impact(AM, src)
 		if(QDELETED(thrownthing)) //throw_impact can delete things, such as glasses smashing
 			return //deletion should already be handled by on_thrownthing_qdel()
