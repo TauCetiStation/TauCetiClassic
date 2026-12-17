@@ -155,7 +155,7 @@
 				"<span class='danger'>You stagger under the impact!</span>")
 
 			var/atom/throw_target = get_edge_target_turf(src, get_dir(O.throw_source, src))
-			throw_at(throw_target, 5, 1, throwingdatum.thrower, FALSE, null, null, CALLBACK(src, PROC_REF(pin_to_turf), W))
+			throw_at(throw_target, 5, 1, throwingdatum.thrower, FALSE, null, null, null, CALLBACK(src, PROC_REF(pin_to_turf), W))
 
 
 /mob/living/proc/resolve_thrown_attack(obj/O, throw_damage, dtype, zone, armor)
