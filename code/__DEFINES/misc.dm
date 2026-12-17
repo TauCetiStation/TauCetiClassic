@@ -6,6 +6,9 @@
 // gets final path from /obj/random, ignores item spawn nothing chance
 #define PATH_OR_RANDOM_PATH(path) (ispath(path, /obj/random) ? random2path(path) : path)
 
+// more reliable than [/proc/is_associative_list()] but probably slower, especially on big lists
+#define IS_STRICTLY_ASSOCIATIVE_LIST(list) "{" == copytext(json_encode(list), 1, 2)
+
 #define PM_RENDER_NAME(path) "*[path]: render name"
 
 //number of deciseconds in a day
