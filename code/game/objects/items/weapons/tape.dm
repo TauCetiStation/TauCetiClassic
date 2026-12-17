@@ -190,8 +190,6 @@
 			continue
 
 		for(var/obj/effect/spawner/tape/tape in T.contents)
-			if(!tape)
-				continue
 			if(tape.dir != global.reverse_dir[dir])
 				continue
 

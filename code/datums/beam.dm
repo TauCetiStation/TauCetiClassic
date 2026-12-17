@@ -230,15 +230,19 @@ var/global/list/beam_decorations_cache = list()
 					break
 
 				var/decoration_state = pick(icon_states(X.decoration_icon))
-				var/mutable_appearance/decoration
+				var/image/decoration
 				if(!global.beam_decorations_cache["[X.decoration_icon]_[decoration_state]"])
-					decoration = mutable_appearance(X.decoration_icon, decoration_state)
+					decoration = image(X.decoration_icon, decoration_state)
 					decoration.appearance_flags = RESET_COLOR|RESET_TRANSFORM
+					global.beam_decorations_cache["[X.decoration_icon]_[decoration_state]"] = decoration
 				else
 					decoration = global.beam_decorations_cache["[X.decoration_icon]_[decoration_state]"]
 
+
 				if(X.decoration_follow)
 					decoration.transform = decoration_matrix
+				else
+					decoration.transform = null
 
 				decoration.pixel_x = round(sin(Angle)*(i-16))
 				decoration.pixel_y = round(cos(Angle)*(i-16))
