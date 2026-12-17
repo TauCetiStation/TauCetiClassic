@@ -23653,6 +23653,12 @@
 	icon_state = "white"
 	},
 /area/station/rnd/brainstorm_center)
+"fiD" = (
+/obj/effect/spawner/tape/engineering{
+	dir = 1
+	},
+/turf/simulated/wall,
+/area/station/maintenance/chapel)
 "fiF" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -34657,9 +34663,6 @@
 	dir = 4;
 	req_access = list(12)
 	},
-/obj/item/tape/engineering{
-	icon_state = "engineering_door"
-	},
 /obj/structure/barricade/wooden{
 	layer = 2.8;
 	name = "doorway barricade"
@@ -41418,9 +41421,6 @@
 	dir = 4;
 	req_access = list(12)
 	},
-/obj/item/tape/engineering{
-	icon_state = "engineering_door"
-	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/chapel)
 "jtT" = (
@@ -43712,6 +43712,12 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/rnd/test_area)
+"jZy" = (
+/obj/effect/spawner/tape/engineering{
+	dir = 4
+	},
+/turf/simulated/wall,
+/area/station/maintenance/chapel)
 "jZC" = (
 /obj/machinery/atmospherics/pipe/simple/visible/yellow,
 /turf/simulated/floor{
@@ -56478,7 +56484,7 @@
 /obj/structure/flora/ausbushes/sparsegrass{
 	layer = 2.7
 	},
-/obj/structure/flora/junglebush/large,
+/obj/structure/composter,
 /turf/simulated/floor/grass,
 /area/station/civilian/hydroponics)
 "nfy" = (
@@ -81205,6 +81211,10 @@
 	},
 /turf/simulated/floor,
 /area/station/engineering/engine)
+"tsL" = (
+/obj/effect/spawner/tape/engineering,
+/turf/simulated/wall,
+/area/station/maintenance/chapel)
 "tsP" = (
 /turf/simulated/wall,
 /area/station/security/range)
@@ -94233,6 +94243,12 @@
 "wEk" = (
 /turf/simulated/wall/r_wall,
 /area/station/rnd/lab)
+"wEl" = (
+/obj/effect/spawner/tape/engineering{
+	dir = 8
+	},
+/turf/simulated/wall,
+/area/station/maintenance/chapel)
 "wEv" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 1
@@ -98418,9 +98434,6 @@
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/maintenance{
 	req_access = list(12)
-	},
-/obj/item/tape/engineering{
-	icon_state = "engineering_door"
 	},
 /obj/structure/barricade/wooden{
 	layer = 2.8;
@@ -139434,9 +139447,9 @@ iRy
 cJy
 tyD
 cfr
-oPI
+tsL
 jtS
-oPI
+fiD
 oPI
 cpC
 wvi
@@ -140467,7 +140480,7 @@ xHD
 xHD
 oUt
 oPI
-oPI
+jZy
 rvx
 dmo
 vgZ
@@ -140981,7 +140994,7 @@ tTr
 mIM
 aBJ
 oYv
-oPI
+wEl
 uyf
 jhr
 opB
@@ -141235,9 +141248,9 @@ hUW
 hUW
 oPI
 oPI
-oPI
+tsL
 hJt
-oPI
+fiD
 oPI
 oPI
 oPI

@@ -140,6 +140,12 @@ SUBSYSTEM_DEF(throwing)
 			finialize()
 			return
 
+		if(!dist_travelled)
+			var/turf/starting_turf = get_turf(AM)
+			AM.pixel_x = (starting_turf.x - step.x) * 32
+			AM.pixel_y = (starting_turf.y - step.y) * 32
+			animate(AM, pixel_x = 0, pixel_y = 0, time = 2, tag = "throw_movement", flags = ANIMATION_PARALLEL)
+
 		AM.Move(step, get_dir(AM, step))
 
 		if (!AM.throwing) // we hit something during our move
@@ -168,6 +174,7 @@ SUBSYSTEM_DEF(throwing)
 			var/atom/A = thing
 			if (A == target)
 				hit = TRUE
+				animate(thrownthing, tag = "throw_movement")
 				thrownthing.throw_impact(A, src)
 				if(QDELETED(thrownthing)) //throw_impact can delete things, such as glasses smashing
 					return //deletion should already be handled by on_thrownthing_qdel()
@@ -178,9 +185,11 @@ SUBSYSTEM_DEF(throwing)
 				return //deletion should already be handled by on_thrownthing_qdel()
 			thrownthing.newtonian_move(init_dir)
 	else
+		animate(thrownthing, tag = "throw_movement")
 		thrownthing.newtonian_move(init_dir)
 
 	if(AM)
+		animate(thrownthing, tag = "throw_movement")
 		thrownthing.throw_impact(AM, src)
 		if(QDELETED(thrownthing)) //throw_impact can delete things, such as glasses smashing
 			return //deletion should already be handled by on_thrownthing_qdel()
