@@ -13,7 +13,7 @@
 
 /obj/item/device/guitar/atom_init()
 	. = ..()
-	MP = new(src, sound_path)
+	MP = new(src, sound_path, list("En3", "Bn6"))
 
 /obj/item/device/guitar/Destroy()
 	QDEL_NULL(MP)
