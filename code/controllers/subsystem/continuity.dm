@@ -1,4 +1,4 @@
-#define CONTINUITY_CACHE_PATH(key) "[PERSISTENT_CACHE_FOLDER]/continuity/[key].json"
+#define CONTINUITY_CACHE_PATH(key) "[PERSISTENT_CACHE_FOLDER]/continuity/[sanitize_filename(key)].json"
 
 /**
  * Subsystem for transferring object (atoms, datums) progression between rounds.
@@ -37,14 +37,13 @@ SUBSYSTEM_DEF(continuity)
 		stack_trace("Can't register continuity object, invalid arguments.")
 		return
 
-	// "vvv" is version separator we need to keep within filename after ckey()
-	var/key_path = ckey("[key]vvv[version]")
+	var/key_path = "[key]__[version]"
 	if(map_specific)
 		if(isatom(source))
 			var/atom/A = source
 			key_path = "[A.x]_[A.y]_[A.z]_[key_path]"
 
-		key_path = "[ckey(SSmapping.config.map_name)]/[key_path]"
+		key_path = "[SSmapping.config.map_name]_[key_path]"
 
 	continuity_sources[source] = key_path
 
