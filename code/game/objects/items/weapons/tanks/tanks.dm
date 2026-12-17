@@ -157,7 +157,7 @@
 		if("internal")
 			if(usr?.wear_mask && isbreathmask(usr.wear_mask))
 				var/obj/item/clothing/mask/breath/breath_mask = usr.wear_mask
-				breath_mask.toggle_breath()
+				breath_mask.toggle_breath(usr, src)
 
 /obj/item/weapon/tank/remove_air(amount)
 	return air_contents.remove(amount)
