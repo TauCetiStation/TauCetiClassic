@@ -34232,9 +34232,7 @@
 /area/station/maintenance/medbay)
 "fXG" = (
 /obj/structure/flora/ausbushes/grassybush,
-/obj/structure/composter{
-	save_id = "botany"
-	},
+/obj/structure/composter,
 /turf/simulated/floor/grass,
 /area/station/civilian/hydroponics)
 "fXR" = (

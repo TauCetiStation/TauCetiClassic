@@ -83279,9 +83279,7 @@
 /area/station/bridge/hop_office)
 "qex" = (
 /obj/structure/flora/junglebush,
-/obj/structure/composter{
-	save_id = "botany"
-	},
+/obj/structure/composter,
 /turf/simulated/floor/grass,
 /area/station/civilian/hydroponics)
 "qgb" = (

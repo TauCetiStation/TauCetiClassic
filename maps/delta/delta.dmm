@@ -47234,9 +47234,7 @@
 	name = "Station Intercom (General)";
 	pixel_y = 22
 	},
-/obj/structure/composter{
-	save_id = "botany"
-	},
+/obj/structure/composter,
 /turf/simulated/floor/grass,
 /area/station/civilian/kitchen)
 "hMC" = (
@@ -51468,9 +51466,7 @@
 	},
 /area/station/tcommsat/chamber)
 "iNc" = (
-/obj/structure/composter{
-	save_id = "botany"
-	},
+/obj/structure/composter,
 /turf/simulated/floor/grass,
 /area/station/civilian/kitchen)
 "iNg" = (
