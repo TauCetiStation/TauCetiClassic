@@ -272,6 +272,7 @@ var/global/datum/notes_storage/note_cache_storage = new
 						playing = FALSE
 						SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_END, FALSE)
 						Particle?.delete_particle()
+						Particle = null
 						return
 
 					if(length(note) == 0)
