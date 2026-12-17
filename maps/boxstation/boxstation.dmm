@@ -15431,9 +15431,7 @@
 /area/station/storage/tech/north)
 "aAf" = (
 /obj/structure/flora/ausbushes/palebush,
-/obj/structure/elevator{
-	save_id = "botany"
-	},
+/obj/structure/elevator,
 /turf/simulated/floor/grass,
 /area/station/civilian/hydroponics)
 "aAg" = (
@@ -72088,9 +72086,7 @@
 "eVv" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/elevator{
-	save_id = "cargo"
-	},
+/obj/structure/elevator,
 /obj/effect/decal/turf_decal/alpha/yellow{
 	icon_state = "bot"
 	},
@@ -73168,9 +73164,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/elevator{
-	save_id = "cargo"
-	},
+/obj/structure/elevator,
 /obj/effect/decal/turf_decal/alpha/yellow{
 	icon_state = "bot"
 	},

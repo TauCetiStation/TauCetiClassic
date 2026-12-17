@@ -19,13 +19,11 @@
 	var/contents_max_amount = 500
 	var/mutable_appearance/contents_image
 
-	var/save_id = "commonid"
-
 /obj/structure/elevator/atom_init(mapload)
 	. = ..()
 
 	if(mapload)
-		SScontinuity.register(src, key = "[type][save_id]", version = 1, map_specific = TRUE)
+		SScontinuity.register(src, key = "[type]", version = 1, map_specific = TRUE)
 
 /obj/structure/elevator/continuity_scheme()
 	return new /datum/validated_set(list(
