@@ -15,7 +15,6 @@
 	max_integrity = 150
 	resistance_flags = CAN_BE_HIT
 
-	var/save_id = "commonid"
 	var/compost_amount = 0
 
 /obj/structure/composter/examine(mob/user)
@@ -35,7 +34,7 @@
 	. = ..()
 
 	if(mapload)
-		SScontinuity.register(src, key = "[type][save_id]", version = 1, map_specific = TRUE)
+		SScontinuity.register(src, key = "[type]", version = 1, map_specific = TRUE)
 
 /obj/structure/composter/continuity_scheme()
 	return new /datum/validated_set(list(
