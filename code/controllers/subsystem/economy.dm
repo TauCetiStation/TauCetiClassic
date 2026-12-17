@@ -2,7 +2,6 @@ SUBSYSTEM_DEF(economy)
 	name = "Economy"
 	wait = 15 MINUTES
 	init_order = SS_INIT_DEFAULT
-	flags = SS_NO_INIT
 
 	var/endtime = 0 //this variable holds the sum of ticks until the next call to fire(). This is necessary to display the remaining time before salary in the PDA
 //------------TAXES------------
@@ -18,6 +17,58 @@ SUBSYSTEM_DEF(economy)
 
 	var/list/subsidion_priority = list("Science" = 1000, "Security" = 1000, "Medical" = 1000, "Engineering" = 1000, "Civilian" = 1000)
 
+	var/list/departments_starting_funds = list("Station" = 7500, "Science" = 500, "Security" = 500, "Medical" = 500, "Engineering" = 500, "Civilian" = 500, "Cargo" = 500)
+	var/list/continuity_tax_percent = list("Station" = 5, "Science" = 0, "Security" = 0, "Medical" = 10, "Engineering" = 0, "Civilian" = 0, "Cargo" = 25)
+
+/datum/controller/subsystem/economy/Initialize()
+	SScontinuity.register(src, key = "department_funds", version = 1, map_specific = TRUE)
+
+	return ..()
+
+/datum/controller/subsystem/economy/continuity_scheme()
+	return new /datum/validated_set(list(
+			"department_funds" = new /datum/validator/array(
+				key_validator = new /datum/validator/one_of(
+					allowed_values = list("Station", "Science", "Security", "Medical", "Engineering", "Civilian", "Cargo")
+				),
+				element_validator = new /datum/validator/num(
+					min = MIN_CONTINUITY_DEPARTMENT_FUNDS,
+					max = MAX_CONTINUITY_DEPARTMENT_FUNDS
+				)
+			)
+	))
+
+/datum/controller/subsystem/economy/continuity_save(datum/validated_set/data)
+	var/list/continued_department_funds = list()
+	for(var/department_name in departments_starting_funds)
+		if(!department_accounts[department_name])
+			continue
+
+		var/datum/money_account/department_account = department_accounts[department_name]
+		if(!department_account)
+			continue
+
+		var/tax_percent = round(continuity_tax_percent[department_name] / 100, 0.01)
+		var/money_saved = round(clamp(department_account.money, MIN_CONTINUITY_DEPARTMENT_FUNDS, MAX_CONTINUITY_DEPARTMENT_FUNDS) * (tax_percent ? 1 - tax_percent : 1))
+		if(!money_saved)
+			continue
+
+		continued_department_funds[department_name] = money_saved
+
+	if(station_account)
+		var/tax_percent = round(continuity_tax_percent["Station"] / 100, 0.01)
+		var/money_saved = round(clamp(station_account.money, MIN_CONTINUITY_DEPARTMENT_FUNDS, MAX_CONTINUITY_DEPARTMENT_FUNDS) * (tax_percent ? 1 - tax_percent : 1))
+		if(money_saved)
+			continued_department_funds["Station"] = money_saved
+
+	data.set_raw_value("department_funds", continued_department_funds)
+	return data
+
+/datum/controller/subsystem/economy/continuity_load(datum/validated_set/data)
+	var/continued_department_funds = data.get_value("department_funds") || list()
+
+	for(var/department in continued_department_funds)
+		departments_starting_funds[department] = continued_department_funds[department]
 
 /datum/controller/subsystem/economy/proc/set_dividend_rate(department, rate)
 	LAZYINITLIST(department_dividends)
