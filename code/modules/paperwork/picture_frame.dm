@@ -192,13 +192,7 @@
 			continue
 		break
 
-	var/obj/item/canvas/canvas = new canvas_type
-	canvas.grid = can_grid
-	canvas.painting_name = data.get_value("canvas_name") || initial(canvas.painting_name)
-	canvas.finalized = TRUE
-	canvas.generate_proper_overlay()
-
-	canvas.forceMove(src)
+	var/obj/item/canvas/canvas = new canvas_type(src, data.get_value("canvas_name"), can_grid)
 	framed_weakref = WEAKREF(canvas)
 
 	update_icon()
