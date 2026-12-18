@@ -24,25 +24,107 @@
 
 	hit_particle_type = /particles/tool/digging/wood
 
-/obj/structure/bookcase/atom_init()
+	var/max_books = 5
+
+/obj/structure/bookcase/atom_init(mapload)
 	. = ..()
 	for(var/obj/item/I in loc)
+		if(!can_place_a_book())
+			break
+
 		if(istype(I, /obj/item/weapon/book))
 			I.loc = src
+
 	update_icon()
 
+	if(mapload)
+		var/area/A = get_area(get_turf(src))
+		if(!istype(A, /area/station/civilian/library))
+			return
+
+		SScontinuity.register(src, key = "[type]", version = 1, map_specific = TRUE)
+
+/obj/structure/bookcase/continuity_scheme()
+	return new /datum/validated_set(list(
+			"bookcase_name" = new /datum/validator/text(
+				max_length = 100
+			),
+			"book_types" = new /datum/validator/array(
+				element_validator = new /datum/validator/one_of(
+					allowed_values = subtypesof(/obj/item/weapon/book)
+				)
+			),
+			"book_ids" = new /datum/validator/array(
+				element_validator = new /datum/validator/num()
+			)
+	))
+
+/obj/structure/bookcase/continuity_save(datum/validated_set/data)
+	var/list/book_types = list()
+	var/list/book_ids = list()
+
+	for(var/obj/item/weapon/book/B in contents)
+		if(B.carved)
+			continue
+
+		if(B.db_id)
+			book_ids += B.db_id
+		else
+			book_types += B.type
+
+	data.set_raw_value("bookcase_name", sanitize(name, max_length = 100))
+	data.set_raw_value("book_types", book_types)
+	data.set_raw_value("book_ids", book_ids)
+	return data
+
+/obj/structure/bookcase/continuity_load(datum/validated_set/data)
+	name = data.get_value("compost_amount") || name
+	var/list/book_types = data.get_value("book_types")
+	var/list/book_ids = data.get_value("book_ids")
+
+	for(var/book_type in book_types)
+		new book_type(src)
+
+	var/list/book_ids_holder = list()
+	for(var/book_id in book_ids)
+		var/id_num = text2num(book_id)
+		if(!id_num)
+			continue
+
+		book_ids_holder += "'[book_id]'"
+	book_ids = book_ids_holder
+
+	if(!book_ids.len)
+		return
+
+	if(!establish_db_connection("erro_library"))
+		return
+
+	var/ids_list = "(" + list2text(book_ids) + ")"
+
+	var/DBQuery/query = dbcon.NewQuery("SELECT * FROM erro_library WHERE id IN '[ids_list]' AND deletereason IS NULL")
+	query.Execute()
+
+	while(query.NextRow())
+		var/obj/item/weapon/book/B = new(src)
+		B.setup_book(query.item[2], query.item[3], query.item[4], query.item[1])
+
 /obj/structure/bookcase/attackby(obj/O, mob/user)
-	if(istype(O, /obj/item/weapon/book))
+	if(istype(O, /obj/item/weapon/book) && can_place_a_book())
 		user.drop_from_inventory(O, src)
 		update_icon()
+
 	else if(istype(O, /obj/item/weapon/pen))
 		var/newname = sanitize_safe(input(usr, "What would you like to title this bookshelf?"))
 		if(!newname)
 			return
 		else
-			name = ("[initial(name)] ([sanitize(newname)])")
+			name = ("[initial(name)] ([sanitize(newname, max_length = 89)])")
 	else
 		..()
+
+/obj/structure/bookcase/proc/can_place_a_book()
+	return contents.len < max_books
 
 /obj/structure/bookcase/deconstruct(disassembled)
 	for(var/obj/item/I as anything in contents)
@@ -128,6 +210,9 @@
 		update_icon()
 	else
 		..()
+
+/obj/structure/bookcase/shelf/can_place_a_book()
+	return placedItem ? contents.len - 1 < max_books : ..()
 
 /obj/structure/bookcase/shelf/attack_hand(mob/user)
 	if(contents.len)
@@ -255,8 +340,20 @@
 	var/window_width
 	var/window_height
 	var/obj/item/store	//What's in the book?
+	var/db_id
 
 	var/free_space = MAX_BOOK_MESSAGE_LEN
+
+/obj/item/weapon/book/proc/setup_book(author, title, content, db_id)
+	src.db_id = db_id
+	name = "Book: [title]"
+	src.title = title
+	src.author = author
+	dat = content
+	icon_state = "book[rand(1,10)]"
+	item_state_world = "[icon_state]_world"
+	item_state_inventory = icon_state
+	update_world_icon()
 
 /obj/item/weapon/book/attack_self(mob/user)
 	if(carved)
