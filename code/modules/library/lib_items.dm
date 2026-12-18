@@ -85,6 +85,15 @@
 	for(var/book_type in book_types)
 		new book_type(src)
 
+	var/list/book_ids_holder = list()
+	for(var/book_id in book_ids)
+		var/id_num = text2num(book_id)
+		if(!id_num)
+			continue
+
+		book_ids_holder += "[book_id]"
+	book_ids = book_ids_holder
+
 	if(!book_ids.len)
 		return
 
@@ -97,19 +106,8 @@
 	query.Execute()
 
 	while(query.NextRow())
-		var/author = query.item[2]
-		var/title = query.item[3]
-		var/content = query.item[4]
-		var/obj/item/weapon/book/B = new(src.loc)
-		B.db_id = query.item[1]
-		B.name = "Book: [title]"
-		B.title = title
-		B.author = author
-		B.dat = content
-		B.icon_state = "book[rand(1,10)]"
-		B.item_state_world = "[B.icon_state]_world"
-		B.item_state_inventory = B.icon_state
-		B.update_world_icon()
+		var/obj/item/weapon/book/B = new(src)
+		B.setup_book(query.item[2], query.item[3], query.item[4], query.item[1])
 
 /obj/structure/bookcase/attackby(obj/O, mob/user)
 	if(istype(O, /obj/item/weapon/book) && can_place_a_book())
@@ -345,6 +343,17 @@
 	var/db_id
 
 	var/free_space = MAX_BOOK_MESSAGE_LEN
+
+/obj/item/weapon/book/proc/setup_book(author, title, content, db_id)
+	src.db_id = db_id
+	name = "Book: [title]"
+	src.title = title
+	src.author = author
+	dat = content
+	icon_state = "book[rand(1,10)]"
+	item_state_world = "[B.icon_state]_world"
+	item_state_inventory = B.icon_state
+	update_world_icon()
 
 /obj/item/weapon/book/attack_self(mob/user)
 	if(carved)

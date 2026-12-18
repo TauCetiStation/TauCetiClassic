@@ -414,19 +414,8 @@
 			query.Execute()
 
 			while(query.NextRow())
-				var/author = query.item[2]
-				var/title = query.item[3]
-				var/content = query.item[4]
 				var/obj/item/weapon/book/B = new(src.loc)
-				B.db_id = query.item[1]
-				B.name = "Book: [title]"
-				B.title = title
-				B.author = author
-				B.dat = content
-				B.icon_state = "book[rand(1,10)]"
-				B.item_state_world = "[B.icon_state]_world"
-				B.item_state_inventory = B.icon_state
-				B.update_world_icon()
+				B.setup_book(query.item[2], query.item[3], query.item[4], query.item[1])
 				visible_message("[src]'s printer hums as it produces a completely bound book. How did it do that?")
 				break
 
