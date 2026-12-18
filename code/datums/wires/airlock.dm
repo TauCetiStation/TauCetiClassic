@@ -50,8 +50,9 @@ var/global/const/AIRLOCK_WIRE_UNRES_SIDE    = 4096
 	. = ..()
 	if(.)
 		return
-	if(action == "buffer")
-		var/obj/item/I = usr.get_active_hand()
+
+	var/obj/item/I = usr.get_active_hand()
+	if(action == "buffer" && I)
 		if(ispulsing(I))
 			var/obj/item/device/multitool/M = I
 			if(holder in M.doors_buffer)
@@ -64,6 +65,7 @@ var/global/const/AIRLOCK_WIRE_UNRES_SIDE    = 4096
 			. = TRUE
 		else
 			to_chat(usr, "<span class='warning'>You need a multitool!</span>")
+
 	if(.)
 		holder.add_fingerprint(usr)
 
