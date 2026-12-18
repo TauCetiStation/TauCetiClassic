@@ -141,7 +141,8 @@
 				discharge()
 
 				var/mob/living/carbon/human/thrower = throwingdatum.thrower
-				H.visible_message("<span class='danger'>[src], thrown by [thrower.name], strikes [H]!</span>")
+				if(thrower)
+					H.visible_message("<span class='danger'>[src], thrown by [thrower.name], strikes [H]!</span>")
 
 				H.attack_log += "\[[time_stamp()]\]<font color='orange'> Hit by thrown [src.name] last touched by ([src.fingerprintslast])</font>"
 				msg_admin_attack("Flying [src.name], last touched by ([src.fingerprintslast]) hit [key_name(H)]", H)
