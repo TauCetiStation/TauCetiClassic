@@ -196,7 +196,8 @@
 	if(!canvas_type)
 		return
 
-	var/obj/item/canvas/canvas = new canvas_type(src, data.get_value("canvas_name"), can_grid)
+	var/obj/item/canvas/canvas = new canvas_type(src)
+	canvas.set_painting(can_grid, data.get_value("canvas_name"))
 	framed_weakref = WEAKREF(canvas)
 
 	update_icon()

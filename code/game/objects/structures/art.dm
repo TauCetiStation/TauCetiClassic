@@ -75,17 +75,18 @@
 		easel.painting = null
 		easel = null
 
-/obj/item/canvas/atom_init(mapload, new_name, new_grid)
+/obj/item/canvas/atom_init()
 	. = ..()
-	if(new_name)
-		painting_name = new_name
+	reset_grid()
 
-	if(new_grid)
-		grid = new_grid
+/obj/item/canvas/proc/set_painting(grid, name)
+	if(name)
+		painting_name = name
+
+	if(grid)
+		src.grid = grid
 		finalized = TRUE
 		generate_proper_overlay()
-	else
-		reset_grid()
 
 /obj/item/canvas/proc/reset_grid()
 	grid = new/list(width, height)
