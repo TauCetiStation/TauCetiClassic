@@ -193,7 +193,7 @@
 		canvas_type = check_canvas_type
 		break
 
-if(!canvas_type)
+	if(!canvas_type)
 		return
 
 	var/obj/item/canvas/canvas = new canvas_type
