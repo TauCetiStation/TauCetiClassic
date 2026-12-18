@@ -91,7 +91,7 @@
 		if(!id_num)
 			continue
 
-		book_ids_holder += "[book_id]"
+		book_ids_holder += "'[book_id]'"
 	book_ids = book_ids_holder
 
 	if(!book_ids.len)
