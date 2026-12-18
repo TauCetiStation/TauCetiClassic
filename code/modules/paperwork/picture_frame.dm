@@ -187,10 +187,14 @@
 	var/can_height = can_col.len
 
 	var/obj/item/canvas/canvas_type
-	for(canvas_type as anything in typesof(/obj/item/canvas))
-		if((canvas_type::width != can_width) || (canvas_type::height != can_height))
+	for(var/obj/item/canvas/check_canvas_type as anything in typesof(/obj/item/canvas))
+		if((check_canvas_type::width != can_width) || (check_canvas_type::height != can_height))
 			continue
+		canvas_type = check_canvas_type
 		break
+
+	if(!canvas_type)
+		return
 
 	var/obj/item/canvas/canvas = new canvas_type(src, data.get_value("canvas_name"), can_grid)
 	framed_weakref = WEAKREF(canvas)
