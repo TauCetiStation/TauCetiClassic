@@ -9463,6 +9463,9 @@
 /obj/machinery/light/smart{
 	dir = 8
 	},
+/obj/structure/picture_frame{
+	pixel_x = -28
+	},
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
@@ -11497,6 +11500,9 @@
 	layer = 5
 	},
 /obj/structure/fence/metal,
+/obj/structure/picture_frame{
+	pixel_x = 28
+	},
 /turf/simulated/floor{
 	dir = 5;
 	icon_state = "cafeteria"
@@ -46932,6 +46938,9 @@
 /obj/structure/stool/bed/chair/comfy/black{
 	dir = 8
 	},
+/obj/structure/picture_frame{
+	pixel_y = -30
+	},
 /turf/simulated/floor{
 	dir = 4;
 	icon_state = "dark"
@@ -53432,6 +53441,9 @@
 /obj/structure/table/woodentable/fancy,
 /obj/item/weapon/storage/fancy/candle_box{
 	pixel_y = 10
+	},
+/obj/structure/picture_frame{
+	pixel_y = 28
 	},
 /turf/simulated/floor/wood,
 /area/station/civilian/chapel)
@@ -73835,6 +73847,9 @@
 	pixel_y = 13
 	},
 /obj/item/weapon/pen/blue,
+/obj/structure/picture_frame{
+	pixel_y = 28
+	},
 /turf/simulated/floor/wood,
 /area/station/civilian/chapel)
 "gKb" = (
@@ -80683,6 +80698,9 @@
 /obj/structure/stool/bar,
 /obj/structure/fence/metal{
 	dir = 4
+	},
+/obj/structure/picture_frame{
+	pixel_y = 28
 	},
 /turf/simulated/floor/wood,
 /area/station/civilian/bar)
