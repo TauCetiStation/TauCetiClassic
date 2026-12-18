@@ -28955,9 +28955,6 @@
 	},
 /area/station/hallway/secondary/entry)
 "aYV" = (
-/obj/machinery/storage_unit/suit_storage/engine/chief{
-	filled = 1
-	},
 /obj/structure/bookcase/shelf{
 	pixel_y = 32
 	},
@@ -79834,11 +79831,11 @@
 	pixel_x = -28;
 	pixel_y = -6
 	},
-/obj/machinery/suit_storage_unit/engine/chief{
+/obj/machinery/storage_unit/suit_storage/engine/chief{
 	filled = 1
 	},
 /turf/simulated/floor{
-	dir = 8;
+	dir = 9;
 	icon_state = "darkyellow"
 	},
 /area/station/engineering/chiefs_office)
