@@ -535,7 +535,7 @@
 			AM.forceMove(src.loc)
 			AM.pipe_eject(0)
 			if(!isdrone(AM) && !isreplicator(AM)) //Poor drones kept smashing windows and taking system damage being fired out of disposals. ~Z
-				AM.throw_at(target, 5, 2)
+				AM.throw_at(target, 5, 2, parabola = FALSE)
 
 		H.vent_gas(loc)
 		qdel(H)
@@ -837,13 +837,13 @@
 		for(var/atom/movable/AM in H)
 			AM.forceMove(T)
 			AM.pipe_eject(direction)
-			AM.throw_at(target, 100, 2)
+			AM.throw_at(target, 100, 2, parabola = FALSE)
 	else	// no specified direction, so throw in random direction
 		for(var/atom/movable/AM in H)
 			target = get_offset_target_turf(T, rand(5)-rand(5), rand(5)-rand(5))
 			AM.forceMove(T)
 			AM.pipe_eject(0)
-			AM.throw_at(target, 5, 2)
+			AM.throw_at(target, 5, 2, parabola = FALSE)
 
 	H.vent_gas(T)	// all gas vent to turf
 	qdel(H)
@@ -1351,10 +1351,10 @@
 				smoke_effect.set_up(1, 0, get_step(src.loc, dir))
 				INVOKE_ASYNC(smoke_effect, TYPE_PROC_REF(/datum/effect/effect/system/smoke_spread, start))
 
-				WH.throw_at(launch_target, 200, WH.launch_speed, spin = FALSE)
+				WH.throw_at(launch_target, 200, WH.launch_speed, spin = FALSE, parabola = FALSE)
 
 			else if(!isdrone(AM) && !isreplicator(AM)) //Drones keep smashing windows from being fired out of chutes. Bad for the station. ~Z
-				AM.throw_at(target, 3, 2)
+				AM.throw_at(target, 3, 2, parabola = FALSE)
 		H.vent_gas(src.loc)
 		qdel(H)
 

@@ -581,10 +581,13 @@
 				var/mob/living/carbon/human/H = M
 				if(prob(H.traumatic_shock) && !H.incapacitated(NONE))
 					to_chat(user, "<span class='warning'>The patient is writhing in pain, this interferes with the operation!</span>")
+
 					S.fail_step(user, H, target_zone, I) //patient movements due to pain interfere with surgery
-			if((user.mood_prob(S.tool_quality(I, M, target_zone)) || user.mood_prob(S.tool_allowed(I))) && I.use_tool(M,user, step_duration, volume=100, required_skills_override = S.required_skills, skills_speed_bonus = S.skills_speed_bonus, particle_type = /particles/tool/surgery) && user.get_targetzone() && target_zone == user.get_targetzone())
+			var/datum/dirt_cover/blood_datum = M.get_blood_datum()
+			var/blood_color = length(blood_datum::color) == 7 ? "[blood_datum::color]99" : blood_datum::color
+			if((user.mood_prob(S.tool_quality(I, M, target_zone)) || user.mood_prob(S.tool_allowed(I))) && I.use_tool(M,user, step_duration, volume=100, required_skills_override = S.required_skills, skills_speed_bonus = S.skills_speed_bonus, particle_type = /particles/tool/surgery, particle_params = list("color" = blood_color)) && user.get_targetzone() && target_zone == user.get_targetzone())
 				S.end_step(user, M, target_zone, I)		//finish successfully
-			else if(I.loc == user && user.Adjacent(M))		//or (also check for I in hands and being near the target)
+			else if(user.get_active_hand() ==I && user.Adjacent(M))		//or (also check for tool in hands and being near the target)
 				S.fail_step(user, M, target_zone, I)		//malpractice~
 			else	// this failing silently was a pain.
 				to_chat(user, "<span class='warning'>You must remain close to your patient to conduct surgery.</span>")

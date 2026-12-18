@@ -253,6 +253,7 @@ var/global/datum/notes_storage/note_cache_storage = new
 						playing = FALSE
 						SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_END, FALSE)
 						Particle.delete_particle()
+						Particle = null
 						return
 
 					if(length(note) == 0)
@@ -299,6 +300,7 @@ var/global/datum/notes_storage/note_cache_storage = new
 	playing = FALSE
 	SEND_SIGNAL(instrument, COMSIG_INSTRUMENT_END, TRUE)
 	Particle.delete_particle()
+	Particle = null
 	interact(musician)
 
 /datum/music_player/proc/parse_song_text(song_text)
