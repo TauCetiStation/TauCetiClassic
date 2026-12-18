@@ -102,7 +102,7 @@
 
 	var/ids_list = "(" + list2text(book_ids) + ")"
 
-	var/DBQuery/query = dbcon.NewQuery("SELECT * FROM erro_library WHERE id IN [ids_list] AND deletereason IS NULL")
+	var/DBQuery/query = dbcon.NewQuery("SELECT * FROM erro_library WHERE id IN '[ids_list]' AND deletereason IS NULL")
 	query.Execute()
 
 	while(query.NextRow())
@@ -351,8 +351,8 @@
 	src.author = author
 	dat = content
 	icon_state = "book[rand(1,10)]"
-	item_state_world = "[B.icon_state]_world"
-	item_state_inventory = B.icon_state
+	item_state_world = "[icon_state]_world"
+	item_state_inventory = icon_state
 	update_world_icon()
 
 /obj/item/weapon/book/attack_self(mob/user)
