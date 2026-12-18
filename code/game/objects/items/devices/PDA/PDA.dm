@@ -1025,7 +1025,7 @@
 			if(Tone && Adjacent(U))
 				var/t
 				if(Tone == CUSTOM_RINGTONE_NAME)
-					t = sanitize(input(U, "Введите новый рингтон") as message|null, MAX_CUSTOM_RINGTONE_LENGTH, extra = FALSE, ascii_only = TRUE)
+					t = sanitize_music(sanitize(input(U, "Введите новый рингтон") as message|null, 500, extra = FALSE, ascii_only = TRUE), 100, 30 SECONDS)
 					if (!t || !Adjacent(U))
 						return
 					if(src.hidden_uplink && hidden_uplink.check_trigger(U, lowertext(t), lowertext(lock_code)))

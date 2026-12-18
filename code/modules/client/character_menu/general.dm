@@ -492,7 +492,7 @@
 					if(!Tone)
 						return
 					if(Tone == CUSTOM_RINGTONE_NAME)
-						var/t = sanitize(input(user, "Введите новый рингтон") as message|null, MAX_CUSTOM_RINGTONE_LENGTH, extra = FALSE, ascii_only = TRUE)
+						var/t = sanitize_music(sanitize(input(user, "Введите новый рингтон") as message|null, 500, extra = FALSE, ascii_only = TRUE), 100, 30 SECONDS)
 						if (!t)
 							return
 						custom_melody = t
