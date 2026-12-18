@@ -3441,7 +3441,7 @@
 /area/asteroid/research_outpost/iso2)
 "mC" = (
 /obj/structure/table/woodentable,
-/obj/item/weapon/game_kit/random{
+/obj/item/weapon/game_kit{
 	pixel_y = 2
 	},
 /obj/machinery/newscaster{
