@@ -1111,7 +1111,7 @@
 "abV" = (
 /obj/structure/rack,
 /obj/item/weapon/tank/oxygen,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /obj/effect/decal/turf_decal{
 	dir = 1;
 	icon_state = "warn"
@@ -1135,7 +1135,7 @@
 /area/station/maintenance/portsolar)
 "abX" = (
 /obj/structure/closet/secure_closet/security,
-/obj/item/clothing/mask/gas/sechailer,
+/obj/item/clothing/mask/breath/gas/sechailer,
 /obj/item/weapon/kitchenknife/combat,
 /obj/item/ammo_box/magazine/glock/rubber,
 /obj/item/ammo_box/magazine/glock/rubber,
@@ -3522,7 +3522,7 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/science)
 "agc" = (
-/obj/item/clothing/mask/gas/owl_mask,
+/obj/item/clothing/mask/breath/gas/owl_mask,
 /obj/effect/decal/cleanable/dirt,
 /obj/random/foods/food_trash,
 /obj/effect/decal/turf_decal/set_damaged,
@@ -5718,7 +5718,7 @@
 /area/station/maintenance/science)
 "akp" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/item/clothing/mask/gas/coloured{
+/obj/item/clothing/mask/breath/gas/coloured{
 	pixel_x = 7;
 	pixel_y = 9
 	},
@@ -6293,8 +6293,8 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/structure/sign/painting{
-	pixel_x = 30
+/obj/structure/picture_frame{
+	pixel_x = 28
 	},
 /turf/simulated/floor/garden,
 /area/station/hallway/secondary/arrival)
@@ -8503,9 +8503,6 @@
 /area/station/maintenance/science)
 "aqf" = (
 /obj/structure/inflatable/door,
-/obj/item/tape/engineering{
-	icon_state = "engineering_door"
-	},
 /obj/structure/barricade/wooden,
 /obj/machinery/door/firedoor{
 	dir = 4
@@ -9748,7 +9745,7 @@
 	pixel_y = 5
 	},
 /obj/effect/spawner/lootdrop/maintenance/two,
-/obj/item/painting_frame{
+/obj/item/weapon/picture_frame/wooden{
 	pixel_x = -2;
 	pixel_y = -9
 	},
@@ -11406,7 +11403,7 @@
 "bJm" = (
 /obj/structure/rack,
 /obj/effect/spawner/lootdrop/maintenance/two,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /obj/effect/decal/turf_decal/set_burned,
 /turf/simulated/floor/plating,
 /area/station/maintenance/dormitory)
@@ -13751,7 +13748,7 @@
 	},
 /obj/structure/table,
 /obj/item/weapon/screwdriver,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /turf/simulated/floor/plating,
 /area/station/maintenance/dormitory)
 "dXb" = (
@@ -14347,6 +14344,12 @@
 	icon_state = "wood_stairs"
 	},
 /area/station/civilian/bar)
+"eDl" = (
+/obj/effect/spawner/tape/engineering{
+	dir = 4
+	},
+/turf/simulated/wall/r_wall,
+/area/station/rnd/lab)
 "eDN" = (
 /obj/structure/plasticflaps{
 	opacity = 1
@@ -14527,6 +14530,10 @@
 	icon_state = "red"
 	},
 /area/station/engineering/atmos)
+"eMH" = (
+/obj/effect/spawner/tape/engineering,
+/turf/simulated/wall,
+/area/station/maintenance/science)
 "eMX" = (
 /obj/machinery/atmospherics/pipe/simple/visible/green{
 	dir = 4
@@ -15390,7 +15397,7 @@
 /obj/item/ammo_box/magazine/glock/rubber,
 /obj/item/weapon/tank/jetpack/carbondioxide,
 /obj/item/weapon/storage/firstaid/small_firstaid_kit/space,
-/obj/item/clothing/mask/gas/sechailer,
+/obj/item/clothing/mask/breath/gas/sechailer,
 /turf/simulated/floor{
 	dir = 5;
 	icon_state = "darkredfull"
@@ -15504,6 +15511,12 @@
 	icon_state = "black"
 	},
 /area/station/hallway/primary/central)
+"fPs" = (
+/obj/effect/spawner/tape/engineering{
+	dir = 4
+	},
+/turf/simulated/wall/r_wall,
+/area/station/rnd/telesci)
 "fPZ" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on,
 /turf/simulated/floor{
@@ -16229,7 +16242,7 @@
 /area/station/security/lobby)
 "gww" = (
 /obj/structure/closet/secure_closet/security,
-/obj/item/clothing/mask/gas/sechailer,
+/obj/item/clothing/mask/breath/gas/sechailer,
 /obj/item/weapon/kitchenknife/combat,
 /obj/item/ammo_box/magazine/glock/rubber,
 /obj/item/ammo_box/magazine/glock/rubber,
@@ -18606,7 +18619,7 @@
 /obj/structure/rack,
 /obj/item/weapon/reagent_containers/spray/extinguisher,
 /obj/item/weapon/storage/belt/utility,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /obj/effect/decal/cleanable/cobweb2,
 /turf/simulated/floor/plating,
 /area/station/maintenance/dormitory)
@@ -19226,9 +19239,6 @@
 /area/station/civilian/hydroponics)
 "jvz" = (
 /obj/item/weapon/scrap_lump,
-/obj/item/tape/engineering{
-	icon_state = "engineering_h"
-	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/turf_decal/set_burned,
 /turf/simulated/floor/plating,
@@ -21374,9 +21384,6 @@
 /area/station/hallway/primary/central)
 "lhB" = (
 /obj/structure/inflatable/door,
-/obj/item/tape/engineering{
-	icon_state = "engineering_door"
-	},
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/station/maintenance/science)
@@ -22685,7 +22692,7 @@
 /area/station/medical/reception)
 "mvf" = (
 /obj/structure/closet/emcloset,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
 "mvQ" = (
@@ -23069,6 +23076,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/security/checkpoint)
+"mQT" = (
+/obj/effect/spawner/tape/engineering{
+	dir = 10
+	},
+/turf/simulated/wall,
+/area/station/maintenance/science)
 "mRd" = (
 /obj/structure/stool/bed/chair/wheelchair,
 /turf/simulated/floor{
@@ -23900,6 +23913,12 @@
 	icon_state = "black"
 	},
 /area/station/hallway/primary/central)
+"ntz" = (
+/obj/effect/spawner/tape/engineering{
+	dir = 5
+	},
+/turf/simulated/wall/r_wall,
+/area/station/rnd/telesci)
 "nue" = (
 /obj/machinery/door/airlock/external{
 	frequency = 1379;
@@ -24474,6 +24493,12 @@
 	icon_state = "grass1"
 	},
 /area/station/hallway/secondary/arrival)
+"nUG" = (
+/obj/effect/spawner/tape/engineering{
+	dir = 8
+	},
+/turf/simulated/wall,
+/area/station/maintenance/science)
 "nVq" = (
 /obj/structure/lattice,
 /obj/machinery/camera{
@@ -26378,9 +26403,6 @@
 "pCp" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/inflatable/door,
-/obj/item/tape/engineering{
-	icon_state = "engineering_door"
-	},
 /obj/machinery/door/firedoor,
 /obj/structure/barricade/wooden,
 /turf/simulated/floor/plating,
@@ -27716,6 +27738,12 @@
 	icon_state = "4,3"
 	},
 /area/shuttle/supply/station)
+"qFF" = (
+/obj/effect/spawner/tape/engineering{
+	dir = 1
+	},
+/turf/simulated/wall,
+/area/station/maintenance/science)
 "qFP" = (
 /obj/structure/table,
 /obj/item/weapon/clipboard{
@@ -29537,9 +29565,6 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/dormitory)
 "stx" = (
-/obj/item/tape/engineering{
-	icon_state = "engineering_h"
-	},
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/door/firedoor,
 /turf/simulated/floor/plating,
@@ -30986,8 +31011,8 @@
 	c_tag = "Arrival Hallway Center";
 	pixel_x = -4
 	},
-/obj/structure/sign/painting{
-	pixel_y = 30
+/obj/structure/picture_frame{
+	pixel_y = 28
 	},
 /turf/simulated/floor{
 	icon_state = "grass1"
@@ -31543,11 +31568,11 @@
 /area/station/engineering/break_room)
 "umY" = (
 /obj/structure/table/woodentable,
-/obj/item/painting_frame{
+/obj/item/weapon/picture_frame/wooden{
 	pixel_x = 2;
 	pixel_y = 5
 	},
-/obj/item/painting_frame{
+/obj/item/weapon/picture_frame/wooden{
 	pixel_x = -2
 	},
 /obj/item/stack/sheet/cloth{
@@ -31783,7 +31808,7 @@
 /obj/structure/rack,
 /obj/item/weapon/storage/briefcase/inflatable,
 /obj/item/clothing/suit/storage/hazardvest,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /turf/simulated/floor/plating,
 /area/station/maintenance/science)
 "uzx" = (
@@ -32849,7 +32874,7 @@
 /area/asteroid/research_outpost/outpost_misc_lab)
 "vzF" = (
 /obj/structure/closet/secure_closet/security,
-/obj/item/clothing/mask/gas/sechailer,
+/obj/item/clothing/mask/breath/gas/sechailer,
 /obj/item/weapon/kitchenknife/combat,
 /obj/machinery/requests_console/security{
 	pixel_y = 25
@@ -33721,9 +33746,6 @@
 /turf/simulated/floor/engine/nitrogen,
 /area/station/engineering/atmos)
 "wnk" = (
-/obj/item/tape/engineering{
-	icon_state = "engineering_h"
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/cable{
@@ -34709,15 +34731,6 @@
 	},
 /turf/simulated/floor,
 /area/station/medical/reception)
-"xjf" = (
-/obj/random/foods/food_trash,
-/obj/item/tape/engineering{
-	icon_state = "engineering_h"
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/turf_decal/set_burned,
-/turf/simulated/floor/plating,
-/area/station/maintenance/science)
 "xjt" = (
 /obj/machinery/firealarm{
 	dir = 4;
@@ -34840,7 +34853,7 @@
 /obj/structure/rack,
 /obj/item/clothing/suit/fire/firefighter,
 /obj/item/weapon/tank/oxygen,
-/obj/item/clothing/mask/gas/coloured,
+/obj/item/clothing/mask/breath/gas/coloured,
 /obj/item/weapon/reagent_containers/spray/extinguisher,
 /obj/item/clothing/head/hardhat/red,
 /obj/item/clothing/glasses/meson,
@@ -72344,7 +72357,7 @@ hgW
 fdT
 yiI
 dsj
-woA
+eDl
 woA
 woA
 ekG
@@ -72604,7 +72617,7 @@ qtz
 stx
 uyq
 woA
-woA
+eDl
 woA
 woA
 wyg
@@ -73115,15 +73128,15 @@ hgW
 ajZ
 akk
 hdp
-lUt
+nUG
 tFy
 agj
-xjf
+fQc
 afb
 afd
+ntz
 wyg
-wyg
-wyg
+fPs
 wyg
 wyg
 uIN
@@ -73375,7 +73388,7 @@ akM
 lUt
 lUt
 lUt
-lUt
+nUG
 hbg
 hes
 lhB
@@ -73633,11 +73646,11 @@ lUt
 afZ
 agk
 lUt
+mQT
 lUt
 lUt
 lUt
-lUt
-lUt
+nUG
 ftf
 jNU
 wWt
@@ -74667,9 +74680,9 @@ bRr
 rtz
 lUt
 lUt
-lUt
+eMH
 aqf
-lUt
+qFF
 lUt
 acL
 agV

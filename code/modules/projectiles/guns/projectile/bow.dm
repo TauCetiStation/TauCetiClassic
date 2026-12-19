@@ -166,7 +166,7 @@
 
 	var/obj/item/weapon/arrow/A = arrow
 	A.loc = get_turf(user)
-	A.throw_at(target, (tension * release_speed) + 1, tension * release_speed, user)
+	A.throw_at(target, (tension * release_speed) + 1, tension * release_speed, user, parabola = FALSE)
 	arrow = null
 	flags_2 &= ~CANT_BE_INSERTED
 	tension = 0

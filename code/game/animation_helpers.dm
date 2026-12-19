@@ -3,6 +3,11 @@
 	var/is_invis_anim = FALSE
 	//For handling persistent filters
 
+// A small squish to telegraph that something opened or shuffled its contents.
+/atom/movable/proc/do_squish_animation()
+	animate(src, time = 1.5, transform = matrix(transform).Scale(1.07, 0.9))
+	animate(time = 2, transform = matrix(transform).Scale(1/1.07, 1/0.9))
+
 /atom/proc/before_shake_animation(intensity, time, intensity_dropoff, list/viewers)
 	return
 
@@ -336,3 +341,8 @@
 		return
 	is_invis_anim = FALSE
 	invisibility = old_invisibility
+
+/atom/movable/proc/do_throw_animation(animation_tag = "throw_animation")
+	var/old_pixel_y = pixel_y
+	animate(src, pixel_y = pixel_y + 12, time = 2, easing = SINE_EASING|EASE_OUT, tag = animation_tag, flags = ANIMATION_PARALLEL)
+	animate(pixel_y = old_pixel_y, time = 2, easing = SINE_EASING|EASE_IN)

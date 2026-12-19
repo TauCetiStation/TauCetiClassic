@@ -1,4 +1,5 @@
 /obj/item
+	blocks_emissive = TRUE
 	name = "item"
 	icon = 'icons/obj/items.dmi'
 	w_class = SIZE_SMALL
@@ -135,6 +136,8 @@
 		var/datum/action/B = new path (src)
 		item_actions += B
 
+	INIT_EMISSIVE_BLOCKER(src)
+
 	return INITIALIZE_HINT_NORMAL
 
 /obj/item/proc/check_allowed_items(atom/target, not_inside, target_self)
@@ -250,7 +253,7 @@
 	if(freeze_movement || !user.can_pickup(src))
 		return
 
-	remove_outline()
+	remove_outline(user)
 	add_fingerprint(user)
 
 	if(!pickup(user))
@@ -337,7 +340,7 @@
 		to_chat(user, "<span class='notice'>Your claws aren't capable of such fine manipulation!</span>")
 		return
 
-	remove_outline()
+	remove_outline(user)
 	if(!pickup(user))
 		return
 	user.put_in_active_hand(src)
@@ -366,9 +369,9 @@
 			return FALSE
 	return ..()
 
-/obj/item/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback)
+/obj/item/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, parabola = TRUE, datum/callback/callback)
 	callback = CALLBACK(src, PROC_REF(after_throw), callback) // Replace their callback with our own.
-	. = ..(target, range, speed, thrower, spin, diagonals_first, callback)
+	. = ..(target, range, speed, thrower, spin, diagonals_first, parabola, callback)
 
 /obj/item/proc/after_throw(datum/callback/callback)
 	if (callback) //call the original callback
@@ -737,7 +740,7 @@
 	usr.UnarmedAttack(src)
 	return
 
-/obj/item/proc/use_tool(atom/target, mob/living/user, delay, amount = 0, volume = 0, quality = null, datum/callback/extra_checks = null, required_skills_override = null, skills_speed_bonus = -0.4, can_move = FALSE, particle_type = null)
+/obj/item/proc/use_tool(atom/target, mob/living/user, delay, amount = 0, volume = 0, quality = null, datum/callback/extra_checks = null, required_skills_override = null, skills_speed_bonus = -0.4, can_move = FALSE, particle_type = null, list/particle_params = null)
 	// No delay means there is no start message, and no reason to call tool_start_check before use_tool.
 	// Run the start check here so we wouldn't have to call it manually.
 	if(user.is_busy())
@@ -779,11 +782,11 @@
 		var/datum/callback/tool_check = CALLBACK(src, PROC_REF(tool_check_callback), user, amount, extra_checks, target)
 
 		if(ismob(target))
-			if(!do_mob(user, target, delay, extra_checks = tool_check, particle_type = particle_use_type))
+			if(!do_mob(user, target, delay, extra_checks = tool_check, particle_type = particle_use_type, particle_params = particle_params))
 				return
 
 		else
-			if(!do_after(user, delay, target=target, can_move = can_move, extra_checks = tool_check, particle_type = particle_use_type))
+			if(!do_after(user, delay, target=target, can_move = can_move, extra_checks = tool_check, particle_type = particle_use_type, particle_params = particle_params))
 				return
 	else
 		// Invoke the extra checks once, just in case.
@@ -1098,15 +1101,14 @@
 	var/mob/living/carbon/human/H = user
 	SEND_SIGNAL(H, COMSIG_CLICK_CTRL_SHIFT, src)
 
-/obj/item/try_wrap_up(wrap_type)
+/obj/item/try_wrap_up(wrap_type, wrap_icon_state = null)
 	var/size = round(w_class)
 	if(size < SIZE_MINUSCULE || size > SIZE_BIG)
 		return null
 
 	var/obj/item/smallDelivery/P = new /obj/item/smallDelivery(get_turf(loc))	//Aaannd wrap it up!
 	P.w_class = w_class
-	P.icon_state = "deliverycrate[size]"
-
+	P.icon_state = wrap_icon_state ? wrap_icon_state : "deliverycrate[size]"
 	P.add_texture(wrap_type)
 
 	forceMove(P)
