@@ -55,13 +55,11 @@ export const Autodoc = (props, context) => {
               <Button
                 className="Header_Button"
                 icon="sign-out"
-                content="открыть"
                 onClick={() => act('open')}
               />
               <Button
                 className="Header_Button"
                 icon={medical_access ? 'lock' : 'unlock'}
-                content={medical_access ? 'заблок.' : 'разблок.'}
                 onClick={() => act('access')}
               />
             </div>
@@ -187,7 +185,7 @@ const Procedures = (props, context) => {
           className="OperationButton"
           selected={operation.selected ? 1 : 0}
           disabled={operating}
-          content={operation.name}
+          content={(operation.selected ? '> ' : '') + operation.name}
           onClick={() =>
             act('add_operation', {
               surgery_zone: operation.target_zone,
@@ -206,7 +204,7 @@ const HumanDoll = (props, context) => {
       <svg width="100%" height="100%" viewBox="0 0 89 153" fill="none">
         <path
           d="M39.125 151.5V103.286L44.5 108.643L49.875 103.286V151.5H76.75V146.143L71.375 140.786H66V65.7857L71.375 60.4286L76.75 71.1429V76.5L71.375 81.8571V92.5714L76.75 97.9286H82.125L87.5 92.5714V65.7857L82.125 55.0714L66 39H60.625L55.25 33.6429L66 22.9286V17.5714L49.875 1.5H39.125L23 17.5714V22.9286L33.75 33.6429L28.375 39H23L6.875 55.0714L1.5 65.7857V92.5714L6.875 97.9286H12.25L17.625 92.5714V81.8571L12.25 76.5V71.1429L17.625 60.4286L23 65.7857V140.786H17.625L12.25 146.143V151.5H39.125Z"
-          stroke="#5ca928"
+          stroke="#5A6472"
           stroke-width="0.25vw"
           stroke-linejoin="bevel"
         />
@@ -261,10 +259,10 @@ const HumanDoll = (props, context) => {
         top="25vw"
       />
       <Box className="DollLetter" position="absolute" bottom="1vw" left="1vw">
-        R
+        П
       </Box>
       <Box className="DollLetter" position="absolute" bottom="1vw" right="1vw">
-        L
+        Л
       </Box>
     </Box>
   );
