@@ -228,7 +228,7 @@
 	var/obj/structure/cable/attached		// the attached cable
 	required_skills = list(/datum/skill/engineering = SKILL_LEVEL_TRAINED)
 
-/obj/machinery/power/shieldwallgen/down_shield()
+/obj/machinery/power/shieldwallgen/proc/down_shield()
 	update_power_use(IDLE_POWER_USE)
 
 	icon_state = "Shield_Gen"
@@ -239,7 +239,7 @@
 
 	STOP_PROCESSING(SSmachines, src)
 
-/obj/machinery/power/shieldwallgen/up_shield()
+/obj/machinery/power/shieldwallgen/proc/up_shield()
 	update_power_use(ACTIVE_POWER_USE)
 
 	icon_state = "Shield_Gen +a"
