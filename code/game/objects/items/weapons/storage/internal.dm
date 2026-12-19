@@ -40,7 +40,7 @@
 
 		if(try_open(user)) // this must come before the screen objects only block
 			return FALSE
-		
+
 		return TRUE
 	return FALSE
 
@@ -88,3 +88,11 @@
 
 /obj/item/weapon/storage/internal/proc/set_space(storage_space)
 	max_storage_space = storage_space
+
+/obj/item/weapon/storage/internal/visible/remove_from_storage(obj/item/W, atom/new_location, NoUpdate = FALSE)
+	. = ..()
+	master_item.update_icon()
+
+/obj/item/weapon/storage/internal/visible/handle_item_insertion(obj/item/W, prevent_warning = FALSE, NoUpdate = FALSE)
+	. = ..()
+	master_item.update_icon()
