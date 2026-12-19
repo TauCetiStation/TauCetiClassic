@@ -228,6 +228,25 @@
 	var/obj/structure/cable/attached		// the attached cable
 	required_skills = list(/datum/skill/engineering = SKILL_LEVEL_TRAINED)
 
+/obj/machinery/power/shieldwallgen/down_shield()
+	update_power_use(IDLE_POWER_USE)
+
+	icon_state = "Shield_Gen"
+	active = FALSE
+
+	for(var/dir in list(1,2,4,8))
+		cleanup(dir)
+
+	STOP_PROCESSING(SSmachines, src)
+
+/obj/machinery/power/shieldwallgen/up_shield()
+	update_power_use(ACTIVE_POWER_USE)
+
+	icon_state = "Shield_Gen +a"
+	active = TRUE
+
+	START_PROCESSING(SSmachines, src)
+
 /obj/machinery/power/shieldwallgen/interact(mob/user)
 	. = ..()
 	if(!anchored)
@@ -241,38 +260,31 @@
 		return FALSE
 
 	user.SetNextMove(CLICK_CD_INTERACT)
-	if(active == TRUE)
-		update_power_use(idle_power_usage)
-		active = FALSE
-		icon_state = "Shield_Gen"
 
+	if(active == TRUE)
+		down_shield()
 		user.visible_message("[user] turned the shield generator off.", \
-			"You turn off the shield generator.", \
-			"You hear heavy droning fade out.")
-		for(var/dir in list(1,2,4,8)) cleanup(dir)
-		STOP_PROCESSING(SSmachines, src)
+							 "You turn off the shield generator.", \
+							 "You hear heavy droning fade out.")
 	else
-		update_power_use(active_power_usage)
-		active = TRUE
-		icon_state = "Shield_Gen +a"
+		up_shield()
 		user.visible_message("[user] turned the shield generator on.", \
-			"You turn on the shield generator.", \
-			"You hear heavy droning.")
-		START_PROCESSING(SSmachines, src)
+							 "You turn on the shield generator.", \
+							 "You hear heavy droning.")
 
 /obj/machinery/power/shieldwallgen/process()
 	if(!anchored || stat & BROKEN)
+		down_shield()
 		return PROCESS_KILL
 	if(!COOLDOWN_FINISHED(src, shieldgen_next_procces_time))
 		return FALSE
 	COOLDOWN_START(src, shieldgen_next_procces_time, 10 SECONDS)
 	// todo: do cool procces later
-	addtimer(CALLBACK(src, PROC_REF(add_load), active_power_usage), 10 SECONDS)
+	add_load(ACTIVE_POWER_USE)
 
 	if(active)
 		if(!anchored)
-			active = FALSE
-			update_power_use(idle_power_usage)
+			down_shield()
 			return PROCESS_KILL
 		// todo: refactor this next time
 		addtimer(CALLBACK(src, PROC_REF(setup_field), 1), 1 SECONDS)
@@ -281,13 +293,9 @@
 		addtimer(CALLBACK(src, PROC_REF(setup_field), 8), 4 SECONDS)
 
 	if(!avail())
-		update_power_use(idle_power_usage)
 		visible_message("<span class='warning'>The [src.name] shuts down due to lack of power!</span>", \
 						"You hear heavy droning fade out")
-		icon_state = "Shield_Gen"
-		active = FALSE
-		for(var/dir in list(1,2,4,8))
-			cleanup(dir)
+		down_shield()
 
 		return PROCESS_KILL
 
