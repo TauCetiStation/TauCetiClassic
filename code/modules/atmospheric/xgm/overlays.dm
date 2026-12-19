@@ -27,7 +27,7 @@
 /datum/xgm_temperature_overlay/hotter
 	id = "hotter"
 
-	temperature_range = list(T0C + 500, 1500)
+	temperature_range = list(T0C + 500, T0C + 1500)
 
 	overlay_particle_type = /particles/turf_smoke/heatwave/hotter
 	overlay_particle_flags = PARTICLE_DISPLACE_EFFECT
