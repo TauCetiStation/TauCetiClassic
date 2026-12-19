@@ -158,7 +158,7 @@
 	var/list/preserved_items = list()
 
 	for(var/obj/item/I in internal_storage.contents)
-		if(I.type in subtypesof(/obj/item/weapon/reagent_containers/food/snacks) - typesof(/obj/item/weapon/reagent_containers/food/snacks/grown))
+		if(I.type in (subtypesof(/obj/item/weapon/reagent_containers/food/snacks) - typesof(/obj/item/weapon/reagent_containers/food/snacks/grown)))
 			preserved_items += I.type
 
 	data.set_raw_value("foods", preserved_items)
