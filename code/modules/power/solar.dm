@@ -107,7 +107,7 @@
 /obj/machinery/power/solar/attack_hand(mob/user)
 	if(!dust_percent)
 		return ..()
-	user.visible_message("<span class='notice'>Очищает [CASE(src, ACCUSATIVE_CASE)] от пыли.</span>")
+	user.visible_message("<span class='notice'>[user] очищает [CASE(src, ACCUSATIVE_CASE)] от пыли.</span>")
 	if(user.is_busy(src) || !do_after(user, 3 SECONDS, target = src, particle_type = /particles/solar_dust))
 		return
 
@@ -131,9 +131,7 @@
 
 /obj/machinery/power/solar/atom_fix()
 	. = ..()
-	world.log << stat
 	stat &= ~BROKEN
-	world.log << stat
 	update_icon()
 
 /obj/machinery/power/solar/deconstruct(disassembled = TRUE)
