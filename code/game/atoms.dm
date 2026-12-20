@@ -411,7 +411,9 @@
 		//Hash this shit.
 		var/full_print = H.get_full_print()
 
-		//He has no prints!
+		fingerprintslast = H.key // Silently add user`s fingerprint to admin staff
+
+		//He has no prints! Admins must be annonced it`s the potential villian
 		if (length(full_print) != 32 || (FINGERPRINTS in H.mutations) || HAS_TRAIT(H, TRAIT_NO_FINGERPRINT))
 			if(fingerprintslast != H.key) //Admins still gotta know
 				LAZYADD(fingerprintshidden, "(Has no fingerprints) Real name: [H.real_name], Key: [H.key]")
