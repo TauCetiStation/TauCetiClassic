@@ -108,7 +108,7 @@
 	if(!dust_percent)
 		return ..()
 	user.visible_message("<span class='notice'>Очищает [CASE(src, ACCUSATIVE_CASE)] от пыли.</span>")
-	if(user.is_busy(src) || !do_after(user, 5 SECONDS, target = src, particle_type = /particles/solar_dust))
+	if(user.is_busy(src) || !do_after(user, 3 SECONDS, target = src, particle_type = /particles/solar_dust))
 		return
 
 	dust_percent = 0
@@ -131,11 +131,10 @@
 
 /obj/machinery/power/solar/atom_fix()
 	. = ..()
-	if(stat & ~BROKEN || flags & NODECONSTRUCT)
-		return
-	if(.)
-		stat &= ~BROKEN
-		update_icon()
+	world.log << stat
+	stat &= ~BROKEN
+	world.log << stat
+	update_icon()
 
 /obj/machinery/power/solar/deconstruct(disassembled = TRUE)
 	if(flags & NODECONSTRUCT)
@@ -173,14 +172,16 @@
 			solar.icon_state = "sp_1"
 
 	solar.color = rgb(round(255 - 125 * dust_percent / 100), round(255 - 145 * dust_percent / 100), round(255 - 165 * dust_percent / 100))
-	if(adir != ndir)
+
+	if(adir != ndir && !(stat & BROKEN))
 		adir = (360+adir+clamp(ndir-adir,-10,10)) % 360
 		cut_overlay(solar)
 		vis_contents += solar
 		animate(solar, transform = turn(matrix(), adir + 180), time = 5, easing = SINE_EASING)
 		addtimer(CALLBACK(src, PROC_REF(solar_moved)), 5, TIMER_UNIQUE|TIMER_OVERRIDE)
-	else
-		add_overlay(solar)
+		return
+
+	add_overlay(solar)
 	return
 
 /obj/machinery/power/solar/proc/solar_moved()
