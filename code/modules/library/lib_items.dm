@@ -47,15 +47,17 @@
 /obj/structure/bookcase/continuity_scheme()
 	return new /datum/validated_set(list(
 			"bookcase_name" = new /datum/validator/text(
-				max_length = 100
+				max_length = MAX_LNAME_LEN * 2
 			),
 			"book_types" = new /datum/validator/array(
-				element_validator = new /datum/validator/one_of(
+				key_validator = new /datum/validator/one_of(
 					allowed_values = subtypesof(/obj/item/weapon/book)
-				)
+				),
+				max_length = max_books,
 			),
 			"book_ids" = new /datum/validator/array(
-				element_validator = new /datum/validator/num()
+				key_validator = new /datum/validator/num(),
+				max_length = max_books,
 			)
 	))
 
@@ -72,7 +74,7 @@
 		else
 			book_types += B.type
 
-	data.set_raw_value("bookcase_name", sanitize(name, max_length = 100))
+	data.set_raw_value("bookcase_name", name)
 	data.set_raw_value("book_types", book_types)
 	data.set_raw_value("book_ids", book_ids)
 	return data
@@ -102,12 +104,12 @@
 
 	var/ids_list = "(" + list2text(book_ids) + ")"
 
-	var/DBQuery/query = dbcon.NewQuery("SELECT * FROM erro_library WHERE id IN '[ids_list]' AND deletereason IS NULL")
+	var/DBQuery/query = dbcon.NewQuery("SELECT author, title, category, id FROM erro_library WHERE id IN '[ids_list]' AND deletereason IS NULL")
 	query.Execute()
 
 	while(query.NextRow())
 		var/obj/item/weapon/book/B = new(src)
-		B.setup_book(query.item[2], query.item[3], query.item[4], query.item[1])
+		B.setup_book(query.item[1], query.item[2], query.item[3], query.item[4])
 
 /obj/structure/bookcase/attackby(obj/O, mob/user)
 	if(istype(O, /obj/item/weapon/book) && can_place_a_book())
@@ -119,7 +121,7 @@
 		if(!newname)
 			return
 		else
-			name = ("[initial(name)] ([sanitize(newname, max_length = 89)])")
+			name = ("[initial(name)] ([sanitize(newname, max_length = MAX_LNAME_LEN * 2)])")
 	else
 		..()
 

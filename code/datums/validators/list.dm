@@ -22,9 +22,13 @@
 /datum/validator/array/New(datum/validator/key_validator, datum/validator/element_validator, max_length, strict_not_associative)
 	if(istype(key_validator))
 		src.key_validator = key_validator
+		if(key_validator.should_normalize)
+			should_normalize = TRUE
 
 	if(istype(element_validator))
 		src.element_validator = element_validator
+		if(key_validator.should_normalize)
+			should_normalize = TRUE
 
 	if(isnum(max_length))
 		src.max_length = max_length
@@ -35,6 +39,20 @@
 	if(src.strict_not_associative && src.element_validator)
 		stack_trace("Misconfigured [type]: can't validate element for non-associative lists!")
 		src.element_validator = null
+
+/datum/validator/array/normalize(list/my_list)
+	var/list/new_my_list = list()
+	for(var/key, element in my_list)
+		var/new_key = null
+		var/new_element = null
+		if(key_validator && key_validator.should_normalize)
+			new_key = key_validator.normalize(key)
+		if(element_validator && element_validator.should_normalize)
+			new_element = element_validator.normalize(element)
+
+		new_my_list[new_key] = new_element
+
+	return new_my_list
 
 /datum/validator/array/validate(list/my_list)
 	if(!istype(src.key_validator))
