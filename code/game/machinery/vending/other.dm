@@ -233,12 +233,12 @@
 	product_ads = "Go and grab some blood!;I'm hope you are not bloody vampire.;Only from nice virgins!;Natural liquids!;This stuff saves lives."
 	//req_access_txt = "5"
 	products = list(
-		/obj/item/weapon/reagent_containers/blood/APlus = 7,
-		/obj/item/weapon/reagent_containers/blood/AMinus = 4,
-		/obj/item/weapon/reagent_containers/blood/BPlus = 4,
+		/obj/item/weapon/reagent_containers/blood/APlus = 2,
+		/obj/item/weapon/reagent_containers/blood/AMinus = 2,
+		/obj/item/weapon/reagent_containers/blood/BPlus = 2,
 		/obj/item/weapon/reagent_containers/blood/BMinus = 2,
-		/obj/item/weapon/reagent_containers/blood/OPlus = 7,
-		/obj/item/weapon/reagent_containers/blood/OMinus = 4,
+		/obj/item/weapon/reagent_containers/blood/OPlus = 2,
+		/obj/item/weapon/reagent_containers/blood/OMinus = 2,
 	)
 	contraband = list(
 		/obj/item/weapon/reagent_containers/pill/stox = 10,

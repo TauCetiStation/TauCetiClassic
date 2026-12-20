@@ -24389,13 +24389,11 @@
 /turf/simulated/floor,
 /area/station/civilian/playroom)
 "aRc" = (
-/obj/structure/table,
-/obj/item/weapon/folder/white,
-/obj/item/weapon/pen,
 /obj/machinery/computer/guestpass{
 	dir = 1;
 	pixel_y = 28
 	},
+/obj/machinery/smartfridge/blood,
 /turf/simulated/floor{
 	dir = 9;
 	icon_state = "whiteblue"
@@ -33111,7 +33109,6 @@
 /obj/machinery/light/smart{
 	dir = 4
 	},
-/obj/structure/closet/secure_closet/personal/patient,
 /turf/simulated/floor{
 	dir = 4;
 	icon_state = "blue"
@@ -36494,38 +36491,6 @@
 /turf/simulated/floor,
 /area/station/medical/chemistry)
 "bmh" = (
-/obj/item/weapon/reagent_containers/blood/AMinus{
-	pixel_x = -7;
-	pixel_y = -3
-	},
-/obj/item/weapon/reagent_containers/blood/APlus{
-	pixel_x = -5;
-	pixel_y = 4
-	},
-/obj/item/weapon/reagent_containers/blood/empty{
-	pixel_x = 1;
-	pixel_y = -4
-	},
-/obj/item/weapon/reagent_containers/blood/empty{
-	pixel_x = 1;
-	pixel_y = -4
-	},
-/obj/item/weapon/reagent_containers/blood/BMinus{
-	pixel_y = 4
-	},
-/obj/item/weapon/reagent_containers/blood/BPlus{
-	pixel_x = 5;
-	pixel_y = 3
-	},
-/obj/item/weapon/reagent_containers/blood/OMinus{
-	pixel_x = -5;
-	pixel_y = -1
-	},
-/obj/item/weapon/reagent_containers/blood/OPlus{
-	pixel_x = 4;
-	pixel_y = 2
-	},
-/obj/structure/table/glass,
 /obj/structure/cable{
 	d2 = 8;
 	icon_state = "0-8"
@@ -36545,6 +36510,7 @@
 	name = "Medbay top APC";
 	pixel_y = 27
 	},
+/obj/structure/closet/secure_closet/personal/patient,
 /turf/simulated/floor{
 	dir = 5;
 	icon_state = "blue"
@@ -79034,6 +79000,11 @@
 	dir = 8;
 	pixel_x = 24
 	},
+/obj/item/weapon/reagent_containers/blood/empty,
+/obj/item/weapon/reagent_containers/blood/empty,
+/obj/item/weapon/reagent_containers/blood/empty,
+/obj/item/weapon/reagent_containers/blood/empty,
+/obj/item/weapon/reagent_containers/blood/empty,
 /turf/simulated/floor{
 	dir = 4;
 	icon_state = "whiteblue"
