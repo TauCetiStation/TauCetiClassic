@@ -105,8 +105,10 @@
 		..()
 
 /obj/machinery/power/solar/attack_hand(mob/user)
+	if(!dust_percent)
+		return ..()
 	user.visible_message("<span class='notice'>Очищает [CASE(src, ACCUSATIVE_CASE)] от пыли.</span>")
-	if(user.is_busy(src) || !do_after(user, 5 SECONDS, target = src))
+	if(user.is_busy(src) || !do_after(user, 5 SECONDS, target = src, particle_type = /particles/solar_dust))
 		return
 
 	dust_percent = 0
@@ -126,6 +128,14 @@
 	. = ..()
 	if(.)
 		playsound(loc, 'sound/effects/glassbr3.ogg', VOL_EFFECTS_MASTER, 100, TRUE)
+
+/obj/machinery/power/solar/atom_fix()
+	. = ..()
+	if(stat & ~BROKEN || flags & NODECONSTRUCT)
+		return
+	if(.)
+		stat &= ~BROKEN
+		update_icon()
 
 /obj/machinery/power/solar/deconstruct(disassembled = TRUE)
 	if(flags & NODECONSTRUCT)
@@ -161,9 +171,6 @@
 			solar.icon_state = "sp_2"
 		else
 			solar.icon_state = "sp_1"
-
-	if(stat & BROKEN)
-		solar.icon_state = "sp_1"
 
 	solar.color = rgb(round(255 - 125 * dust_percent / 100), round(255 - 145 * dust_percent / 100), round(255 - 165 * dust_percent / 100))
 	if(adir != ndir)
