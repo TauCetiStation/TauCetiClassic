@@ -47,6 +47,7 @@
 	var/obj/machinery/power/solar_control/control = null
 	var/obj/effect/object_solar/solar
 	var/dust_percent = 0
+	var/is_rotating = FALSE
 
 /obj/machinery/power/solar/atom_init(mapload, obj/item/solar_assembly/S, process = 1)
 	. = ..()
@@ -171,20 +172,27 @@
 
 	solar.color = rgb(round(255 - 125 * dust_percent / 100), round(255 - 145 * dust_percent / 100), round(255 - 165 * dust_percent / 100))
 
-	if(adir != ndir && !(stat & BROKEN))
-		adir = (360+adir+clamp(ndir-adir,-10,10)) % 360
-		cut_overlay(solar)
-		vis_contents += solar
-		animate(solar, transform = turn(matrix(), adir + 180), time = 5, easing = SINE_EASING)
-		addtimer(CALLBACK(src, PROC_REF(solar_moved)), 5, TIMER_UNIQUE|TIMER_OVERRIDE)
+	if(!is_rotating)
+		add_overlay(solar)
+	return
+
+/obj/machinery/power/solar/proc/update_angle()
+	if(is_rotating)
 		return
 
-	add_overlay(solar)
-	return
+	adir = (360+adir+clamp(ndir-adir,-45,45)) % 360
+
+
+	is_rotating = TRUE
+	cut_overlay(solar)
+	vis_contents += solar
+	animate(solar, transform = turn(matrix(), adir + 180), time = 5, easing = SINE_EASING)
+	addtimer(CALLBACK(src, PROC_REF(solar_moved)), 5, TIMER_UNIQUE|TIMER_OVERRIDE)
 
 /obj/machinery/power/solar/proc/solar_moved()
 	vis_contents -= solar
 	add_overlay(solar)
+	is_rotating = FALSE
 
 /obj/machinery/power/solar/proc/update_solar_exposure()
 	if(!SSsun)
@@ -204,7 +212,7 @@
 	if(!control)	return
 
 	if(adir != ndir)
-		update_icon()
+		update_angle()
 		update_solar_exposure()
 
 	if(prob(2))
@@ -340,7 +348,7 @@
 /obj/machinery/power/solar_control/atom_init()
 	. = ..()
 	connect_to_network()
-	if(track == 2 && SSticker.current_state != GAME_STATE_PLAYING)
+	if((track == 2) && (SSticker.current_state != GAME_STATE_PLAYING))
 		RegisterSignal(SSticker, COMSIG_TICKER_ROUND_STARTING, .proc/on_sun_generated)
 
 /obj/machinery/power/solar_control/Destroy()
