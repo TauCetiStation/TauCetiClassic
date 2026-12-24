@@ -79,6 +79,15 @@
 	. = ..()
 	reset_grid()
 
+/obj/item/canvas/proc/set_painting(grid, name)
+	if(name)
+		painting_name = name
+
+	if(grid)
+		src.grid = grid
+		finalized = TRUE
+		generate_proper_overlay()
+
 /obj/item/canvas/proc/reset_grid()
 	grid = new/list(width, height)
 	for(var/x in 1 to width)
