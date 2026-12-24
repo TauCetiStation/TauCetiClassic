@@ -4,7 +4,7 @@ SUBSYSTEM_DEF(lighting)
 	init_order    = SS_INIT_LIGHTING
 	wait          = SS_WAIT_LIGHTING
 
-	flags = SS_TICKER | SS_SHOW_IN_MC_TAB
+	flags = SS_TICKER
 	msg_lobby = "Включаем свет..."
 
 	var/static/list/sources_queue = list() // List of lighting sources queued for update.
