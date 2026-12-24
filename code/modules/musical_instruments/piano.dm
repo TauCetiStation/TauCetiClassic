@@ -14,7 +14,7 @@
 
 /obj/structure/device/piano/atom_init()
 	. = ..()
-	MP = new(src, sound_path)
+	MP = new(src, sound_path, list("Cn1", "Cn9"))
 
 /obj/structure/device/piano/Destroy()
 	QDEL_NULL(MP)

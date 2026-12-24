@@ -10,7 +10,7 @@
 
 /obj/item/device/violin/atom_init()
 	. = ..()
-	MP = new(src, "sound/musical_instruments/violin")
+	MP = new(src, "sound/musical_instruments/violin", list("Cn1", "F#8"))
 
 /obj/item/device/violin/Destroy()
 	QDEL_NULL(MP)
