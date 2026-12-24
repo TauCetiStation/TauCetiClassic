@@ -6019,17 +6019,10 @@
 	},
 /area/station/security/main)
 "ajV" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 9
+/obj/structure/preservation_barrel,
+/turf/simulated/floor/wood{
+	icon_state = "wood9"
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 5
-	},
-/obj/effect/decal/turf_decal{
-	dir = 1;
-	icon_state = "warn"
-	},
-/turf/simulated/floor,
 /area/station/civilian/cold_room)
 "ajW" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on,
@@ -11920,10 +11913,17 @@
 /turf/environment/space,
 /area/shuttle/mining/station)
 "atK" = (
+/obj/effect/decal/turf_decal/wood/dark{
+	icon_state = "siding_wood_line";
+	dir = 1
+	},
+/obj/machinery/atmospherics/components/unary/vent_pump/on{
+	dir = 4
+	},
 /obj/structure/cable{
-	d1 = 2;
+	d1 = 4;
 	d2 = 8;
-	icon_state = "2-8"
+	icon_state = "4-8"
 	},
 /turf/simulated/floor,
 /area/station/civilian/cold_room)
@@ -22811,13 +22811,7 @@
 /obj/machinery/alarm{
 	pixel_y = 24
 	},
-/obj/structure/table/woodentable,
-/obj/item/weapon/lighter/zippo{
-	pixel_x = 15;
-	pixel_y = 8
-	},
-/obj/item/weapon/reagent_containers/food/drinks/bottle/wine,
-/obj/item/weapon/reagent_containers/food/drinks/bottle/wine,
+/obj/structure/preservation_barrel,
 /turf/simulated/floor{
 	icon_state = "grimy"
 	},
@@ -23349,6 +23343,12 @@
 /obj/item/tableclock{
 	pixel_x = 4;
 	pixel_y = 12
+	},
+/obj/item/weapon/reagent_containers/food/drinks/bottle/wine,
+/obj/item/weapon/reagent_containers/food/drinks/bottle/wine,
+/obj/item/weapon/lighter/zippo{
+	pixel_x = -5;
+	pixel_y = 5
 	},
 /turf/simulated/floor{
 	icon_state = "grimy"
@@ -25663,13 +25663,10 @@
 	},
 /area/station/civilian/chapel/office)
 "aTp" = (
-/obj/structure/closet/gmcloset{
-	name = "formal wardrobe"
-	},
 /obj/item/device/radio/intercom{
 	pixel_x = -25
 	},
-/obj/item/device/tagger/shop,
+/obj/structure/preservation_barrel,
 /turf/simulated/floor/wood,
 /area/station/civilian/bar)
 "aTq" = (
@@ -31664,9 +31661,8 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/engineering)
 "bdE" = (
-/obj/machinery/door/firedoor{
-	dir = 4
-	},
+/obj/structure/disposalpipe/segment,
+/obj/effect/decal/remains/robot,
 /turf/simulated/floor/plating,
 /area/station/maintenance/cargo)
 "bdF" = (
@@ -36907,21 +36903,9 @@
 /turf/simulated/floor/plating,
 /area/station/hallway/secondary/exit)
 "bmR" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 4;
-	icon_state = "1-4"
-	},
-/turf/simulated/floor/plating,
-/area/station/maintenance/cargo)
+/obj/structure/preservation_box,
+/turf/simulated/floor,
+/area/station/civilian/cold_room)
 "bmS" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -42548,6 +42532,7 @@
 	dir = 8
 	},
 /obj/item/weapon/storage/firstaid/regular,
+/obj/item/device/tagger/shop,
 /turf/simulated/floor/wood,
 /area/station/civilian/bar)
 "bwR" = (
@@ -44028,14 +44013,8 @@
 	name = "xeno_spawn";
 	pixel_x = -1
 	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 6
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 6
-	},
-/turf/simulated/floor{
-	icon_state = "showroomfloor"
+/turf/simulated/floor/wood{
+	icon_state = "wood9"
 	},
 /area/station/civilian/cold_room)
 "bzz" = (
@@ -46697,21 +46676,24 @@
 	},
 /area/station/rnd/hor)
 "bEp" = (
-/obj/structure/kitchenspike,
-/obj/machinery/light/smart{
-	dir = 1
-	},
-/turf/simulated/floor{
-	icon_state = "showroomfloor"
+/obj/machinery/icecream_vat,
+/turf/simulated/floor/wood{
+	icon_state = "wood9"
 	},
 /area/station/civilian/cold_room)
 "bEq" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 27
-	},
-/obj/machinery/icecream_vat,
 /obj/machinery/camera{
 	c_tag = "Kitchen Cold Room"
+	},
+/obj/structure/sink{
+	dir = 4;
+	pixel_x = 12
+	},
+/obj/structure/dryer{
+	pixel_y = 14
+	},
+/obj/structure/extinguisher_cabinet{
+	pixel_x = 27
 	},
 /turf/simulated/floor{
 	icon_state = "showroomfloor"
@@ -47051,6 +47033,14 @@
 /obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/decal/turf_decal/metal{
+	icon_state = "siding_line";
+	dir = 1
+	},
+/obj/effect/decal/turf_decal/wood/dark{
+	icon_state = "siding_wood_corner";
+	dir = 8
+	},
 /turf/simulated/floor{
 	icon_state = "showroomfloor"
 	},
@@ -48570,12 +48560,11 @@
 /turf/simulated/floor,
 /area/station/cargo/miningoffice)
 "bHC" = (
-/obj/structure/dryer{
-	dir = 4;
-	pixel_x = -6
+/obj/machinery/light/smart{
+	dir = 8
 	},
-/turf/simulated/floor{
-	icon_state = "showroomfloor"
+/turf/simulated/floor/wood{
+	icon_state = "wood9"
 	},
 /area/station/civilian/cold_room)
 "bHD" = (
@@ -48649,11 +48638,11 @@
 	},
 /area/station/bridge/hop_office)
 "bHI" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 9
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 9
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/effect/decal/turf_decal/wood/dark{
+	icon_state = "siding_wood_line";
+	dir = 8
 	},
 /turf/simulated/floor{
 	icon_state = "showroomfloor"
@@ -48707,14 +48696,26 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/atmos)
 "bHO" = (
-/obj/structure/sink{
-	dir = 4;
-	pixel_x = 12
+/obj/structure/disposalpipe/segment{
+	dir = 4
 	},
-/turf/simulated/floor{
-	icon_state = "showroomfloor"
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
 	},
-/area/station/civilian/cold_room)
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/simulated/floor/plating,
+/area/station/maintenance/cargo)
 "bHP" = (
 /obj/effect/landmark/start/medical_intern,
 /turf/simulated/floor{
@@ -49252,20 +49253,29 @@
 	},
 /area/station/medical/hallway)
 "bIJ" = (
-/obj/structure/kitchenspike,
 /obj/machinery/alarm{
 	pixel_y = 23
 	},
-/turf/simulated/floor{
-	icon_state = "showroomfloor"
+/obj/machinery/chem_master/condimaster{
+	name = "CondiMaster Neo"
+	},
+/turf/simulated/floor/wood{
+	icon_state = "wood9"
 	},
 /area/station/civilian/cold_room)
 "bIK" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor{
-	icon_state = "showroomfloor"
+/obj/structure/closet/crate{
+	desc = "It's a storage unit for kitchen clothes and equipment.";
+	name = "Kitchen Crate"
 	},
+/obj/item/clothing/head/chefhat,
+/obj/item/clothing/under/rank/chef,
+/obj/item/weapon/storage/box/mousetraps,
+/obj/item/weapon/storage/box/mousetraps,
+/obj/item/clothing/under/waiter,
+/obj/item/clothing/under/waiter,
+/obj/item/clothing/under/sundress,
+/turf/simulated/floor,
 /area/station/civilian/cold_room)
 "bIL" = (
 /obj/machinery/vending/robotics,
@@ -49276,12 +49286,9 @@
 /turf/simulated/floor,
 /area/station/rnd/robotics)
 "bIM" = (
-/obj/machinery/chem_master/condimaster{
-	name = "CondiMaster Neo";
-	pixel_x = -5
-	},
-/turf/simulated/floor{
-	icon_state = "showroomfloor"
+/obj/structure/preservation_table,
+/turf/simulated/floor/wood{
+	icon_state = "wood9"
 	},
 /area/station/civilian/cold_room)
 "bIN" = (
@@ -49875,19 +49882,14 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/disposal)
 "bJX" = (
-/obj/structure/closet/crate/freezer,
-/obj/machinery/atmospherics/components/unary/vent_pump/on{
-	dir = 4
-	},
 /obj/machinery/firealarm{
 	dir = 8;
 	pixel_x = -24
 	},
-/obj/effect/decal/turf_decal{
-	dir = 1;
-	icon_state = "warn"
+/obj/structure/preservation_barrel,
+/turf/simulated/floor/wood{
+	icon_state = "wood9"
 	},
-/turf/simulated/floor,
 /area/station/civilian/cold_room)
 "bJY" = (
 /obj/machinery/hologram/holopad,
@@ -49976,15 +49978,17 @@
 	},
 /area/station/medical/hallway)
 "bKh" = (
-/obj/structure/closet/secure_closet/freezer/meat,
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
+	},
+/obj/effect/decal/turf_decal/wood/dark{
+	icon_state = "siding_wood_line";
 	dir = 8
 	},
-/obj/effect/decal/turf_decal{
-	dir = 1;
-	icon_state = "warn"
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/turf/simulated/floor{
+	icon_state = "showroomfloor"
 	},
-/turf/simulated/floor,
 /area/station/civilian/cold_room)
 "bKi" = (
 /obj/structure/stool,
@@ -71864,6 +71868,25 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor,
 /area/station/engineering/engine)
+"eIB" = (
+/obj/effect/decal/turf_decal/metal{
+	icon_state = "siding_line";
+	dir = 1
+	},
+/obj/effect/decal/turf_decal/wood/dark{
+	icon_state = "siding_wood_corner";
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 9
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor,
+/area/station/civilian/cold_room)
 "eJb" = (
 /turf/simulated/floor{
 	icon_state = "blue"
@@ -74251,11 +74274,16 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/cargo)
 "gYZ" = (
-/obj/structure/rack,
-/obj/item/weapon/storage/toolbox/electrical,
-/obj/item/device/multitool,
-/turf/simulated/floor/plating,
-/area/station/maintenance/cargo)
+/obj/structure/closet/secure_closet/freezer/meat,
+/obj/effect/decal/turf_decal/metal{
+	icon_state = "siding_line";
+	dir = 1
+	},
+/obj/machinery/light/smart{
+	dir = 4
+	},
+/turf/simulated/floor,
+/area/station/civilian/cold_room)
 "gZb" = (
 /obj/structure/object_wall/mining{
 	icon_state = "1-3"
@@ -75398,6 +75426,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
+/obj/structure/rack,
+/obj/item/weapon/storage/toolbox/electrical,
+/obj/item/device/multitool,
 /turf/simulated/floor/plating,
 /area/station/maintenance/cargo)
 "icl" = (
@@ -79925,9 +79956,17 @@
 	},
 /area/station/engineering/drone_fabrication)
 "moP" = (
-/obj/effect/decal/turf_decal/set_damaged,
-/turf/simulated/floor/plating,
-/area/station/maintenance/cargo)
+/obj/effect/decal/turf_decal/metal{
+	icon_state = "siding_line";
+	dir = 1
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/simulated/floor,
+/area/station/civilian/cold_room)
 "mpb" = (
 /obj/structure/sign/warning/fire,
 /obj/machinery/atmospherics/components/binary/sampler/stock,
@@ -84176,6 +84215,12 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/hallway/secondary/arrival)
+"qRI" = (
+/obj/structure/kitchenspike,
+/turf/simulated/floor{
+	icon_state = "showroomfloor"
+	},
+/area/station/civilian/cold_room)
 "qRQ" = (
 /obj/structure/object_wall/cargo{
 	icon_state = "3,0"
@@ -84663,26 +84708,21 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/chapel)
 "rnx" = (
-/obj/structure/closet/crate{
-	desc = "It's a storage unit for kitchen clothes and equipment.";
-	name = "Kitchen Crate"
+/obj/effect/decal/turf_decal/wood/dark{
+	icon_state = "siding_wood_line";
+	dir = 1
 	},
-/obj/item/clothing/head/chefhat,
-/obj/item/clothing/under/rank/chef,
-/obj/item/weapon/storage/box/mousetraps,
-/obj/item/weapon/storage/box/mousetraps,
-/obj/item/clothing/under/waiter,
-/obj/item/clothing/under/waiter,
-/obj/item/clothing/under/sundress,
-/obj/structure/cable{
-	d2 = 4;
-	icon_state = "0-4"
-	},
-/obj/machinery/light/smart,
 /obj/machinery/power/apc{
 	dir = 8;
 	name = "apc left";
 	pixel_x = -28
+	},
+/obj/structure/cable{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/obj/machinery/light/smart{
+	dir = 8
 	},
 /turf/simulated/floor,
 /area/station/civilian/cold_room)
@@ -86978,9 +87018,9 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
 "tEw" = (
-/obj/effect/decal/remains/robot,
-/turf/simulated/floor/plating,
-/area/station/maintenance/cargo)
+/obj/structure/closet/crate/freezer,
+/turf/simulated/floor,
+/area/station/civilian/cold_room)
 "tFz" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -88715,6 +88755,7 @@
 /area/station/civilian/chapel/mass_driver)
 "wuI" = (
 /obj/item/weapon/cigbutt,
+/obj/machinery/space_heater,
 /turf/simulated/floor/plating,
 /area/station/maintenance/cargo)
 "wwg" = (
@@ -88756,6 +88797,14 @@
 	},
 /turf/simulated/floor/carpet,
 /area/station/civilian/chapel)
+"wyW" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
+	dir = 8
+	},
+/turf/simulated/floor{
+	icon_state = "showroomfloor"
+	},
+/area/station/civilian/cold_room)
 "wAe" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable{
@@ -89026,6 +89075,15 @@
 	icon_state = "brown"
 	},
 /area/station/cargo/office)
+"wWC" = (
+/obj/structure/kitchenspike,
+/obj/machinery/light/smart{
+	dir = 4
+	},
+/turf/simulated/floor{
+	icon_state = "showroomfloor"
+	},
+/area/station/civilian/cold_room)
 "wYt" = (
 /obj/machinery/door/airlock/external{
 	dir = 4;
@@ -89062,9 +89120,13 @@
 	},
 /area/station/civilian/toilet)
 "wZc" = (
-/obj/effect/decal/cleanable/generic,
-/turf/simulated/floor/plating,
-/area/station/maintenance/cargo)
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/simulated/floor,
+/area/station/civilian/cold_room)
 "xat" = (
 /obj/structure/stool/bed/chair/pew/right,
 /obj/effect/decal/cleanable/dirt,
@@ -110172,7 +110234,7 @@ bDp
 bDp
 bDp
 bDp
-qcd
+bDp
 bDk
 bNk
 mTP
@@ -110428,8 +110490,8 @@ bHC
 bIM
 bJX
 rnx
+bmR
 bDp
-bdE
 tgJ
 bNk
 bsT
@@ -110682,12 +110744,12 @@ aYC
 bDp
 bIJ
 bzx
-bIK
+bIM
 ajV
 atK
-atk
-wNf
-bmR
+bIK
+bDp
+bDk
 bNk
 bsZ
 bvA
@@ -110937,13 +110999,13 @@ qab
 aFn
 aYv
 bEV
-bIK
 bHI
-bIY
+bHI
+bHI
 bKh
-asp
-avr
-wZc
+eIB
+tEw
+bDp
 bDk
 bNk
 btH
@@ -111195,13 +111257,13 @@ aLK
 aYy
 bDp
 bEq
+bIY
+bIY
+wyW
+moP
+wZc
+atk
 bHO
-bJa
-bDp
-bDp
-bDp
-bEW
-fDx
 bNk
 bNk
 euc
@@ -111452,12 +111514,12 @@ aNi
 aNi
 bDp
 bDp
-bDp
-bDp
-bDp
+wWC
+bJa
+qRI
 gYZ
-bEW
-bEW
+asp
+avr
 bDk
 bNk
 gib
@@ -111708,13 +111770,13 @@ bwJ
 owK
 byR
 bEW
-bEW
-tEw
-bEW
-aSM
-aSM
-bEW
-moP
+bDp
+bDp
+bDp
+bDp
+bDp
+bDp
+bDp
 fDx
 bNk
 btN
@@ -111966,7 +112028,7 @@ dSI
 bBq
 ikq
 ikq
-ikq
+bdE
 eUl
 oUI
 oUI
