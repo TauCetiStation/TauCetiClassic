@@ -1,0 +1,438 @@
+.Background {
+  margin: 0px;
+  padding: 0px;
+  width: 100%;
+  height: 100%;
+  background-color: #1a1f26;
+  display: flex;
+  flex-direction: column;
+  row-gap: 3vw;
+
+  align-items: center;
+}
+
+.Header {
+  margin: 0px;
+  padding: 1vw 4vw;
+  height: 6vw;
+  width: 100%;
+  background-color: #242b36;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.Title {
+  display: flex;
+  flex-direction: row;
+  column-gap: 1vw;
+  vertical-align: middle;
+  align-items: center;
+}
+
+.TitleText {
+  height: 4vw;
+  font-size: 2.5vw;
+  font-weight: bold;
+  text-align: left;
+  align-content: center;
+}
+
+.HeaderLogo {
+  width: 4vw;
+  height: 4vw;
+  background-color: #242b36;
+  color: #3ed6c4;
+
+  font-size: 4vw;
+}
+
+.HeaderIcon {
+  width: 100%;
+  height: 100%;
+
+  text-align: center;
+  align-content: center;
+}
+
+.Menu {
+  display: flex;
+  flex-direction: row;
+  column-gap: 4vw;
+}
+
+.Header_Button {
+  width: 4.5vw;
+  height: 4vw;
+
+  background-color: #3ed6c4;
+  border: none;
+  border-radius: 7px;
+
+  font-size: 2vw;
+  color: #ffffff;
+  font-weight: bold;
+
+  padding: 0.5vw 1vw;
+
+  .Icon {
+    font-size: 3vw;
+  }
+
+  text-align: left;
+  align-items: center;
+
+  box-shadow: 0px 2px 2px 1px #00000050;
+
+  &:hover {
+    background-color: #3cb8a6;
+    color: #d7dee8;
+  }
+
+  &:focus {
+    background-color: #3cb8a6;
+    color: #d7dee8;
+  }
+}
+
+.Contents {
+  width: 91vw;
+  height: fit-content;
+
+  padding: 3vw 2vw 2vw 2vw;
+
+  display: flex;
+  flex-direction: row;
+
+  justify-content: center;
+
+  border-radius: 16px;
+
+  background-color: #242b36;
+  box-shadow: 0px 4px 4px 2px #00000050;
+}
+
+.Contents_Part {
+  width: 100%;
+  height: fit-content;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  row-gap: 1vw;
+}
+
+.Contents_Title {
+  width: 100%;
+  height: 100%;
+  font-size: 1.5vw;
+  font-weight: bold;
+
+  text-align: center;
+}
+
+.ContentsItem {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.5vw;
+
+  margin-top: 1vw;
+}
+
+.Beaker_Title {
+  width: 100%;
+  height: 100%;
+  font-size: 1.25vw;
+  font-weight: bold;
+
+  text-align: start;
+
+  color: #8b95a3;
+}
+
+.Beaker {
+  width: 100%;
+  height: 4vw;
+
+  display: flex;
+  flex-direction: row;
+  column-gap: 1vw;
+
+  font-size: 1.5vw;
+  font-weight: bold;
+
+  background-color: #1e5f58;
+  border: 0.5vw solid #1e5f58;
+
+  border-radius: 7px;
+
+  align-items: center;
+
+  padding-right: 1vw;
+
+  color: #d7dee8;
+
+  &:hover {
+    border-color: #3cb8a6;
+    background-color: #3cb8a6;
+  }
+
+  .SubButton {
+    min-width: 20vw;
+    height: 3.1vw;
+    position: relative;
+    top: 0.125vw;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    background-color: #1e5f58;
+    border-radius: 0px;
+
+    text-align: center;
+    padding: 1vw;
+
+    color: #d7dee8;
+
+    &:hover {
+      background-color: #3cb8a6 !important;
+      color: #ffffff;
+    }
+  }
+
+  .SubButton.Button--disabled {
+    background-color: #3a4453 !important;
+    border-color: #1e5f58;
+    color: #ecebe7 !important;
+  }
+
+  .ProgressBar {
+    height: 2vw;
+    border-radius: 0px;
+  }
+}
+
+.EmptyBeaker {
+  width: 100%;
+  height: 4vw;
+
+  display: block;
+
+  font-size: 1.5vw;
+  font-weight: bold;
+
+  border: 0.5vw solid #1e5f58;
+  background-color: #1e5f58;
+  border-radius: 7px;
+  margin: 0px;
+
+  align-items: center;
+  text-align: center;
+
+  padding-right: 1vw;
+
+  color: #d7dee8;
+
+  &:hover {
+    border-color: #3cb8a6;
+    background-color: #3cb8a6 !important;
+    color: #ffffff;
+  }
+
+  &:focus {
+    background-color: #3cb8a6 !important;
+    color: #ffffff;
+  }
+}
+
+.EmptyBeaker.Button--disabled {
+  border: 0.5vw solid #1e5f58 !important;
+  background-color: #3a4453 !important;
+  color: #ecebe7 !important;
+}
+
+.TankButton {
+  height: 4vw;
+  width: 100%;
+
+  font-size: 1.25vw;
+  font-weight: bold;
+
+  overflow: hidden;
+
+  border: 0.5vw solid #1e5f58;
+  background-color: #1e5f58;
+
+  text-align: center;
+  align-content: center;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+
+  color: #d7dee8;
+
+  border-radius: 7px;
+
+  &:hover {
+    border-color: #3cb8a6;
+    background-color: #3cb8a6 !important;
+    color: #ffffff;
+  }
+
+  &:focus {
+    background-color: #3cb8a6 !important;
+    color: #ffffff;
+  }
+}
+
+.TankButton.Button--disabled {
+  background-color: #3a4453 !important;
+  border-color: #1e5f58;
+  color: #ecebe7 !important;
+}
+
+.FinishButton {
+  width: 100%;
+  height: 7vw;
+
+  margin-top: 6vw;
+
+  font-size: 1.5vw;
+  font-weight: bold;
+
+  border: 0.5vw solid #3cb8a6;
+  background-color: #3cb8a6;
+
+  text-align: center;
+  align-content: center;
+
+  color: #ffffff;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+
+  border-radius: 10px;
+
+  &:hover {
+    border-color: #2e9e8f;
+    background-color: #2e9e8f;
+    color: #d7dee8;
+  }
+}
+
+.FinishButton.Button--disabled {
+  background-color: #34476c !important;
+  color: #ecebe7 !important;
+}
+
+.Operations {
+  width: 100%;
+  height: 37vw;
+
+  display: flex;
+  flex-direction: column;
+  row-gap: 2vw;
+  justify-content: start;
+
+  padding: 1vw;
+  margin: 0px;
+
+  border: 0.5vw solid #3a4453;
+}
+
+.OperationButton {
+  width: 26vw;
+  height: 4vw;
+
+  font-size: 1.5vw;
+  font-weight: bold;
+
+  background-color: #3a4453;
+  color: #d7dee8;
+
+  text-align: center;
+  align-content: center;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+
+  border-radius: 7px;
+
+  &:hover {
+    background-color: #3cb8a6;
+    color: #ffffff;
+  }
+
+  &:focus {
+    background-color: #3a4453;
+    color: #ffffff;
+  }
+}
+
+.OperationButton.Button--selected {
+  background-color: #1e5f58;
+  color: #d7dee8;
+  &:hover {
+    background-color: #3cb8a6;
+    color: #ffffff;
+  }
+}
+
+.SurgeryDoll {
+  width: 23vw;
+  height: 37vw;
+  background-color: #141920;
+
+  padding: 1.5vw;
+
+  position: relative;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.SurgeryPart {
+  border-width: 0.5vw;
+  border-style: none;
+  border-radius: 0px;
+
+  background: none;
+
+  align-content: center;
+  text-align: center;
+
+  font-size: 2.5vw;
+  font-weight: bold;
+  color: #3cb8a690;
+
+  &:hover {
+    border-style: dashed;
+    border-color: #3cb8a690;
+    color: #3cb8a690;
+    background: none;
+  }
+  &:focus {
+    background: none;
+    color: #3ed6c4;
+  }
+}
+
+.SurgeryPart.Button--selected {
+  border: 0.5vw dashed #3ed6c4 !important;
+  color: #3ed6c4;
+}
+
+.DollLetter {
+  font-size: 2vw;
+  font-weight: bold;
+  color: #5a6472;
+}
