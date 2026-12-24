@@ -176,7 +176,7 @@
 	<U>Остальное:</U><BR>
 	<B>Итоговый бюджет станции:</B> $[num2text(totalfunds,50)]<BR>"}
 
-	var/profit = totalfunds - global.initial_station_money
+	var/profit = totalfunds - SSeconomy.departments_starting_funds["Station"]
 	if (profit > 0)
 		dat += "<B>Прибыль станции:</B> +[num2text(profit,50)]<BR>"
 	else if (profit < 0)
