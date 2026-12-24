@@ -138,6 +138,38 @@
 	gradient = list(0,"#333333",3,"#000000")
 	color_change = generator("num", 0.1, 0.3, "UNIFORM_RAND")
 
+/particles/turf_smoke/heatwave
+	gradient = null
+	color_change = null
+
+	spawning = 10
+
+	position = generator("box", list(-16, -16), list(16, 16), UNIFORM_RAND)
+
+/particles/turf_smoke/heatwave/New()
+	..()
+	color = generator("color", "#660000", "#990000", UNIFORM_RAND) + generator("color", "#006600", "#009900", UNIFORM_RAND)
+
+/particles/turf_smoke/heatwave/hotter
+	spawning = 20
+
+/particles/turf_smoke/heatwave/hotter/New()
+	..()
+	color = generator("color", "#330000", "#cc0000", UNIFORM_RAND) + generator("color", "#003300", "#00cc00", UNIFORM_RAND)
+
+/particles/turf_smoke/heatwave/hottest
+	spawning = 30
+
+/particles/turf_smoke/heatwave/hottest/New()
+	..()
+	color = generator("color", "#000000", "#ff0000", UNIFORM_RAND) + generator("color", "#000000", "#00ff00", UNIFORM_RAND)
+
+/particles/turf_smoke/heatwave/hotter/vent
+	position = generator("box", list(-7, -7), list(7, 7), UNIFORM_RAND)
+
+/particles/turf_smoke/heatwave/spaceheater
+	position = generator("box", list(-5, -5), list(5, 0), UNIFORM_RAND)
+
 /particles/mist
 	icon = 'icons/effects/particles/clouds.dmi'
 	icon_state = list("cloud1", "cloud2", "cloud3")
@@ -167,8 +199,25 @@
 /particles/mist/vent
 	spawning = 2
 	lifespan = 15
-	gravity = list(0, 8)
+	gravity = list(0, 9)
 	position = generator("box", list(-7, -7), list(7, 7), "UNIFORM_RAND")
+
+/particles/mist/vent/cold
+	count = 60
+	lifespan = 30
+	fade = 60
+	fadein = 5
+
+	gravity = list(0, -0.05)
+	velocity = generator("box", list(2, 1), list(-2, 0), "UNIFORM_RAND")
+	scale = list(0.5, 0)
+	grow = 0.05
+
+	rotation = null
+	spin = null
+	drift = null
+
+	friction = 0.1
 
 /particles/mist/cryotube
 	height = 300
@@ -180,6 +229,29 @@
 
 /particles/mist/fridge
 	position = generator("box", list(-12, -14), list(12, 8), "UNIFORM_RAND")
+
+/particles/mist/turf_mist
+	spawning = 0.25
+	lifespan = 15
+	fade = 42
+	gravity = list(0, 3)
+	friction = 2
+	position = generator("box", list(-16, -16), list(16, 16), UNIFORM_RAND)
+
+/particles/mist/turf_mist/cold
+	lifespan = 30
+	fade = 60
+	fadein = 10
+	gravity = list(0, -0.05)
+	velocity = generator("box", list(2, 1), list(-2, 0), "UNIFORM_RAND")
+	scale = list(0.5, 0)
+	grow = 0.05
+
+	friction = 0.1
+
+	rotation = null
+	spin = null
+	drift = null
 
 /particles/mist/canister
 	spawning = 1

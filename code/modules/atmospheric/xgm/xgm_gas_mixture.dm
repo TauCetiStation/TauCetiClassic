@@ -379,7 +379,7 @@
 		overlay_active = total_moles > TEMPERATURE_OVERLAY_MOLES &&  (temperature in temperature_range[1] to temperature_range[2])
 
 		if(graphic.Find(tile_overlay))
-			if(!overlay_active) //Overlay is applied for this gas but mustn't.
+			if(!overlay_active && !(temperature in temperature_range[1] - 5 to temperature_range[2] + 5)) //5 degree overlap
 				graphic_remove += tile_overlay
 		else if(overlay_active) //Overlay isn't applied for this gas but must be.
 			graphic_add += tile_overlay

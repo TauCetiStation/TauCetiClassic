@@ -296,6 +296,8 @@ SUBSYSTEM_DEF(ticker)
 
 	update_station_head_portraits()
 
+	add_delayed_particles()
+
 	CHECK_TICK
 
 	for(var/mob/dead/new_player/player as anything in new_player_list)

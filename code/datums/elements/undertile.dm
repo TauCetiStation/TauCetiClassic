@@ -47,8 +47,8 @@
 		source.plane = UNDERFLOOR_PLANE
 		ADD_TRAIT(source, TRAIT_UNDERFLOOR, REF(src))
 
-		if(tile_overlay)
-			T.add_overlay(tile_overlay)
+		if(tile_overlay && global.tile_overlays_cache[tile_overlay])
+			T.add_overlay(pick(global.tile_overlays_cache[tile_overlay]))
 
 		if(use_anchor)
 			source.anchored = TRUE
@@ -67,8 +67,13 @@
 		if(invisibility_trait)
 			REMOVE_TRAIT(source, invisibility_trait, TRAIT_FROM_ELEMENT(src))
 
-		if(tile_overlay)
-			T.overlays -= tile_overlay
+		if(tile_overlay && global.tile_overlays_cache[tile_overlay])
+			for(var/overlay_variation in global.tile_overlays_cache[tile_overlay])
+				if(!(overlay_variation in T.overlays))
+					continue
+
+				T.overlays -= overlay_variation
+				break
 
 		if(use_alpha)
 			source.alpha = initial(source.alpha)

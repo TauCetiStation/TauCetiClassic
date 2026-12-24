@@ -1,5 +1,7 @@
 /var/datum/xgm_gas_data/gas_data = generateGasData()
 
+/var/global/list/tile_overlays_cache = list()
+
 /datum/xgm_gas_data
 	//Simple list of all the gas IDs.
 	var/list/gases = list()
@@ -47,17 +49,32 @@
 
 	var/temperature_range = list(0, INFINITY)
 
-/proc/getGasTileOverlay(icon_state, layer)
-	var/atom/movable/AM = new(null)
-	AM.simulated = FALSE
+	var/overlay_particle_type = null
+	var/overlay_particle_flags = NONE
 
-	var/image/I = image('icons/effects/tile_effects.dmi', icon_state = icon_state, layer = layer)
-	I.plane = GAME_PLANE
-	I.appearance_flags |= KEEP_APART
-	I.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	var/variations = 1
 
-	AM.appearance = I
-	return AM
+/proc/getGasTileOverlay(id, icon_state, layer, overlay_particle_type, overlay_particle_flags, variations = 1)
+	if(global.tile_overlays_cache[id])
+		return id
+	var/list/gas_overlays = list()
+	for(var/i in 1 to variations)
+		var/atom/movable/AM = new(null)
+		AM.simulated = FALSE
+
+		var/image/I = image('icons/effects/tile_effects.dmi', icon_state = icon_state, layer = layer)
+		I.plane = GAME_PLANE
+		I.appearance_flags |= KEEP_APART
+		I.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
+		AM.appearance = I
+
+		if(ispath(overlay_particle_type))
+			AM.add_shared_particles(overlay_particle_type, null, overlay_particle_flags, pool_size = variations)
+
+		gas_overlays += AM
+	global.tile_overlays_cache[id] = gas_overlays
+	return id
 
 /proc/generateGasData()
 	gas_data = new
@@ -74,7 +91,7 @@
 		gas_data.molar_mass[gas.id] = gas.molar_mass
 
 		if(gas.tile_overlay)
-			gas_data.tile_overlay[gas.id] = getGasTileOverlay(gas.tile_overlay, FLY_LAYER)
+			gas_data.tile_overlay[gas.id] += getGasTileOverlay(gas.id, gas.tile_overlay, FLY_LAYER)
 
 		if(gas.overlay_limit)
 			gas_data.overlay_limit[gas.id] = gas.overlay_limit
@@ -87,7 +104,7 @@
 	for(var/p in subtypesof(/datum/xgm_temperature_overlay))
 		var/datum/xgm_temperature_overlay/overlay = new p
 
-		gas_data.tile_overlay[overlay.id] = getGasTileOverlay(overlay.icon_state, overlay.layer)
+		gas_data.tile_overlay[overlay.id] += getGasTileOverlay(overlay.id, overlay.icon_state, overlay.layer, overlay.overlay_particle_type, overlay.overlay_particle_flags, overlay.variations)
 		gas_data.temperature_range[overlay.id] = overlay.temperature_range
 
 	return gas_data

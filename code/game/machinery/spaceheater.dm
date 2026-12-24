@@ -217,18 +217,24 @@
 
 /obj/machinery/space_heater/process()
 	if(!on || (stat & BROKEN))
+		if(has_shared_particles(/particles/turf_smoke/heatwave/spaceheater))
+			remove_shared_particles(/particles/turf_smoke/heatwave/spaceheater, delete_on_empty = FALSE)
 		return
 	if(!powered() && (isnull(cell) || cell.charge <= 0))
 		on = FALSE
 		mode = HEATER_MODE_STANDBY
 		power_change()
 		update_icon()
+		if(has_shared_particles(/particles/turf_smoke/heatwave/spaceheater))
+			remove_shared_particles(/particles/turf_smoke/heatwave/spaceheater, delete_on_empty = FALSE)
 		return
 
 	var/datum/gas_mixture/env = loc.return_air()
 	var/tempDif = isnull(env) ? 0 : (env.temperature - targetTemperature)
 	if(abs(tempDif) <= 0.1 || (tempDif > 0 && setMode == HEATER_MODE_HEAT) || (tempDif < 0 && setMode == HEATER_MODE_COOL)) //Standby if dif is too small or if restricted by target mode, e.g. env. temp. is higher than target temp. and mode is heating
 		mode = HEATER_MODE_STANDBY
+		if(has_shared_particles(/particles/turf_smoke/heatwave/spaceheater))
+			remove_shared_particles(/particles/turf_smoke/heatwave/spaceheater, delete_on_empty = FALSE)
 	else
 		var/transfer_moles = 0.25 * env.total_moles
 		var/datum/gas_mixture/removed = env.remove(transfer_moles)
@@ -241,6 +247,8 @@
 
 				removed.add_thermal_energy(heat_transfer)
 				power_draw = heat_transfer
+
+				add_shared_particles(/particles/turf_smoke/heatwave/spaceheater, null, PARTICLE_DISPLACE_EFFECT)
 			else	//cooling air
 				heat_transfer = abs(heat_transfer)
 
@@ -251,6 +259,9 @@
 				heat_transfer = removed.add_thermal_energy(-heat_transfer)	//get the actual heat transfer
 
 				power_draw = abs(heat_transfer) / cop
+
+				if(has_shared_particles(/particles/turf_smoke/heatwave/spaceheater))
+					remove_shared_particles(/particles/turf_smoke/heatwave/spaceheater, delete_on_empty = FALSE)
 			if(!powered())
 				cell.use(power_draw * CELLRATE)
 			else
