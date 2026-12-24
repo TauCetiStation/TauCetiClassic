@@ -90,7 +90,7 @@
 
 	grilled = FALSE
 
-	playsound(src, 'sound/effects/grillehit.ogg', VOL_EFFECTS_MASTER)
+	playsound(src, 'sound/effects/grillehit.ogg', VOL_EFFECTS_MASTER, cache = TRUE)
 
 	new /obj/item/stack/rods(loc, 1)
 
