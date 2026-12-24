@@ -11,8 +11,22 @@
 	else
 		return powernet.nodes
 
+/obj/effect/object_solar
+	name = "solar"
+	plane = FLOAT_PLANE
+	layer = FLOAT_LAYER
+	vis_flags = VIS_INHERIT_ID
+	appearance_flags = KEEP_TOGETHER | LONG_GLIDE | PIXEL_SCALE
+
+/obj/effect/object_solar/singularity_act()
+	return
+
+/obj/effect/object_solar/singularity_pull()
+	return
+
 /obj/machinery/power/solar
 	name = "solar panel"
+	cases = list("солнечная панель", "солнечной панели", "солнечной панели", "солнечную панель", "солнечной панелью", "солнечной панели")
 	desc = "A solar electrical generator."
 	icon = 'icons/obj/power.dmi'
 	icon_state = "sp_base"
@@ -22,7 +36,7 @@
 	idle_power_usage = 0
 	active_power_usage = 0
 	max_integrity = 150
-	integrity_failure = 0.33
+	integrity_failure = 0.25
 
 	var/id = 0
 	var/obscured = 0
@@ -31,11 +45,22 @@
 	var/ndir = SOUTH
 	var/turn_angle = 0
 	var/obj/machinery/power/solar_control/control = null
+	var/obj/effect/object_solar/solar
+	var/dust_percent = 0
+	var/is_rotating = FALSE
 
 /obj/machinery/power/solar/atom_init(mapload, obj/item/solar_assembly/S, process = 1)
 	. = ..()
+	if(mapload)
+		update_integrity(rand(1, max_integrity))
+		dust_percent = rand(1, 100)
+
 	Make(S)
 	connect_to_network(process)
+
+/obj/machinery/power/solar/Destroy()
+	QDEL_NULL(solar)
+	..()
 
 
 /obj/machinery/power/solar/disconnect_from_network()
@@ -69,8 +94,26 @@
 			user.visible_message("<span class='notice'>[user] takes the glass off the solar panel.</span>")
 			deconstruct(TRUE)
 		return
+	if(istype(W, /obj/item/stack/sheet/glass) || istype(W, /obj/item/stack/sheet/rglass))
+		var/obj/item/stack/sheet/S = W
+		if(get_integrity() >= max_integrity)
+			return
+		if(S.use(1))
+			repair_damage(150)
+			update_icon()
+		return TRUE
 	else
 		..()
+
+/obj/machinery/power/solar/attack_hand(mob/user)
+	if(!dust_percent)
+		return ..()
+	user.visible_message("<span class='notice'>[user] очищает [CASE(src, ACCUSATIVE_CASE)] от пыли.</span>")
+	if(user.is_busy(src) || !do_after(user, 3 SECONDS, target = src, particle_type = /particles/solar_dust))
+		return
+
+	dust_percent = 0
+	update_icon()
 
 /obj/machinery/power/solar/play_attack_sound(damage_amount, damage_type = BRUTE, damage_flag = 0)
 	switch(damage_type)
@@ -86,6 +129,11 @@
 	. = ..()
 	if(.)
 		playsound(loc, 'sound/effects/glassbr3.ogg', VOL_EFFECTS_MASTER, 100, TRUE)
+
+/obj/machinery/power/solar/atom_fix()
+	. = ..()
+	stat &= ~BROKEN
+	update_icon()
 
 /obj/machinery/power/solar/deconstruct(disassembled = TRUE)
 	if(flags & NODECONSTRUCT)
@@ -103,14 +151,48 @@
 
 /obj/machinery/power/solar/update_icon()
 	..()
-	cut_overlays()
-	if(stat & BROKEN)
-		add_overlay(image('icons/obj/power.dmi', icon_state = "solar_panel-b", layer = FLY_LAYER))
-	else
-		add_overlay(image('icons/obj/power.dmi', icon_state = "solar_panel", layer = FLY_LAYER))
-		set_dir(angle2dir(adir))
+	if(!solar)
+		solar = new
+		solar.icon = icon
+		solar.icon_state = "sp_4"
+		solar.layer = layer + 0.01
+		solar.pixel_y = 4
+
+	cut_overlay(solar)
+
+	switch (clamp(round(get_integrity() / max_integrity * 100), 0, 100))
+		if(76 to 100)
+			solar.icon_state = "sp_4"
+		if(51 to 75)
+			solar.icon_state = "sp_3"
+		if(26 to 50)
+			solar.icon_state = "sp_2"
+		else
+			solar.icon_state = "sp_1"
+
+	solar.color = rgb(round(255 - 125 * dust_percent / 100), round(255 - 145 * dust_percent / 100), round(255 - 165 * dust_percent / 100))
+
+	if(!is_rotating)
+		add_overlay(solar)
 	return
 
+/obj/machinery/power/solar/proc/update_angle()
+	if(is_rotating)
+		return
+
+	adir = (360+adir+clamp(ndir-adir,-45,45)) % 360
+
+
+	is_rotating = TRUE
+	cut_overlay(solar)
+	vis_contents += solar
+	animate(solar, transform = turn(matrix(), adir + 180), time = 5, easing = SINE_EASING)
+	addtimer(CALLBACK(src, PROC_REF(solar_moved)), 5, TIMER_UNIQUE|TIMER_OVERRIDE)
+
+/obj/machinery/power/solar/proc/solar_moved()
+	vis_contents -= solar
+	add_overlay(solar)
+	is_rotating = FALSE
 
 /obj/machinery/power/solar/proc/update_solar_exposure()
 	if(!SSsun)
@@ -130,9 +212,12 @@
 	if(!control)	return
 
 	if(adir != ndir)
-		adir = (360+adir+clamp(ndir-adir,-10,10)) % 360
-		update_icon()
+		update_angle()
 		update_solar_exposure()
+
+	if(prob(2))
+		dust_percent = min(100, dust_percent++)
+		update_icon()
 
 	if(obscured)	return
 
@@ -145,7 +230,7 @@
 //override this if you want more/less power incoming from solars
 /obj/machinery/power/solar/proc/calculate_energy_incoming()
 	//Enough for supply NSS Exodus
-	return SOLARGENRATE * sunfrac
+	return round(SOLARGENRATE * sunfrac * (get_integrity() / max_integrity) * (1 - dust_percent / 100))
 
 /obj/machinery/power/solar/fake/atom_init(mapload, obj/item/solar_assembly/S)
 	. = ..(mapload, S, 0)
@@ -263,7 +348,7 @@
 /obj/machinery/power/solar_control/atom_init()
 	. = ..()
 	connect_to_network()
-	if(track == 2 && SSticker.current_state != GAME_STATE_PLAYING)
+	if((track == 2) && (SSticker.current_state != GAME_STATE_PLAYING))
 		RegisterSignal(SSticker, COMSIG_TICKER_ROUND_STARTING, .proc/on_sun_generated)
 
 /obj/machinery/power/solar_control/Destroy()

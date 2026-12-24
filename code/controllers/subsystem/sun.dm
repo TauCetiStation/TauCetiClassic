@@ -4,7 +4,7 @@ SUBSYSTEM_DEF(sun)
 	init_order = SS_INIT_SUN
 	wait       = SS_WAIT_SUN
 
-	flags = SS_POST_FIRE_TIMING | SS_NO_INIT
+	flags = SS_POST_FIRE_TIMING
 
 	var/angle
 	var/dx
@@ -14,11 +14,83 @@ SUBSYSTEM_DEF(sun)
 	var/nexttime = 3600		// Replacement for var/counter to force the sun to move every X IC minutes
 	var/lastAngleUpdate
 
+	var/list/solar_areas = list()
+	var/list/panels_hp
+	var/list/panels_dust
+
 /datum/controller/subsystem/sun/PreInit()
 	angle = rand (0,360)			// the station position to the sun is randomised at round start
 	rate = rand(500,2000)/1000			// 50% - 200% of standard rotation
 	if(prob(50))					// same chance to rotate clockwise than counter-clockwise
 		rate = -rate
+
+/datum/controller/subsystem/sun/Initialize()
+	RegisterSignal(SSticker, COMSIG_TICKER_ROUND_STARTING, PROC_REF(setup_solar_panels))
+
+	SScontinuity.register(src, key = "solar_panels", version = 1, map_specific = TRUE)
+
+	..()
+
+/datum/controller/subsystem/sun/continuity_scheme()
+	return new /datum/validated_set(list(
+			"solar_panels_hp" = new /datum/validator/array(
+				key_validator = new /datum/validator/text,
+				element_validator = new /datum/validator/num(
+					min = 0,
+					max = 150
+				)
+			),
+			"solar_panels_dust" = new /datum/validator/array(
+				key_validator = new /datum/validator/text,
+				element_validator = new /datum/validator/num(
+					min = 0,
+					max = 100
+				)
+			)
+	))
+
+/datum/controller/subsystem/sun/continuity_save(datum/validated_set/data)
+	var/list/saved_panels_hp = list()
+	var/list/saved_panels_dust = list()
+
+	for(var/obj/machinery/power/solar/solar_panel in solars)
+		var/turf/T = get_turf(solar_panel)
+		var/area/A = T.loc
+		if(!(A.name in solar_areas))
+			continue
+
+		saved_panels_hp["[T.x]_[T.y]_[T.z]"] = clamp(solar_panel.get_integrity(), 0, solar_panel.max_integrity)
+		saved_panels_dust["[T.x]_[T.y]_[T.z]"] = clamp(solar_panel.dust_percent, 0, 100)
+
+
+	data.set_raw_value("solar_panels_hp", saved_panels_hp)
+	data.set_raw_value("solar_panels_dust", saved_panels_dust)
+	return data
+
+/datum/controller/subsystem/sun/continuity_load(datum/validated_set/data)
+	panels_hp = data.get_value("solar_panels_hp") || null
+	panels_dust = data.get_value("solar_panels_dust") || null
+
+/datum/controller/subsystem/sun/proc/setup_solar_panels()
+	for(var/obj/machinery/power/solar/solar_panel in solars)
+		var/turf/T = get_turf(solar_panel)
+		if(!is_station_level(T.z) && !is_mining_level(T.z))
+			continue
+
+		var/area/A = T.loc
+		if(!(A.name in solar_areas))
+			solar_areas += A.name
+
+		if(!panels_hp || !panels_dust)
+			continue
+
+		if(isnull(panels_hp["[T.x]_[T.y]_[T.z]"]) || isnull(panels_dust["[T.x]_[T.y]_[T.z]"]))
+			qdel(solar_panel)
+			continue
+
+		solar_panel.update_integrity(panels_hp["[T.x]_[T.y]_[T.z]"])
+		solar_panel.dust_percent = panels_dust["[T.x]_[T.y]_[T.z]"]
+		solar_panel.update_icon()
 
 /datum/controller/subsystem/sun/stat_entry(msg)
 	..("P:[solars.len]")

@@ -2882,9 +2882,7 @@
 	icon_state = "0-2";
 	pixel_y = 1
 	},
-/turf/simulated/floor/airless{
-	icon_state = "solarpanel"
-	},
+/turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/auxport)
 "aeO" = (
 /obj/structure/disposalpipe/segment{
@@ -3026,8 +3024,9 @@
 /area/station/security/main)
 "aeZ" = (
 /obj/structure/cable{
-	d2 = 4;
-	icon_state = "0-4"
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/auxport)
@@ -3524,9 +3523,7 @@
 	name = "Port Auxiliary Solar Array"
 	},
 /obj/structure/cable,
-/turf/simulated/floor/airless{
-	icon_state = "solarpanel"
-	},
+/turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/auxport)
 "afN" = (
 /obj/structure/disposalpipe/segment,
@@ -5619,12 +5616,6 @@
 	icon_state = "0-2";
 	pixel_y = 1
 	},
-/turf/simulated/floor/airless{
-	icon_state = "solarpanel"
-	},
-/area/station/solar/auxstarboard)
-"ajn" = (
-/obj/structure/cable,
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/auxstarboard)
 "ajo" = (
@@ -5879,20 +5870,29 @@
 	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/auxstarboard)
-"ajH" = (
-/obj/structure/cable{
-	d2 = 8;
-	icon_state = "0-8"
-	},
-/turf/simulated/floor/plating/airless/catwalk,
-/area/station/solar/auxstarboard)
 "ajI" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/auxstarboard)
 "ajJ" = (
 /obj/structure/cable{
-	d2 = 4;
-	icon_state = "0-4"
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/auxstarboard)
@@ -5937,10 +5937,6 @@
 	icon_state = "redfull"
 	},
 /area/station/security/main)
-"ajN" = (
-/obj/structure/cable,
-/turf/simulated/floor/plating/airless/catwalk,
-/area/station/solar/auxport)
 "ajO" = (
 /obj/machinery/computer/prisoner{
 	dir = 8
@@ -6416,9 +6412,7 @@
 	name = "Port Auxiliary Solar Array"
 	},
 /obj/structure/cable,
-/turf/simulated/floor/airless{
-	icon_state = "solarpanel"
-	},
+/turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/auxstarboard)
 "akB" = (
 /obj/structure/window/fulltile{
@@ -6435,14 +6429,22 @@
 	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/auxstarboard)
-"akD" = (
-/obj/structure/cable{
-	d2 = 8;
-	icon_state = "0-8"
-	},
-/turf/simulated/floor/plating/airless/catwalk,
-/area/station/solar/auxport)
 "akE" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/auxport)
 "akF" = (
@@ -6523,6 +6525,21 @@
 "akK" = (
 /obj/effect/landmark{
 	name = "replicator"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
 	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/auxport)
@@ -6664,6 +6681,21 @@
 "akV" = (
 /obj/effect/landmark{
 	name = "replicator"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
 	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/auxstarboard)
@@ -6883,6 +6915,21 @@
 /obj/effect/landmark{
 	name = "replicator"
 	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/starboard)
 "alp" = (
@@ -7027,6 +7074,21 @@
 "alC" = (
 /obj/effect/landmark{
 	name = "replicator"
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
 	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/port)
@@ -7861,11 +7923,6 @@
 /turf/simulated/floor,
 /area/station/security/prison)
 "amO" = (
-/obj/structure/cable{
-	d2 = 2;
-	icon_state = "0-2";
-	pixel_y = 1
-	},
 /obj/machinery/access_button{
 	command = "cycle_exterior";
 	frequency = 1379;
@@ -7874,6 +7931,11 @@
 	pixel_x = -25;
 	pixel_y = -25;
 	req_access = list(13)
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
 	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/auxport)
@@ -8322,7 +8384,8 @@
 "anx" = (
 /obj/machinery/power/solar_control{
 	id = "auxsolareast";
-	name = "Fore Port Solar Control"
+	name = "Fore Port Solar Control";
+	track = 2
 	},
 /obj/structure/cable{
 	d2 = 4;
@@ -9423,12 +9486,16 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/eva)
 "apm" = (
-/obj/machinery/power/smes,
 /obj/structure/cable{
 	d2 = 8;
 	icon_state = "0-8"
 	},
 /obj/machinery/light/small,
+/obj/machinery/power/smes{
+	outputting = 1;
+	input_attempt = 1;
+	input_level = 90000
+	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/auxsolarport)
 "apn" = (
@@ -11435,9 +11502,9 @@
 	req_access = list(10,13)
 	},
 /obj/structure/cable{
+	d1 = 1;
 	d2 = 2;
-	icon_state = "0-2";
-	pixel_y = 1
+	icon_state = "1-2"
 	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/auxstarboard)
@@ -13371,10 +13438,14 @@
 	dir = 1;
 	network = list("SS13","Engineering")
 	},
-/obj/machinery/power/smes,
 /obj/structure/cable{
 	d2 = 8;
 	icon_state = "0-8"
+	},
+/obj/machinery/power/smes{
+	outputting = 1;
+	input_attempt = 1;
+	input_level = 90000
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/auxsolarstarboard)
@@ -29270,7 +29341,8 @@
 /obj/machinery/power/solar_control{
 	dir = 4;
 	id = "portsolar";
-	name = "Aft Port Solar Control"
+	name = "Aft Port Solar Control";
+	track = 2
 	},
 /obj/effect/decal/turf_decal/alpha/yellow{
 	icon_state = "bot"
@@ -60782,12 +60854,6 @@
 	id = "portsolar";
 	name = "Port Solar Array"
 	},
-/turf/simulated/floor/airless{
-	icon_state = "solarpanel"
-	},
-/area/station/solar/port)
-"cms" = (
-/obj/structure/cable,
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/port)
 "cmt" = (
@@ -60799,9 +60865,7 @@
 	id = "portsolar";
 	name = "Port Solar Array"
 	},
-/turf/simulated/floor/airless{
-	icon_state = "solarpanel"
-	},
+/turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/port)
 "cmx" = (
 /obj/structure/table,
@@ -61409,8 +61473,9 @@
 /area/station/hallway/primary/port)
 "coc" = (
 /obj/structure/cable{
+	d1 = 1;
 	d2 = 2;
-	icon_state = "0-2"
+	icon_state = "1-2"
 	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/port)
@@ -62912,7 +62977,11 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/portsolar)
 "crw" = (
-/obj/machinery/power/smes,
+/obj/machinery/power/smes{
+	outputting = 1;
+	input_attempt = 1;
+	input_level = 90000
+	},
 /obj/structure/cable{
 	d2 = 2;
 	icon_state = "0-2"
@@ -63317,12 +63386,38 @@
 /area/station/solar/port)
 "csy" = (
 /obj/structure/cable{
+	d1 = 4;
 	d2 = 8;
-	icon_state = "0-8"
+	icon_state = "4-8"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
 	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/port)
 "csz" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/port)
 "csA" = (
@@ -64290,13 +64385,17 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboardsolar)
 "cuS" = (
-/obj/machinery/power/smes,
 /obj/structure/cable{
 	d2 = 8;
 	icon_state = "0-8"
 	},
 /obj/effect/decal/turf_decal/alpha/yellow{
 	icon_state = "bot"
+	},
+/obj/machinery/power/smes{
+	outputting = 1;
+	input_attempt = 1;
+	input_level = 90000
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/starboardsolar)
@@ -64750,7 +64849,8 @@
 "cwF" = (
 /obj/machinery/power/solar_control{
 	id = "starboardsolar";
-	name = "Aft Starboard Solar Control"
+	name = "Aft Starboard Solar Control";
+	track = 2
 	},
 /obj/structure/cable{
 	d2 = 4;
@@ -65561,7 +65661,11 @@
 	pixel_y = 25;
 	req_access = list(10,13)
 	},
-/obj/structure/cable,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/starboard)
 "czc" = (
@@ -65725,6 +65829,21 @@
 /turf/simulated/floor/engine,
 /area/station/rnd/xenobiology)
 "czD" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/starboard)
 "czE" = (
@@ -66362,9 +66481,7 @@
 	icon_state = "0-2";
 	pixel_y = 1
 	},
-/turf/simulated/floor/airless{
-	icon_state = "solarpanel"
-	},
+/turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/starboard)
 "cBb" = (
 /obj/machinery/atmospherics/pipe/simple/visible/red{
@@ -66554,15 +66671,9 @@
 /area/station/solar/starboard)
 "cBD" = (
 /obj/structure/cable{
+	d1 = 4;
 	d2 = 8;
-	icon_state = "0-8"
-	},
-/turf/simulated/floor/plating/airless/catwalk,
-/area/station/solar/starboard)
-"cBE" = (
-/obj/structure/cable{
-	d2 = 4;
-	icon_state = "0-4"
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/starboard)
@@ -66741,9 +66852,7 @@
 	name = "Starboard Solar Array"
 	},
 /obj/structure/cable,
-/turf/simulated/floor/airless{
-	icon_state = "solarpanel"
-	},
+/turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/starboard)
 "cCb" = (
 /obj/machinery/door/firedoor{
@@ -67236,14 +67345,6 @@
 	icon_state = "dark"
 	},
 /area/station/aisat/antechamber_interior)
-"cDz" = (
-/obj/structure/cable{
-	d2 = 2;
-	icon_state = "0-2";
-	pixel_y = 1
-	},
-/turf/simulated/floor/plating/airless/catwalk,
-/area/station/solar/starboard)
 "cDA" = (
 /turf/environment/space,
 /area/shuttle/vox/southwest_solars)
@@ -73710,8 +73811,9 @@
 	req_access = list(13)
 	},
 /obj/structure/cable{
-	d2 = 4;
-	icon_state = "0-4"
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
 	},
 /turf/simulated/floor/plating/airless/catwalk,
 /area/station/solar/port)
@@ -74006,7 +74108,8 @@
 "gQb" = (
 /obj/machinery/power/solar_control{
 	id = "auxsolareast";
-	name = "Fore Starboard Solar Control"
+	name = "Fore Starboard Solar Control";
+	track = 2
 	},
 /obj/structure/sign/warning/securearea{
 	desc = "A warning sign which reads 'EXTERNAL AIRLOCK'";
@@ -105847,7 +105950,7 @@ cmr
 cmr
 cmr
 aah
-csy
+csx
 aah
 cmr
 cmr
@@ -106103,7 +106206,7 @@ cmp
 cmp
 cmp
 cmp
-cms
+coc
 csz
 coc
 cod
@@ -106361,7 +106464,7 @@ cmt
 cmt
 cmt
 aah
-csz
+csx
 aah
 cmt
 cmt
@@ -106618,7 +106721,7 @@ aaa
 aah
 aah
 aah
-csz
+csx
 aaa
 aaa
 aah
@@ -106875,7 +106978,7 @@ cmr
 cmr
 cmr
 aah
-csz
+csx
 aah
 cmr
 cmr
@@ -107131,7 +107234,7 @@ cmp
 cmp
 cmp
 cmp
-cms
+coc
 alC
 coc
 cod
@@ -107389,7 +107492,7 @@ cmt
 cmt
 cmt
 aah
-csz
+csx
 aah
 cmt
 cmt
@@ -107538,15 +107641,15 @@ aah
 aaa
 aaa
 aah
-akD
+aeZ
 aah
 aah
 aah
-akD
+aeZ
 aah
 aaa
 aah
-akD
+aeZ
 aah
 aaa
 aah
@@ -107646,7 +107749,7 @@ aah
 aaa
 aaa
 aaa
-csz
+csx
 aaa
 aaa
 aaa
@@ -107794,18 +107897,18 @@ aah
 abj
 acj
 acj
-ajN
+acj
 akE
-akE
-akE
-akE
+acj
+acj
+acj
 akK
+acj
+acj
+acj
 akE
-akE
-akE
-akE
-akE
-akE
+acj
+acj
 amO
 amc
 amp
@@ -107903,7 +108006,7 @@ cmr
 cmr
 cmr
 aah
-csz
+csx
 aah
 cmr
 cmr
@@ -108159,8 +108262,8 @@ cmp
 cmp
 cmp
 cmp
-cms
-csz
+coc
+csy
 coc
 cod
 cod
@@ -108417,7 +108520,7 @@ cmt
 cmt
 cmt
 aah
-csz
+csx
 aah
 cmt
 cmt
@@ -108674,7 +108777,7 @@ aah
 aaa
 aah
 aaa
-csz
+csx
 aaa
 aah
 aaa
@@ -108931,7 +109034,7 @@ aaa
 aaa
 aaa
 aaa
-csz
+csx
 aaa
 aah
 aaa
@@ -109188,7 +109291,7 @@ aah
 aaa
 aaa
 aaa
-csz
+csx
 aaa
 aaa
 aaa
@@ -139156,15 +139259,15 @@ aah
 aaa
 aaa
 aah
-ajH
+ajJ
 aah
 aah
 aah
-ajH
+ajJ
 aah
 aaa
 aah
-ajH
+ajJ
 aah
 aaa
 aah
@@ -139412,18 +139515,18 @@ aah
 ahv
 akC
 akC
-ajn
+akC
 ajI
-ajI
-ajI
-ajI
+akC
+akC
+akC
 akV
+akC
+akC
+akC
 ajI
-ajI
-ajI
-ajI
-ajI
-ajI
+akC
+akC
 asN
 aqY
 arX
@@ -140010,20 +140113,20 @@ cww
 cgj
 cwU
 cza
+cDK
+cDK
+cDK
+cDK
 czD
-czD
-czD
-czD
-czD
-czD
-czD
-czD
+cDK
+cDK
+cDK
 alo
+cDK
+cDK
+cDK
 czD
-czD
-czD
-czD
-cDz
+cDK
 cDK
 cDK
 cDZ
@@ -140271,15 +140374,15 @@ aaa
 aah
 aaa
 aah
-cBE
+cBD
 aaa
 aaa
 aah
-cBE
+cBD
 aah
 aaa
 aah
-cBE
+cBD
 aaa
 aah
 aaa
