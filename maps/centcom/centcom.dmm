@@ -340,7 +340,7 @@
 "aaZ" = (
 /obj/structure/table/woodentable/poker,
 /obj/item/weapon/storage/pill_bottle/dice,
-/obj/item/weapon/game_kit/random,
+/obj/item/weapon/game_kit,
 /obj/item/toy/cards,
 /obj/machinery/computer/security/telescreen/entertainment{
 	pixel_x = 32
@@ -1642,7 +1642,7 @@
 	supply_display = 1
 	},
 /obj/structure/rack,
-/obj/item/weapon/game_kit/random,
+/obj/item/weapon/game_kit,
 /obj/item/toy/cards,
 /obj/item/toy/cards,
 /obj/item/weapon/storage/pill_bottle/dice,
