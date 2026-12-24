@@ -13,3 +13,6 @@
 
 /datum/validator/one_of/gender
 	allowed_values = list(MALE, FEMALE, NEUTER, PLURAL)
+
+/datum/validator/one_of/blood
+	allowed_values = list(BLOOD_O_PLUS, BLOOD_O_MINUS, BLOOD_A_PLUS, BLOOD_A_MINUS, BLOOD_B_PLUS, BLOOD_B_MINUS, BLOOD_AB_PLUS, BLOOD_AB_MINUS)

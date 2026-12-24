@@ -123,6 +123,87 @@
 		return 1
 	return 0
 
+/obj/machinery/smartfridge/blood
+	name = "Blood Storage"
+	desc = "A refrigerated storage unit for blood."
+	content_overlay = "smartfridge-blood"
+	max_n_of_items = 50
+
+/obj/machinery/smartfridge/blood/accept_check(obj/item/O)
+	if(istype(O, /obj/item/weapon/reagent_containers/blood))
+		return 1
+	return 0
+
+/obj/machinery/smartfridge/blood/atom_init(mapload)
+	. = ..()
+
+	if(mapload)
+		SScontinuity.register(src, key = "[type]", version = 1, map_specific = TRUE)
+
+/obj/machinery/smartfridge/blood/continuity_scheme()
+	return new /datum/validated_set(list(
+			"bloodstored" = new /datum/validator/array(
+				key_validator = new /datum/validator/one_of/blood,
+				element_validator = new /datum/validator/num(
+					min = 0,
+					max = 200 * max_n_of_items,
+				),
+				max_length = max_n_of_items,
+			)
+	))
+
+/obj/machinery/smartfridge/blood/continuity_save(datum/validated_set/data)
+	var/list/bloodpacks = list()
+
+	for(var/obj/item/weapon/reagent_containers/blood/pack in contents)
+		if(!pack.reagents.total_volume)
+			continue
+		for(var/datum/reagent/blood/current_reagent in pack.reagents.reagent_list)
+			var/blood_type = current_reagent.data["blood_type"]
+			if(!blood_type)
+				continue
+			if(!bloodpacks[blood_type])
+				bloodpacks[blood_type] = 0
+
+			bloodpacks[blood_type] += current_reagent.volume
+
+	for(var/blood_type in bloodpacks)
+		bloodpacks[blood_type] = clamp(bloodpacks[blood_type], 0, 200 * max_n_of_items)
+
+	data.set_raw_value("bloodstored", bloodpacks)
+	return data
+
+/obj/machinery/smartfridge/blood/continuity_load(datum/validated_set/data)
+	var/list/bloodpacks = data.get_value("bloodstored") || list()
+
+	if(!bloodpacks.len)
+		return
+
+	for(var/blood_type in bloodpacks)
+		for(var/i in 0 to bloodpacks[blood_type] step 200)
+			var/blood_to_add = 200
+			if(i + 200 > bloodpacks[blood_type])
+				blood_to_add = bloodpacks[blood_type] - i
+
+			if(!blood_to_add)
+				break
+
+			if(contents.len >= max_n_of_items)
+				return
+
+			var/obj/item/weapon/reagent_containers/blood/pack = new(src)
+			pack.name = "bloodpack [blood_type]"
+			pack.reagents.add_reagent("blood", blood_to_add, list("blood_type" = blood_type))
+			pack.update_icon()
+
+			if(item_quants[pack.name])
+				item_quants[pack.name]++
+			else
+				item_quants[pack.name] = 1
+
+			if(blood_to_add != 200)
+				break
+
 /obj/machinery/smartfridge/secure/virology
 	name = "Refrigerated Virus Storage"
 	desc = "A refrigerated storage unit for storing viral material."

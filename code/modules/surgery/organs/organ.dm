@@ -91,7 +91,7 @@
 		var/obj/item/organ/O = loc
 		return O.is_preserved()
 	else
-		return (istype(loc,/obj/structure/closet/secure_closet/freezer) || istype(loc,/obj/structure/closet/crate/freezer))
+		return (istype(loc,/obj/structure/closet/secure_closet/freezer) || istype(loc,/obj/structure/closet/crate/freezer) || istype(loc, /obj/machinery/smartfridge))
 
 /obj/item/organ/examine(mob/user)
 	. = ..(user)
