@@ -10,7 +10,7 @@
 
 	temperature_range = list(0, T0C - 75)
 
-	overlay_particle_type = /particles/mist/turf_mist
+	overlay_particle_type = /particles/mist/turf_mist/cold
 
 	variations = 5
 
