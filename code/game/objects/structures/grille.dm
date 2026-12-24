@@ -108,7 +108,7 @@
 			playsound(src, 'sound/items/Wirecutter.ogg', VOL_EFFECTS_MASTER)
 			deconstruct(TRUE)
 			return
-	else if((isscrewing(W)) && (istype(loc, /turf/simulated) || anchored))
+	else if((isscrewing(W)) && (istype(loc, /turf/simulated) || anchored || locate(/obj/structure/lattice, loc)))
 		if(!shock(user, 90))
 			playsound(src, 'sound/items/Screwdriver.ogg', VOL_EFFECTS_MASTER)
 			anchored = !anchored
