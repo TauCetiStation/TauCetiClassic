@@ -24,16 +24,15 @@
 
 	hit_particle_type = /particles/tool/digging/wood
 
-	var/max_books = 5
+	var/max_itemss = 5
 
 /obj/structure/bookcase/atom_init(mapload)
 	. = ..()
-	for(var/obj/item/I in loc)
+	for(var/obj/item/weapon/book in loc)
 		if(!can_place_a_book())
 			break
 
-		if(istype(I, /obj/item/weapon/book))
-			I.loc = src
+		I.forceMove(src)
 
 	update_icon()
 
@@ -53,11 +52,11 @@
 				key_validator = new /datum/validator/one_of(
 					allowed_values = subtypesof(/obj/item/weapon/book)
 				),
-				max_length = max_books,
+				max_length = max_items,
 			),
 			"book_ids" = new /datum/validator/array(
 				key_validator = new /datum/validator/num(),
-				max_length = max_books,
+				max_length = max_items,
 			)
 	))
 
@@ -80,7 +79,7 @@
 	return data
 
 /obj/structure/bookcase/continuity_load(datum/validated_set/data)
-	name = data.get_value("compost_amount") || name
+	name = data.get_value(bookcase_name") || name
 	var/list/book_types = data.get_value("book_types")
 	var/list/book_ids = data.get_value("book_ids")
 
@@ -214,7 +213,7 @@
 		..()
 
 /obj/structure/bookcase/shelf/can_place_a_book()
-	return placedItem ? contents.len - 1 < max_books : ..()
+	return placedItem ? contents.len - 1 < max_items : ..()
 
 /obj/structure/bookcase/shelf/attack_hand(mob/user)
 	if(contents.len)
