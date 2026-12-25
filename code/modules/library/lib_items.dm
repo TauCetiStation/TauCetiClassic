@@ -36,7 +36,7 @@
 
 	update_icon()
 
-	if(mapload)
+	if(mapload && !contents.len)
 		var/area/A = get_area(get_turf(src))
 		if(!istype(A, /area/station/civilian/library))
 			return
