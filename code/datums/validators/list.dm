@@ -50,10 +50,10 @@
 		if(element_validator && element_validator.should_normalize)
 			new_element = element_validator.normalize(element)
 
-		if(new_element)
-			new_my_list[new_key] = new_element
-		else
+		if(isnull(new_element))
 			new_my_list += new_key
+		else
+			new_my_list[new_key] = new_element
 
 	return new_my_list
 
