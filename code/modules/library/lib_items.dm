@@ -49,8 +49,8 @@
 				max_length = MAX_LNAME_LEN * 2
 			),
 			"book_types" = new /datum/validator/array(
-				key_validator = new /datum/validator/one_of(
-					allowed_values = subtypesof(/obj/item/weapon/book)
+				key_validator = new /datum/validator/typepath(
+					subtypeof = /obj/item/weapon/book,
 				),
 				max_length = max_items,
 			),
@@ -79,7 +79,7 @@
 	return data
 
 /obj/structure/bookcase/continuity_load(datum/validated_set/data)
-	name = data.get_value(bookcase_name") || name
+	name = data.get_value("bookcase_name") || name
 	var/list/book_types = data.get_value("book_types")
 	var/list/book_ids = data.get_value("book_ids")
 
