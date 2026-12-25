@@ -103,12 +103,12 @@
 
 	var/ids_list = "(" + list2text(book_ids) + ")"
 
-	var/DBQuery/query = dbcon.NewQuery("SELECT author, title, category, id FROM erro_library WHERE id IN '[ids_list]' AND deletereason IS NULL")
+	var/DBQuery/query = dbcon.NewQuery("SELECT author, title, content, id FROM erro_library WHERE id IN '[ids_list]' AND deletereason IS NULL")
 	query.Execute()
 
 	while(query.NextRow())
 		var/obj/item/weapon/book/B = new(src)
-		B.setup_book(query.item[1], query.item[2], query.item[3], query.item[4])
+		B.setup_book(author = query.item[1], title = query.item[2], content = query.item[3], db_id = query.item[4])
 
 /obj/structure/bookcase/attackby(obj/O, mob/user)
 	if(istype(O, /obj/item/weapon/book) && can_place_a_book())
