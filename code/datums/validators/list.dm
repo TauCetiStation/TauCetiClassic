@@ -43,17 +43,17 @@
 /datum/validator/array/normalize(list/my_list)
 	var/list/new_my_list = list()
 	for(var/key, element in my_list)
-		var/new_key = null
-		var/new_element = null
+		var/new_key = key
+		var/new_element = element
 		if(key_validator && key_validator.should_normalize)
 			new_key = key_validator.normalize(key)
 		if(element_validator && element_validator.should_normalize)
 			new_element = element_validator.normalize(element)
 
-		if(isnull(new_element))
-			new_my_list += new_key
-		else
+		if(element_validator)
 			new_my_list[new_key] = new_element
+		else
+			new_my_list += new_key
 
 	return new_my_list
 
