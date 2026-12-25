@@ -24,7 +24,7 @@
 
 	hit_particle_type = /particles/tool/digging/wood
 
-	var/max_itemss = 5
+	var/max_items = 5
 
 /obj/structure/bookcase/atom_init(mapload)
 	. = ..()
