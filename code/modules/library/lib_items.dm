@@ -28,7 +28,7 @@
 
 /obj/structure/bookcase/atom_init(mapload)
 	. = ..()
-	for(var/obj/item/weapon/book in loc)
+	for(var/obj/item/weapon/book/I in loc)
 		if(!can_place_a_book())
 			break
 
@@ -125,7 +125,7 @@
 		..()
 
 /obj/structure/bookcase/proc/can_place_a_book()
-	return contents.len < max_books
+	return contents.len < max_items
 
 /obj/structure/bookcase/deconstruct(disassembled)
 	for(var/obj/item/I as anything in contents)
