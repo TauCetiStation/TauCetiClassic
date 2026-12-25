@@ -4,6 +4,8 @@
 	/// encoded symbols like "&amp;" (&) calculated as one character
 	VAR_PROTECTED/max_length
 
+	VAR_PROTECTED/regex/not_allowed
+
 	VAR_PROTECTED/allow_newline = FALSE
 
 /datum/validator/text/New(max_length, allow_newline)
@@ -13,13 +15,14 @@
 	if(!isnull(allow_newline))
 		src.allow_newline = allow_newline
 
+	not_allowed = regex(@@[<>"']@)
+
 /datum/validator/text/validate(data)
 	if(!istext(data) || !length(data))
 		return FALSE
 
 	// special characters should be encoded or stripped
 	// check it just in case
-	var/static/regex/not_allowed = regex(@@[<>"']@)
 	if(findtext(data, not_allowed))
 		return FALSE
 
@@ -39,3 +42,10 @@
 
 /datum/validator/text/lname
 	max_length = MAX_LNAME_LEN
+
+/datum/validator/text/sticker
+	max_length = 150
+	allow_newline = TRUE
+
+/datum/validator/text/sticker/New(max_length, allow_newline)
+	not_allowed = regex(@@[']@)

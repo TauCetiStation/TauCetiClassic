@@ -109,6 +109,74 @@
 		for(var/type in note_types)
 			note_typecache += typecacheof(type)
 
+	if(mapload)
+		SScontinuity.register(src, key = "[type]", version = 1, map_specific = TRUE)
+
+/obj/structure/noticeboard/continuity_scheme()
+	return new /datum/validated_set(list(
+			"sticker_names" = new /datum/validator/array(
+				key_validator = new /datum/validator/text,
+				max_length = NOTICEBOARD_MAX_NOTICES
+			),
+			"sticker_text" = new /datum/validator/array(
+				key_validator = new /datum/validator/text/sticker,
+				max_length = NOTICEBOARD_MAX_NOTICES
+			),
+			"sticker_types" = new /datum/validator/array(
+				key_validator = new /datum/validator/typepath(
+					subtypeof = /obj/item/weapon/paper/sticker
+				),
+				max_length = NOTICEBOARD_MAX_NOTICES
+			)
+	))
+
+/obj/structure/noticeboard/continuity_save(datum/validated_set/data)
+	var/list/sticker_names = list()
+	var/list/sticker_texts = list()
+	var/list/sticker_types = list()
+	for(var/obj/item/weapon/paper/sticker/sticker in contents)
+		if(!sticker.info)
+			continue
+
+		sticker_names += sticker.name
+		sticker_texts += sticker.info ? sticker.info : " "
+		sticker_types += sticker.type
+
+	data.set_raw_value("sticker_names", sticker_names)
+	data.set_raw_value("sticker_text", sticker_texts)
+	data.set_raw_value("sticker_types", sticker_types)
+	return data
+
+/obj/structure/noticeboard/continuity_load(datum/validated_set/data)
+	var/list/sticker_names = data.get_value("sticker_names") || null
+	var/list/sticker_texts = data.get_value("sticker_text") || null
+	var/list/sticker_types = data.get_value("sticker_types") || null
+
+	if(!sticker_names || !sticker_texts || !sticker_types)
+		return
+
+	var/obj/item/weapon/pen/Pen = new
+
+	for(var/i in 1 to sticker_types.len)
+		var/sticker_type = sticker_types[i]
+		var/sticker_name = sticker_names[i]
+		var/sticker_text = sticker_texts[i]
+
+		if(!sticker_type || !sticker_name || !sticker_text)
+			qdel(Pen)
+			return
+
+		var/obj/item/weapon/paper/sticker/sticker = new sticker_type
+		sticker.name = sticker_name
+		sticker.info = sticker_text
+		sticker.parsepencode(sticker.info, Pen)
+		sticker.updateinfolinks()
+		sticker.update_icon()
+
+		add_note(sticker)
+
+	qdel(Pen)
+
 /obj/structure/noticeboard/Destroy()
 	for(var/timer in hash_removal_timers)
 		deltimer(timer)
@@ -154,7 +222,13 @@
 /obj/structure/noticeboard/proc/add_icon(atom/movable/note)
 	var/list/add_to
 	var/image/I
-	if(istype(note, /obj/item/weapon/paper) || istype(note, /obj/item/weapon/paper_bundle))
+	if(istype(note, /obj/item/weapon/paper/sticker))
+		I = image(icon, src, "notice_board_[initial(note.icon_state)]")
+		I.pixel_x = rand(0, 19)
+		I.pixel_y = rand(0, 6)
+		LAZYINITLIST(paper_icons)
+		add_to = paper_icons
+	else if(istype(note, /obj/item/weapon/paper) || istype(note, /obj/item/weapon/paper_bundle))
 		I = image(icon, src, "notice_board_paper")
 		I.pixel_x = rand(0, 19)
 		I.pixel_y = rand(0, 6)
