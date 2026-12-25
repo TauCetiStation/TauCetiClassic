@@ -10615,7 +10615,6 @@
 	pixel_x = 12;
 	pixel_y = 8
 	},
-/obj/random/misc/book,
 /turf/simulated/floor{
 	icon_state = "cult"
 	},
@@ -25051,7 +25050,6 @@
 	pixel_x = -22
 	},
 /obj/structure/table/woodentable,
-/obj/random/misc/book,
 /obj/item/bust{
 	pixel_x = -8;
 	pixel_y = 4
@@ -64473,7 +64471,7 @@
 /obj/machinery/newscaster{
 	pixel_x = 28
 	},
-/obj/random/misc/book,
+/obj/random/misc/book_plus_skill,
 /turf/simulated/floor{
 	icon_state = "cult"
 	},
@@ -64916,7 +64914,6 @@
 /obj/machinery/light/small{
 	dir = 8
 	},
-/obj/random/misc/book,
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood,
 /area/station/civilian/library)
@@ -69434,7 +69431,6 @@
 /obj/structure/bookcase/shelf{
 	pixel_y = 32
 	},
-/obj/item/weapon/book/manual/wiki/hydroponics,
 /turf/simulated/floor{
 	icon_state = "cult"
 	},

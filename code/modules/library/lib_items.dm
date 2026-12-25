@@ -96,9 +96,11 @@
 	book_ids = book_ids_holder
 
 	if(!book_ids.len)
+		update_icon()
 		return
 
 	if(!establish_db_connection("erro_library"))
+		update_icon()
 		return
 
 	var/ids_list = "(" + list2text(book_ids) + ")"
@@ -109,6 +111,8 @@
 	while(query.NextRow())
 		var/obj/item/weapon/book/B = new(src)
 		B.setup_book(author = query.item[1], title = query.item[2], content = query.item[3], db_id = query.item[4])
+
+	update_icon()
 
 /obj/structure/bookcase/attackby(obj/O, mob/user)
 	if(istype(O, /obj/item/weapon/book) && can_place_a_book())
