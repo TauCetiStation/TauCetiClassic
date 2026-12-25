@@ -410,22 +410,12 @@
 			visible_message("<b>[src]</b>'s monitor flashes, \"Printer unavailable. Please allow a short time before attempting to print.\"")
 		else
 			next_print = world.time + 6 SECONDS
-			var/DBQuery/query = dbcon.NewQuery("SELECT * FROM erro_library WHERE id='[sqlid]' AND deletereason IS NULL")
+			var/DBQuery/query = dbcon.NewQuery("SELECT author, title, content, id FROM erro_library WHERE id='[sqlid]' AND deletereason IS NULL")
 			query.Execute()
 
 			while(query.NextRow())
-				var/author = query.item[2]
-				var/title = query.item[3]
-				var/content = query.item[4]
 				var/obj/item/weapon/book/B = new(src.loc)
-				B.name = "Book: [title]"
-				B.title = title
-				B.author = author
-				B.dat = content
-				B.icon_state = "book[rand(1,10)]"
-				B.item_state_world = "[B.icon_state]_world"
-				B.item_state_inventory = B.icon_state
-				B.update_world_icon()
+				B.setup_book(author = query.item[1], title = query.item[2], content = query.item[3], db_id = query.item[4])
 				visible_message("[src]'s printer hums as it produces a completely bound book. How did it do that?")
 				break
 

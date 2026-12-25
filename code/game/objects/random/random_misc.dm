@@ -111,13 +111,22 @@
 	return pick(subtypesof(/obj/item/toy))
 
 /obj/random/misc/book
-	name = "Random Book"
-	desc = "This is a random book."
+	name = "Random Book Manual"
+	desc = "This is a random book manual."
 	icon = 'icons/obj/library.dmi'
 	icon_state = "book"
 
 /obj/random/misc/book/item_to_spawn()
 		return pick(subtypesof(/obj/item/weapon/book/manual))
+
+/obj/random/misc/book_plus_skill
+	name = "Random Book Manual + Skillbook"
+	desc = "This is a random book manual/skillbook."
+	icon = 'icons/obj/library.dmi'
+	icon_state = "book"
+
+/obj/random/misc/book_plus_skill/item_to_spawn()
+		return pick(subtypesof(/obj/item/weapon/book/manual) + subtypesof(/obj/item/weapon/book/skillbook))
 
 /obj/random/misc/lightsource
 	name = "Random Light Source"
