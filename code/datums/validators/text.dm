@@ -48,4 +48,5 @@
 	allow_newline = TRUE
 
 /datum/validator/text/sticker/New(max_length, allow_newline)
+	. = ..()
 	not_allowed = regex(@@[']@)
