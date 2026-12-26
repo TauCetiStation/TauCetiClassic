@@ -53,9 +53,12 @@
 	if(!ismovable(loc))
 		return ..()
 	var/atom/movable/A = loc
+	if(A.hidden_cache != src)
+		return ..()
+
 	A.hidden_cache = null
 
-	..()
+	return ..()
 
 /obj/item/weapon/storage/hidden_cache/toilet
 	name = "бачок унитаза"
