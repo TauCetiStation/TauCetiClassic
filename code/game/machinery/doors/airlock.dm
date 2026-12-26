@@ -1107,6 +1107,9 @@ var/global/list/airlock_overlays = list()
 		optionlist = list("Public", "Engineering", "Atmospherics", "Security", "Command", "Medical", "Research", "Mining", "Maintenance", "External", "High Security")
 
 	var/paintjob = input(user, "Please select a paintjob for this airlock.") in optionlist
+	if(!Adjacent(user) || (user.get_active_hand() != W))
+		return
+
 	if(!W.use_tool(src, user, 50, 1))
 		return
 	switch(paintjob)
