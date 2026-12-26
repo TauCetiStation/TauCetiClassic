@@ -119,7 +119,10 @@
 				max_length = NOTICEBOARD_MAX_NOTICES
 			),
 			"sticker_text" = new /datum/validator/array(
-				key_validator = new /datum/validator/text/sticker,
+				key_validator = new /datum/validator/text(
+					max_length = 150,
+					allow_newline = TRUE
+				),
 				max_length = NOTICEBOARD_MAX_NOTICES
 			),
 			"sticker_types" = new /datum/validator/array(
@@ -139,7 +142,10 @@
 			continue
 
 		sticker_names += sticker.name
-		sticker_texts += sticker.info ? sticker.info : " "
+		var/text = sticker.info ? sticker.info : " "
+		var/static/regex/cut_html = regex(@"<[^>]+>", "g")
+		text = cut_html.Replace(text, "")
+		sticker_texts += text
 		sticker_types += sticker.type
 
 	data.set_raw_value("sticker_names", sticker_names)
