@@ -10,6 +10,7 @@
 	icon = 'icons/obj/storage.dmi'
 	flags = HEAR_TALK
 	w_class = SIZE_SMALL
+	gender = MALE
 	var/list/can_hold = list() //List of objects which this item can store (if set, it can't store anything else)
 	var/list/cant_hold = list() //List of objects which this item can't store (in effect only if can_hold isn't set)
 
@@ -261,7 +262,7 @@
 			if(!stop_messages)
 				if(istagger(W))
 					return FALSE
-				to_chat(usr, "<span class='notice'>[W] кладётся в [CASE(src, ACCUSATIVE_CASE)].</span>")
+				to_chat(usr, "<span class='notice'>[W] не кладётся в [CASE(src, ACCUSATIVE_CASE)].</span>")
 			return FALSE
 
 	for(var/A in cant_hold) //Check for specific items which this container can't hold.
