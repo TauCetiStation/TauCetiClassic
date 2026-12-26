@@ -5,7 +5,7 @@
 	icon_state = "sticker_yellow"
 	slot_flags = null
 
-	free_space = 100
+	free_space = 150
 
 	windowWidth = 200
 	windowHeight = 200
@@ -36,6 +36,8 @@
 	if(!proximity)
 		return
 	if(!istype(target, /obj/structure) && !ismachinery(target))
+		return
+	if(istype(target, /obj/structure/noticeboard))
 		return
 	if (crumpled)
 		return ..()
