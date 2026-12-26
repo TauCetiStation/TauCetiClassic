@@ -54,6 +54,15 @@
 /turf/simulated/wall/beige
 	icon = 'icons/turf/walls/has_false_walls/wall_beige.dmi'
 
+/turf/simulated/wall/atom_init(mapload)
+	. = ..()
+
+	var/turf/T = get_turf(src)
+	if(mapload && is_station_level(T.z))
+		var/decor_type = SSholiday.get_holiday_decor()
+		if(!isnull(decor_type) && prob(25))
+			new decor_type(T)
+
 /turf/simulated/wall/proc/change_color(color)
 	var/new_type
 	switch(color)

@@ -64,3 +64,9 @@
 			return TRUE
 
 	return FALSE
+
+/datum/holiday/proc/get_wall_decor()
+	return null
+
+/datum/holiday/proc/get_window_decor()
+	return null
