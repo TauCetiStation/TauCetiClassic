@@ -24,6 +24,20 @@ SUBSYSTEM_DEF(holiday)
 
 	return ..()
 
+/datum/controller/subsystem/holiday/proc/get_holiday_decor(window = FALSE)
+	if(window)
+		for(var/holiday_name in holidays)
+			var/datum/holiday/holiday = holidays[holiday_name]
+			var/decor = holiday.get_window_decor()
+			if(decor)
+				return decor
+
+	for(var/holiday_name in holidays)
+		var/datum/holiday/holiday = holidays[holiday_name]
+		var/decor = holiday.get_wall_decor()
+		if(decor)
+			return decor
+
 /datum/controller/subsystem/holiday/proc/get_staffwho_prefix(ckey)
 	if(staffwho_prefix[ckey])
 		return staffwho_prefix[ckey]

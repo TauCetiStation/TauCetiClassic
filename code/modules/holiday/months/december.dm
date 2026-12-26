@@ -32,6 +32,16 @@
 /datum/holiday/new_year/getStationPrefix()
 	return pick("Party","New","Hangover","Resolution", "Auld")
 
+/datum/holiday/new_year/get_wall_decor()
+	return pick(\
+				10;/obj/item/decoration/garland,\
+				5;/obj/item/decoration/snowflake,\
+				2;/obj/item/decoration/wreath,\
+			)
+
+/datum/holiday/new_year/get_window_decor()
+	return /obj/item/decoration/garland
+
 /datum/holiday/new_year/celebrate()
 	for(var/obj/structure/flora/tree/pine/xmas in tree_xmas_list)
 		if(!is_station_level(xmas.z))
