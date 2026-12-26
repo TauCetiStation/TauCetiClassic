@@ -140,8 +140,9 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 				to_chat(user, "<span class='notice'>You need a tighter grip.</span>")
 
 /obj/structure/toilet/deconstruct()
-	hidden_cache.spill()
-	QDEL_NULL(hidden_cache)
+	if(hidden_cache && !ispath(hidden_cache))
+		hidden_cache.spill()
+		QDEL_NULL(hidden_cache)
 
 	for(var/obj/toilet_item as anything in contents)
 		toilet_item.forceMove(loc)

@@ -12,6 +12,9 @@
 	if(!isliving(user))
 		return FALSE
 
+	if(isrobot(user))
+		return FALSE
+
 	if(user.incapacitated())
 		return FALSE
 
@@ -25,8 +28,8 @@
 		return TRUE
 
 	user.visible_message(
-		"<span class='warning'>Вы возитесь с [CASE(loc, ABLATIVE_CASE)]...</span>",
-		"<span class='warning'>[user] возится с [CASE(loc, ABLATIVE_CASE)]...</span>"
+		"<span class='warning'>[user] возится с [CASE(loc, ABLATIVE_CASE)]...</span>",
+		"<span class='warning'>Вы возитесь с [CASE(loc, ABLATIVE_CASE)]...</span>"
 	)
 
 	if(length(use_sound))
@@ -59,6 +62,8 @@
 	use_sound = SOUNDIN_WATER_DEEP
 
 /obj/item/weapon/storage/hidden_cache/toilet/try_open(mob/user, check_only = FALSE)
+	if(!istype(loc, /obj/structure/toilet))
+		return FALSE
 	var/obj/structure/toilet/toilet = loc
 	if(!toilet || !toilet.cistern_open)
 		return FALSE

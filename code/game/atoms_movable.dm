@@ -49,8 +49,7 @@
 
 	if(hidden_cache && !ispath(hidden_cache))
 		hidden_cache.spill()
-
-	QDEL_NULL(hidden_cache)
+		QDEL_NULL(hidden_cache)
 
 	if(loc)
 		loc.handle_atom_del(src)
