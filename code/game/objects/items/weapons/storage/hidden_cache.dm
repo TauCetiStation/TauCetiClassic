@@ -49,6 +49,14 @@
 	open(user)
 	return TRUE
 
+/obj/item/weapon/storage/hidden_cache/Destroy()
+	if(!ismovable(loc))
+		return ..()
+	var/atom/movable/A = loc
+	A.hidden_cache = null
+
+	..()
+
 /obj/item/weapon/storage/hidden_cache/toilet
 	name = "бачок унитаза"
 	cases = list("бачок унитаза", "бачка унитаза", "бачку унитаза", "бачок унитаза", "бачком унитаза", "бачке унитаза")
