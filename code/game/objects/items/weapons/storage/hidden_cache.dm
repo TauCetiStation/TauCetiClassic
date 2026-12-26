@@ -9,7 +9,7 @@
 	if(!user)
 		return FALSE
 
-	if(!istype(user, /mob/living))
+	if(!isliving(user))
 		return FALSE
 
 	if(user.incapacitated())
