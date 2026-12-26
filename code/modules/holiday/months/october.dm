@@ -29,3 +29,8 @@
 /datum/holiday/halloween/getStationPrefix()
 	return pick("Bone-Rattling","Mr. Bones' Own","2SPOOKY","Spooky","Scary","Skeletons")
 
+/datum/holiday/halloween/get_wall_decor()
+	return /obj/item/decoration/garland/halloween
+
+/datum/holiday/halloween/get_window_decor()
+	return /obj/item/decoration/garland/halloween
