@@ -24,15 +24,15 @@
 	staffwho_no_staff = "No monsters in town"
 
 	wall_decorations = list(
-		/obj/item/decoration/garland/halloween = 50,
+		/obj/item/decoration/garland/halloween = 100,
 	)
 
 	window_decorations = list(
-		/obj/item/decoration/garland/halloween = 50,
+		/obj/item/decoration/garland/halloween = 100,
 	)
 
 	table_decorations = list(
-		/obj/item/weapon/carved_pumpkin = 5,
+		/obj/item/weapon/carved_pumpkin = 100,
 	)
 
 /datum/holiday/halloween/greet()

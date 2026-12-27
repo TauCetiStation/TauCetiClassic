@@ -6,9 +6,9 @@ SUBSYSTEM_DEF(holiday)
 	var/list/staffwho_prefix = list()
 
 	var/list/decorations = list(
-		WALL_DECOR = list(NO_DECOR = 100),
-		WINDOW_DECOR = list(NO_DECOR = 50),
-		TABLE_DECOR = list(NO_DECOR = 75),
+		WALL_DECOR = list(NO_DECOR = 400),
+		WINDOW_DECOR = list(NO_DECOR = 100),
+		TABLE_DECOR = list(NO_DECOR = 500),
 	)
 
 /datum/controller/subsystem/holiday/Initialize(start_timeofday)

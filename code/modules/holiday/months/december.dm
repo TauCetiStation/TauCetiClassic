@@ -30,20 +30,20 @@
 	end_month = JANUARY
 
 	wall_decorations = list(
-		/obj/item/decoration/garland = 30,
-		/obj/item/decoration/snowflake = 15,
+		/obj/item/decoration/garland = 75,
+		/obj/item/decoration/snowflake = 20,
 		/obj/item/decoration/wreath = 5,
 	)
 
 	window_decorations = list(
-		/obj/item/decoration/garland = 50,
+		/obj/item/decoration/garland = 100,
 	)
 
 	table_decorations = list(
-		/obj/item/decoration/snowman = 1,
-		/obj/item/device/flashlight/lamp/fir_small = 3,
-		/obj/item/weapon/cracker = 5,
-		/obj/item/weapon/sparkler = 5,
+		/obj/item/decoration/snowman = 5,
+		/obj/item/device/flashlight/lamp/fir_small = 15,
+		/obj/item/weapon/cracker = 40,
+		/obj/item/weapon/sparkler = 40,
 	)
 
 /datum/holiday/new_year/getStationPrefix()
