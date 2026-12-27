@@ -78772,6 +78772,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m1{
+	pixel_z = -8;
+	pixel_w = 8
+	},
 /turf/simulated/floor{
 	icon_state = "vaultfull"
 	},
@@ -85593,8 +85597,9 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
 "rrr" = (
-/obj/effect/spawner/holiday_tinsel/tinsel_2_1{
-	pixel_z = -8
+/obj/effect/spawner/holiday_tinsel/tinsel_3_1{
+	pixel_z = -8;
+	pixel_w = -8
 	},
 /turf/simulated/wall,
 /area/station/civilian/chapel/mass_driver)
@@ -87247,14 +87252,6 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/singularity)
-"sLV" = (
-/obj/effect/spawner/holiday_tinsel/tinsel_2_m1{
-	pixel_z = 24
-	},
-/turf/simulated/floor{
-	icon_state = "vaultfull"
-	},
-/area/station/civilian/chapel/mass_driver)
 "sMb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
@@ -140512,7 +140509,7 @@ hUb
 bCM
 vwv
 jpD
-sLV
+woc
 vwv
 cPY
 umE
