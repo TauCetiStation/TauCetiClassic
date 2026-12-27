@@ -151,6 +151,12 @@
 
 //Pretends to pick an element based on its weight but really just seems to pick a random element.
 /proc/pickweight(list/L)
+	if(!L.len)
+		return null
+
+	if(L.len == 1)
+		return L[1]
+
 	var/total = 0
 	var/item
 	for (item in L)
