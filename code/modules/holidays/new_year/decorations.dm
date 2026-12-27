@@ -96,7 +96,7 @@
 	icon_base = "tinsel"
 
 /obj/item/taperoll/tinsel/create_beam(mob/user, turf/From, turf/To)
-	var/datum/beam/beam = From.Beam(To, tape_type::icon_state, tape_type::icon, time=INFINITY, maxdistance=10, beam_type=tape_type, loose_factor = 0.7, dense_beam = FALSE)
+	var/datum/beam/beam = From.Beam(To, tape_type::icon_state, tape_type::icon, time=INFINITY, maxdistance=10, beam_type=tape_type, loose_factor = 0.7, dense_beam = FALSE, origin_additional_pixel_y = 16, target_additional_pixel_y = 16)
 	if(!beam)
 		return
 
@@ -190,7 +190,7 @@
 
 /obj/effect/spawner/tape/tinsel/fluffy/spawn_tape(turf/L, turf/T)
 	var/obj/effect/ebeam/tinsel_type = pick(typesof(/obj/effect/ebeam/tinsel/fluffy))
-	L.Beam(T, tinsel_type::icon_state, tinsel_type::icon, time=INFINITY, maxdistance=10, beam_type=tinsel_type, loose_factor = 0.7, dense_beam = dense_tape)
+	L.Beam(T, tinsel_type::icon_state, tinsel_type::icon, time=INFINITY, maxdistance=10, beam_type=tinsel_type, loose_factor = 0.7, dense_beam = dense_tape, origin_additional_pixel_y = 16, target_additional_pixel_y = 16)
 
 // Snowflakes
 /obj/item/decoration/snowflake
