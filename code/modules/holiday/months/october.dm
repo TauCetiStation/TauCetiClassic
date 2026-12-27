@@ -35,6 +35,10 @@
 		/obj/item/weapon/carved_pumpkin = 100,
 	)
 
+	tinsel_decorations = list(
+		/obj/effect/ebeam/tinsel/halloween = 100,
+	)
+
 /datum/holiday/halloween/greet()
 	return "Have a spooky Halloween!"
 

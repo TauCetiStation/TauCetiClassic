@@ -431,3 +431,4 @@
 #define WALL_DECOR "Wall_Decor"
 #define WINDOW_DECOR "Window_Decor"
 #define TABLE_DECOR "Table_Decor"
+#define TINSEL_DECOR "Tinsel_Decor"

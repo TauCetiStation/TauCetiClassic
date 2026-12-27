@@ -9,6 +9,7 @@ SUBSYSTEM_DEF(holiday)
 		WALL_DECOR = list(NO_DECOR = 400),
 		WINDOW_DECOR = list(NO_DECOR = 150),
 		TABLE_DECOR = list(NO_DECOR = 500),
+		TINSEL_DECOR = list(),
 	)
 
 /datum/controller/subsystem/holiday/Initialize(start_timeofday)
@@ -35,6 +36,10 @@ SUBSYSTEM_DEF(holiday)
 			if(holiday.table_decorations)
 				for(var/decoration_type in holiday.table_decorations)
 					decorations[TABLE_DECOR][decoration_type] = holiday.table_decorations[decoration_type]
+
+			if(holiday.tinsel_decorations)
+				for(var/decoration_type in holiday.tinsel_decorations)
+					decorations[TINSEL_DECOR][decoration_type] = holiday.tinsel_decorations[decoration_type]
 
 	if(length(holidays))
 		world.update_status()
