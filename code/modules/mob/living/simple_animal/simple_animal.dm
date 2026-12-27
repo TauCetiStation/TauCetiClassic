@@ -59,8 +59,6 @@
 	var/has_head = FALSE
 	var/has_arm = FALSE
 	var/has_leg = FALSE
-	var/edible_nutriment = 0
-	var/edible_protein = 0
 
 	can_point = FALSE
 
@@ -73,19 +71,35 @@
 	var/evolv_stage = 0
 
 /mob/living/simple_animal/proc/build_edible_reagents()
-	var/total_volume = edible_nutriment + edible_protein
-	if(total_volume <= 0)
+	if(!butcher_results?.len)
 		return
-	var/datum/reagents/animal_reagents = new(total_volume)
-	if(edible_nutriment > 0)
-		animal_reagents.add_reagent("nutriment", edible_nutriment)
-	if(edible_protein > 0)
-		animal_reagents.add_reagent("protein", edible_protein)
-	return animal_reagents
 
-/mob/living/simple_animal/proc/sync_edible_reagents(datum/reagents/animal_reagents)
-	edible_nutriment = animal_reagents.get_reagent_amount("nutriment")
-	edible_protein = animal_reagents.get_reagent_amount("protein")
+	var/list/full_reagent_list = list()
+	for(var/butcher_type in butcher_results)
+		if(!ispath(butcher_type, /obj/item/weapon/reagent_containers))
+			continue
+		var/obj/item/weapon/reagent_containers/butchered = new butcher_type
+		if(butchered.list_reagents)
+			for(var/i = 1 to butcher_results[butcher_type])
+				for(var/reagent_id in butchered.list_reagents)
+					full_reagent_list[reagent_id] += butchered.list_reagents[reagent_id]
+		qdel(butchered)
+
+	if(!full_reagent_list.len)
+		return
+
+	var/health_ratio = stat == DEAD ? 1 : clamp(health / maxHealth, 0, 1)
+	if(health_ratio <= 0)
+		return
+
+	var/total_volume = 0
+	for(var/reagent_id in full_reagent_list)
+		total_volume += full_reagent_list[reagent_id] * health_ratio
+
+	var/datum/reagents/animal_reagents = new(total_volume)
+	for(var/reagent_id in full_reagent_list)
+		animal_reagents.add_reagent(reagent_id, full_reagent_list[reagent_id] * health_ratio)
+	return animal_reagents
 
 /mob/living/simple_animal/proc/edible_reagent_list_text(datum/reagents/animal_reagents)
 	if(animal_reagents?.reagent_list?.len)
@@ -96,7 +110,7 @@
 	return "No reagents"
 
 /mob/living/simple_animal/proc/try_eat(mob/living/M, mob/user, obj/item/weapon/holder/food, silent = FALSE)
-	if(edible_nutriment <= 0 && edible_protein <= 0)
+	if(!butcher_results?.len)
 		return FALSE
 
 	if(!istype(M))
@@ -154,7 +168,6 @@
 	var/bite_size = min(max(w_class, SIZE_MINUSCULE), remaining_food)
 	var/bite_damage = health * bite_size / remaining_food
 	animal_reagents.trans_to_ingest(H, bite_size)
-	sync_edible_reagents(animal_reagents)
 	health = clamp(health - bite_damage, 1, maxHealth)
 	SEND_SIGNAL(H, COMSIG_HUMAN_ON_CONSUME, food)
 
