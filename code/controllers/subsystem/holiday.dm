@@ -7,7 +7,7 @@ SUBSYSTEM_DEF(holiday)
 
 	var/list/decorations = list(
 		WALL_DECOR = list(NO_DECOR = 400),
-		WINDOW_DECOR = list(NO_DECOR = 100),
+		WINDOW_DECOR = list(NO_DECOR = 150),
 		TABLE_DECOR = list(NO_DECOR = 500),
 	)
 
