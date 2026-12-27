@@ -70,6 +70,120 @@
 	// used for growing creatures
 	var/evolv_stage = 0
 
+/mob/living/simple_animal/proc/build_edible_reagents()
+	if(!butcher_results?.len)
+		return
+
+	var/list/full_reagent_list = list()
+	for(var/butcher_type in butcher_results)
+		if(!ispath(butcher_type, /obj/item/weapon/reagent_containers))
+			continue
+		var/obj/item/weapon/reagent_containers/butchered = new butcher_type
+		if(butchered.list_reagents)
+			for(var/i = 1 to butcher_results[butcher_type])
+				for(var/reagent_id in butchered.list_reagents)
+					full_reagent_list[reagent_id] += butchered.list_reagents[reagent_id]
+		qdel(butchered)
+
+	if(!full_reagent_list.len)
+		return
+
+	var/health_ratio = stat == DEAD ? 1 : clamp(health / maxHealth, 0, 1)
+	if(health_ratio <= 0)
+		return
+
+	var/total_volume = 0
+	for(var/reagent_id in full_reagent_list)
+		total_volume += full_reagent_list[reagent_id] * health_ratio
+
+	var/datum/reagents/animal_reagents = new(total_volume)
+	for(var/reagent_id in full_reagent_list)
+		animal_reagents.add_reagent(reagent_id, full_reagent_list[reagent_id] * health_ratio)
+	return animal_reagents
+
+/mob/living/simple_animal/proc/edible_reagent_list_text(datum/reagents/animal_reagents)
+	if(animal_reagents?.reagent_list?.len)
+		var/data
+		for(var/datum/reagent/R in animal_reagents.reagent_list)
+			data += "[R.id]([R.volume] units); "
+		return data
+	return "No reagents"
+
+/mob/living/simple_animal/proc/try_eat(mob/living/M, mob/user, obj/item/weapon/holder/food, silent = FALSE)
+	if(!butcher_results?.len)
+		return FALSE
+
+	if(!istype(M))
+		return FALSE
+
+	var/mob/living/carbon/human/H = M
+	if(!istype(H) || !HAS_TRAIT(H, TRAIT_RAW_MEAT_EATER))
+		if(M == user)
+			to_chat(user, "<span class='warning'>Вам противно есть [CASE(food, GENITIVE_CASE)].</span>")
+		else
+			to_chat(user, "<span class='warning'>[M] не выглядит заинтересованным в поедании [CASE(food, GENITIVE_CASE)].</span>")
+		return TRUE
+
+	var/datum/reagents/animal_reagents = build_edible_reagents()
+	if(!animal_reagents || !animal_reagents.total_volume)
+		to_chat(user, "<span class='rose'>От [CASE(food, GENITIVE_CASE)] ничего не осталось!</span>")
+		user.drop_from_inventory(food)
+		qdel(food)
+		return TRUE
+
+	if(!CanEat(user, M, food, "eat"))
+		qdel(animal_reagents)
+		return TRUE
+
+	var/fullness = H.get_satiation()
+	if(H == user)
+		if(fullness > (NUTRITION_LEVEL_FAT * (1 + H.overeatduration / 2000) + 100))
+			to_chat(H, "<span class='rose'>Вы больше не в силах съесть даже хвост от [CASE(food, GENITIVE_CASE)].</span>")
+			qdel(animal_reagents)
+			return TRUE
+		else if(fullness > NUTRITION_LEVEL_NORMAL)
+			to_chat(H, "<span class='notice'>Вы нехотя жуёте [CASE(food, ACCUSATIVE_CASE)].</span>")
+		else if(fullness > NUTRITION_LEVEL_FED)
+			to_chat(H, "<span class='notice'>Вы откусываете кусок от [CASE(food, GENITIVE_CASE)].</span>")
+		else if(fullness > NUTRITION_LEVEL_HUNGRY)
+			to_chat(H, "<span class='notice'>Изголодавшись, вы начинаете есть [CASE(food, ACCUSATIVE_CASE)].</span>")
+		else
+			to_chat(H, "<span class='rose'>Вы с жадностью начинаете есть [CASE(food, ACCUSATIVE_CASE)].</span>")
+	else
+		if(fullness > (NUTRITION_LEVEL_FAT * (1 + H.overeatduration / 2000) + 100))
+			user.visible_message("<span class='rose'>[user] пытается скормить [H] ещё немного [CASE(food, GENITIVE_CASE)], но внутрь больше не лезет.</span>")
+			qdel(animal_reagents)
+			return TRUE
+		H.visible_message("<span class='rose'>[user] пытается скормить [H] [CASE(food, ACCUSATIVE_CASE)].</span>", \
+			"<span class='warning'><B>[user]</B> пытается скормить вам <B>[CASE(food, ACCUSATIVE_CASE)]</B>.</span>")
+		if(!do_mob(user, H))
+			qdel(animal_reagents)
+			return TRUE
+		H.log_combat(user, "fed [food.name], reagents: [edible_reagent_list_text(animal_reagents)] (INTENT: [uppertext(user.a_intent)])")
+		H.visible_message("<span class='rose'>[user] скармливает [H] [CASE(food, ACCUSATIVE_CASE)].</span>", \
+			"<span class='warning'><B>[user]</B> скармливает вам <B>[CASE(food, ACCUSATIVE_CASE)]</B>.</span>")
+
+	playsound(H, 'sound/items/eatfood.ogg', VOL_EFFECTS_MASTER, rand(20, 50))
+	var/remaining_food = animal_reagents.total_volume
+	var/bite_size = min(max(w_class, SIZE_MINUSCULE), remaining_food)
+	var/bite_damage = health * bite_size / remaining_food
+	animal_reagents.trans_to_ingest(H, bite_size)
+	health = clamp(health - bite_damage, 1, maxHealth)
+	SEND_SIGNAL(H, COMSIG_HUMAN_ON_CONSUME, food)
+
+	if(!animal_reagents.total_volume)
+		for(var/mob/living/simple_animal/eaten_animal in food.contents)
+			eaten_animal.ghostize(bancheck = TRUE)
+			qdel(eaten_animal)
+		if(!silent)
+			H.visible_message("<span class='notice'>[H] доедает [CASE(food, ACCUSATIVE_CASE)].</span>", "<span class='notice'>Вы доедаете [CASE(food, ACCUSATIVE_CASE)].</span>")
+		SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "food_type", /datum/mood_event/natural_food)
+		SSStatistics.score.foodeaten++
+		user.drop_from_inventory(food)
+		qdel(food)
+	qdel(animal_reagents)
+	return TRUE
+
 /mob/living/simple_animal/atom_init()
 	if(!moveset_type)
 		if(animalistic)
