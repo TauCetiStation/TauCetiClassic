@@ -95,7 +95,7 @@
 /turf/unsimulated/floor/snow,
 /area/mafia)
 "L" = (
-/obj/item/snowball,
+/obj/item/weapon/reagent_containers/food/snacks/snowball,
 /turf/unsimulated/floor/snow,
 /area/mafia)
 "O" = (
