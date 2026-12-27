@@ -58,6 +58,12 @@
 
 /datum/component/autopickup_bag/proc/pickup_all_ore(obj/item/weapon/ore/O, mob/user)
 	var/obj/item/weapon/storage/bag/B = parent
+	if(istype(user.pulling, /obj/structure/ore_box))
+		var/obj/structure/ore_box/box = user.pulling
+		O.attackby(B, user)
+		box.attackby(B, user)
+		return
+
 	O.attackby(B, user)
 
 /datum/component/autopickup_bag/Destroy()
