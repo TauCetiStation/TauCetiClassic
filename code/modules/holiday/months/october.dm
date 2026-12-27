@@ -23,9 +23,24 @@
 	staffwho_prefixs = list("Gory", "Supernatural", "Ominous", "Wicked", "Twisted", "Creepy", "Haunted", "Unsettling", "Chilling", "Eerie", "Mysterious", "Otherworldly", "Spookish", "Spooky", "Petrifying", "Scary", "Skeletal")
 	staffwho_no_staff = "No monsters in town"
 
+	wall_decorations = list(
+		/obj/item/decoration/garland/halloween = 100,
+	)
+
+	window_decorations = list(
+		/obj/item/decoration/garland/halloween = 100,
+	)
+
+	table_decorations = list(
+		/obj/item/weapon/carved_pumpkin = 100,
+	)
+
+	tinsel_decorations = list(
+		/obj/effect/ebeam/tinsel/halloween = 100,
+	)
+
 /datum/holiday/halloween/greet()
 	return "Have a spooky Halloween!"
 
 /datum/holiday/halloween/getStationPrefix()
 	return pick("Bone-Rattling","Mr. Bones' Own","2SPOOKY","Spooky","Scary","Skeletons")
-

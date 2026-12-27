@@ -45,6 +45,12 @@
 	else
 		glass_color = new_color
 
+	var/turf/T = get_turf(src)
+	if(mapload && is_station_level(T.z))
+		var/decor_type = pickweight(SSholiday.decorations[WINDOW_DECOR])
+		if(ispath(decor_type))
+			new decor_type(T)
+
 	. = ..()
 
 /obj/structure/window/fulltile/change_color(new_color)

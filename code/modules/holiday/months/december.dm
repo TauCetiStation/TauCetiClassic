@@ -29,6 +29,31 @@
 	end_day = 9
 	end_month = JANUARY
 
+	wall_decorations = list(
+		/obj/item/decoration/garland = 75,
+		/obj/item/decoration/snowflake = 20,
+		/obj/item/decoration/wreath = 5,
+	)
+
+	window_decorations = list(
+		/obj/item/decoration/garland = 100,
+	)
+
+	table_decorations = list(
+		/obj/item/decoration/snowman = 5,
+		/obj/item/device/flashlight/lamp/fir_small = 15,
+		/obj/item/weapon/cracker = 40,
+		/obj/item/weapon/sparkler = 40,
+	)
+
+	tinsel_decorations = list(
+		/obj/effect/ebeam/tinsel = 80,
+		/obj/effect/ebeam/tinsel/fluffy = 5,
+		/obj/effect/ebeam/tinsel/fluffy/red = 5,
+		/obj/effect/ebeam/tinsel/fluffy/blue = 5,
+		/obj/effect/ebeam/tinsel/fluffy/yellow = 5,
+	)
+
 /datum/holiday/new_year/getStationPrefix()
 	return pick("Party","New","Hangover","Resolution", "Auld")
 

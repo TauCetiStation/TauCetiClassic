@@ -81,7 +81,7 @@
 	start = T
 
 /obj/item/taperoll/proc/create_beam(mob/user, turf/From, turf/To)
-	var/datum/beam/beam = From.Beam(To, tape_type::icon_state, tape_type::icon, time=INFINITY, maxdistance=10, beam_type=tape_type, loose_factor = 0.7, dense_beam = TRUE)
+	var/datum/beam/beam = From.Beam(To, tape_type::icon_state, tape_type::icon, time=INFINITY, maxdistance=10, beam_type=tape_type, loose_factor = 0.7, dense_beam = TRUE, origin_additional_pixel_y = 8, target_additional_pixel_y = 8)
 
 	if(!beam)
 		return
@@ -199,7 +199,7 @@
 	return INITIALIZE_HINT_QDEL
 
 /obj/effect/spawner/tape/proc/spawn_tape(turf/L, turf/T)
-	L.Beam(T, tape_type::icon_state, time=INFINITY, maxdistance=10, beam_type=tape_type, loose_factor = 0.7, dense_beam = dense_tape)
+	L.Beam(T, tape_type::icon_state, time=INFINITY, maxdistance=10, beam_type=tape_type, loose_factor = 0.7, dense_beam = dense_tape, origin_additional_pixel_y = 8, target_additional_pixel_y = 8)
 
 /obj/effect/spawner/tape/engineering
 	name = "engineering tape spawner"

@@ -1944,6 +1944,8 @@
 	grilled = 1;
 	icon_state = "gr_window"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_1_m4,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
 /turf/simulated/floor/plating,
 /area/station/security/main)
 "adm" = (
@@ -3097,6 +3099,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_3,
 /turf/simulated/floor/plating,
 /area/station/security/hos)
 "afg" = (
@@ -4124,6 +4127,7 @@
 	grilled = 1;
 	icon_state = "gr_window"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m4,
 /turf/simulated/floor/plating,
 /area/station/security/warden)
 "agU" = (
@@ -4368,6 +4372,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m3,
 /turf/simulated/floor/plating,
 /area/station/security/hos)
 "ahp" = (
@@ -5029,6 +5034,7 @@
 	grilled = 1;
 	icon_state = "gr_window"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_2_3,
 /turf/simulated/floor/plating,
 /area/station/security/warden)
 "aip" = (
@@ -5346,6 +5352,7 @@
 	grilled = 1;
 	icon_state = "gr_window"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_2_1,
 /turf/simulated/floor/plating,
 /area/station/security/warden)
 "aiO" = (
@@ -8767,6 +8774,7 @@
 	icon_state = "gr_window_reinforced_polarized";
 	id = "Detective"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m3,
 /turf/simulated/floor/plating,
 /area/station/security/detectives_office)
 "aoe" = (
@@ -8873,6 +8881,7 @@
 /area/station/security/lobby)
 "aon" = (
 /obj/structure/sign/departments/cargo,
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
 /turf/simulated/wall,
 /area/station/cargo/lobby)
 "aoo" = (
@@ -10096,6 +10105,7 @@
 	name = "Containment Blast Doors";
 	opacity = 0
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m3,
 /turf/simulated/floor/plating,
 /area/station/rnd/xenobiology)
 "aqy" = (
@@ -11059,6 +11069,7 @@
 	name = "Containment Blast Doors";
 	opacity = 0
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_2_4,
 /turf/simulated/floor/plating,
 /area/station/rnd/xenobiology)
 "ase" = (
@@ -19179,6 +19190,7 @@
 /area/station/medical/storage)
 "aHw" = (
 /obj/structure/sign/directions/dock_tablo/tablo2,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
 /turf/simulated/wall,
 /area/station/hallway/secondary/entry)
 "aHx" = (
@@ -23815,6 +23827,9 @@
 	icon_state = "spline_fancy"
 	},
 /obj/effect/spawner/parkflora,
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m1{
+	pixel_z = 32
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/garden)
 "aQd" = (
@@ -28242,6 +28257,10 @@
 	icon_state = "spline_fancy"
 	},
 /obj/effect/spawner/parkflora,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m4,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_3{
+	pixel_z = 32
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/garden)
 "aXH" = (
@@ -29359,6 +29378,7 @@
 	icon_state = "gr_window_reinforced_polarized";
 	id = "RD"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
 /turf/simulated/floor/plating,
 /area/station/rnd/hor)
 "aZE" = (
@@ -33478,6 +33498,8 @@
 /obj/machinery/door/firedoor{
 	dir = 4
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m3,
 /turf/simulated/floor/plating,
 /area/station/bridge/meeting_room)
 "bgD" = (
@@ -37505,6 +37527,7 @@
 /area/station/civilian/locker)
 "bod" = (
 /obj/structure/sign/departments/botany,
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
 /turf/simulated/wall,
 /area/station/civilian/hydroponics)
 "boe" = (
@@ -39919,6 +39942,7 @@
 	color = "#996633"
 	},
 /obj/item/clothing/accessory/metal_cross,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m1,
 /turf/simulated/floor/carpet/black,
 /area/station/civilian/chapel)
 "bsx" = (
@@ -53101,6 +53125,8 @@
 /obj/machinery/door/firedoor{
 	dir = 4
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m4,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_2,
 /turf/simulated/floor/plating,
 /area/station/engineering/monitoring)
 "bPI" = (
@@ -56712,6 +56738,10 @@
 /obj/structure/flora/ausbushes/fullgrass,
 /turf/simulated/floor/grass,
 /area/station/civilian/garden)
+"bZq" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_4,
+/turf/simulated/wall/r_wall,
+/area/station/engineering/drone_fabrication)
 "bZr" = (
 /obj/item/device/radio/intercom/pod{
 	dir = 8;
@@ -56980,6 +57010,7 @@
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 10
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
 /turf/simulated/wall/r_wall,
 /area/station/engineering/monitoring)
 "cam" = (
@@ -57601,6 +57632,7 @@
 "ccQ" = (
 /obj/structure/flora/tree/jungle/small,
 /obj/effect/spawner/parkflora,
+/obj/effect/spawner/holiday_tinsel/tinsel_2_1,
 /turf/simulated/floor/grass,
 /area/station/civilian/garden)
 "ccT" = (
@@ -57640,6 +57672,9 @@
 "cdb" = (
 /obj/structure/flora/tree/jungle,
 /obj/effect/spawner/parkflora,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0{
+	pixel_z = 32
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/garden)
 "cdc" = (
@@ -58267,6 +58302,7 @@
 	icon_state = "gr_window_reinforced_polarized";
 	id = "CE"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m3,
 /turf/simulated/floor/plating,
 /area/station/engineering/chiefs_office)
 "cfl" = (
@@ -59229,6 +59265,7 @@
 	grilled = 1;
 	icon_state = "gr_window"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_1_3,
 /turf/simulated/floor/plating,
 /area/station/engineering/break_room)
 "chK" = (
@@ -60251,6 +60288,7 @@
 /area/station/engineering/chiefs_office)
 "ckX" = (
 /obj/structure/window/fulltile,
+/obj/effect/spawner/holiday_tinsel/tinsel_1_4,
 /turf/simulated/floor/plating,
 /area/station/civilian/garden)
 "cla" = (
@@ -64023,6 +64061,9 @@
 	icon_state = "spline_fancy_corner"
 	},
 /obj/effect/spawner/parkflora,
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m1{
+	pixel_z = 32
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/garden)
 "cui" = (
@@ -64557,6 +64598,7 @@
 	grilled = 1;
 	icon_state = "gr_window"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
 /turf/simulated/floor/plating,
 /area/station/medical/reception)
 "cvM" = (
@@ -64786,6 +64828,9 @@
 "cwP" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_1_m3{
+	pixel_z = 32
 	},
 /turf/simulated/floor{
 	dir = 8;
@@ -65452,6 +65497,7 @@
 	icon_state = "radiation";
 	name = "RADIOACTIVE AREA"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
 /turf/simulated/wall/r_wall,
 /area/station/engineering/engine)
 "cyM" = (
@@ -69076,6 +69122,7 @@
 /area/station/maintenance/engineering)
 "cKo" = (
 /obj/structure/sign/directions/dock_tablo/tablo5,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
 /turf/simulated/wall,
 /area/station/hallway/secondary/entry)
 "cKp" = (
@@ -70282,6 +70329,10 @@
 	icon_state = "whiteblue"
 	},
 /area/station/hallway/secondary/exit)
+"ddx" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m3,
+/turf/simulated/wall,
+/area/station/civilian/locker)
 "dex" = (
 /obj/machinery/door/firedoor,
 /obj/structure/cable{
@@ -70471,6 +70522,14 @@
 	icon_state = "dark"
 	},
 /area/station/medical/morgue)
+"dmq" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/medical/storage)
+"dnc" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_3,
+/turf/simulated/wall/r_wall,
+/area/station/rnd/server)
 "doG" = (
 /obj/machinery/door/airlock/external{
 	dir = 4;
@@ -70488,6 +70547,10 @@
 	icon_state = "yellow"
 	},
 /area/station/engineering/break_room)
+"doY" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/turf/simulated/wall/r_wall,
+/area/station/security/blueshield)
 "dpb" = (
 /obj/structure/sign/warning/secure_area/armory,
 /turf/simulated/wall/r_wall,
@@ -70704,6 +70767,10 @@
 	icon_state = "green"
 	},
 /area/station/civilian/garden)
+"dyp" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m3,
+/turf/simulated/wall,
+/area/station/maintenance/dormitory)
 "dyy" = (
 /obj/structure/table/reinforced,
 /turf/simulated/floor{
@@ -70721,6 +70788,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/engineering)
+"dyG" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m1,
+/turf/simulated/wall,
+/area/station/security/warden)
 "dzb" = (
 /obj/machinery/light/smart{
 	dir = 4
@@ -70772,6 +70843,8 @@
 	grilled = 1;
 	icon_state = "gr_window_reinforced"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_3,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
 /turf/simulated/floor/plating,
 /area/station/engineering/engine)
 "dCb" = (
@@ -70798,6 +70871,10 @@
 /obj/effect/spawner/lootdrop/maintenance/two,
 /turf/simulated/floor/plating,
 /area/station/maintenance/engineering)
+"dCR" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/turf/simulated/wall,
+/area/station/civilian/gym)
 "dDb" = (
 /obj/structure/closet/emcloset,
 /turf/simulated/floor{
@@ -70886,6 +70963,10 @@
 	},
 /turf/simulated/floor,
 /area/station/engineering/engine)
+"dIZ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/security/checkpoint)
 "dJZ" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
@@ -70897,6 +70978,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/engineering/engine)
+"dKg" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/turf/simulated/wall,
+/area/station/civilian/dormitories)
 "dKo" = (
 /obj/machinery/camera{
 	c_tag = "Drone Fabrication";
@@ -70915,8 +71000,13 @@
 	grilled = 1;
 	icon_state = "gr_window"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
 /turf/simulated/floor/plating,
 /area/station/civilian/library)
+"dLR" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m2,
+/turf/simulated/wall,
+/area/station/civilian/chapel)
 "dMb" = (
 /obj/machinery/door/firedoor{
 	dir = 4
@@ -70935,6 +71025,7 @@
 	icon_state = "gr_window_reinforced_polarized";
 	id = "CMO"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m3,
 /turf/simulated/floor/plating,
 /area/station/medical/cmo)
 "dNk" = (
@@ -70977,6 +71068,10 @@
 	icon_state = "neutralcorner"
 	},
 /area/station/hallway/primary/central)
+"dOJ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall/r_wall,
+/area/station/storage/tech)
 "dOK" = (
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor{
@@ -71024,6 +71119,17 @@
 	icon_state = "yellowcorner"
 	},
 /area/station/engineering/break_room)
+"dPS" = (
+/obj/machinery/door/firedoor{
+	dir = 4
+	},
+/obj/structure/window/fulltile/reinforced{
+	grilled = 1;
+	icon_state = "gr_window_reinforced"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_2_3,
+/turf/simulated/floor/plating,
+/area/station/cargo/storage)
 "dQb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -71091,6 +71197,10 @@
 	},
 /turf/simulated/floor,
 /area/station/rnd/xenobiology)
+"dUR" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/turf/simulated/wall/r_wall,
+/area/station/security/brig)
 "dVi" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/scrubbers{
 	dir = 8
@@ -71271,6 +71381,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor,
 /area/station/engineering/engine)
+"ecU" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m3,
+/turf/simulated/wall,
+/area/station/civilian/chapel/crematorium)
 "edb" = (
 /obj/structure/table/woodentable,
 /obj/item/device/taperecorder{
@@ -71280,6 +71394,7 @@
 /obj/structure/window/thin/reinforced{
 	dir = 8
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
 /turf/simulated/floor/wood,
 /area/station/civilian/library)
 "edk" = (
@@ -71413,6 +71528,8 @@
 	},
 /obj/structure/table/reinforced,
 /obj/item/weapon/storage/firstaid/regular,
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m4,
 /turf/simulated/floor{
 	icon_state = "vaultfull"
 	},
@@ -71482,6 +71599,15 @@
 /obj/random/foods/food_trash,
 /turf/simulated/floor/plating,
 /area/station/maintenance/engineering)
+"enN" = (
+/obj/machinery/door/firedoor,
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/turf/simulated/floor/plating,
+/area/station/civilian/locker)
 "eoc" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -71498,6 +71624,10 @@
 	icon_state = "vaultfull"
 	},
 /area/station/civilian/chapel)
+"eoX" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/turf/simulated/wall,
+/area/station/civilian/fitness)
 "epb" = (
 /obj/machinery/vending/coffee,
 /turf/simulated/floor/wood,
@@ -71516,6 +71646,23 @@
 	icon_state = "neutralcorner"
 	},
 /area/station/hallway/secondary/arrival)
+"epD" = (
+/obj/machinery/door/poddoor/shutters{
+	density = 0;
+	icon_state = "shutter0";
+	id = "Security_private";
+	opacity = 0
+	},
+/obj/structure/window/fulltile/reinforced{
+	grilled = 1;
+	icon_state = "gr_window_reinforced"
+	},
+/obj/machinery/door/firedoor{
+	dir = 4
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/floor/plating,
+/area/station/security/checkpoint)
 "epH" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -71556,6 +71703,10 @@
 	icon_state = "yellowcorner"
 	},
 /area/station/engineering/engine)
+"eqS" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m1,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/captain_quarters)
 "era" = (
 /obj/machinery/door/firedoor,
 /obj/structure/window/fulltile/reinforced{
@@ -71581,6 +71732,14 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/gateway)
+"ete" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/turf/simulated/wall,
+/area/station/hallway/secondary/entry)
+"etf" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_2,
+/turf/simulated/wall/r_wall,
+/area/station/security/armoury)
 "etF" = (
 /obj/structure/cable/yellow{
 	d1 = 1;
@@ -71679,6 +71838,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/engineering/engine)
+"eyy" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall/r_wall,
+/area/station/maintenance/eva)
 "ezi" = (
 /obj/structure/sign/warning/securearea{
 	desc = "A warning sign which reads 'EXTERNAL AIRLOCK'";
@@ -71860,6 +72023,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/engineering/engine)
+"eIc" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/civilian/hydroponics)
 "eIi" = (
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor,
@@ -71869,6 +72036,10 @@
 	icon_state = "blue"
 	},
 /area/station/medical/genetics)
+"eJo" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_4,
+/turf/simulated/wall,
+/area/station/medical/reception)
 "eKb" = (
 /obj/machinery/recharger{
 	pixel_y = 4
@@ -71977,6 +72148,10 @@
 	icon_state = "dark"
 	},
 /area/station/medical/morgue)
+"eQk" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/turf/simulated/wall/r_wall,
+/area/station/medical/cmo)
 "eQF" = (
 /obj/structure/window/fulltile/reinforced{
 	grilled = 1;
@@ -72204,10 +72379,18 @@
 	icon_state = "whiteblue"
 	},
 /area/station/hallway/secondary/exit)
+"fbE" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall/r_wall,
+/area/station/security/brig)
 "fcK" = (
 /obj/structure/reagent_dispensers/beerkeg,
 /turf/simulated/floor/wood,
 /area/station/civilian/bar)
+"fde" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/turf/simulated/wall,
+/area/station/civilian/library)
 "fec" = (
 /obj/machinery/autolathe,
 /turf/simulated/floor{
@@ -72257,6 +72440,10 @@
 /obj/machinery/power/rad_collector,
 /turf/simulated/floor/plating,
 /area/station/engineering/engine)
+"fiP" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_3,
+/turf/simulated/wall,
+/area/station/cargo/qm)
 "fkD" = (
 /obj/item/weapon/packageWrap,
 /obj/structure/table/glass,
@@ -72908,6 +73095,10 @@
 	},
 /turf/simulated/wall/r_wall,
 /area/station/maintenance/incinerator)
+"fMP" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_1_m4,
+/turf/simulated/wall,
+/area/station/medical/medbreak)
 "fMX" = (
 /obj/machinery/door/poddoor{
 	density = 0;
@@ -73124,6 +73315,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/plating,
 /area/station/maintenance/cargo)
+"fXp" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall/r_wall,
+/area/station/security/forensic_office)
 "fXV" = (
 /obj/structure/stool/bed/chair/wood/normal,
 /obj/structure/disposalpipe/segment,
@@ -73212,6 +73407,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/atmos)
+"geF" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/turf/simulated/wall/r_wall,
+/area/station/engineering/atmos)
 "gfa" = (
 /turf/simulated/shuttle/floor/cargo{
 	icon_state = "0,3"
@@ -73301,6 +73500,14 @@
 	},
 /turf/simulated/floor/wood,
 /area/station/maintenance/engineering)
+"gjD" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/security/brig)
+"gkz" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/turf/simulated/wall/r_wall,
+/area/station/security/prison)
 "glx" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -73820,6 +74027,14 @@
 /obj/machinery/atmospherics/pipe/simple/visible,
 /turf/simulated/floor,
 /area/station/engineering/engine)
+"gIC" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/cmf_room)
+"gIG" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall,
+/area/station/hallway/secondary/exit)
 "gJI" = (
 /obj/structure/table/woodentable/fancy,
 /obj/item/device/cardpay{
@@ -73991,6 +74206,10 @@
 	},
 /turf/environment/space,
 /area/space)
+"gOG" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall/r_wall,
+/area/station/rnd/mixing)
 "gPR" = (
 /obj/machinery/computer/atmos_alert,
 /obj/structure/cable{
@@ -74229,6 +74448,10 @@
 	},
 /turf/simulated/floor,
 /area/station/civilian/locker)
+"gXR" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_1_4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge)
 "gYb" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -74304,6 +74527,10 @@
 /obj/structure/object_wall/cargo,
 /turf/environment/space,
 /area/shuttle/supply/station)
+"hcE" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_3,
+/turf/simulated/wall/r_wall,
+/area/station/medical/virology)
 "hdb" = (
 /obj/structure/stool/bed/chair{
 	dir = 8
@@ -74334,6 +74561,11 @@
 	icon_state = "neutralcorner"
 	},
 /area/station/hallway/secondary/entry)
+"hdM" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m3,
+/turf/simulated/wall/r_wall,
+/area/station/rnd/mixing)
 "heg" = (
 /obj/effect/spawner/tape/engineering{
 	dir = 6
@@ -74636,6 +74868,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/civilian/library)
+"hri" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/turf/simulated/wall,
+/area/station/civilian/garden)
 "hsb" = (
 /obj/structure/stool/bed/chair/schair/wagon/blue{
 	dir = 4
@@ -74671,6 +74907,10 @@
 	icon_state = "1,3"
 	},
 /area/shuttle/supply/station)
+"huX" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_1,
+/turf/simulated/wall,
+/area/station/rnd/scibreak)
 "hvb" = (
 /obj/effect/decal/turf_decal{
 	dir = 8;
@@ -75092,6 +75332,10 @@
 	},
 /turf/simulated/floor/grid_floor,
 /area/station/maintenance/chapel)
+"hPf" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_1,
+/turf/simulated/wall,
+/area/station/civilian/playroom)
 "hPG" = (
 /obj/effect/spawner/tape/engineering{
 	dir = 2
@@ -75120,6 +75364,10 @@
 	icon_state = "escape"
 	},
 /area/station/hallway/secondary/exit)
+"hQg" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m3,
+/turf/simulated/wall,
+/area/station/cargo/qm)
 "hRb" = (
 /obj/structure/stool/bed/chair/wood/normal{
 	dir = 1
@@ -75196,6 +75444,14 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/cargo)
+"hTa" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/turf/simulated/wall/r_wall,
+/area/station/rnd/mixing)
+"hTl" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall/r_wall,
+/area/station/security/prison)
 "hTt" = (
 /obj/machinery/atmospherics/pipe/simple/visible/red{
 	dir = 9
@@ -75264,6 +75520,10 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood,
 /area/station/civilian/library)
+"hWs" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_3,
+/turf/simulated/wall,
+/area/station/civilian/bar)
 "hXb" = (
 /obj/machinery/camera{
 	c_tag = "Bridge East Entrance";
@@ -75347,6 +75607,10 @@
 	icon_state = "blue"
 	},
 /area/station/hallway/primary/central)
+"hZm" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_2,
+/turf/simulated/wall,
+/area/station/security/prison)
 "hZE" = (
 /obj/structure/cable{
 	d1 = 4;
@@ -75377,6 +75641,23 @@
 	icon_state = "blue"
 	},
 /area/station/hallway/primary/central)
+"ibO" = (
+/obj/machinery/door/firedoor,
+/obj/machinery/door/poddoor{
+	density = 0;
+	icon_state = "pdoor0";
+	id = "Engineering";
+	name = "Engineering Security Doors";
+	opacity = 0
+	},
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m3,
+/turf/simulated/floor/plating,
+/area/station/engineering/break_room)
 "icb" = (
 /obj/structure/sign/warning/securearea{
 	desc = "A warning sign which reads 'EXTERNAL AIRLOCK'";
@@ -75451,6 +75732,10 @@
 	},
 /turf/simulated/floor,
 /area/station/engineering/engine)
+"idV" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_2,
+/turf/simulated/wall,
+/area/station/civilian/dormitories)
 "ieb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -75471,6 +75756,15 @@
 	},
 /turf/simulated/floor/carpet,
 /area/station/civilian/library)
+"ifp" = (
+/obj/machinery/door/firedoor,
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/floor/plating,
+/area/station/cargo/lobby)
 "igb" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4;
@@ -75501,6 +75795,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/eva)
+"ign" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/turf/simulated/wall,
+/area/station/medical/patient_a)
 "ihb" = (
 /obj/machinery/gateway{
 	dir = 9
@@ -75550,6 +75848,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/eva)
+"iik" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall,
+/area/station/civilian/garden)
 "ijb" = (
 /obj/machinery/door/firedoor,
 /obj/structure/cable,
@@ -75565,6 +75867,10 @@
 /obj/machinery/light/small,
 /turf/simulated/floor/plating,
 /area/station/maintenance/dormitory)
+"ijU" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m4,
+/turf/simulated/wall/r_wall,
+/area/station/rnd/lab)
 "ikb" = (
 /obj/machinery/door/firedoor,
 /obj/structure/cable,
@@ -75593,6 +75899,10 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/wood,
 /area/station/civilian/library)
+"imK" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_3,
+/turf/simulated/wall,
+/area/station/civilian/locker)
 "inb" = (
 /obj/structure/closet/wardrobe/grey,
 /obj/item/clothing/shoes/boxing/pink,
@@ -75626,6 +75936,10 @@
 	icon_state = "greencorner"
 	},
 /area/station/hallway/primary/port)
+"ips" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/turf/simulated/wall,
+/area/station/hallway/secondary/entry)
 "iqb" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/grille,
@@ -75648,6 +75962,11 @@
 	icon_state = "brown"
 	},
 /area/station/cargo/storage)
+"irQ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_3,
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m4,
+/turf/simulated/wall/r_wall,
+/area/station/ai_monitored/eva)
 "irW" = (
 /obj/machinery/door/airlock/external{
 	frequency = 1379;
@@ -75691,6 +76010,10 @@
 /obj/effect/decal/cleanable/blood/oil,
 /turf/simulated/floor/wood,
 /area/station/maintenance/cargo)
+"itX" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m1,
+/turf/simulated/wall,
+/area/station/rnd/scibreak)
 "iuc" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/door/firedoor,
@@ -75945,6 +76268,10 @@
 	icon_state = "browncorner"
 	},
 /area/station/hallway/secondary/entry)
+"iDi" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall/r_wall,
+/area/station/storage/tech)
 "iDo" = (
 /obj/structure/closet/emcloset,
 /turf/simulated/floor{
@@ -76238,6 +76565,10 @@
 	},
 /turf/simulated/floor,
 /area/station/bridge)
+"iRF" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall/r_wall,
+/area/station/rnd/hor)
 "iRH" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -76291,6 +76622,10 @@
 	},
 /turf/simulated/floor/carpet,
 /area/station/civilian/library)
+"iTi" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m2,
+/turf/simulated/wall,
+/area/station/security/prison)
 "iTp" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -76318,6 +76653,10 @@
 	icon_state = "dark"
 	},
 /area/station/medical/morgue)
+"iUq" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m2,
+/turf/simulated/wall,
+/area/station/rnd/scibreak)
 "iUt" = (
 /obj/machinery/light/smart,
 /turf/simulated/floor{
@@ -76336,6 +76675,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/storage/emergency3)
+"iVb" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_1,
+/turf/simulated/wall,
+/area/station/maintenance/dormitory)
 "iVS" = (
 /obj/machinery/power/grounding_rod,
 /obj/structure/cable{
@@ -76580,10 +76923,18 @@
 /obj/item/device/lens/nude,
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
+"jgx" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/hop_office)
 "jhb" = (
 /obj/machinery/space_heater,
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
+"jhd" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_3,
+/turf/simulated/wall,
+/area/station/medical/patients_rooms)
 "jhk" = (
 /obj/structure/closet/hydrant{
 	pixel_x = -32
@@ -76605,6 +76956,15 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/atmos)
+"jhW" = (
+/obj/structure/window/fulltile/reinforced{
+	grilled = 1;
+	icon_state = "gr_window_reinforced"
+	},
+/obj/machinery/door/firedoor,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_4,
+/turf/simulated/floor/plating,
+/area/station/engineering/engine)
 "jib" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plating,
@@ -76764,6 +77124,10 @@
 	icon_state = "vaultfull"
 	},
 /area/station/civilian/chapel/mass_driver)
+"jpJ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_1,
+/turf/simulated/wall,
+/area/station/rnd/scibreak)
 "jpO" = (
 /obj/machinery/door/firedoor{
 	dir = 4
@@ -76847,6 +77211,10 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
+"jun" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_3,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/meeting_room)
 "juo" = (
 /obj/item/weapon/flora/random,
 /turf/simulated/floor{
@@ -76891,6 +77259,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/disposal)
+"jxd" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m2,
+/turf/simulated/wall,
+/area/station/security/detectives_office)
 "jyb" = (
 /obj/machinery/camera{
 	c_tag = "Disposals";
@@ -76905,6 +77277,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/disposal)
+"jyt" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/security/vacantoffice)
 "jyB" = (
 /obj/effect/decal/turf_decal/white{
 	dir = 8;
@@ -77121,6 +77497,10 @@
 	icon_state = "whiteblue"
 	},
 /area/station/medical/reception)
+"jIx" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/turf/simulated/wall,
+/area/station/medical/hallway)
 "jIX" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -77154,6 +77534,20 @@
 	},
 /turf/simulated/floor/garden,
 /area/station/civilian/garden)
+"jJG" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/bridge/captain_quarters)
+"jJK" = (
+/obj/machinery/door/firedoor,
+/obj/structure/window/fulltile/polarized{
+	grilled = 1;
+	icon_state = "gr_window_polarized";
+	id = "Patients"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m3,
+/turf/simulated/floor/plating,
+/area/station/medical/patients_rooms)
 "jKb" = (
 /obj/structure/table,
 /obj/item/ashtray/glass,
@@ -77285,6 +77679,10 @@
 	icon_state = "cafeteria"
 	},
 /area/station/civilian/kitchen)
+"jQJ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/turf/simulated/wall,
+/area/station/security/main)
 "jRb" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 8
@@ -77293,6 +77691,10 @@
 	icon_state = "white"
 	},
 /area/station/medical/reception)
+"jRd" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m4,
+/turf/simulated/wall,
+/area/station/civilian/bar)
 "jTb" = (
 /obj/machinery/door/airlock/maintenance{
 	req_access = list(12)
@@ -77326,6 +77728,10 @@
 	icon_state = "dark"
 	},
 /area/station/ai_monitored/storage_secure)
+"jUe" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/security/forensic_office)
 "jVa" = (
 /obj/structure/cable{
 	d1 = 4;
@@ -77402,6 +77808,10 @@
 /obj/effect/spawner/lootdrop/maintenance,
 /turf/simulated/floor/plating,
 /area/station/maintenance/cargo)
+"jWX" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m2,
+/turf/simulated/wall,
+/area/station/storage/tools)
 "jXb" = (
 /obj/structure/table/reinforced,
 /obj/item/weapon/folder/red,
@@ -77448,6 +77858,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/cargo/storage)
+"jYU" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall,
+/area/station/security/vacantoffice)
 "jZb" = (
 /obj/structure/toilet{
 	dir = 4
@@ -77483,6 +77897,10 @@
 	icon_state = "dark"
 	},
 /area/station/medical/morgue)
+"kaV" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/hallway/secondary/entry)
 "kbb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
@@ -77498,6 +77916,10 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/singularity)
+"kbD" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m2,
+/turf/simulated/wall,
+/area/station/engineering/break_room)
 "kcb" = (
 /obj/structure/window/thin/reinforced{
 	dir = 4
@@ -77543,6 +77965,10 @@
 	icon_state = "red"
 	},
 /area/station/medical/reception)
+"kdL" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m2,
+/turf/simulated/wall/r_wall,
+/area/station/medical/virology)
 "kdQ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
@@ -77671,6 +78097,10 @@
 /obj/machinery/vending/eva,
 /turf/simulated/floor/engine,
 /area/station/ai_monitored/eva)
+"kir" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m3,
+/turf/simulated/wall,
+/area/station/cargo/storage)
 "kiF" = (
 /obj/structure/cable/yellow{
 	d1 = 1;
@@ -77703,6 +78133,10 @@
 /obj/effect/decal/turf_decal/set_damaged,
 /turf/simulated/floor/plating,
 /area/station/maintenance/dormitory)
+"kjv" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/hallway/secondary/exit)
 "kkb" = (
 /obj/structure/cable{
 	d1 = 4;
@@ -77949,6 +78383,10 @@
 	},
 /turf/simulated/floor/grass,
 /area/station/medical/genetics)
+"kvi" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_3,
+/turf/simulated/wall,
+/area/station/security/main)
 "kvF" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor,
@@ -77999,8 +78437,14 @@
 /obj/machinery/door/firedoor{
 	dir = 4
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_4,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m4,
 /turf/simulated/floor/plating,
 /area/station/bridge/hop_office)
+"kwo" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/captain_quarters)
 "kwS" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -78123,6 +78567,10 @@
 	},
 /turf/simulated/floor,
 /area/station/engineering/atmos)
+"kBD" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m4,
+/turf/simulated/wall/r_wall,
+/area/station/engineering/drone_fabrication)
 "kCb" = (
 /obj/structure/table,
 /obj/item/weapon/cigbutt/cigarbutt,
@@ -78148,6 +78596,7 @@
 /obj/effect/spawner/tape/engineering{
 	dir = 1
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_2_4,
 /turf/simulated/wall,
 /area/station/construction)
 "kCZ" = (
@@ -78245,6 +78694,13 @@
 	icon_state = "whiteblue"
 	},
 /area/station/medical/genetics)
+"kHt" = (
+/obj/machinery/status_display{
+	layer = 4
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_2_4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge)
 "kIb" = (
 /turf/simulated/floor{
 	dir = 1;
@@ -78315,6 +78771,10 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m1{
+	pixel_z = -8;
+	pixel_w = 8
 	},
 /turf/simulated/floor{
 	icon_state = "vaultfull"
@@ -78407,6 +78867,10 @@
 	icon_state = "blue"
 	},
 /area/station/engineering/engine)
+"kSW" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/hallway/primary/central)
 "kTb" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
@@ -78469,6 +78933,10 @@
 	icon_state = "neutral"
 	},
 /area/station/cargo/mail)
+"kWJ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_1,
+/turf/simulated/wall/r_wall,
+/area/station/rnd/scibreak)
 "kYG" = (
 /obj/machinery/door/firedoor,
 /turf/simulated/floor{
@@ -78489,6 +78957,10 @@
 /obj/effect/decal/turf_decal/set_damaged,
 /turf/simulated/floor,
 /area/station/maintenance/incinerator)
+"kYM" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/turf/simulated/wall,
+/area/station/medical/patient_b)
 "kZn" = (
 /obj/machinery/light/small,
 /turf/simulated/floor/engine,
@@ -78530,6 +79002,7 @@
 /area/station/cargo/office)
 "lar" = (
 /obj/structure/sign/warning/moving_parts,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m3,
 /turf/simulated/wall,
 /area/station/cargo/office)
 "lay" = (
@@ -78623,11 +79096,53 @@
 	icon_state = "whitebluecorner"
 	},
 /area/station/medical/hallway)
+"ldH" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/medical/sleeper)
 "lep" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/carpet/green,
 /area/station/medical/psych)
+"leN" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/medical/reception)
+"lfu" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/hallway/secondary/arrival)
+"lfB" = (
+/obj/machinery/door/poddoor{
+	density = 0;
+	dir = 4;
+	icon_state = "pdoor0";
+	id = "Prison Gate";
+	name = "Security Blast Door";
+	opacity = 0
+	},
+/obj/machinery/door/firedoor{
+	dir = 4
+	},
+/obj/structure/window/fulltile/reinforced{
+	grilled = 1;
+	icon_state = "gr_window_reinforced"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m3,
+/turf/simulated/floor/plating,
+/area/station/security/prison)
+"lfZ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/medical/genetics)
 "lga" = (
 /obj/item/weapon/reagent_containers/food/snacks/soap/nanotrasen,
 /obj/structure/dryer{
@@ -78651,6 +79166,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/rnd/server)
+"lhm" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/turf/simulated/wall,
+/area/station/security/brig)
 "lhs" = (
 /obj/machinery/door/firedoor,
 /obj/structure/window/fulltile{
@@ -78715,6 +79234,10 @@
 	icon_state = "dark"
 	},
 /area/station/civilian/locker)
+"lkz" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m3,
+/turf/simulated/wall/r_wall,
+/area/station/security/hos)
 "llb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -78760,6 +79283,11 @@
 /obj/effect/spawner/lootdrop/maintenance,
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
+"loL" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/captain_quarters)
 "loV" = (
 /obj/structure/object_wall/cargo{
 	icon_state = "9,0"
@@ -78791,11 +79319,19 @@
 	icon_state = "dark"
 	},
 /area/station/cargo/recycleroffice)
+"lrl" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/turf/simulated/wall/r_wall,
+/area/station/engineering/engine)
 "lru" = (
 /obj/random/foods/food_trash,
 /obj/effect/decal/turf_decal/set_burned,
 /turf/simulated/floor/plating,
 /area/station/maintenance/engineering)
+"lrz" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_1,
+/turf/simulated/wall,
+/area/station/civilian/bar)
 "lrT" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4;
@@ -78833,6 +79369,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/engineering/chiefs_office)
+"ltu" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m2,
+/turf/simulated/wall,
+/area/station/civilian/library)
 "ltA" = (
 /obj/structure/closet/emcloset,
 /obj/effect/decal/turf_decal/alpha/yellow{
@@ -78944,6 +79484,10 @@
 	icon_state = "yellow"
 	},
 /area/station/engineering/engine)
+"lxU" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m3,
+/turf/simulated/wall/r_wall,
+/area/station/engineering/monitoring)
 "lyb" = (
 /obj/structure/window/thin/reinforced{
 	dir = 8
@@ -78997,6 +79541,10 @@
 	icon_state = "dark"
 	},
 /area/station/medical/morgue)
+"lAw" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/civilian/dormitories)
 "lAA" = (
 /obj/machinery/door/firedoor{
 	dir = 4
@@ -79012,6 +79560,8 @@
 	grilled = 1;
 	icon_state = "gr_window"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_1_3,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
 /turf/simulated/floor/plating,
 /area/station/medical/chemistry)
 "lBb" = (
@@ -79126,6 +79676,10 @@
 	icon_state = "vaultfull"
 	},
 /area/station/civilian/chapel)
+"lFy" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_1_4,
+/turf/simulated/wall,
+/area/station/civilian/library)
 "lFQ" = (
 /obj/machinery/hydroponics/constructable,
 /obj/machinery/light/smart,
@@ -79219,6 +79773,11 @@
 	icon_state = "browncorner"
 	},
 /area/station/cargo/storage)
+"lLe" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall/r_wall,
+/area/station/hallway/primary/central)
 "lLD" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -79400,6 +79959,10 @@
 	},
 /turf/simulated/floor,
 /area/station/ai_monitored/eva)
+"lQL" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m2,
+/turf/simulated/wall/r_wall,
+/area/station/engineering/engine)
 "lRb" = (
 /obj/structure/sign/warning/securearea,
 /turf/simulated/wall/r_wall,
@@ -79708,6 +80271,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/rnd/hor)
+"mdz" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/medical/surgery)
 "meb" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -79735,6 +80302,10 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/singularity)
+"meV" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/turf/simulated/wall,
+/area/station/hallway/secondary/arrival)
 "mfb" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
@@ -79854,6 +80425,10 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/space)
+"mkC" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall,
+/area/station/civilian/playroom)
 "mlb" = (
 /obj/structure/rack,
 /obj/item/seeds/ambrosiavulgarisseed,
@@ -79899,6 +80474,16 @@
 	icon_state = "freezerfloor"
 	},
 /area/station/civilian/fitness)
+"mmZ" = (
+/obj/machinery/door/firedoor,
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m2,
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/floor/plating,
+/area/station/cargo/lobby)
 "mnb" = (
 /obj/effect/decal/turf_decal/set_burned,
 /turf/simulated/floor/plating,
@@ -79979,6 +80564,10 @@
 	icon_state = "whitebluefull"
 	},
 /area/station/medical/genetics)
+"mqE" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m2,
+/turf/simulated/wall,
+/area/station/civilian/theatre)
 "mrb" = (
 /obj/structure/stool/bed/chair/wood/normal{
 	dir = 8
@@ -80153,6 +80742,11 @@
 	icon_state = "medstairs2_wide"
 	},
 /area/station/ai_monitored/eva)
+"mAI" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_3,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m4,
+/turf/simulated/wall,
+/area/station/civilian/library)
 "mAO" = (
 /turf/simulated/shuttle/floor/cargo{
 	icon_state = "2"
@@ -80366,6 +80960,18 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/gateway)
+"mLY" = (
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/machinery/door/firedoor{
+	dir = 4
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m3,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_4,
+/turf/simulated/floor/plating,
+/area/station/cargo/qm)
 "mMb" = (
 /obj/machinery/door/airlock/maintenance{
 	dir = 4;
@@ -80431,6 +81037,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/plating,
 /area/station/maintenance/disposal)
+"mNP" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m4,
+/turf/simulated/wall,
+/area/station/security/vacantoffice)
 "mOb" = (
 /obj/structure/grille{
 	destroyed = 1
@@ -80536,6 +81146,26 @@
 	icon_state = "whiteblue"
 	},
 /area/station/medical/hallway)
+"mVF" = (
+/obj/machinery/door/poddoor{
+	density = 0;
+	icon_state = "pdoor0";
+	id = "Prison Gate";
+	name = "Security Blast Door";
+	opacity = 0
+	},
+/obj/structure/cable{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/obj/machinery/door/firedoor,
+/obj/structure/window/fulltile/reinforced{
+	grilled = 1;
+	icon_state = "gr_window_reinforced"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/floor/plating,
+/area/station/security/brig)
 "mWb" = (
 /obj/structure/table/glass,
 /obj/item/weapon/storage/pill_bottle/dylovene,
@@ -80621,6 +81251,14 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
+"naC" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_1_m3,
+/turf/simulated/wall,
+/area/station/medical/medbreak)
+"naQ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall/r_wall,
+/area/station/security/processing)
 "nbb" = (
 /obj/machinery/computer/guestpass{
 	dir = 1;
@@ -80704,6 +81342,15 @@
 	icon_state = "white"
 	},
 /area/station/rnd/xenobiology)
+"nfR" = (
+/obj/machinery/door/firedoor,
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_3,
+/turf/simulated/floor/plating,
+/area/station/civilian/chapel)
 "nfZ" = (
 /obj/structure/object_wall/cargo{
 	icon_state = "8,7"
@@ -80716,6 +81363,14 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
+"nge" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_4,
+/turf/simulated/wall,
+/area/station/civilian/library)
+"ngH" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/turf/simulated/wall,
+/area/station/medical/patient_b)
 "ngQ" = (
 /turf/simulated/floor{
 	dir = 6;
@@ -80794,6 +81449,15 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
+"nns" = (
+/obj/machinery/door/firedoor,
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/floor/plating,
+/area/station/hallway/secondary/exit)
 "nob" = (
 /obj/structure/mineral_door/wood{
 	dir = 4
@@ -80867,6 +81531,15 @@
 	},
 /turf/simulated/floor,
 /area/station/cargo/lobby)
+"nqL" = (
+/obj/machinery/door/firedoor,
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_1_m4,
+/turf/simulated/floor/plating,
+/area/station/civilian/library)
 "nrb" = (
 /obj/structure/rack,
 /obj/item/weapon/airlock_electronics,
@@ -81015,6 +81688,10 @@
 	},
 /turf/environment/space,
 /area/shuttle/supply/station)
+"nxs" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/turf/simulated/wall,
+/area/station/civilian/chapel/office)
 "nxV" = (
 /obj/machinery/shield_capacitor,
 /turf/simulated/floor/plating,
@@ -81268,6 +81945,14 @@
 /obj/structure/reagent_dispensers/fueltank,
 /turf/simulated/floor/plating,
 /area/station/maintenance/cargo)
+"nLy" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m1,
+/turf/simulated/wall/r_wall,
+/area/station/security/armoury)
+"nLV" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/turf/simulated/wall/r_wall,
+/area/station/rnd/lab)
 "nLZ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -81375,6 +82060,10 @@
 /obj/effect/spawner/lootdrop/maintenance/three,
 /turf/simulated/floor/plating,
 /area/station/maintenance/engineering)
+"nQV" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/turf/simulated/wall,
+/area/station/civilian/chapel/office)
 "nSy" = (
 /obj/machinery/light/smart{
 	dir = 8
@@ -81398,6 +82087,10 @@
 	},
 /turf/simulated/wall/r_wall,
 /area/station/maintenance/starboardsolar)
+"nTM" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/turf/simulated/wall/r_wall,
+/area/station/rnd/server)
 "nUb" = (
 /obj/structure/closet/l3closet/general,
 /obj/item/clothing/mask/breath/gas/coloured,
@@ -81455,6 +82148,10 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/singularity)
+"nVN" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_3,
+/turf/simulated/wall,
+/area/station/civilian/gym)
 "nVQ" = (
 /obj/machinery/door/firedoor{
 	dir = 4
@@ -81942,6 +82639,10 @@
 	},
 /turf/simulated/floor/wood,
 /area/station/maintenance/cargo)
+"osY" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/turf/simulated/wall,
+/area/station/civilian/chapel/mass_driver)
 "osZ" = (
 /turf/simulated/floor{
 	icon_state = "neutralcorner"
@@ -81974,6 +82675,10 @@
 	dir = 2
 	},
 /turf/simulated/floor/plating,
+/area/station/maintenance/engineering)
+"ouB" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
 /area/station/maintenance/engineering)
 "ovb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -82160,6 +82865,10 @@
 	icon_state = "freezerfloor11"
 	},
 /area/station/civilian/garden)
+"oCh" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m1,
+/turf/simulated/wall,
+/area/station/hallway/secondary/exit)
 "oCv" = (
 /obj/effect/decal/turf_decal{
 	dir = 10;
@@ -82167,6 +82876,24 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/space)
+"oDa" = (
+/obj/machinery/door/firedoor,
+/obj/machinery/door/poddoor/shutters{
+	density = 0;
+	dir = 4;
+	icon_state = "shutter0";
+	id = "Medical_Surgery1";
+	name = "Surgery Shutters";
+	opacity = 0
+	},
+/obj/structure/window/fulltile/polarized{
+	grilled = 1;
+	icon_state = "gr_window_polarized";
+	id = "op1"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_3,
+/turf/simulated/floor/plating,
+/area/station/medical/surgery)
 "oDb" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on,
 /turf/simulated/floor{
@@ -82544,6 +83271,11 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/engineering/engine)
+"peV" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/turf/simulated/wall,
+/area/station/rnd/xenobiology)
 "pfz" = (
 /obj/machinery/door/airlock/glass{
 	autoclose = 0;
@@ -82715,6 +83447,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/escape)
+"prt" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m3,
+/turf/simulated/wall,
+/area/station/civilian/chapel/office)
 "prF" = (
 /obj/structure/disposalpipe/sortjunction{
 	dir = 1;
@@ -83065,6 +83801,25 @@
 	icon_state = "neutral"
 	},
 /area/station/hallway/primary/central)
+"pIu" = (
+/obj/machinery/door/firedoor{
+	dir = 4
+	},
+/obj/machinery/door/poddoor/shutters{
+	density = 0;
+	icon_state = "shutter0";
+	id = "Medical_Surgery2";
+	name = "Surgery Shutters";
+	opacity = 0
+	},
+/obj/structure/window/fulltile/polarized{
+	grilled = 1;
+	icon_state = "gr_window_polarized";
+	id = "op2"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_3,
+/turf/simulated/floor/plating,
+/area/station/medical/surgery2)
 "pIL" = (
 /obj/item/device/radio/intercom{
 	name = "Station Intercom (General)";
@@ -83131,6 +83886,10 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/primary/central)
+"pON" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m3,
+/turf/simulated/wall/r_wall,
+/area/station/engineering/chiefs_office)
 "pQb" = (
 /obj/machinery/flasher_button{
 	id = "HoP_flasher";
@@ -83155,6 +83914,10 @@
 	icon_state = "blue"
 	},
 /area/station/bridge/hop_office)
+"pQg" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_3,
+/turf/simulated/wall/r_wall,
+/area/station/security/hos)
 "pQA" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -83250,6 +84013,11 @@
 	icon_state = "blue"
 	},
 /area/station/bridge/hop_office)
+"pUv" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_4,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m3,
+/turf/simulated/wall,
+/area/station/cargo/lobby)
 "pUQ" = (
 /turf/simulated/floor{
 	icon_state = "brown"
@@ -83302,6 +84070,10 @@
 	icon_state = "vaultfull"
 	},
 /area/station/civilian/chapel)
+"pYC" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall/r_wall,
+/area/station/security/iaa_office)
 "pZm" = (
 /obj/structure/cable/yellow{
 	d1 = 1;
@@ -83381,6 +84153,10 @@
 	icon_state = "blue"
 	},
 /area/station/bridge/hop_office)
+"qdx" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall,
+/area/station/civilian/gym)
 "qex" = (
 /obj/structure/flora/junglebush,
 /obj/structure/composter,
@@ -83549,6 +84325,10 @@
 	icon_state = "whiteyellow"
 	},
 /area/station/medical/chemistry)
+"qls" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m3,
+/turf/simulated/wall/r_wall,
+/area/station/security/blueshield)
 "qlZ" = (
 /turf/simulated/wall,
 /area/station/cargo/qm)
@@ -83578,6 +84358,10 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/singularity)
+"qms" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/cargo/office)
 "qmV" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -83777,8 +84561,13 @@
 	icon_state = "gr_window_reinforced_polarized";
 	id = "CE"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_3,
 /turf/simulated/floor/plating,
 /area/station/engineering/chiefs_office)
+"qxW" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/civilian/janitor)
 "qyj" = (
 /obj/item/stack/rods,
 /obj/structure/grille{
@@ -83794,6 +84583,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/engineering)
+"qAr" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m1,
+/turf/simulated/wall,
+/area/station/hallway/primary/central)
 "qAF" = (
 /obj/structure/cable{
 	d1 = 4;
@@ -83967,6 +84760,10 @@
 	icon_state = "wooden-2"
 	},
 /area/station/civilian/fitness)
+"qJl" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/construction/assembly_line)
 "qJL" = (
 /obj/machinery/light/smart{
 	dir = 1
@@ -84015,6 +84812,10 @@
 	},
 /turf/simulated/floor,
 /area/station/cargo/storage)
+"qLn" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall,
+/area/station/civilian/dormitories)
 "qLs" = (
 /obj/structure/grille,
 /obj/structure/cable{
@@ -84027,6 +84828,10 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/singularity)
+"qLz" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m2,
+/turf/simulated/wall,
+/area/station/civilian/barbershop)
 "qMb" = (
 /obj/machinery/door/firedoor,
 /turf/simulated/floor{
@@ -84081,6 +84886,10 @@
 	icon_state = "neutralcorner"
 	},
 /area/station/hallway/secondary/arrival)
+"qOd" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/meeting_room)
 "qOr" = (
 /obj/item/device/radio/intercom{
 	freerange = 1;
@@ -84366,11 +85175,28 @@
 	icon_state = "freezerfloor11"
 	},
 /area/station/civilian/garden)
+"qZV" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_3,
+/turf/simulated/wall,
+/area/station/cargo/miningoffice)
+"raY" = (
+/obj/machinery/door/firedoor,
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_4,
+/turf/simulated/floor/plating,
+/area/station/medical/reception)
 "rbb" = (
 /obj/structure/table/glass,
 /obj/item/weapon/game_kit/orange,
 /turf/simulated/floor,
 /area/station/engineering/break_room)
+"rbk" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_3,
+/turf/simulated/wall,
+/area/station/civilian/locker)
 "rby" = (
 /obj/machinery/access_button{
 	command = "cycle_exterior";
@@ -84393,6 +85219,11 @@
 	icon_state = "brown"
 	},
 /area/station/cargo/lobby)
+"rbM" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m4,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_3,
+/turf/simulated/wall,
+/area/station/security/prison)
 "rcb" = (
 /obj/structure/sign/warning/nosmoking{
 	pixel_y = 32
@@ -84413,6 +85244,14 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/station/cargo/storage)
+"rcC" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/bridge/meeting_room)
+"rcP" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/civilian/library)
 "rda" = (
 /obj/machinery/atmospherics/pipe/simple/visible/yellow{
 	dir = 5
@@ -84424,6 +85263,10 @@
 /obj/item/weapon/folder/yellow,
 /turf/simulated/floor,
 /area/station/engineering/break_room)
+"rdd" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m2,
+/turf/simulated/wall,
+/area/station/cargo/storage)
 "rdH" = (
 /obj/structure/cable/yellow{
 	d1 = 1;
@@ -84505,6 +85348,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/cargo)
+"ria" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall,
+/area/station/civilian/toilet)
 "rib" = (
 /obj/structure/table/glass,
 /obj/item/weapon/virusdish/random,
@@ -84522,6 +85369,10 @@
 	icon_state = "whitegreen"
 	},
 /area/station/medical/virology)
+"riI" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_1_3,
+/turf/simulated/wall,
+/area/station/medical/patient_a)
 "rjb" = (
 /obj/machinery/computer/diseasesplicer,
 /obj/machinery/light/smart{
@@ -84564,6 +85415,10 @@
 	icon_state = "whitegreen"
 	},
 /area/station/medical/virology)
+"rko" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/turf/simulated/wall,
+/area/station/medical/sleeper)
 "rku" = (
 /obj/machinery/door/morgue{
 	dir = 4;
@@ -84572,6 +85427,10 @@
 /obj/effect/decal/turf_decal/set_damaged,
 /turf/simulated/floor/wood,
 /area/station/maintenance/cargo)
+"rkQ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m3,
+/turf/simulated/wall,
+/area/station/civilian/barbershop)
 "rlb" = (
 /obj/structure/sink{
 	pixel_x = 6;
@@ -84695,6 +85554,10 @@
 	icon_state = "whitegreen"
 	},
 /area/station/medical/virology)
+"roy" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_1,
+/turf/simulated/wall/r_wall,
+/area/station/security/iaa_office)
 "roG" = (
 /obj/effect/spawner/tape/engineering{
 	dir = 1
@@ -84733,6 +85596,13 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
+"rrr" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_1{
+	pixel_z = -8;
+	pixel_w = -8
+	},
+/turf/simulated/wall,
+/area/station/civilian/chapel/mass_driver)
 "rrN" = (
 /obj/machinery/light/smart{
 	dir = 1
@@ -84822,6 +85692,10 @@
 	icon_state = "whitegreencorner"
 	},
 /area/station/medical/virology)
+"rvQ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_3,
+/turf/simulated/wall/r_wall,
+/area/station/rnd/xenobiology)
 "rwb" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
@@ -84957,6 +85831,21 @@
 	icon_state = "yellow"
 	},
 /area/station/engineering/break_room)
+"rBE" = (
+/obj/machinery/door/firedoor{
+	dir = 4
+	},
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/floor/plating,
+/area/station/medical/reception)
+"rBP" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_1_3,
+/turf/simulated/wall,
+/area/station/civilian/fitness)
 "rBR" = (
 /obj/effect/decal/turf_decal{
 	dir = 5;
@@ -85045,6 +85934,11 @@
 	icon_state = "whitegreenfull"
 	},
 /area/station/medical/virology)
+"rEU" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m3,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_3,
+/turf/simulated/wall/r_wall,
+/area/station/security/iaa_office)
 "rFb" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
@@ -85381,6 +86275,10 @@
 	},
 /turf/simulated/floor/grass,
 /area/station/civilian/garden)
+"rXR" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_3,
+/turf/simulated/wall/r_wall,
+/area/station/engineering/engine)
 "rYb" = (
 /obj/item/weapon/reagent_containers/spray/cleaner,
 /obj/item/weapon/reagent_containers/syringe/antiviral,
@@ -85448,6 +86346,10 @@
 	icon_state = "whitegreen"
 	},
 /area/station/medical/virology)
+"sar" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/meeting_room)
 "sbb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -85472,6 +86374,10 @@
 /obj/structure/flora/ausbushes/sunnybush,
 /turf/simulated/floor/grass,
 /area/station/civilian/garden)
+"sbM" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m2,
+/turf/simulated/wall,
+/area/station/civilian/bar)
 "scb" = (
 /turf/simulated/floor{
 	dir = 6;
@@ -85560,6 +86466,10 @@
 	icon_state = "green"
 	},
 /area/station/civilian/hydroponics)
+"sfp" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/civilian/theatre)
 "sfM" = (
 /obj/structure/object_wall/cargo{
 	icon_state = "2,0"
@@ -85594,6 +86504,10 @@
 	icon_state = "vaultfull"
 	},
 /area/station/medical/virology)
+"shu" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/captain_quarters)
 "shv" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -85759,6 +86673,15 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/singularity)
+"snS" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m3,
+/obj/effect/spawner/holiday_tinsel/tinsel_1_3,
+/turf/simulated/wall,
+/area/station/medical/patient_a)
+"snZ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_1_3,
+/turf/simulated/wall,
+/area/station/medical/medbreak)
 "sob" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -85802,6 +86725,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/cargo)
+"spx" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_1,
+/turf/simulated/wall,
+/area/station/engineering/break_room)
 "spF" = (
 /obj/effect/decal/cleanable/generic,
 /obj/structure/disposalpipe/segment{
@@ -85836,6 +86763,10 @@
 	icon_state = "vaultfull"
 	},
 /area/station/civilian/chapel/mass_driver)
+"sqB" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_1,
+/turf/simulated/wall/r_wall,
+/area/station/bridge)
 "srb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -85904,6 +86835,10 @@
 	icon_state = "vaultfull"
 	},
 /area/station/civilian/chapel)
+"stt" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall/r_wall,
+/area/station/medical/chemistry)
 "stV" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
@@ -85973,6 +86908,10 @@
 /obj/effect/decal/turf_decal/set_damaged,
 /turf/simulated/floor/plating,
 /area/station/maintenance/atmos)
+"swS" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m1,
+/turf/simulated/wall/r_wall,
+/area/station/bridge)
 "sxb" = (
 /obj/item/seeds/ambrosiavulgarisseed,
 /obj/item/seeds/carrotseed,
@@ -86242,6 +87181,10 @@
 	},
 /turf/simulated/floor/wood,
 /area/station/civilian/theatre)
+"sJt" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/turf/simulated/wall,
+/area/station/security/range)
 "sKb" = (
 /obj/structure/cable{
 	d2 = 8;
@@ -86333,6 +87276,10 @@
 	icon_state = "whitegreen"
 	},
 /area/station/medical/virology)
+"sNu" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge)
 "sNO" = (
 /obj/machinery/power/shieldwallgen,
 /obj/effect/decal/turf_decal/alpha/yellow{
@@ -86429,6 +87376,10 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/singularity)
+"sRY" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_1,
+/turf/simulated/wall,
+/area/station/security/main)
 "sSb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -86541,6 +87492,10 @@
 	icon_state = "whitehall"
 	},
 /area/station/medical/surgery2)
+"sWn" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_3,
+/turf/simulated/wall,
+/area/station/engineering/monitoring)
 "sWE" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -86586,6 +87541,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/glass/reinforced,
 /area/station/aisat)
+"sZh" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/civilian/library)
 "tab" = (
 /obj/structure/cable{
 	d1 = 2;
@@ -86621,6 +87580,18 @@
 	temperature = 80
 	},
 /area/station/tcommsat/chamber)
+"tbi" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/turf/simulated/wall,
+/area/station/rnd/robotics)
+"tbq" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/security/brig)
+"tbM" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_4,
+/turf/simulated/wall,
+/area/station/medical/medbreak)
 "tbS" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -86759,6 +87730,10 @@
 	},
 /turf/simulated/floor,
 /area/station/engineering/engine)
+"tik" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/turf/simulated/wall,
+/area/station/medical/hallway)
 "tiv" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -86811,6 +87786,10 @@
 	icon_state = "white"
 	},
 /area/station/rnd/brainstorm_center)
+"tna" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/civilian/kitchen)
 "tnb" = (
 /obj/machinery/door/window/eastright{
 	base_state = "left";
@@ -86884,6 +87863,14 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/primary/central)
+"tqB" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/turf/simulated/wall,
+/area/station/medical/sleeper)
+"trm" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall,
+/area/station/cargo/recycler)
 "tso" = (
 /obj/effect/decal/turf_decal{
 	dir = 6;
@@ -86895,6 +87882,10 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor,
 /area/station/cargo/office)
+"tuE" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/captain_quarters)
 "tyb" = (
 /obj/structure/stool/bed/chair/office/light{
 	dir = 1
@@ -86908,6 +87899,10 @@
 /obj/structure/closet/emcloset,
 /turf/simulated/floor/plating,
 /area/station/maintenance/dormitory)
+"tza" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m2,
+/turf/simulated/wall,
+/area/station/civilian/library)
 "tzb" = (
 /obj/structure/stool/bed/chair/metal{
 	dir = 4
@@ -86959,6 +87954,11 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/singularity)
+"tCI" = (
+/obj/machinery/status_display,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_1,
+/turf/simulated/wall,
+/area/station/hallway/secondary/exit)
 "tCO" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -87099,6 +88099,10 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor/plating,
 /area/station/maintenance/engineering)
+"tKH" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall/r_wall,
+/area/station/security/armoury)
 "tKI" = (
 /obj/machinery/ticket_machine,
 /obj/effect/decal/turf_decal/alpha/blue{
@@ -87161,6 +88165,10 @@
 	},
 /turf/simulated/floor/grass,
 /area/station/hallway/secondary/exit)
+"tRD" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m3,
+/turf/simulated/wall,
+/area/station/civilian/library)
 "tRI" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -87187,6 +88195,10 @@
 	},
 /turf/simulated/floor,
 /area/station/security/prison)
+"tTb" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/captain_quarters)
 "tVb" = (
 /obj/structure/cable{
 	d1 = 2;
@@ -87211,12 +88223,20 @@
 	icon_state = "escape"
 	},
 /area/station/hallway/secondary/exit)
+"tXe" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall/r_wall,
+/area/station/engineering/engine)
 "tYz" = (
 /obj/structure/object_wall/cargo{
 	icon_state = "0,3"
 	},
 /turf/environment/space,
 /area/shuttle/supply/station)
+"tZl" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/civilian/bar)
 "tZB" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -87280,6 +88300,10 @@
 	icon_state = "blue"
 	},
 /area/station/medical/genetics)
+"ucF" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/hallway/primary/starboard)
 "udd" = (
 /obj/structure/sign/barber{
 	pixel_x = -13
@@ -87289,6 +88313,11 @@
 	icon_state = "neutralcorner"
 	},
 /area/station/hallway/primary/central)
+"udk" = (
+/obj/structure/flora/tree/jungle,
+/obj/effect/spawner/parkflora,
+/turf/simulated/floor/grass,
+/area/station/civilian/garden)
 "udR" = (
 /obj/machinery/navbeacon{
 	codes_txt = "delivery;dir=8";
@@ -87364,6 +88393,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/engineering/atmos)
+"ufZ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_2,
+/turf/simulated/wall,
+/area/station/maintenance/medbay)
 "ugb" = (
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 4
@@ -87419,6 +88452,10 @@
 	},
 /turf/simulated/floor,
 /area/station/security/range)
+"uiB" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/ai_upload)
 "ujL" = (
 /obj/structure/table/reinforced/stall,
 /obj/item/weapon/storage/fancy/donut_box{
@@ -87528,6 +88565,10 @@
 /obj/effect/spawner/lootdrop/maintenance,
 /turf/simulated/floor/plating,
 /area/station/maintenance/engineering)
+"upM" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_3,
+/turf/simulated/wall,
+/area/station/hallway/secondary/exit)
 "uql" = (
 /obj/structure/cryofeed,
 /turf/simulated/floor/plating,
@@ -87578,6 +88619,10 @@
 	icon_state = "dark"
 	},
 /area/station/civilian/hydroponics)
+"usw" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m4,
+/turf/simulated/wall,
+/area/station/security/prison)
 "uth" = (
 /obj/effect/decal/turf_decal/wood{
 	dir = 1;
@@ -87624,6 +88669,18 @@
 	icon_state = "dark"
 	},
 /area/station/hallway/secondary/exit)
+"uvC" = (
+/obj/structure/window/fulltile/reinforced{
+	grilled = 1;
+	icon_state = "gr_window_reinforced"
+	},
+/obj/machinery/door/firedoor{
+	dir = 4
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m3,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_4,
+/turf/simulated/floor/plating,
+/area/station/rnd/xenobiology)
 "uwT" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -87741,6 +88798,10 @@
 	},
 /turf/simulated/floor,
 /area/station/cargo/storage)
+"uFi" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_1,
+/turf/simulated/wall,
+/area/station/civilian/toilet)
 "uHk" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor{
@@ -87801,6 +88862,23 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/cargo/storage)
+"uIR" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/maintenance/dormitory)
+"uJv" = (
+/obj/machinery/door/firedoor,
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m4,
+/turf/simulated/floor/plating,
+/area/station/medical/medbreak)
+"uMe" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall/r_wall,
+/area/station/ai_monitored/eva)
 "uMv" = (
 /obj/machinery/door/firedoor,
 /obj/structure/window/fulltile{
@@ -87852,6 +88930,19 @@
 	icon_state = "white"
 	},
 /area/station/rnd/hallway)
+"uRQ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_4,
+/turf/simulated/wall,
+/area/station/maintenance/cargo)
+"uSu" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/hop_office)
+"uSR" = (
+/obj/structure/sign/warning/airlock,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m1,
+/turf/simulated/wall,
+/area/station/hallway/secondary/exit)
 "uUU" = (
 /turf/simulated/wall/r_wall,
 /area/station/security/forensic_office)
@@ -87871,6 +88962,15 @@
 	icon_state = "dark"
 	},
 /area/station/security/armoury)
+"uVt" = (
+/obj/structure/sign/warning/biohazard,
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall/r_wall,
+/area/station/rnd/mixing)
+"uXY" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m3,
+/turf/simulated/wall/r_wall,
+/area/station/security/brig)
 "uYg" = (
 /obj/effect/decal/turf_decal/white{
 	dir = 1;
@@ -87964,6 +89064,15 @@
 	icon_state = "neutralcorner"
 	},
 /area/station/cargo/mail)
+"vfN" = (
+/obj/machinery/door/firedoor,
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/floor/plating,
+/area/station/medical/genetics)
 "vhl" = (
 /obj/machinery/door/firedoor,
 /obj/structure/window/fulltile/polarized{
@@ -88014,6 +89123,10 @@
 	icon_state = "bluecorner"
 	},
 /area/station/hallway/primary/central)
+"vnm" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m3,
+/turf/simulated/wall/r_wall,
+/area/station/medical/virology)
 "vnz" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply,
@@ -88099,6 +89212,10 @@
 	},
 /turf/simulated/floor,
 /area/station/engineering/atmos)
+"vzi" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_0,
+/turf/simulated/wall,
+/area/station/security/interrogation)
 "vAn" = (
 /obj/structure/transit_tube{
 	icon_state = "N-SE"
@@ -88109,6 +89226,20 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/engineering/engine)
+"vAI" = (
+/obj/machinery/door/firedoor,
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_3,
+/turf/simulated/floor/plating,
+/area/station/cargo/miningoffice)
+"vBN" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/maintenance/engineering)
 "vBO" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -88126,6 +89257,10 @@
 	icon_state = "freezerfloor"
 	},
 /area/station/civilian/toilet)
+"vCQ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall/r_wall,
+/area/station/rnd/brainstorm_center)
 "vDF" = (
 /obj/item/clothing/under/rainbow,
 /turf/simulated/floor/wood,
@@ -88153,6 +89288,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/atmos)
+"vIa" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/ai_upload)
 "vIi" = (
 /obj/structure/closet/crate/freezer,
 /obj/random/foods/drink_can,
@@ -88203,6 +89342,10 @@
 	},
 /turf/environment/space,
 /area/shuttle/supply/station)
+"vKC" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m2,
+/turf/simulated/wall,
+/area/station/civilian/fitness)
 "vNR" = (
 /obj/machinery/atmospherics/pipe/simple/visible/red{
 	dir = 9
@@ -88212,6 +89355,10 @@
 	icon_state = "caution"
 	},
 /area/station/engineering/atmos)
+"vOx" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_1_4,
+/turf/simulated/wall,
+/area/station/civilian/bar)
 "vPG" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -88236,6 +89383,10 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/singularity)
+"vSq" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m4,
+/turf/simulated/wall,
+/area/station/hallway/secondary/entry)
 "vTu" = (
 /obj/machinery/light/smart{
 	dir = 4
@@ -88256,6 +89407,10 @@
 	icon_state = "dark"
 	},
 /area/station/civilian/hydroponics)
+"vUD" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_1_4,
+/turf/simulated/wall,
+/area/station/hallway/secondary/exit)
 "vUV" = (
 /obj/effect/decal/turf_decal{
 	dir = 9;
@@ -88274,6 +89429,11 @@
 	icon_state = "yellow"
 	},
 /area/station/engineering/break_room)
+"vVK" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m1,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall/r_wall,
+/area/station/security/iaa_office)
 "vWv" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
@@ -88354,6 +89514,15 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/carpet/green,
 /area/station/civilian/library)
+"vYQ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall,
+/area/station/engineering/engine)
+"vZO" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/maintenance/cargo)
 "wbq" = (
 /obj/structure/object_wall/cargo{
 	icon_state = "3,1"
@@ -88516,6 +89685,10 @@
 	},
 /turf/simulated/floor,
 /area/station/cargo/office)
+"wis" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_1_4,
+/turf/simulated/wall,
+/area/station/rnd/xenobiology)
 "wiI" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -88580,6 +89753,10 @@
 	},
 /turf/simulated/floor,
 /area/station/engineering/engine)
+"wmq" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_2,
+/turf/simulated/wall,
+/area/station/civilian/toilet)
 "wmJ" = (
 /obj/structure/cable{
 	d1 = 4;
@@ -88703,6 +89880,10 @@
 	},
 /turf/environment/space,
 /area/shuttle/supply/station)
+"wsV" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/turf/simulated/wall,
+/area/station/rnd/scibreak)
 "wtw" = (
 /obj/structure/window/fulltile/reinforced{
 	grilled = 1;
@@ -88713,6 +89894,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/civilian/chapel/mass_driver)
+"wtZ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/maintenance/atmos)
 "wuI" = (
 /obj/item/weapon/cigbutt,
 /turf/simulated/floor/plating,
@@ -88736,12 +89921,20 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/incinerator)
+"wwQ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall/r_wall,
+/area/station/hallway/primary/central)
 "wxr" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
 /turf/simulated/floor/carpet,
 /area/station/civilian/chapel)
+"wyN" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m2,
+/turf/simulated/wall/r_wall,
+/area/station/rnd/scibreak)
 "wyS" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
@@ -88942,6 +90135,10 @@
 "wLi" = (
 /turf/simulated/wall,
 /area/station/civilian/chapel/mass_driver)
+"wLm" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/turf/simulated/wall,
+/area/station/cargo/recycler)
 "wLY" = (
 /obj/machinery/door/firedoor{
 	dir = 4
@@ -88974,6 +90171,17 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/cargo)
+"wOe" = (
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/machinery/door/firedoor{
+	dir = 4
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/floor/plating,
+/area/station/cargo/storage)
 "wOp" = (
 /obj/item/weapon/shard,
 /obj/structure/grille,
@@ -89092,6 +90300,14 @@
 	},
 /turf/simulated/floor,
 /area/station/engineering/atmos)
+"xew" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_3,
+/turf/simulated/wall,
+/area/station/civilian/library)
+"xeB" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/teleporter)
 "xeC" = (
 /obj/structure/stool/bed/chair/office/dark{
 	dir = 4
@@ -89117,6 +90333,15 @@
 	icon_state = "cafeteria"
 	},
 /area/station/civilian/kitchen)
+"xjH" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_1_m4,
+/turf/simulated/wall,
+/area/station/hallway/secondary/exit)
+"xnF" = (
+/obj/structure/grille,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/turf/environment/space,
+/area/space)
 "xnL" = (
 /obj/machinery/door/airlock/external{
 	dir = 4;
@@ -89142,6 +90367,10 @@
 	icon_state = "asteroid6"
 	},
 /area/station/civilian/garden)
+"xob" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_2,
+/turf/simulated/wall,
+/area/station/civilian/toilet)
 "xoA" = (
 /obj/machinery/atmospherics/pipe/simple/visible/universal{
 	dir = 4
@@ -89159,6 +90388,10 @@
 	icon_state = "yellow"
 	},
 /area/station/engineering/engine)
+"xoP" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/cargo/recycleroffice)
 "xoX" = (
 /obj/machinery/camera{
 	c_tag = "Cargo Bay West"
@@ -89185,6 +90418,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/engineering)
+"xql" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/hallway/primary/central)
 "xqD" = (
 /obj/structure/grille,
 /obj/structure/window/thin/reinforced{
@@ -89193,6 +90430,14 @@
 /obj/structure/window/thin/reinforced,
 /turf/simulated/floor/plating,
 /area/station/maintenance/dormitory)
+"xrh" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/civilian/locker)
+"xrp" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m4,
+/turf/simulated/wall,
+/area/station/maintenance/disposal)
 "xrW" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -89210,12 +90455,20 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/secondary/entry)
+"xtd" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_3,
+/turf/simulated/wall,
+/area/station/medical/psych)
 "xtY" = (
 /obj/structure/object_wall/cargo{
 	icon_state = "9,6"
 	},
 /turf/environment/space,
 /area/shuttle/supply/station)
+"xuL" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_4,
+/turf/simulated/wall,
+/area/station/cargo/qm)
 "xvI" = (
 /obj/structure/object_wall/cargo{
 	icon_state = "0,2"
@@ -89253,6 +90506,10 @@
 	},
 /turf/simulated/floor,
 /area/station/engineering/atmos)
+"xzz" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/civilian/bar)
 "xAg" = (
 /turf/simulated/shuttle/floor/cargo{
 	icon_state = "3,1"
@@ -89275,6 +90532,10 @@
 	icon_state = "blue"
 	},
 /area/station/bridge/hop_office)
+"xBw" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/turf/simulated/wall,
+/area/station/medical/cryo)
 "xCb" = (
 /obj/structure/stool/bed/chair/comfy/black{
 	dir = 8
@@ -89282,6 +90543,11 @@
 /obj/effect/landmark/start/station_engineer,
 /turf/simulated/floor,
 /area/station/engineering/break_room)
+"xCu" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_4,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_1,
+/turf/simulated/wall,
+/area/station/civilian/chapel)
 "xDn" = (
 /obj/effect/decal/turf_decal/alpha/yellow{
 	icon_state = "bot"
@@ -89315,6 +90581,10 @@
 	icon_state = "freezerfloor"
 	},
 /area/station/civilian/toilet)
+"xGs" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_2,
+/turf/simulated/wall/r_wall,
+/area/station/security/lobby)
 "xGD" = (
 /obj/structure/cable{
 	d2 = 4;
@@ -89329,6 +90599,10 @@
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor,
 /area/station/cargo/office)
+"xGI" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_2,
+/turf/simulated/wall,
+/area/station/hallway/secondary/exit)
 "xGY" = (
 /obj/effect/decal/turf_decal{
 	dir = 4;
@@ -89517,6 +90791,10 @@
 	icon_state = "brown"
 	},
 /area/station/cargo/storage)
+"xRa" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_3_2,
+/turf/simulated/wall/r_wall,
+/area/station/medical/virology)
 "xRb" = (
 /obj/machinery/hydroponics/constructable,
 /obj/item/device/radio/intercom{
@@ -89589,11 +90867,19 @@
 	},
 /turf/simulated/floor,
 /area/station/hallway/primary/central)
+"xTS" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall/r_wall,
+/area/station/security/armoury)
 "xUy" = (
 /turf/simulated/shuttle/floor/cargo{
 	icon_state = "1,1"
 	},
 /area/shuttle/supply/station)
+"xUO" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m1,
+/turf/simulated/wall/r_wall,
+/area/station/security/armoury)
 "xVq" = (
 /obj/structure/table,
 /obj/item/weapon/storage/box,
@@ -89681,8 +90967,13 @@
 /area/station/civilian/hydroponics)
 "ybN" = (
 /obj/structure/sign/warning/moving_parts,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_4,
 /turf/simulated/wall,
 /area/station/cargo/recycleroffice)
+"ybQ" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_1_4,
+/turf/simulated/wall,
+/area/station/civilian/kitchen)
 "ycW" = (
 /obj/structure/cable{
 	d2 = 4;
@@ -89700,6 +90991,7 @@
 	grilled = 1;
 	icon_state = "gr_window_reinforced"
 	},
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m2,
 /turf/simulated/floor/plating,
 /area/station/security/brig)
 "ydn" = (
@@ -89711,6 +91003,30 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/cargo)
+"ydA" = (
+/obj/structure/sign/warning/securearea{
+	desc = "A warning sign which reads 'HIGH VOLTAGE'";
+	icon_state = "shock";
+	name = "HIGH VOLTAGE"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_1_m4,
+/turf/simulated/wall,
+/area/station/rnd/xenobiology)
+"ydW" = (
+/obj/machinery/door/firedoor{
+	dir = 4
+	},
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_3_m2,
+/turf/simulated/floor/plating,
+/area/station/civilian/gym)
+"yeS" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/security/detectives_office)
 "yji" = (
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor,
@@ -96017,7 +97333,7 @@ aaa
 odL
 aGU
 aIm
-odL
+meV
 aaa
 aaa
 aXZ
@@ -97045,7 +98361,7 @@ buS
 buM
 aFB
 aau
-odL
+lfu
 aaa
 aXZ
 aXZ
@@ -98073,7 +99389,7 @@ buS
 buM
 jed
 bxh
-odL
+lfu
 aah
 aah
 bka
@@ -98873,7 +100189,7 @@ bgj
 apT
 xnL
 xnL
-apT
+ips
 aaa
 aah
 aaa
@@ -99101,7 +100417,7 @@ aaa
 aYY
 aGU
 aIm
-odL
+meV
 aaa
 aaa
 aaa
@@ -100149,7 +101465,7 @@ bWv
 xnL
 aDy
 aYx
-apT
+kaV
 aYx
 cxD
 xnL
@@ -100386,7 +101702,7 @@ aaa
 odL
 aGU
 aIm
-odL
+meV
 aXZ
 aXZ
 aXZ
@@ -100645,7 +101961,7 @@ buT
 bvW
 bwv
 bDi
-apT
+ete
 bOx
 bOx
 bOx
@@ -100657,7 +101973,7 @@ bOx
 aHw
 apT
 aGp
-apT
+vSq
 wwg
 xLk
 atE
@@ -101424,7 +102740,7 @@ sQL
 sQL
 sQL
 sQL
-sQL
+pUv
 sQL
 sQL
 pwb
@@ -101673,7 +102989,7 @@ bsr
 aEl
 aJW
 ajb
-uMv
+ifp
 apE
 osP
 bfh
@@ -101689,7 +103005,7 @@ ofi
 glx
 bDm
 cTO
-bHe
+qms
 bHe
 bHe
 lar
@@ -102705,16 +104021,16 @@ uMv
 qCf
 qCf
 qCf
-uMv
+mmZ
 ihH
 kqA
 llJ
 jOv
-qlZ
+fiP
 qlZ
 qlZ
 xPD
-xPD
+mLY
 vIs
 qlZ
 qlZ
@@ -103215,12 +104531,12 @@ bty
 aWu
 xrW
 aEL
+jyt
 aWW
 aWW
 aWW
-aWW
-aWW
-aWW
+jYU
+mNP
 aWW
 aWW
 aWW
@@ -103233,10 +104549,10 @@ aVO
 aZM
 qlZ
 jYz
-jYz
+wOe
 myC
 aok
-aFg
+kir
 aFg
 bwW
 bio
@@ -103481,14 +104797,14 @@ bjG
 bmD
 bmJ
 bmK
-qlZ
+hQg
 axK
 aCI
 aCI
 xRx
 aVP
 aZN
-qlZ
+xuL
 bRn
 oRm
 bmz
@@ -104010,7 +105326,7 @@ hvE
 khG
 tbS
 xQr
-bio
+xrp
 bio
 bio
 bio
@@ -104243,7 +105559,7 @@ buZ
 aWu
 xrW
 bhj
-aWW
+mNP
 aID
 aZw
 brk
@@ -104476,14 +105792,14 @@ aaa
 aYA
 hIb
 hIb
-aRn
+oCh
 hIb
 hIb
 aRn
 dDb
 aRn
 bqP
-aYA
+uSR
 bqO
 bqs
 hQb
@@ -104509,7 +105825,7 @@ bhr
 bku
 xeC
 bmW
-aSM
+uRQ
 qAF
 nLo
 aFg
@@ -105017,8 +106333,8 @@ bmb
 aSP
 aSP
 aSP
-aSP
-aSP
+rbk
+ddx
 aSP
 aSP
 aSP
@@ -105243,8 +106559,8 @@ apw
 aRn
 aRn
 aRn
-aRn
-aRn
+gIG
+xjH
 aVq
 aVq
 aYe
@@ -105259,19 +106575,19 @@ aYe
 aYe
 aVq
 tWb
-aRn
-aRn
+vUD
+kjv
 aRn
 aRn
 aRn
 tPb
 aRn
-apT
+kaV
 apT
 bbv
 cEp
 bhh
-aSP
+xrh
 aIZ
 aQX
 aXY
@@ -105505,14 +106821,14 @@ fzR
 azh
 aQR
 tRb
-aRn
+xGI
 blP
 tPb
 bnL
 uab
-aRn
+upM
 aks
-tPb
+tCI
 tSb
 bnL
 bvK
@@ -105785,7 +107101,7 @@ bcp
 bbZ
 bbg
 bhj
-aqg
+enN
 aMo
 aQX
 aYf
@@ -106060,7 +107376,7 @@ aFg
 aFg
 aFg
 aFg
-aFg
+rdd
 qJL
 vBO
 brG
@@ -106070,7 +107386,7 @@ bFS
 byq
 bze
 bAl
-uIO
+dPS
 uIO
 bCt
 lcO
@@ -106272,7 +107588,7 @@ aGS
 aQJ
 bGM
 aFh
-fzR
+nns
 tIb
 bqf
 tIb
@@ -106290,10 +107606,10 @@ aJL
 aFG
 aFG
 jHM
-aFG
+dIZ
 aNS
 aPf
-aNS
+epD
 aFG
 aFG
 bbw
@@ -106562,7 +107878,7 @@ aRm
 biv
 bfb
 biv
-aSP
+imK
 aSM
 kFh
 aSM
@@ -106813,7 +108129,7 @@ afW
 bbC
 aKb
 bhj
-aSP
+ddx
 bzP
 aUs
 aZr
@@ -106831,7 +108147,7 @@ aSM
 brd
 brd
 brd
-brd
+qZV
 brd
 brd
 bsD
@@ -107584,7 +108900,7 @@ clm
 bdf
 aTd
 eKs
-aNi
+eIc
 aNi
 aNi
 aNi
@@ -107604,7 +108920,7 @@ bgu
 bEk
 ayX
 bot
-lhs
+vAI
 bsD
 shv
 ofm
@@ -109366,7 +110682,7 @@ avp
 avp
 avp
 avp
-avp
+eoX
 whb
 mjb
 nVb
@@ -109885,7 +111201,7 @@ whb
 mmb
 aKc
 aGW
-aGW
+jWX
 aGW
 aGW
 aFL
@@ -110139,7 +111455,7 @@ avp
 avp
 avp
 aHn
-avp
+vKC
 avp
 avp
 cnx
@@ -110178,7 +111494,7 @@ bNk
 mTP
 mtS
 izb
-bNk
+xoP
 bNk
 aaa
 aaa
@@ -110398,7 +111714,7 @@ aie
 aig
 nPb
 aKe
-avp
+vKC
 qJb
 cny
 aFL
@@ -110925,7 +112241,7 @@ aFL
 akt
 cpL
 bns
-aMZ
+tna
 auq
 bbq
 hho
@@ -111169,10 +112485,10 @@ clp
 aii
 aIy
 aIE
-avp
+rBP
 avp
 aOz
-aOz
+hPf
 aQZ
 aSx
 aTQ
@@ -111207,7 +112523,7 @@ bNk
 euc
 lqO
 csU
-bNk
+xoP
 aaa
 aaa
 aaa
@@ -111220,7 +112536,7 @@ aah
 aah
 yab
 agn
-agn
+xnF
 agn
 agn
 agn
@@ -111435,7 +112751,7 @@ aSy
 aTS
 aVu
 aWT
-aOz
+mkC
 bdK
 bdZ
 cjM
@@ -112474,7 +113790,7 @@ aQn
 aMZ
 aMZ
 beo
-aGn
+jRd
 aGn
 aGn
 aGn
@@ -112724,11 +114040,11 @@ aOz
 bdN
 bdZ
 npd
-aMZ
+tna
 aMZ
 awO
 aET
-aMZ
+ybQ
 baX
 bmx
 aTH
@@ -113280,7 +114596,7 @@ cwT
 bZZ
 bZZ
 bZZ
-cap
+trm
 aah
 aaa
 aaa
@@ -113499,7 +114815,7 @@ aGn
 vWz
 ujL
 aNk
-aGn
+vOx
 aEr
 boS
 iJB
@@ -113763,10 +115079,10 @@ gTX
 bHL
 gTX
 bAV
+mqE
 bDn
 bDn
-bDn
-bDn
+sfp
 bDn
 aSM
 bDk
@@ -113779,7 +115095,7 @@ qaV
 tFz
 pvb
 bxm
-cap
+wLm
 cij
 cuZ
 cbf
@@ -114030,7 +115346,7 @@ bDk
 bFW
 bFW
 bFW
-bFW
+rkQ
 bFW
 bFW
 bFW
@@ -114523,7 +115839,7 @@ bci
 byj
 bfx
 bkj
-aGn
+jRd
 neo
 dbM
 avN
@@ -114793,12 +116109,12 @@ dWf
 avN
 dWf
 bEM
-aGn
+hWs
 aGn
 aGn
 aGn
 bDk
-bFW
+qLz
 bGq
 bGy
 bHs
@@ -115037,7 +116353,7 @@ aCq
 aYk
 aKj
 bgb
-aGn
+tZl
 avP
 axC
 azO
@@ -115045,7 +116361,7 @@ aGn
 beG
 bmy
 akF
-aGn
+sbM
 bCP
 aCn
 bCP
@@ -115361,9 +116677,9 @@ crH
 crH
 crH
 cyw
-cyw
+bZq
 dqn
-cyw
+kBD
 cyw
 cyw
 cyw
@@ -115513,16 +116829,16 @@ afj
 akd
 akd
 akd
-akd
+naQ
 akd
 adK
 akd
-ayr
+hTl
 ayr
 ayr
 ayr
 ani
-ani
+rbM
 ani
 aAz
 ani
@@ -115551,31 +116867,31 @@ aCq
 byl
 tqo
 iEb
-aGn
+xzz
 hgi
 hgi
 hgi
-aGn
+lrz
 aRj
 bau
 bhv
+xzz
 aGn
 aGn
 aGn
 aGn
-aGn
-aSM
+vZO
 bDo
 aSM
 aSM
 aSM
-aMR
+xql
 rzr
 udd
 beM
 beM
 bJM
-aMR
+qAr
 aMS
 aOe
 bAf
@@ -116040,7 +117356,7 @@ auS
 axL
 asF
 aBT
-ayr
+gkz
 ayr
 ayr
 ayr
@@ -116395,7 +117711,7 @@ ljQ
 fWB
 civ
 pAV
-cBT
+jhW
 aaa
 aah
 aah
@@ -116544,9 +117860,9 @@ adH
 adH
 cYb
 alb
-adM
+lhm
 ani
-ani
+hZm
 ani
 akP
 apR
@@ -116579,7 +117895,7 @@ aCr
 ops
 bDW
 xYD
-aNU
+wwQ
 vbW
 vbW
 aNU
@@ -116608,7 +117924,7 @@ bDw
 aPE
 aKx
 cxF
-bIZ
+ouB
 bIZ
 aUb
 aUb
@@ -117302,22 +118618,22 @@ bEP
 bEP
 bEP
 bEP
-adJ
+dUR
 adr
 adJ
 acX
-adH
+vzi
 abC
 adH
 adH
 adH
-adH
+vzi
 adH
 akx
 aeo
 adM
 ani
-ani
+hZm
 ani
 aCZ
 axL
@@ -117325,7 +118641,7 @@ auS
 aqs
 ayt
 aCs
-ani
+iTi
 ani
 ani
 uql
@@ -117587,7 +118903,7 @@ aNo
 axN
 axN
 axN
-axN
+rEU
 axN
 axN
 axN
@@ -117614,7 +118930,7 @@ aUG
 iQb
 aTa
 fMX
-bcO
+qOd
 bel
 bfw
 bgI
@@ -117636,7 +118952,7 @@ bra
 bFG
 bDW
 bEd
-aMR
+kSW
 aaa
 bLW
 cgS
@@ -117871,17 +119187,17 @@ aUG
 aUG
 aTe
 lwd
-bcO
+sar
 ben
 bfw
 bbx
 bcR
 bfv
 bWe
-bcO
+jun
 bnN
 bnN
-bra
+jgx
 bHH
 bmm
 bvo
@@ -117889,7 +119205,7 @@ bwN
 brJ
 bzL
 cvn
-bra
+uSu
 bOg
 bxX
 bYc
@@ -117933,7 +119249,7 @@ emk
 cuf
 czN
 aYQ
-crH
+tXe
 crH
 crH
 crH
@@ -118086,7 +119402,7 @@ adM
 ajq
 akf
 amD
-adM
+gjD
 ani
 ani
 ani
@@ -118184,7 +119500,7 @@ cAR
 peD
 dbs
 crH
-crH
+lQL
 chj
 hgJ
 cCC
@@ -118612,7 +119928,7 @@ arl
 yjk
 auS
 avQ
-axN
+vVK
 azD
 bjH
 bHl
@@ -118635,14 +119951,14 @@ aCu
 vmZ
 aKx
 iAb
+sNu
 aUG
-aUG
-aUG
+sqB
 btf
 bwj
 bzG
 bEy
-aXf
+rcC
 efb
 ehb
 ekb
@@ -118859,8 +120175,8 @@ aki
 anC
 adM
 ani
-ani
-ani
+hZm
+usw
 aRP
 aou
 cId
@@ -118874,7 +120190,7 @@ azJ
 biL
 atB
 bHA
-axN
+roy
 axN
 alZ
 aYi
@@ -119145,7 +120461,7 @@ rPZ
 aCu
 aHl
 aCu
-aCu
+irQ
 beO
 bDW
 eNO
@@ -119208,7 +120524,7 @@ bQl
 crK
 crK
 crK
-crK
+pON
 vJB
 crK
 crK
@@ -119371,7 +120687,7 @@ adM
 ajv
 akh
 akw
-mKS
+mVF
 anH
 amw
 awH
@@ -119435,7 +120751,7 @@ byw
 cxe
 ovb
 bfA
-bLW
+iDi
 aGw
 bJb
 bQf
@@ -119623,7 +120939,7 @@ abl
 azw
 ahO
 aio
-aeq
+dyG
 aeq
 ajw
 alI
@@ -119631,30 +120947,30 @@ urq
 adJ
 adJ
 adJ
-adJ
+fbE
 aqI
-arE
+lfB
 arE
 aAq
 ayr
 ayr
 ayr
 ayr
-axN
+pYC
 ayq
 cOb
 bzQ
 aBO
 axN
 adW
-adW
+eyy
 bNs
 aCu
 aCu
 aCu
 aCu
 aCu
-aCu
+uMe
 aCu
 aCu
 hYb
@@ -119669,7 +120985,7 @@ bqw
 bto
 bwk
 bAj
-bbz
+vIa
 bcV
 bcV
 bcV
@@ -119687,29 +121003,29 @@ aaa
 byw
 byw
 bwS
-byw
+gIC
 byw
 bgv
 ovb
 ljb
 bLW
 bLW
-bLW
+dOJ
 bLW
 bIA
 bLW
-bLW
+dOJ
 bLW
 bLW
 bVo
 bVo
-bVo
+qJl
 uOX
 cag
 bTv
 bUX
 roG
-bIZ
+vBN
 bIZ
 cdi
 czu
@@ -119719,7 +121035,7 @@ cWd
 bIZ
 bNi
 bIZ
-crK
+pON
 aYV
 akc
 cXC
@@ -119866,7 +121182,7 @@ aaj
 aao
 aaF
 aao
-abl
+xTS
 abK
 dFb
 ctH
@@ -120647,7 +121963,7 @@ aeG
 aeW
 aeh
 afs
-abl
+nLy
 afr
 agr
 ahr
@@ -120656,19 +121972,19 @@ ajp
 ajx
 alK
 syG
-adM
+tbq
 ami
 aqE
-adJ
+uXY
 arC
 ati
 ati
 aAr
-asY
+xGs
 aEi
 asr
 bQN
-aef
+uIR
 aef
 aef
 aef
@@ -120684,20 +122000,20 @@ aef
 aef
 aef
 aef
-aef
+dyp
 hZb
 aHD
 aPC
 aKC
 aKx
 aRR
-bkT
-aUG
+kHt
+swS
 bqw
 bIU
 bwk
 bBh
-bbz
+vIa
 bcV
 bcV
 bcV
@@ -120743,7 +122059,7 @@ cfm
 chI
 wow
 jFK
-clx
+kbD
 clx
 bSP
 bSP
@@ -120977,7 +122293,7 @@ byA
 aIR
 aKx
 bht
-bJe
+qxW
 bKv
 bMh
 bNH
@@ -120994,7 +122310,7 @@ cal
 bTW
 bQK
 aPb
-clx
+spx
 nbb
 bVb
 eqd
@@ -121013,7 +122329,7 @@ cmB
 rcb
 xRo
 jkp
-ogb
+vYQ
 cCO
 cLS
 evT
@@ -121191,10 +122507,10 @@ awT
 awT
 awT
 awT
+idV
 awT
 awT
-awT
-awT
+idV
 awT
 fNI
 tyN
@@ -121406,18 +122722,18 @@ aah
 aaj
 aDL
 aEO
+sJt
 aaj
-aaj
-abl
+etf
 dpb
 acz
 aaK
-abl
+xUO
 abl
 abl
 aec
 aec
-abl
+tKH
 abl
 agT
 ahg
@@ -121436,7 +122752,7 @@ aqi
 aqi
 aAw
 cea
-cea
+qls
 avF
 cea
 cea
@@ -121473,7 +122789,7 @@ bbz
 bbz
 bbz
 bbz
-bbz
+uiB
 bbz
 bbz
 aah
@@ -121497,7 +122813,7 @@ bMj
 aJr
 bJe
 bHT
-cdV
+lxU
 bSR
 tei
 bLP
@@ -121684,7 +123000,7 @@ aaV
 aka
 alM
 amH
-afV
+yeS
 afV
 afV
 afV
@@ -121719,24 +123035,24 @@ aGZ
 aMN
 aKx
 iBb
-aUG
+gXR
 aUG
 aUG
 btY
 bwr
 bzG
 bEy
-bdc
+tTb
 egb
 eib
 elb
 eqb
+tuE
 bdc
 bdc
 bdc
 bdc
-bdc
-bdc
+eqS
 bdc
 bdc
 byE
@@ -121752,7 +123068,7 @@ bJe
 bAK
 bBP
 bNK
-bJe
+qxW
 bIi
 cdV
 bSS
@@ -121760,7 +123076,7 @@ tei
 cdr
 cfn
 bYi
-bYq
+sWn
 aVb
 cyU
 bQP
@@ -122021,7 +123337,7 @@ bSV
 bRQ
 bdC
 cBb
-bSV
+geF
 eTw
 ciu
 cih
@@ -122030,7 +123346,7 @@ bWG
 rbb
 arc
 iUt
-reb
+ibO
 cjw
 bUd
 kxE
@@ -122045,7 +123361,7 @@ cuf
 cuf
 dIT
 bUp
-crH
+tXe
 crH
 crH
 crH
@@ -122177,7 +123493,7 @@ rnU
 aaV
 aaV
 aaV
-aaV
+sRY
 aJt
 acl
 cwB
@@ -122205,7 +123521,7 @@ anr
 apH
 aqA
 aqk
-cea
+qls
 arz
 aQK
 aiK
@@ -122216,17 +123532,17 @@ awT
 bBe
 bDa
 bIo
-awT
+lAw
 awT
 awT
 bPq
-awT
+qLn
 bQF
-awT
+dKg
 awT
 aef
 bLR
-aef
+iVb
 aef
 aOe
 aMS
@@ -122262,7 +123578,7 @@ byE
 bek
 bDW
 bgZ
-bJe
+qxW
 bAL
 bBY
 bCS
@@ -122455,7 +123771,7 @@ ajM
 alB
 akm
 amK
-afV
+jxd
 amm
 aoE
 anw
@@ -122754,7 +124070,7 @@ aUG
 iRb
 aSD
 aTg
-bdc
+loL
 beB
 bfE
 bgQ
@@ -122763,7 +124079,7 @@ bdV
 beP
 bfS
 bgS
-bdc
+kwo
 jVb
 bdc
 bdc
@@ -122820,7 +124136,7 @@ crH
 crH
 crH
 crH
-crH
+lrl
 crH
 crH
 crH
@@ -122965,7 +124281,7 @@ ahz
 acl
 acl
 ajX
-aaV
+kvi
 adh
 akn
 amJ
@@ -122979,7 +124295,7 @@ arN
 cea
 arj
 arS
-cea
+doY
 aeJ
 aeJ
 aBe
@@ -122993,7 +124309,7 @@ bOd
 bOE
 bOK
 bPP
-aEa
+uFi
 aEa
 aEa
 aEa
@@ -123204,7 +124520,7 @@ aah
 rnU
 bQb
 bQb
-aaV
+jQJ
 aEp
 aKy
 abi
@@ -123242,7 +124558,7 @@ aws
 aBe
 awT
 awT
-awT
+idV
 awT
 awT
 bMG
@@ -123483,7 +124799,7 @@ agg
 alD
 akq
 kRb
-ahC
+jUe
 ahC
 ahC
 anz
@@ -123747,7 +125063,7 @@ iKx
 any
 apd
 ast
-uUU
+fXp
 aDt
 bFw
 aEA
@@ -123769,42 +125085,42 @@ aGi
 aEa
 aEa
 hIp
-aEa
+wmq
 crb
 aEa
 clq
 bDW
 mbQ
-aNU
+lLe
 vbW
 vbW
 aNU
 aPv
 bau
 iYb
-bdc
+shu
 bdc
 bjW
 bme
 bki
 bdc
-bdc
+shu
 bdc
 bdc
 bdc
 bpL
 bpL
-bpL
+jJG
 byE
 byE
 bso
 byE
 byE
-byE
+xeB
 aIR
 ovb
 bht
-cdA
+wtZ
 aHq
 aIu
 sxb
@@ -124014,12 +125330,12 @@ aOV
 aOV
 aOV
 aOV
-aOV
+qdx
 aOV
 aKE
 oJr
 oJr
-aKE
+ydW
 aOV
 aEa
 thb
@@ -124108,7 +125424,7 @@ bVI
 crH
 anX
 crH
-crH
+rXR
 crH
 aah
 aah
@@ -124242,7 +125558,7 @@ rnU
 rnU
 rnU
 adj
-agg
+lkz
 aem
 pmr
 agw
@@ -124250,7 +125566,7 @@ cMW
 ahX
 aiY
 aix
-agg
+pQg
 aeJ
 aBe
 amL
@@ -124280,7 +125596,7 @@ aEG
 bQh
 aEa
 thb
-aEa
+xob
 aEa
 vCd
 oxG
@@ -124792,14 +126108,14 @@ bOk
 bOk
 bON
 bQj
-aEa
+ria
 thb
-aEa
+xob
 aEa
 xFw
-aEa
+xob
 aCD
-aEa
+xob
 cnN
 bFH
 bFH
@@ -125038,7 +126354,7 @@ atW
 aOV
 aOV
 aOV
-aOV
+nVN
 aBh
 aBh
 aBh
@@ -125329,7 +126645,7 @@ bjy
 bFL
 bOR
 bMu
-bkE
+stt
 bkD
 bmf
 bmG
@@ -125597,7 +126913,7 @@ bkE
 aFZ
 bFh
 aPT
-bIS
+dmq
 bul
 bxo
 mfb
@@ -125824,10 +127140,10 @@ aOV
 chC
 qoW
 aSK
-aSK
+kWJ
 aVy
 aSK
-aSK
+wyN
 aSK
 aSK
 and
@@ -126096,7 +127412,7 @@ agX
 bbS
 bFx
 bjy
-bjy
+ijU
 byZ
 bbG
 bMv
@@ -126320,7 +127636,7 @@ aah
 aah
 ajr
 asz
-aOV
+dCR
 axB
 aEG
 aGo
@@ -126329,13 +127645,13 @@ aKO
 aKO
 aQN
 ayh
-aOV
+qdx
 chC
 aHS
 aHS
 aHS
 aHS
-aHS
+vCQ
 aHS
 aSK
 aUg
@@ -126367,7 +127683,7 @@ bkE
 bkE
 aGI
 btU
-bxi
+tik
 bIS
 bIS
 bFM
@@ -126594,13 +127910,13 @@ bNb
 xwC
 gUO
 tmb
-aSN
+iUq
 aUh
 aVA
 aXh
 aZm
 bbU
-aSN
+huX
 bhS
 bli
 boC
@@ -127108,16 +128424,16 @@ czf
 bWK
 lFl
 bWc
+wsV
 aSN
-aSN
-aSN
+jpJ
 aXl
 aZv
 aXl
-aSN
+itX
 bhV
 blk
-bjy
+nLV
 bjy
 bjy
 bjy
@@ -127385,7 +128701,7 @@ bLL
 aTZ
 bbG
 cpX
-bjk
+eJo
 jIb
 cxy
 jPb
@@ -127408,7 +128724,7 @@ bLC
 bLF
 bpq
 bpp
-bpq
+pIu
 bLF
 bLF
 bLF
@@ -127652,12 +128968,12 @@ kcb
 bjk
 bTK
 ldb
-bjl
+ldH
 byr
 bzh
 bAS
 bKZ
-bkV
+xBw
 bDg
 qrb
 bFe
@@ -128137,13 +129453,13 @@ bAU
 bAU
 bAU
 bAU
-bAU
+iRF
 aVT
 mdr
 bAU
 cAM
 nVQ
-bmI
+tbi
 bmI
 bmI
 bmI
@@ -128163,7 +129479,7 @@ ccu
 hBb
 cbb
 bAT
-lmV
+raY
 lFb
 bth
 mQb
@@ -128180,7 +129496,7 @@ bkC
 bSf
 bfL
 bPf
-bpD
+oDa
 bnn
 bSe
 cgs
@@ -128927,17 +130243,17 @@ bjt
 bNd
 bcb
 coo
-bjk
+leN
 nyJ
 nyJ
-nyJ
+rBE
 gab
 bjk
 bjk
 bjk
 mgb
 bti
-bjl
+tqB
 aVi
 btj
 qPb
@@ -128953,11 +130269,11 @@ bJo
 bMX
 bQR
 bQR
+mdz
 bQR
 bQR
 bQR
-bQR
-bQR
+mdz
 cdA
 cdA
 cKT
@@ -129194,17 +130510,17 @@ lmV
 aCW
 lKb
 aIq
-bjl
+rko
 kBb
 bza
 vXA
-bjl
+rko
 bkV
 bkV
 bpn
 bJg
 bkV
-bxi
+jIx
 boJ
 bfY
 bzo
@@ -129685,7 +131001,7 @@ bAU
 bAU
 bcj
 bfc
-bmI
+tbi
 blE
 boQ
 blu
@@ -129972,9 +131288,9 @@ bCg
 bxi
 bwg
 bzl
+kYM
 bKc
-bKc
-bKc
+ngH
 bKc
 bJm
 flb
@@ -129985,7 +131301,7 @@ bJm
 bJm
 bUz
 cEe
-bMF
+xtd
 bMF
 bMF
 acZ
@@ -130184,7 +131500,7 @@ bRf
 aDR
 aFa
 aGC
-bSz
+gOG
 aJl
 aLk
 bUU
@@ -130490,7 +131806,7 @@ bAq
 bCf
 bFb
 aiH
-bJm
+eQk
 lSb
 bKW
 bVC
@@ -130509,9 +131825,9 @@ aaa
 aaa
 ckA
 ckA
-ckA
+xRa
 alg
-ckA
+kdL
 ckA
 ckA
 sqb
@@ -130726,7 +132042,7 @@ bxJ
 bNu
 bPo
 bJB
-bqm
+lfZ
 bqm
 dYb
 uhb
@@ -130745,7 +132061,7 @@ bDE
 cNh
 bxt
 bxt
-bxt
+ign
 bxt
 bJm
 mbb
@@ -130758,7 +132074,7 @@ bVy
 bEt
 bEi
 cKK
-bMF
+xtd
 bBy
 cGq
 cGF
@@ -130955,7 +132271,7 @@ bRf
 aoI
 aDa
 aGL
-aIe
+uVt
 aJp
 aLn
 aMA
@@ -130987,7 +132303,7 @@ bqm
 bKM
 cyE
 eJb
-bvD
+vfN
 bMo
 kTb
 bAC
@@ -131027,7 +132343,7 @@ ajW
 alx
 rWb
 sfb
-ckA
+hcE
 ssb
 sFb
 ckA
@@ -131278,7 +132594,7 @@ cLu
 bFo
 aah
 aah
-ckA
+vnm
 rpb
 bKi
 bMx
@@ -131484,7 +132800,7 @@ bcH
 bSz
 bcN
 bfJ
-bEb
+nTM
 blH
 boY
 bzw
@@ -131514,10 +132830,10 @@ caY
 bsz
 aNc
 aSk
+riI
 bxt
 bxt
-bxt
-bxt
+snS
 bJm
 bJm
 bJm
@@ -131974,7 +133290,7 @@ cbD
 cbD
 cbD
 aKz
-aKz
+uvC
 aKz
 cbD
 cbD
@@ -131998,7 +133314,7 @@ aXx
 bWa
 uRB
 bfP
-bEb
+dnc
 bEb
 bEb
 bEb
@@ -132282,16 +133598,16 @@ bJi
 bum
 bcu
 bFZ
-bxi
+jIx
 bCk
 aTL
-aTq
+jJK
 bLg
 bFt
 bLg
 bLg
 bNN
-bDV
+jhd
 bFP
 qVb
 bFo
@@ -132503,13 +133819,13 @@ bSz
 bSz
 bSz
 bSz
-bSz
+hTa
 bSz
 bSz
 aXF
 bSz
 bcL
-bSz
+hdM
 bcQ
 bgi
 biX
@@ -132799,12 +134115,12 @@ bII
 bMC
 anG
 hKb
+snZ
 bHY
 bHY
 bHY
-bHY
-bHY
-bHY
+tbM
+fMP
 bHY
 bHY
 bHY
@@ -133065,7 +134381,7 @@ bNR
 bIw
 bCm
 bDS
-bHY
+naC
 bgd
 bgg
 cGE
@@ -133313,7 +134629,7 @@ bxi
 bxi
 anW
 aSm
-aTt
+uJv
 aSj
 bGh
 bKN
@@ -133508,7 +134824,7 @@ nub
 avt
 avA
 aVM
-nub
+ydA
 aVV
 avZ
 aWr
@@ -133553,7 +134869,7 @@ bJJ
 bNu
 cuI
 cqi
-bVh
+ucF
 bJi
 bJi
 bqH
@@ -133579,7 +134895,7 @@ sBb
 bKu
 bQi
 bRt
-bHY
+tbM
 bTh
 cLg
 cLt
@@ -133769,14 +135085,14 @@ cqU
 cnU
 ckF
 cuF
-cjv
+peV
 asQ
 coY
 ayE
 ctC
 cxZ
 awP
-cbD
+rvQ
 aaa
 aaa
 aah
@@ -134328,10 +135644,10 @@ aKs
 aKs
 aKs
 aKs
-aKs
+lFy
 aKs
 hrb
-aKs
+ltu
 aKs
 aKs
 cIA
@@ -134797,7 +136113,7 @@ arr
 cqu
 atM
 awy
-cjv
+wis
 cpR
 cey
 bdd
@@ -134851,7 +136167,7 @@ aKs
 aKs
 aKs
 bhD
-aKs
+mAI
 asq
 auU
 bLp
@@ -135352,7 +136668,7 @@ crY
 byZ
 bPu
 bMv
-cjY
+nqL
 coN
 czO
 coQ
@@ -135596,12 +136912,12 @@ aIU
 aIU
 aIU
 aIU
+xCu
 aIU
 aIU
 aIU
 aIU
-aIU
-aIU
+dLR
 aIU
 aIU
 aIU
@@ -135609,7 +136925,7 @@ aIU
 bOp
 bPu
 coK
-aKs
+rcP
 aKs
 cbT
 unb
@@ -135626,7 +136942,7 @@ asl
 atl
 avU
 awB
-aKs
+nge
 kob
 cak
 cak
@@ -135876,7 +137192,7 @@ jEb
 cBA
 aSp
 aSu
-aKs
+tRD
 cLA
 cLz
 asl
@@ -136390,8 +137706,8 @@ ieb
 mrb
 ecb
 aXN
-aKs
-aKs
+xew
+sZh
 aKs
 aKs
 bNQ
@@ -136617,7 +137933,7 @@ aOS
 qFO
 qFO
 aRH
-qFO
+ecU
 qFO
 aTu
 aKv
@@ -136638,10 +137954,10 @@ bcb
 aUj
 ixe
 aKs
-aKs
+tza
 qXb
 aKs
-aKs
+tRD
 hWb
 ifb
 aSp
@@ -137128,13 +138444,13 @@ aAS
 aNZ
 aup
 aOS
-aKv
+prt
 aON
 aUJ
 bHk
 aLY
 aLY
-aKv
+nQV
 avm
 ePF
 bsw
@@ -137402,16 +138718,16 @@ buK
 buK
 buK
 wnq
-buQ
+nfR
 aQk
 uHk
 bcb
 bPu
 bMA
+nge
 aKs
 aKs
-aKs
-aKs
+fde
 aKs
 bWm
 jbb
@@ -137419,13 +138735,13 @@ oKb
 aHr
 bhw
 aKs
+fde
 aKs
 aKs
-aKs
 bFo
 bFo
 bFo
-bFo
+ufZ
 bFo
 bFo
 bFo
@@ -138165,7 +139481,7 @@ aLZ
 aKv
 wLi
 wLi
-wLi
+rrr
 wLi
 bpO
 aQa
@@ -138419,7 +139735,7 @@ aKv
 aXL
 aKv
 drM
-aKv
+nxs
 baJ
 bdy
 bgX
@@ -138700,7 +140016,7 @@ baC
 cwW
 cxl
 tfZ
-cdb
+udk
 hsp
 uYg
 cCt
@@ -139707,7 +141023,7 @@ wLi
 wLi
 wjJ
 gMY
-wLi
+osY
 wLi
 wLi
 aQa
@@ -140752,7 +142068,7 @@ aaa
 aaa
 bWu
 aTX
-bWu
+hri
 htg
 uor
 jJE
@@ -140760,7 +142076,7 @@ gHG
 jJE
 xnR
 nHY
-bWu
+iik
 aTX
 bWu
 pDI

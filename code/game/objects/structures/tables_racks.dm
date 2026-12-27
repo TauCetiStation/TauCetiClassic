@@ -34,7 +34,7 @@
 	var/flipable = TRUE
 	var/canconnect = TRUE
 
-/obj/structure/table/atom_init()
+/obj/structure/table/atom_init(mapload)
 	. = ..()
 	for(var/obj/structure/table/T in loc)
 		if(T != src)
@@ -47,6 +47,12 @@
 	if(flipped)
 		update_icon()
 		update_adjacent()
+
+	var/turf/T = get_turf(src)
+	if(mapload && is_station_level(T.z))
+		var/decor_type = pickweight(SSholiday.decorations[TABLE_DECOR])
+		if(ispath(decor_type))
+			new decor_type(T)
 
 	AddComponent(/datum/component/clickplace)
 
