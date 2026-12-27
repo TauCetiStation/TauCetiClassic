@@ -25,7 +25,7 @@
 	if(!L || !T)
 		return INITIALIZE_HINT_QDEL
 
-	L.Beam(T, tinsel::icon_state, tinsel::icon, time=INFINITY, maxdistance=10, beam_type=tinsel_type, loose_factor = 0.7, dense_beam = FALSE)
+	L.Beam(T, tinsel::icon_state, tinsel::icon, time=INFINITY, maxdistance=10, beam_type=tinsel_type, loose_factor = 0.7, dense_beam = FALSE, origin_additional_pixel_x = pixel_w, origin_additional_pixel_y = 16 + pixel_z, target_additional_pixel_x = pixel_w, target_additional_pixel_y = 16 + pixel_z)
 
 	return INITIALIZE_HINT_QDEL
 

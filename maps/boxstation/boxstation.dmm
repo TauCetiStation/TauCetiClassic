@@ -8881,6 +8881,7 @@
 /area/station/security/lobby)
 "aon" = (
 /obj/structure/sign/departments/cargo,
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
 /turf/simulated/wall,
 /area/station/cargo/lobby)
 "aoo" = (
@@ -23826,6 +23827,9 @@
 	icon_state = "spline_fancy"
 	},
 /obj/effect/spawner/parkflora,
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m1{
+	pixel_z = 32
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/garden)
 "aQd" = (
@@ -28253,8 +28257,10 @@
 	icon_state = "spline_fancy"
 	},
 /obj/effect/spawner/parkflora,
-/obj/effect/spawner/holiday_tinsel/tinsel_3_4,
 /obj/effect/spawner/holiday_tinsel/tinsel_3_m4,
+/obj/effect/spawner/holiday_tinsel/tinsel_3_3{
+	pixel_z = 32
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/garden)
 "aXH" = (
@@ -42340,7 +42346,6 @@
 /obj/structure/sign/directions/dock_tablo/arrival{
 	pixel_y = -4
 	},
-/obj/effect/spawner/holiday_tinsel/tinsel_4_3,
 /turf/simulated/wall,
 /area/station/hallway/secondary/entry)
 "bww" = (
@@ -57627,6 +57632,7 @@
 "ccQ" = (
 /obj/structure/flora/tree/jungle/small,
 /obj/effect/spawner/parkflora,
+/obj/effect/spawner/holiday_tinsel/tinsel_2_1,
 /turf/simulated/floor/grass,
 /area/station/civilian/garden)
 "ccT" = (
@@ -57666,7 +57672,9 @@
 "cdb" = (
 /obj/structure/flora/tree/jungle,
 /obj/effect/spawner/parkflora,
-/obj/effect/spawner/holiday_tinsel/tinsel_4_0,
+/obj/effect/spawner/holiday_tinsel/tinsel_4_0{
+	pixel_z = 32
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/garden)
 "cdc" = (
@@ -64053,6 +64061,9 @@
 	icon_state = "spline_fancy_corner"
 	},
 /obj/effect/spawner/parkflora,
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m1{
+	pixel_z = 32
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/garden)
 "cui" = (
@@ -64817,6 +64828,9 @@
 "cwP" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
+	},
+/obj/effect/spawner/holiday_tinsel/tinsel_1_m3{
+	pixel_z = 32
 	},
 /turf/simulated/floor{
 	dir = 8;
@@ -74854,6 +74868,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/civilian/library)
+"hri" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_4_m4,
+/turf/simulated/wall,
+/area/station/civilian/garden)
 "hsb" = (
 /obj/structure/stool/bed/chair/schair/wagon/blue{
 	dir = 4
@@ -75832,9 +75850,8 @@
 /area/station/maintenance/eva)
 "iik" = (
 /obj/effect/spawner/holiday_tinsel/tinsel_4_4,
-/obj/effect/spawner/holiday_tinsel/tinsel_3_m4,
 /turf/simulated/wall,
-/area/station/security/vacantoffice)
+/area/station/civilian/garden)
 "ijb" = (
 /obj/machinery/door/firedoor,
 /obj/structure/cable,
@@ -81231,13 +81248,9 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
 "naC" = (
-/obj/structure/window/fulltile{
-	grilled = 1;
-	icon_state = "gr_window"
-	},
-/obj/effect/spawner/holiday_tinsel/tinsel_1_m4,
-/turf/simulated/floor/plating,
-/area/station/civilian/garden)
+/obj/effect/spawner/holiday_tinsel/tinsel_1_m3,
+/turf/simulated/wall,
+/area/station/medical/medbreak)
 "naQ" = (
 /obj/effect/spawner/holiday_tinsel/tinsel_4_0,
 /turf/simulated/wall/r_wall,
@@ -85227,6 +85240,10 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
 /area/station/cargo/storage)
+"rcC" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall,
+/area/station/bridge/meeting_room)
 "rcP" = (
 /obj/effect/spawner/holiday_tinsel/tinsel_0_4,
 /turf/simulated/wall,
@@ -85576,9 +85593,11 @@
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
 "rrr" = (
-/obj/effect/spawner/holiday_tinsel/tinsel_2_4,
-/turf/simulated/wall/r_wall,
-/area/station/bridge)
+/obj/effect/spawner/holiday_tinsel/tinsel_2_1{
+	pixel_z = -8
+	},
+/turf/simulated/wall,
+/area/station/civilian/chapel/mass_driver)
 "rrN" = (
 /obj/machinery/light/smart{
 	dir = 1
@@ -86740,7 +86759,6 @@
 	},
 /area/station/civilian/chapel/mass_driver)
 "sqB" = (
-/obj/effect/spawner/holiday_tinsel/tinsel_2_m4,
 /obj/effect/spawner/holiday_tinsel/tinsel_4_1,
 /turf/simulated/wall/r_wall,
 /area/station/bridge)
@@ -87229,6 +87247,14 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/singularity)
+"sLV" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_2_m1{
+	pixel_z = 24
+	},
+/turf/simulated/floor{
+	icon_state = "vaultfull"
+	},
+/area/station/civilian/chapel/mass_driver)
 "sMb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
@@ -88172,6 +88198,10 @@
 	},
 /turf/simulated/floor,
 /area/station/security/prison)
+"tTb" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/captain_quarters)
 "tVb" = (
 /obj/structure/cable{
 	d1 = 2;
@@ -88286,6 +88316,11 @@
 	icon_state = "neutralcorner"
 	},
 /area/station/hallway/primary/central)
+"udk" = (
+/obj/structure/flora/tree/jungle,
+/obj/effect/spawner/parkflora,
+/turf/simulated/floor/grass,
+/area/station/civilian/garden)
 "udR" = (
 /obj/machinery/navbeacon{
 	codes_txt = "delivery;dir=8";
@@ -89256,6 +89291,10 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/atmos)
+"vIa" = (
+/obj/effect/spawner/holiday_tinsel/tinsel_0_4,
+/turf/simulated/wall/r_wall,
+/area/station/bridge/ai_upload)
 "vIi" = (
 /obj/structure/closet/crate/freezer,
 /obj/random/foods/drink_can,
@@ -105523,7 +105562,7 @@ buZ
 aWu
 xrW
 bhj
-iik
+mNP
 aID
 aZw
 brk
@@ -119922,7 +119961,7 @@ btf
 bwj
 bzG
 bEy
-aXf
+rcC
 efb
 ehb
 ekb
@@ -120949,7 +120988,7 @@ bqw
 bto
 bwk
 bAj
-bbz
+vIa
 bcV
 bcV
 bcV
@@ -121977,7 +122016,7 @@ bqw
 bIU
 bwk
 bBh
-bbz
+vIa
 bcV
 bcV
 bcV
@@ -122491,7 +122530,7 @@ bqu
 bql
 bwp
 bBo
-rrr
+aUG
 bbz
 aYK
 aZY
@@ -123006,7 +123045,7 @@ btY
 bwr
 bzG
 bEy
-bdc
+tTb
 egb
 eib
 elb
@@ -134345,7 +134384,7 @@ bNR
 bIw
 bCm
 bDS
-bHY
+naC
 bgd
 bgg
 cGE
@@ -139445,7 +139484,7 @@ aLZ
 aKv
 wLi
 wLi
-wLi
+rrr
 wLi
 bpO
 aQa
@@ -139719,7 +139758,7 @@ bSW
 bWu
 bZb
 ccQ
-naC
+aLT
 cwP
 cxc
 aLT
@@ -139980,7 +140019,7 @@ baC
 cwW
 cxl
 tfZ
-cdb
+udk
 hsp
 uYg
 cCt
@@ -140473,7 +140512,7 @@ hUb
 bCM
 vwv
 jpD
-woc
+sLV
 vwv
 cPY
 umE
@@ -142032,7 +142071,7 @@ aaa
 aaa
 bWu
 aTX
-bWu
+hri
 htg
 uor
 jJE
@@ -142040,7 +142079,7 @@ gHG
 jJE
 xnR
 nHY
-bWu
+iik
 aTX
 bWu
 pDI

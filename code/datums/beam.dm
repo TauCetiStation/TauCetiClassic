@@ -25,10 +25,12 @@ var/global/list/beam_decorations_cache = list()
 
 	var/origin_additional_pixel_x = 0
 	var/origin_additional_pixel_y = 0
+	var/target_additional_pixel_x = 0
+	var/target_additional_pixel_y = 0
 
 	var/loose_factor = 0 // is a curve factor of the beam, 1 is a strong downward curve, -1 is a strong upward curve.
 
-/datum/beam/New(beam_origin,beam_target,beam_icon='icons/effects/beam.dmi',beam_icon_state="b_beam",time=50,maxdistance=10,btype = /obj/effect/ebeam, beam_sleep_time=3, beam_plane, origin_additional_pixel_x = 0, origin_additional_pixel_y = 0, loose_factor = 0, dense_beam = FALSE)
+/datum/beam/New(beam_origin,beam_target,beam_icon='icons/effects/beam.dmi',beam_icon_state="b_beam",time=50,maxdistance=10,btype = /obj/effect/ebeam, beam_sleep_time=3, beam_plane, origin_additional_pixel_x = 0, origin_additional_pixel_y = 0, target_additional_pixel_x = 0, target_additional_pixel_y = 0, loose_factor = 0, dense_beam = FALSE)
 	origin = beam_origin
 	origin_oldloc =	get_turf(origin)
 	target = beam_target
@@ -48,6 +50,9 @@ var/global/list/beam_decorations_cache = list()
 
 	src.origin_additional_pixel_x = origin_additional_pixel_x
 	src.origin_additional_pixel_y = origin_additional_pixel_y
+
+	src.target_additional_pixel_x = target_additional_pixel_x
+	src.target_additional_pixel_y = target_additional_pixel_y
 
 	src.loose_factor = loose_factor
 
@@ -165,8 +170,8 @@ var/global/list/beam_decorations_cache = list()
 	var/Ax = 32 * origin.x + origin.pixel_x + origin_additional_pixel_x
 	var/Ay = 32 * origin.y + origin.pixel_y + origin_additional_pixel_y
 
-	var/Bx = 32 * target.x + target.pixel_x
-	var/By = 32 * target.y + target.pixel_y
+	var/Bx = 32 * target.x + target.pixel_x + target_additional_pixel_x
+	var/By = 32 * target.y + target.pixel_y + target_additional_pixel_y
 
 	var/list/points = get_points(Ax, Ay, Bx, By)
 	for(var/i in 1 to points.len - 1)
@@ -319,7 +324,7 @@ var/global/list/beam_decorations_cache = list()
 /obj/effect/ebeam/singularity_act()
 	return
 
-/atom/proc/Beam(atom/BeamTarget,icon_state="b_beam",icon='icons/effects/beam.dmi',time=50, maxdistance=10,beam_type=/obj/effect/ebeam,beam_sleep_time = 3,beam_plane, origin_additional_pixel_x = 0, origin_additional_pixel_y = 0, loose_factor = 0, dense_beam = FALSE)
-	var/datum/beam/newbeam = new(src,BeamTarget,icon,icon_state,time,maxdistance,beam_type,beam_sleep_time,beam_plane, origin_additional_pixel_x, origin_additional_pixel_y, loose_factor, dense_beam)
+/atom/proc/Beam(atom/BeamTarget,icon_state="b_beam",icon='icons/effects/beam.dmi',time=50, maxdistance=10,beam_type=/obj/effect/ebeam,beam_sleep_time = 3,beam_plane, origin_additional_pixel_x = 0, origin_additional_pixel_y = 0, target_additional_pixel_x = 0, target_additional_pixel_y = 0, loose_factor = 0, dense_beam = FALSE)
+	var/datum/beam/newbeam = new(src,BeamTarget,icon,icon_state,time,maxdistance,beam_type,beam_sleep_time,beam_plane, origin_additional_pixel_x, origin_additional_pixel_y, target_additional_pixel_x, target_additional_pixel_y, loose_factor, dense_beam)
 	INVOKE_ASYNC(newbeam, TYPE_PROC_REF(/datum/beam, Start))
 	return newbeam
