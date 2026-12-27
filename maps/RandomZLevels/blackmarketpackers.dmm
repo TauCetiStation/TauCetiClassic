@@ -213,7 +213,7 @@
 /area/awaymission/BMPship1)
 "aR" = (
 /obj/structure/closet/crate/freezer,
-/obj/item/brain,
+/obj/item/organ/internal/brain,
 /obj/item/weapon/reagent_containers/food/snacks/appendix,
 /obj/item/weapon/reagent_containers/food/snacks/meat,
 /obj/effect/decal/turf_decal{
@@ -1486,7 +1486,7 @@
 	},
 /area/awaymission/BMPship2)
 "eC" = (
-/obj/machinery/shieldwallgen,
+/obj/machinery/power/shieldwallgen,
 /obj/structure/cable{
 	d2 = 4;
 	icon_state = "0-4"

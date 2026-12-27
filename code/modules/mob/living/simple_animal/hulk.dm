@@ -5,6 +5,7 @@
 	icon = 'icons/mob/hulk.dmi'
 	icon_state = "hulk"
 	icon_living = "hulk"
+	layer = LARGE_MOB_LAYER
 	maxHealth = 300
 	health = 300
 	immune_to_ssd = 1
@@ -113,7 +114,7 @@
 	for(var/spell in hulk_powers)
 		AddSpell(new spell(src))
 
-/mob/living/simple_animal/hulk/unathi/Login()
+/mob/living/simple_animal/hulk/unathi/LateLogin()
 	..()
 	to_chat(src, "<span class='notice'>Вы можете есть конечности (Левая кнопка мыши).</span>")
 

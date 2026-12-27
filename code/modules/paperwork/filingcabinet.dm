@@ -32,6 +32,11 @@
 /obj/structure/filingcabinet/filingcabinet	//not changing the path to avoid unecessary map issues, but please don't name stuff like this in the future -Pete
 	icon_state = "tallcabinet"
 
+/obj/structure/filingcabinet/AltClick(mob/user)
+	if(!user || !Adjacent(user))
+		return
+	rotate()
+
 /obj/structure/filingcabinet/verb/rotate()
 	set name = "Rotate"
 	set category = "Object"
@@ -53,6 +58,7 @@
 
 
 /obj/structure/filingcabinet/attackby(obj/item/P, mob/user)
+	add_fingerprint(user)
 	if(!allowed(usr))
 		to_chat(usr, "[bicon(src)] [name] <span class='warning'>Доступ запрещён</span>")
 		return FALSE
@@ -70,7 +76,7 @@
 		to_chat(user, "<span class='notice'>You [anchored ? "wrench" : "unwrench"] \the [src].</span>")
 
 	else if(isscrewing(P))
-		if(P.use_tool(src, user, 15))
+		if(P.use_tool(src, user, 15, quality = QUALITY_SCREWING))
 			deconstruct(TRUE)
 			playsound(src, 'sound/items/Screwdriver.ogg', VOL_EFFECTS_MASTER)
 	else
@@ -86,6 +92,7 @@
 	..()
 
 /obj/structure/filingcabinet/attack_hand(mob/user)
+	add_fingerprint(user)
 	if(!allowed(usr))
 		to_chat(usr, "[bicon(src)] [name] <span class='warning'>Доступ запрещён</span>")
 		return FALSE

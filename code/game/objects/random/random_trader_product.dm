@@ -13,6 +13,19 @@
 	/obj/random/trader_product/sec = 10,
 	/obj/random/trader_product/contraband = 10))
 
+/obj/random/trader_product_safer
+	name = "Random Safer Trader Product"
+	desc = "This is random safer trader product."
+	icon = 'icons/obj/economy.dmi'
+	icon_state = "spacecash10"
+
+/obj/random/trader_product_safer/item_to_spawn()
+	return pickweight(list(
+	/obj/random/trader_product/civ = 40,
+	/obj/random/trader_product/med = 30,
+	/obj/random/trader_product/eng = 20,
+	/obj/random/trader_product/rnd = 10))
+
 /obj/random/trader_product/civ
 	name = "Random Civilian Trader Product"
 	desc = "This is random trader product."
@@ -100,7 +113,7 @@
 	/obj/item/stack/sheet/metal/fifty = 3,
 	/obj/item/stack/sheet/glass/fifty = 3,
 	/obj/item/weapon/rcd/ert = 3,
-	/obj/item/weapon/rcd_ammo/bluespace = 3,
+	/obj/item/weapon/rcd_ammo/huge = 3,
 	/obj/item/clothing/glasses/meson/gar = 3,
 	/obj/item/clothing/glasses/welding/superior = 5,
 	/obj/item/clothing/gloves/insulated = 5,
@@ -195,9 +208,10 @@
 	/obj/item/weapon/storage/box/syndie_kit/chameleon = 5,
 	/obj/item/seeds/kudzuseed = 5,
 	/obj/item/weapon/storage/box/syndie_kit/posters = 3,
-	/obj/item/clothing/mask/gas/swat = 3,
+	/obj/item/clothing/mask/breath/gas/swat = 3,
 	/obj/item/borg/upgrade/syndicate = 5,
 	/obj/item/weapon/grenade/syndieminibomb = 3,
+	/obj/item/weapon/grenade/frag = 5,
 	/obj/item/weapon/grenade/chem_grenade/acid = 3,
 	/obj/item/weapon/grenade/clusterbuster/soap = 3,
 	/obj/item/weapon/implanter/freedom = 5,

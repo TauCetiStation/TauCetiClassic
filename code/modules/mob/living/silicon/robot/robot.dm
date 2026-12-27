@@ -122,7 +122,7 @@
 
 	diag_hud_set_borgcell()
 
-/mob/living/silicon/robot/Login()
+/mob/living/silicon/robot/LateLogin()
 	..()
 	set_all_components(TRUE)
 
@@ -247,6 +247,7 @@
 			module_sprites["Drone"] = "drone-miner"
 			module_sprites["Acheron"] = "mechoid-Miner"
 			module_sprites["Kodiak"] = "kodiak-miner"
+			module_sprites["Kerfus"] = "kerfusCargo"
 			give_hud(DATA_HUD_MINER)
 
 		if("Medical")
@@ -261,6 +262,7 @@
 			module_sprites["Drone Red"] = "drone-surgery"
 			module_sprites["Drone Green"] = "drone-medical"
 			module_sprites["Acheron"] = "mechoid-Medical"
+			module_sprites["NanoMed"] = "kerfusMed"
 
 		if("Security")
 			if(can_be_security)
@@ -863,12 +865,16 @@
 				to_chat(src, "Hack attempt detected.")
 		return TRUE
 
+// A chassis still has a head to bop and to pat. Arms and legs stay FALSE: they carry combo checks and the stomping gib.
+/mob/living/silicon/robot/is_usable_head(targetzone = null)
+	return TRUE
+
 /mob/living/silicon/robot/attack_hand(mob/living/carbon/human/attacker)
 	add_fingerprint(attacker)
 	if(opened && !wiresexposed && (!issilicon(attacker)))
 		var/datum/robot_component/cell_component = components["power cell"]
 		if(cell)
-			cell.updateicon()
+			cell.update_icon()
 			cell.add_fingerprint(attacker)
 			attacker.put_in_active_hand(cell)
 			to_chat(attacker, "You remove \the [cell].")

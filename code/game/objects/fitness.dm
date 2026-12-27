@@ -5,6 +5,8 @@
 	icon_state = "fitnesslifter"
 	density = TRUE
 	anchored = TRUE
+	max_integrity = 500
+	resistance_flags = CAN_BE_HIT
 
 	var/taken = FALSE
 
@@ -40,8 +42,6 @@
 		user.apply_effect(pain_amount, AGONY, 0)
 		SEND_SIGNAL(user, COMSIG_ADD_MOOD_EVENT, "swole", /datum/mood_event/swole, pain_amount)
 
-	user.update_body()
-
 	var/finishmessage = pick("You feel stronger!","You feel like you can take on the world!","You feel robust!","You feel indestructible!")
 	to_chat(user, "<span class='notice'>[finishmessage]</span>")
 
@@ -67,7 +67,7 @@
 		to_chat(user, "You should get off the [user.buckled] first.")
 		return
 
-	if(gymnast.halloss > 80 || gymnast.traumatic_shock > 80)
+	if(gymnast.getHalLoss() > 80 || gymnast.traumatic_shock > 80)
 		to_chat(user, "You are too exausted.")
 		return
 
@@ -91,6 +91,8 @@
 	icon_state = "fitnessweight"
 	density = TRUE
 	anchored = TRUE
+	max_integrity = 500
+	resistance_flags = CAN_BE_HIT
 
 	var/taken = FALSE
 
@@ -106,6 +108,52 @@
 
 /obj/structure/weightlifter/Destroy()
 	QDEL_NULL(weight_overlay)
+	return ..()
+
+/obj/structure/stacklifter/deconstruct(disassembled)
+	if(flags & NODECONSTRUCT)
+		return ..()
+	new /obj/item/stack/sheet/plasteel(loc, 2)
+	new /obj/item/stack/rods (loc, 2)
+	return ..()
+
+/obj/structure/weightlifter/deconstruct(disassembled)
+	if(flags & NODECONSTRUCT)
+		return ..()
+	new /obj/item/stack/sheet/plasteel(loc, 2)
+	new /obj/item/stack/rods (loc, 2)
+	return ..()
+
+/obj/structure/stacklifter/attackby(obj/item/weapon/W, mob/user)
+	if(iswrenching(W))
+		if(user.is_busy())
+			return
+		if(anchored)
+			if(W.use_tool(src, user, 5 SECONDS, volume = 100, quality = QUALITY_WRENCHING))
+				anchored = FALSE
+				to_chat(user, "<span class='notice'>You unfasten \the [src] with \the [W].</span>")
+				return
+		else
+			if(W.use_tool(src, user, 5 SECONDS, volume = 100, quality = QUALITY_WRENCHING))
+				anchored = TRUE
+				to_chat(user, "<span class='notice'>You fasten \the [src] to the floor with \the [W].</span>")
+				return
+	return ..()
+
+/obj/structure/weightlifter/attackby(obj/item/weapon/W, mob/user)
+	if(iswrenching(W))
+		if(user.is_busy())
+			return
+		if(anchored)
+			if(W.use_tool(src, user, 5 SECONDS, volume = 100, quality = QUALITY_WRENCHING))
+				anchored = FALSE
+				to_chat(user, "<span class='notice'>You unfasten \the [src] with \the [W].</span>")
+				return
+		else
+			if(W.use_tool(src, user, 5 SECONDS, volume = 100, quality = QUALITY_WRENCHING))
+				anchored = TRUE
+				to_chat(user, "<span class='notice'>You fasten \the [src] to the floor with \the [W].</span>")
+				return
 	return ..()
 
 /obj/structure/weightlifter/proc/finish_pump(mob/living/carbon/human/user)
@@ -148,8 +196,6 @@
 		user.apply_effect(pain_amount, AGONY, 0)
 		SEND_SIGNAL(user, COMSIG_ADD_MOOD_EVENT, "swole", /datum/mood_event/swole, pain_amount)
 
-	user.update_body()
-
 	var/finishmessage = pick("You feel stronger!","You feel like you can take on the world!","You feel robust!","You feel indestructible!")
 	to_chat(user, "<span class='notice'>[finishmessage]</span>")
 
@@ -171,7 +217,7 @@
 	if(user.buckled && user.buckled != src)
 		to_chat(user, "You should get off the [user.buckled] first.")
 		return
-	if(user.halloss > 80 || user.traumatic_shock > 80)
+	if(user.getHalLoss() > 80 || user.traumatic_shock > 80)
 		to_chat(user, "You are too exausted.")
 		return
 
@@ -194,6 +240,8 @@
 	icon_state = "dumbbells_rack"
 	density = TRUE
 	anchored = TRUE
+	max_integrity = 300
+	resistance_flags = CAN_BE_HIT
 
 	var/obj/item/weapon/storage/internal/dumbbells
 
@@ -230,6 +278,16 @@
 	dumbbells_overlays = null
 	UnregisterSignal(dumbbells, list(COMSIG_STORAGE_ENTERED, COMSIG_STORAGE_EXITED))
 	QDEL_NULL(dumbbells)
+	return ..()
+
+/obj/structure/dumbbells_rack/deconstruct(disassembled)
+	if(dumbbells)
+		for(var/obj/item/I in dumbbells)
+			I.forceMove(loc)
+	QDEL_NULL(dumbbells)
+	dumbbells_overlays = null
+	if(!(flags & NODECONSTRUCT))
+		new /obj/item/stack/sheet/metal(loc, 2)
 	return ..()
 
 /obj/structure/dumbbells_rack/proc/add_dumbbell(datum/source, obj/item/I)
@@ -271,6 +329,20 @@
 	return ..()
 
 /obj/structure/dumbbells_rack/attackby(obj/item/I, mob/user, params)
+	if(iswrenching(I))
+		if(user.is_busy())
+			return
+		if(anchored)
+			if(I.use_tool(src, user, 3 SECONDS, volume = 100, quality = QUALITY_WRENCHING))
+				anchored = FALSE
+				to_chat(user, "<span class='notice'>You unfasten \the [src] with \the [I].</span>")
+				return
+		else
+			if(I.use_tool(src, user, 3 SECONDS, volume = 100, quality = QUALITY_WRENCHING))
+				anchored = TRUE
+				to_chat(user, "<span class='notice'>You fasten \the [src] to the floor with \the [I].</span>")
+				return
+		return
 	if(user.a_intent != INTENT_HARM && dumbbells.attackby(I, user, params))
 		return
 	return ..()
@@ -327,7 +399,6 @@
 	var/pain_amount = 3 * BP.adjust_pumped(mass, max_pumped)
 	H.apply_effect(pain_amount, AGONY, 0)
 	SEND_SIGNAL(H, COMSIG_ADD_MOOD_EVENT, "swole", /datum/mood_event/swole, pain_amount)
-	H.update_body()
 
 	H.nutrition -= 2 * mass
 	H.overeatduration -= 2 * mass

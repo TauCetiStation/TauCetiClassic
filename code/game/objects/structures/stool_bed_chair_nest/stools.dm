@@ -8,6 +8,8 @@
 	max_integrity = 100
 	resistance_flags = CAN_BE_HIT
 
+	hit_particle_type = /particles/tool/digging/metal
+
 	var/material = /obj/item/stack/sheet/metal
 
 /obj/structure/stool/bar
@@ -87,7 +89,7 @@
 	w_class = SIZE_BIG
 	var/obj/structure/stool/origin_stool = null
 
-/obj/item/weapon/stool/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback)
+/obj/item/weapon/stool/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, parabola = TRUE, datum/callback/callback)
 	return
 
 /obj/item/weapon/stool/atom_init()

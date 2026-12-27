@@ -47,7 +47,7 @@
 		user.put_in_hands(cell)
 
 		cell.add_fingerprint(user)
-		cell.updateicon()
+		cell.update_icon()
 
 		cell = null
 		toggle(FALSE)
@@ -70,6 +70,11 @@
 		user.SetNextMove(CLICK_CD_INTERACT)
 		playsound(src, 'sound/machines/floodlight.ogg', VOL_EFFECTS_MASTER, 40)
 		playsound(src, 'sound/machines/lightson.ogg', VOL_EFFECTS_MASTER, null, FALSE)
+
+/obj/machinery/floodlight/AltClick(mob/user)
+	if(!user || !Adjacent(user))
+		return
+	rotate()
 
 /obj/machinery/floodlight/verb/rotate()
 	set name = "Rotate Floodlight"

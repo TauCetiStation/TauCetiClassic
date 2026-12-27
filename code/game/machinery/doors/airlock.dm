@@ -82,6 +82,7 @@ var/global/list/airlock_overlays = list()
 	..()
 	airlock_list += src
 	wires = new(src)
+
 	if(glass && !inner_material)
 		inner_material = "glass"
 	if(dir)
@@ -96,6 +97,11 @@ var/global/list/airlock_overlays = list()
 			if(A.closeOtherId == closeOtherId && A != src)
 				closeOther = A
 				break
+
+/obj/machinery/door/airlock/set_dir(new_dir)
+	. = ..()
+	if(.)
+		update_icon()
 
 /obj/machinery/door/airlock/Destroy()
 	airlock_list -= src
@@ -139,7 +145,7 @@ var/global/list/airlock_overlays = list()
 /obj/machinery/door/airlock/bumpopen(mob/living/simple_animal/user)
 	..(user)
 
-/obj/machinery/door/airlock/CanAStarPass(obj/item/weapon/card/id/ID, to_dir, caller)
+/obj/machinery/door/airlock/CanAStarPass(obj/item/weapon/card/id/ID, to_dir, origin)
 	return !density || (check_access(ID) && !locked && hasPower())
 
 /obj/machinery/door/airlock/proc/isElectrified()
@@ -171,6 +177,15 @@ var/global/list/airlock_overlays = list()
 /obj/machinery/door/airlock/proc/regainMainPower()
 	if(secondsMainPowerLost > 0)
 		secondsMainPowerLost = 0
+
+/obj/machinery/door/airlock/proc/copy_electronics_access_to(obj/item/weapon/airlock_electronics/target)
+	if(!req_access)
+		check_access()
+	if(req_access.len)
+		target.conf_access = req_access
+	else if (req_one_access.len)
+		target.conf_access = req_one_access
+		target.one_access = 1
 
 /obj/machinery/door/airlock/proc/loseMainPower()
 	if(secondsMainPowerLost <= 0)
@@ -270,7 +285,8 @@ var/global/list/airlock_overlays = list()
 	if(wedged_item)
 		generate_wedge_overlay()
 
-	SSdemo.mark_dirty(src)
+	// Replace old animation overlays before the icon_state change reaches the client.
+	COMPILE_OVERLAYS(src)
 
 /obj/machinery/door/airlock/proc/set_airlock_overlays(state)
 	. = list()
@@ -314,11 +330,11 @@ var/global/list/airlock_overlays = list()
 
 	var/has_power = hasPower()
 	if(light_state && lights && has_power)
-		. += get_airlock_overlay("lights_[light_state]", overlays_file, TRUE)
+		. += get_airlock_overlay("lights_[light_state]", overlays_file, TRUE, dir)
 
 		var/light_color
 		switch(state)
-			if(OPEN, CLOSED)
+			if(AIRLOCK_OPEN, AIRLOCK_CLOSED)
 				if(locked)
 					light_color = AIRLOCK_BOLTS_LIGHT_COLOR
 				else if(emergency)
@@ -339,18 +355,18 @@ var/global/list/airlock_overlays = list()
 		. += get_airlock_overlay("welded", overlays_file)
 
 	if(state == AIRLOCK_EMAG)
-		. += get_airlock_overlay("sparks", overlays_file, TRUE)
+		. += get_airlock_overlay("sparks", overlays_file, TRUE, dir)
 
 	if(has_power)
 		switch(frame_state) // TODO ADD SPARKS OVERLAYS to files // why the fuck it sould be in every file????
 			if(AIRLOCK_FRAME_CLOSED)
 				if(stat & BROKEN)
-					. += get_airlock_overlay("sparks_broken", overlays_file, TRUE)
+					. += get_airlock_overlay("sparks_broken", overlays_file, TRUE, dir)
 				else if(atom_integrity < (0.75 * max_integrity))
-					. += get_airlock_overlay("sparks_damaged", overlays_file, TRUE)
+					. += get_airlock_overlay("sparks_damaged", overlays_file, TRUE, dir)
 			if(AIRLOCK_FRAME_OPEN)
 				if(atom_integrity < (0.75 * max_integrity))
-					. += get_airlock_overlay("sparks_open", overlays_file, TRUE)
+					. += get_airlock_overlay("sparks_open", overlays_file, TRUE, dir)
 
 	if(hasPower() && unres_sides)
 		for(var/heading in list(NORTH,SOUTH,EAST,WEST))
@@ -371,12 +387,14 @@ var/global/list/airlock_overlays = list()
 	cut_overlays()
 	add_overlay(.)
 
-/proc/get_airlock_overlay(icon_state, icon_file, light_source=FALSE)
-	var/iconkey = "[icon_state][icon_file]"
+/proc/get_airlock_overlay(icon_state, icon_file, light_source = FALSE, direction = SOUTH)
+	var/iconkey = "[icon_state][icon_file][light_source]"
+	if(light_source)
+		iconkey += "[direction]"
 	if(!(. = airlock_overlays[iconkey]))
 		var/mutable_appearance/MA
 		if(light_source)
-			MA = mutable_appearance(icon_file, icon_state, 1, LIGHTING_LAMPS_PLANE)
+			MA = emissive_appearance(icon_file, icon_state, dir = direction)
 		else
 			MA = mutable_appearance(icon_file, icon_state)
 		. = airlock_overlays[iconkey] = MA
@@ -619,7 +637,7 @@ var/global/list/airlock_overlays = list()
 	if(user)
 		for(var/i in 1 to 4)
 			target = get_turf(get_step(target,user.dir))
-	da.throw_at(target, 200, 100, spin = FALSE)
+	da.throw_at(target, 200, 100, spin = FALSE, parabola = FALSE)
 	if(mineral)
 		da.change_mineral_airlock_type(mineral)
 	if(glass && da.can_insert_glass)
@@ -736,13 +754,7 @@ var/global/list/airlock_overlays = list()
 
 				if(5)
 					// Un-electrify door
-					if(isWireCut(AIRLOCK_WIRE_ELECTRIFY))
-						to_chat(usr, "Can't un-electrify the airlock - The electrification wire is cut.")
-					else if(secondsElectrified == -1)
-						secondsElectrified = 0
-					else if(secondsElectrified > 0)
-						secondsElectrified = 0
-					diag_hud_set_electrified()
+					unelectrify(usr)
 
 				if(7)
 					// Close door
@@ -783,11 +795,7 @@ var/global/list/airlock_overlays = list()
 
 				if(11)
 					// Emergency access
-					if(emergency)
-						emergency = 0
-						update_icon()
-					else
-						to_chat(usr, "Emergency access is already disabled!")
+					enable_emergency_access(usr)
 
 		else if(href_list["aiEnable"])
 			var/code = text2num(href_list["aiEnable"])
@@ -830,17 +838,7 @@ var/global/list/airlock_overlays = list()
 
 				if(6)
 					// Electrify door indefinitely
-					if(isWireCut(AIRLOCK_WIRE_ELECTRIFY))
-						to_chat(usr, "The electrification wire has been cut.<br>\n")
-					else if(secondsElectrified == -1)
-						to_chat(usr, "The door is already indefinitely electrified.<br>\n")
-					else if(secondsElectrified)
-						to_chat(usr, "The door is already electrified. You can't re-electrify it while it's already electrified.<br>\n")
-					else
-						shockedby += "\[[time_stamp()]\][usr](ckey:[usr.ckey])"
-						usr.attack_log += "\[[time_stamp()]\] <font color='red'>Electrified the [name] at [COORD(src)]</font>"
-						secondsElectrified = -1
-						diag_hud_set_electrified()
+					electrify(usr)
 
 				if(7)
 					// Open door
@@ -881,14 +879,48 @@ var/global/list/airlock_overlays = list()
 
 				if(11)
 					// Emergency access
-					if(!emergency)
-						emergency = 1
-						update_icon()
-					else
-						to_chat(usr, "Emergency access is already disabled!")
+					disable_emergency_access(usr)
 
 	if(!no_window)
 		updateUsrDialog()
+
+/obj/machinery/door/airlock/proc/electrify(mob/user)
+	// Electrify door indefinitely
+	if(isWireCut(AIRLOCK_WIRE_ELECTRIFY))
+		to_chat(user, "The electrification wire has been cut.<br>\n")
+	else if(secondsElectrified == -1)
+		to_chat(user, "The door is already indefinitely electrified.<br>\n")
+	else if(secondsElectrified > 0)
+		to_chat(user, "The door is already electrified. You can't re-electrify it while it's already electrified.<br>\n")
+	else
+		shockedby += "\[[time_stamp()]\][user](ckey:[user.ckey])"
+		user.attack_log += "\[[time_stamp()]\] <font color='red'>Electrified the [name] at [COORD(src)]</font>"
+		secondsElectrified = -1
+		diag_hud_set_electrified()
+
+/obj/machinery/door/airlock/proc/unelectrify(mob/user)
+	// Un-electrify door
+	if(isWireCut(AIRLOCK_WIRE_ELECTRIFY))
+		to_chat(user, "Can't un-electrify the airlock - The electrification wire is cut.")
+	else if(secondsElectrified == -1)
+		secondsElectrified = 0
+	else if(secondsElectrified > 0)
+		secondsElectrified = 0
+	diag_hud_set_electrified()
+
+/obj/machinery/door/airlock/proc/enable_emergency_access(mob/user)
+	if(emergency)
+		emergency = FALSE
+		update_icon()
+	else
+		to_chat(user, "Emergency access is already disabled!")
+
+/obj/machinery/door/airlock/proc/disable_emergency_access(mob/user)
+	if(!emergency)
+		emergency = TRUE
+		update_icon()
+	else
+		to_chat(user, "Emergency access is already disabled!")
 
 /obj/machinery/door/airlock/try_open(mob/user, obj/item/tool = null)
 	if(isElectrified() && !issilicon(user) && !isobserver(user))
@@ -898,7 +930,7 @@ var/global/list/airlock_overlays = list()
 	..()
 
 /obj/machinery/door/airlock/attackby(obj/item/C, mob/user)
-	if(istype(C, /obj/item/device/detective_scanner) || istype(C, /obj/item/taperoll))
+	if(istype(C, /obj/item/taperoll))
 		return
 
 	if(iswelding(C) && !(operating > 0))
@@ -908,7 +940,7 @@ var/global/list/airlock_overlays = list()
 				return
 			user.visible_message("[user] begins [welded? "unwelding":"welding"] [src]'s shutters with [W].",
 			                     "<span class='notice'>You begin [welded? "remove welding from":"welding"] [src]'s shutters with [W]...</span>")
-			if(W.use_tool(src, user, SKILL_TASK_EASY, volume = 100))
+			if(W.use_tool(src, user, SKILL_TASK_EASY, volume = 100, quality = QUALITY_WELDING))
 				welded = !welded
 				update_icon()
 				user.visible_message("[user] [welded ? "welds" : "unwelds"] [src]'s shutters with [W].",
@@ -938,7 +970,7 @@ var/global/list/airlock_overlays = list()
 		if(beingcrowbarred && (operating == -1 || density && welded && operating != 1 && p_open && !hasPower() && !locked) )
 			if(user.is_busy(src)) return
 			user.visible_message("[user] removes the electronics from the airlock assembly.", "You start to remove electronics from the airlock assembly.")
-			if(C.use_tool(src, user, SKILL_TASK_AVERAGE, volume = 100))
+			if(C.use_tool(src, user, SKILL_TASK_AVERAGE, volume = 100, quality = QUALITY_PRYING))
 				deconstruct(TRUE, user)
 				return
 		else if(hasPower())
@@ -1157,6 +1189,17 @@ var/global/list/airlock_overlays = list()
 	assembly.created_name = name
 	assembly.update_state()
 
+/obj/machinery/door/airlock/proc/drop_electronics()
+	if(!electronics)
+		var/obj/item/weapon/airlock_electronics/AE = new (loc)
+		copy_electronics_access_to(AE)
+		return AE
+
+	var/obj/item/weapon/airlock_electronics/AE = electronics
+	electronics = null
+	AE.forceMove(loc)
+	return AE
+
 /obj/machinery/door/airlock/deconstruct(disassembled = TRUE, mob/user)
 	if(flags & NODECONSTRUCT)
 		return ..()
@@ -1166,29 +1209,19 @@ var/global/list/airlock_overlays = list()
 
 	if(!disassembled)
 		A.update_integrity(A.max_integrity * 0.5)
+		if(prob(75))
+			var/obj/item/weapon/airlock_electronics/AE = drop_electronics()
+			if(prob(25))
+				AE.make_broken()
 		return ..()
 
 	if(user)
 		to_chat(user, "<span class='notice'>You remove the airlock electronics.</span>")
 
-	var/obj/item/weapon/airlock_electronics/ae
-	if(electronics)
-		ae = electronics
-		electronics = null
-		ae.loc = loc
-	else
-		ae = new /obj/item/weapon/airlock_electronics(loc)
-		if(!req_access)
-			check_access()
-		if(req_access.len)
-			ae.conf_access = req_access
-		else if (req_one_access.len)
-			ae.conf_access = req_one_access
-			ae.one_access = 1
+	var/obj/item/weapon/airlock_electronics/AE = drop_electronics()
 
 	if(operating == -1)
-		ae.icon_state = "door_electronics_smoked"
-		ae.broken = TRUE
+		AE.make_broken()
 		operating = 0
 	..()
 

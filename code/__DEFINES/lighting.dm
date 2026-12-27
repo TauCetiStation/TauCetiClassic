@@ -23,6 +23,19 @@
 
 #define LIGHT_RANGE_FIRE 3 //How many tiles standard fires glow.
 
+#define INIT_EMISSIVE_BLOCKER(source) \
+	if(source.blocks_emissive && !source.emissive_blocker) { \
+		source.appearance_flags |= KEEP_TOGETHER; \
+		if(!source.render_target) { \
+			source.render_target = "emissive_blocker_[REF(source)]"; \
+		} \
+		source.emissive_blocker = new; \
+		source.emissive_blocker.render_source = source.render_target; \
+		source.vis_contents += source.emissive_blocker; \
+	}
+
+#define IS_EMISSIVE_RENDER_PLANE(P) ((P) == EMISSIVE_MASK_PLANE || (P) == EMISSIVE_COLOR_PLANE || (P) == EMISSIVE_VISIBILITY_PLANE)
+
 #define LIGHTING_PLANE_ALPHA_VISIBLE 255
 #define LIGHTING_PLANE_ALPHA_NV_TRAIT 245
 #define LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE 192
@@ -80,3 +93,12 @@
 #define RESET_LEVEL_LIGHTING(turf) \
 	turf.underlays -= list(global.level_light_source_mask, global.level_light_cast_mask); \
 	turf.luminosity = initial(turf.luminosity)
+
+#define GLOW_BRIGHTNESS_BASE_DEF 0.46
+#define GLOW_BRIGHTNESS_POWER_DEF -1.6
+#define GLOW_CONTRAST_BASE_DEF 10
+#define GLOW_CONTRAST_POWER_DEF -0.15
+#define EXPOSURE_BRIGHTNESS_BASE_DEF 0.2
+#define EXPOSURE_BRIGHTNESS_POWER_DEF -0.2
+#define EXPOSURE_CONTRAST_BASE_DEF 10
+#define EXPOSURE_CONTRAST_POWER_DEF 0

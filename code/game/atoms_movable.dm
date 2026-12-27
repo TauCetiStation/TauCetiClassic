@@ -2,6 +2,9 @@
 	layer = OBJ_LAYER
 	appearance_flags = TILE_BOUND|PIXEL_SCALE
 
+	var/blocks_emissive = FALSE
+	var/atom/movable/emissive_blocker/emissive_blocker
+
 	var/last_move = null
 	var/anchored = FALSE
 	var/move_speed = 10
@@ -32,6 +35,10 @@
 	// A (nested) list of contents that need to be sent signals to when moving between areas. Can include src.
 	var/list/area_sensitive_contents
 
+/atom/movable/atom_init(mapload, ...)
+	. = ..()
+	INIT_EMISSIVE_BLOCKER(src)
+
 /atom/movable/Destroy()
 
 	var/turf/T = loc
@@ -46,6 +53,11 @@
 	if(pulledby)
 		pulledby.stop_pulling()
 
+	if(HAS_TRAIT(src, TRAIT_AREA_SENSITIVE))
+		on_area_sensitive_trait_loss()
+
+	QDEL_NULL(emissive_blocker)
+
 	. = ..()
 
 	loc = null
@@ -57,7 +69,20 @@
 			T.reconsider_lights()
 
 	vis_locs = null //clears this atom out of all viscontents
-	vis_contents.Cut()
+
+	// world from tg: checking length(vis_contents) before cutting has significant speed benefits
+	if (length(vis_contents))
+		vis_contents.Cut()
+
+/atom/movable/emissive_blocker
+	name = "emissive blocker"
+	plane = EMISSIVE_MASK_PLANE
+	flags_2 = PROHIBIT_FOR_DEMO_2
+	layer = FLOAT_LAYER
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	appearance_flags = KEEP_APART | KEEP_TOGETHER | RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM | PIXEL_SCALE
+	vis_flags = VIS_INHERIT_LAYER | VIS_INHERIT_ID | VIS_UNDERLAY
+	color = COLOR_BLACK
 
 // Previously known as HasEntered()
 // This is automatically called when something enters your square
@@ -163,7 +188,7 @@
 	if(A && non_native_bump)
 		A.Bumped(src)
 
-/atom/movable/proc/forceMove(atom/destination, keep_pulling = FALSE, keep_buckled = FALSE, keep_moving_diagonally = FALSE)
+/atom/movable/proc/forceMove(atom/destination, keep_pulling = FALSE, keep_buckled = FALSE, keep_moving_diagonally = FALSE, keep_grabs = TRUE)
 	if(!destination)
 		return
 	if(pulledby && !keep_pulling)
@@ -192,9 +217,11 @@
 			AM.Crossed(src, oldloc)
 	Moved(oldloc, 0)
 
-/mob/forceMove(atom/destination, keep_pulling = FALSE, keep_buckled = FALSE)
+/mob/forceMove(atom/destination, keep_pulling = FALSE, keep_buckled = FALSE, keep_moving_diagonally = FALSE, keep_grabs = TRUE)
 	if(!keep_pulling)
 		stop_pulling()
+	if(!keep_grabs)
+		StopGrabs()
 	if(buckled && !keep_buckled)
 		buckled.unbuckle_mob()
 	. = ..()
@@ -203,7 +230,7 @@
 		buckled.set_dir(dir)
 	update_canmove()
 
-/mob/dead/observer/forceMove(atom/destination, keep_pulling, keep_buckled)
+/mob/dead/observer/forceMove(atom/destination, keep_pulling, keep_buckled, keep_moving_diagonally, keep_grabs)
 	if(destination)
 		if(loc)
 			loc.Exited(src)
@@ -226,7 +253,7 @@
 
 	return hit_atom.hitby(src, throwingdatum)
 
-/atom/movable/proc/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback, datum/callback/early_callback)
+/atom/movable/proc/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, parabola = TRUE, datum/callback/callback, datum/callback/early_callback)
 	if (!target || speed <= 0)
 		return
 
@@ -289,6 +316,9 @@
 	throwing = TRUE
 	if(spin)
 		SpinAnimation(5, 1)
+
+	if(parabola)
+		do_throw_animation()
 
 	SSthrowing.processing[src] = TT
 	if (SSthrowing.state == SS_PAUSED && length(SSthrowing.currentrun))
@@ -407,11 +437,6 @@
 	for(var/atom/movable/location as anything in get_nested_locs(src) + src)
 		LAZYREMOVE(location.area_sensitive_contents, src)
 
-/atom/movable/Destroy()
-	if(HAS_TRAIT(src, TRAIT_AREA_SENSITIVE))
-		on_area_sensitive_trait_loss()
-	return ..()
-
 /* Sizes stuff */
 
 /atom/movable/proc/get_size_flavor()
@@ -470,9 +495,11 @@
 	usr.client.outlined_item[src] = IMG
 
 
-/atom/movable/proc/remove_outline()
-	usr.client.images -= usr.client.outlined_item[src]
-	usr.client.outlined_item -= src
+/atom/movable/proc/remove_outline(mob/user = usr)
+	if(!user || !user.client)
+		return
+	user.client.images -= user.client.outlined_item[src]
+	user.client.outlined_item -= src
 
 /**
  * meant for movement with zero side effects. only use for objects that are supposed to move "invisibly" (like camera mobs or ghosts)
@@ -575,5 +602,17 @@
 			var/rad_power = rad_dose
 			rad_power *= sqrt(1 / (distance_rad_signal + 1))
 			counter.recieve_rad_signal(rad_power, distance_rad_signal)
+
+/atom/movable/proc/try_wrap_up(wrap_type, wrap_icon_state = null)
+	if(!wrap_icon_state)
+		return null
+
+	var/obj/structure/bigDelivery/P = new /obj/structure/bigDelivery(get_turf(loc))
+	P.icon_state = wrap_icon_state
+	P.add_texture(wrap_type)
+
+	forceMove(P)
+
+	return P
 
 #undef GEIGER_RANGE

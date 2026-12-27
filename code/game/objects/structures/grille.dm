@@ -13,6 +13,8 @@
 	max_integrity = 20
 	resistance_flags = CAN_BE_HIT
 
+	hit_particle_type = /particles/tool/digging/metal
+
 	var/destroyed = 0
 	var/damaged = FALSE
 
@@ -106,7 +108,7 @@
 			playsound(src, 'sound/items/Wirecutter.ogg', VOL_EFFECTS_MASTER)
 			deconstruct(TRUE)
 			return
-	else if((isscrewing(W)) && (istype(loc, /turf/simulated) || anchored))
+	else if((isscrewing(W)) && (istype(loc, /turf/simulated) || anchored || locate(/obj/structure/lattice, loc)))
 		if(!shock(user, 90))
 			playsound(src, 'sound/items/Screwdriver.ogg', VOL_EFFECTS_MASTER)
 			anchored = !anchored

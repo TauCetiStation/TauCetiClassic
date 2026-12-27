@@ -10,6 +10,7 @@
 	. += 				"<tr><td colspan='3'><a href='byond://?_src_=prefs;task=reset'>Reset custom UI</a></td></tr>"
 	. +=				"<tr><td>TGUI Window Mode:</b> <a href='byond://?_src_=prefs;preference=tgui_fancy'><b>[tgui_fancy ? "Fancy (default)" : "Compatible (slower)"]</a></td></tr>"
 	. += 				"<tr><td>TGUI Window Placement:</b> <a href='byond://?_src_=prefs;preference=tgui_lock'><b>[tgui_lock ? "Primary Monitor" : "Free (default)"]</a></td></tr>"
+	. += 				"<tr><td>Browser Scaling:</b> <a href='byond://?_src_=prefs;preference=window_scale'><b>[window_scale ? "Larger windows (default)" : "Smaller zoom"]</a></td></tr>"
 	. += 				"<tr><td>Outline: <a href='byond://?_src_=prefs;preference=outline_enabled'>[outline_enabled ? "Enabled" : "Disabled"]</a><br>"
 	. += 				"<tr><td>Outline Color: <span style='border:1px solid #161616; background-color: [outline_color];'>&nbsp;&nbsp;&nbsp;</span> <a href='byond://?_src_=prefs;preference=outline_color'>Change</a><BR>"
 	. += 				"<tr><td>FPS: <a href='byond://?_src_=prefs;preference=change_fps'>[clientfps]</a></td></tr>"
@@ -78,6 +79,10 @@
 	. += 					"<td><a href='byond://?_src_=prefs;preference=ambientocclusion'><b>[ambientocclusion ? "Enabled" : "Disabled"]</b></a></td>"
 	. += 				"</tr>"
 	. += 				"<tr>"
+	. += 					"<td width='45%'>Emissive Lighting:</td>"
+	. += 					"<td><a href='byond://?_src_=prefs;preference=emissive_lighting'><b>[emissive_lighting ? "Enabled" : "Disabled"]</b></a></td>"
+	. += 				"</tr>"
+	. += 				"<tr>"
 	. += 					"<td width='45%'>Fit Viewport:</td>"
 	. += 					"<td><a href='byond://?_src_=prefs;preference=auto_fit_viewport'><b>[auto_fit_viewport ? "Auto" : "Manual"]</b></a></td>"
 	. += 				"</tr>"
@@ -140,6 +145,9 @@
 
 		if("tgui_lock")
 			tgui_lock = !tgui_lock
+		
+		if("window_scale")
+			window_scale = !window_scale
 
 		if("tooltip_show")
 			parent?.toggle_tooltip()
@@ -178,6 +186,9 @@
 			ambientocclusion = !ambientocclusion
 			if(parent && parent.screen && parent.screen.len)
 				parent.update_plane_masters(/atom/movable/screen/plane_master/game_world)
+
+		if("emissive_lighting")
+			parent?.toggle_emissive_lighting()
 
 		if("lobbyanimation")
 			lobbyanimation = !lobbyanimation // shouldn't prefs changes be saved somewhere here?

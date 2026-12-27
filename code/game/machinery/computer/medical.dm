@@ -130,8 +130,6 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 						dat += "<br><center>None detected</center>"
 					else
 						dat += "<br>[bdat]"
-
-				else
 		else
 			dat += "<A href='byond://?src=\ref[src];login=1'>Log In</A>"
 
@@ -363,10 +361,10 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 						src.temp = "<B>Blood Type:</B><BR>\n\t<A href='byond://?src=\ref[src];temp=1;b_type=an'>[BLOOD_A_MINUS]</A> <A href='byond://?src=\ref[src];temp=1;b_type=ap'>[BLOOD_A_PLUS]</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;b_type=bn'>[BLOOD_B_MINUS]</A> <A href='byond://?src=\ref[src];temp=1;b_type=bp'>[BLOOD_B_PLUS]</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;b_type=abn'>[BLOOD_AB_MINUS]</A> <A href='byond://?src=\ref[src];temp=1;b_type=abp'>[BLOOD_AB_PLUS]</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;b_type=on'>[BLOOD_O_MINUS]</A> <A href='byond://?src=\ref[src];temp=1;b_type=op'>[BLOOD_O_PLUS]</A><BR>"
 				if("b_dna")
 					if (istype(src.active1, /datum/data/record))
-						var/t1 = sanitize(input("Please input DNA hash:", "Med. records", input_default(src.active1.fields["dna"]), null)  as text)
+						var/t1 = sanitize(input("Please input DNA hash:", "Med. records", input_default(src.active1.fields["b_dna"]), null)  as text)
 						if ((!( t1 ) || !( src.authenticated ) || usr.incapacitated() || (!Adjacent(usr) && !issilicon(usr) && !isobserver(usr)) || src.active1 != a1))
 							return
-						src.active1.fields["dna"] = t1
+						src.active1.fields["b_dna"] = t1
 				if("vir_name")
 					var/datum/data/record/v = locate(href_list["edit_vir"])
 					if (v)
@@ -381,7 +379,6 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 						if ((!( t1 ) || !( src.authenticated ) || usr.incapacitated() || (!Adjacent(usr) && !issilicon(usr) && !isobserver(usr)) || src.active1 != a1))
 							return
 						v.fields["description"] = t1
-				else
 
 		if (href_list["p_stat"])
 			if (src.active1)
@@ -450,8 +447,6 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 			for(var/datum/data/record/E in data_core.medical)
 				if ((E.fields["name"] == R.fields["name"] || E.fields["id"] == R.fields["id"]))
 					M = E
-				else
-					//Foreach continue //goto(2540)
 			src.active1 = R
 			src.active2 = M
 			src.screen = 4
@@ -503,16 +498,12 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 			for(var/datum/data/record/R in data_core.medical)
 				if ((lowertext(R.fields["name"]) == t1 || t1 == lowertext(R.fields["id"]) || t1 == lowertext(R.fields["b_dna"])))
 					src.active2 = R
-				else
-					//Foreach continue //goto(3229)
 			if (!( src.active2 ))
 				src.temp = "Could not locate record [t1]."
 			else
 				for(var/datum/data/record/E in data_core.general)
 					if ((E.fields["name"] == src.active2.fields["name"] || E.fields["id"] == src.active2.fields["id"]))
 						src.active1 = E
-					else
-						//Foreach continue //goto(3334)
 				src.screen = 4
 //PRINTING
 		if (href_list["print_p"])

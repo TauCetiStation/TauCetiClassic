@@ -173,8 +173,7 @@
 							. = ..()
 							if (isturf(M.loc))
 								var/diag = get_dir(mob, M)
-								if ((diag - 1) & diag)
-								else
+								if (!((diag - 1) & diag))
 									diag = null
 								if ((get_dist(mob, M) > 1 || diag))
 									step(M, get_dir(M.loc, T))
@@ -393,7 +392,7 @@
 	if(species.flags[NO_SLIP])
 		return FALSE
 	if(!(lube & GALOSHES_DONT_HELP))
-		if((shoes && (shoes.flags & NOSLIP)) || (wear_suit && (wear_suit.flags & NOSLIP) || (get_species() == SKRELL && !shoes)))
+		if(HAS_TRAIT(src, TRAIT_NOSLIP) || (get_species() == SKRELL && !shoes))
 			return FALSE
 	return ..()
 

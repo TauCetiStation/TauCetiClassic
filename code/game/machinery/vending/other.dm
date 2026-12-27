@@ -93,7 +93,7 @@
 	products = list(
 		/obj/item/weapon/occult_pinpointer = 3,
 		/obj/item/device/occult_scanner = 3,
-		/obj/item/clothing/mask/gas/owl_mask = 3,
+		/obj/item/clothing/mask/breath/gas/owl_mask = 3,
 		/obj/item/clothing/mask/pig = 3,
 		/obj/item/clothing/mask/horsehead = 3,
 		/obj/item/clothing/mask/cowmask = 3,
@@ -103,7 +103,7 @@
 	prices = list(
 		/obj/item/weapon/occult_pinpointer = 150,
 		/obj/item/device/occult_scanner = 150,
-		/obj/item/clothing/mask/gas/owl_mask = 100,
+		/obj/item/clothing/mask/breath/gas/owl_mask = 100,
 		/obj/item/clothing/mask/pig = 100,
 		/obj/item/clothing/mask/horsehead = 100,
 		/obj/item/clothing/mask/cowmask = 100,
@@ -121,6 +121,7 @@
 		/obj/item/clothing/mask/balaclava/richard = 1,
 		/obj/item/clothing/mask/balaclava/don_juan = 1,
 		/obj/item/clothing/mask/balaclava/rasmus = 1,
+		/obj/item/toy/foamblade = 1,
 	)
 	product_slogans = "Amicitiae nostrae memoriam spero sempiternam fore;Aequam memento rebus in arduis servare mentem;Vitanda est improba siren desidia;Serva me, servabo te;Faber est suae quisque fortunae"
 	vend_reply = "Have fun! No returns!"

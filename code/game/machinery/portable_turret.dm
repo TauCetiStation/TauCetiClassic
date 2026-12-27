@@ -66,6 +66,8 @@
 
 	var/last_target			//last target fired at, prevents turrets from erratically firing at all valid targets in range
 
+	var/datum/proximity_monitor/proximity_monitor //Proximity cheker, to prevert spam process checks
+
 /obj/machinery/porta_turret/station_default
 	check_n_synth = TRUE
 
@@ -88,7 +90,6 @@
 /obj/machinery/porta_turret/atom_init()
 	..()
 	req_one_access = list(access_security, access_heads)
-
 	//Sets up a spark system
 	spark_system = new /datum/effect/effect/system/spark_spread
 	spark_system.set_up(5, 0, src)
@@ -126,6 +127,8 @@
 		eprojectile = projectile
 	shot_sound = t_gun.fire_sound
 	eshot_sound = shot_sound
+
+	proximity_monitor = new(src, anchored ? world.view : null)
 
 	switch(t_gun.type)
 		if(/obj/item/weapon/gun/energy/laser/selfcharging/lasertag/bluetag)
@@ -268,7 +271,7 @@ var/global/list/turret_icons
 	popup.open()
 
 /obj/machinery/porta_turret/is_operational()
-	return !(stat & (NOPOWER | BROKEN)) && anchored
+	return ..() && anchored
 
 /obj/machinery/porta_turret/Topic(href, href_list)
 	. = ..()
@@ -318,7 +321,7 @@ var/global/list/turret_icons
 			//try and salvage its components
 			if(user.is_busy()) return
 			to_chat(user, "<span class='notice'>You begin prying the metal coverings off.</span>")
-			if(I.use_tool(src, user, SKILL_TASK_EASY, volume = 50))
+			if(I.use_tool(src, user, SKILL_TASK_EASY, volume = 50, quality = QUALITY_PRYING))
 				if(prob(70))
 					to_chat(user, "<span class='notice'>You remove the turret and salvage some components.</span>")
 					if(t_gun)
@@ -349,7 +352,7 @@ var/global/list/turret_icons
 				"<span class='warning'>[user] begins [anchored ? "un" : ""]securing the turret.</span>", \
 				"<span class='notice'>You begin [anchored ? "un" : ""]securing the turret.</span>" \
 			)
-		if(I.use_tool(src, user, SKILL_TASK_AVERAGE, volume = 100))
+		if(I.use_tool(src, user, SKILL_TASK_AVERAGE, volume = 100, quality = QUALITY_WRENCHING))
 			//This code handles moving the turret around. After all, it's a portable turret!
 			if(!anchored)
 				anchored = TRUE
@@ -439,24 +442,32 @@ var/global/list/turret_icons
 			return
 	qdel(src)
 
+/obj/machinery/porta_turret/HasProximity(atom/movable/AM)
+	if(enabled && !isprocessing && (iscarbon(AM) || ismecha(AM)))
+		START_PROCESSING(SSmachines, src)
+
 /obj/machinery/porta_turret/process()
 	//the main machinery process
 
 	if(!is_operational())
 		//if the turret has no power or is broken, make the turret pop down if it hasn't already
 		popDown()
-		return
+		return PROCESS_KILL
 
 	if(!enabled)
 		//if the turret is off, make it pop down
 		popDown()
-		return
+		return PROCESS_KILL
+
 
 	var/list/targets = list()			//list of primary targets
 	var/list/secondarytargets = list()	//targets that are least important
 
 	for(var/mob/M in mobs_in_view(world.view, src))
 		assess_and_assign(M, targets, secondarytargets)
+	if((!targets.len && !secondarytargets.len) || !anchored)
+		popDown()
+		return PROCESS_KILL
 	if(!tryToShootAt(targets))
 		if(!tryToShootAt(secondarytargets)) // if no valid targets, go for secondary targets
 			popDown() // no valid targets, close the cover
@@ -468,8 +479,8 @@ var/global/list/turret_icons
 /obj/machinery/porta_turret/proc/assess_and_assign(mob/living/L, list/targets, list/secondarytargets)
 	if(istype(L.loc, /obj/mecha))
 		var/obj/mecha/mech_target = L.loc
-		if(assess_mechs(mech_target) == TURRET_SECONDARY_TARGET)
-			secondarytargets += mech_target
+		if(assess_mechs(mech_target) == TURRET_PRIORITY_TARGET)
+			targets += mech_target
 	else
 		switch(assess_living(L))
 			if(TURRET_PRIORITY_TARGET)
@@ -487,7 +498,7 @@ var/global/list/turret_icons
 	if(L.faction == "untouchable") //check faction that shouldn't be attacked by mobs
 		return TURRET_NOT_TARGET
 
-	if(get_dist(src, L) > 7)	//if it's too far away, why bother?
+	if(get_dist(src, L) > world.view)	//if it's too far away, why bother?
 		return TURRET_NOT_TARGET
 
 	if(!check_trajectory(L, src) && !istype(L.loc, /obj/mecha))	//check if we have true line of sight and not in mecha.
@@ -714,7 +725,8 @@ var/global/list/turret_icons
 	ailock = TC.ailock
 
 	power_change()
-
+	if(enabled)
+		START_PROCESSING(SSmachines, src)
 /*
 		Portable turret constructions
 		Known as "turret frame"s
@@ -784,7 +796,7 @@ var/global/list/turret_icons
 					to_chat(user, "<span class='notice'>You need more fuel to complete this task.</span>")
 					return
 				if(user.is_busy(src)) return
-				if(I.use_tool(src, user, 20, amount = 5, volume = 50))
+				if(I.use_tool(src, user, 20, amount = 5, volume = 50, quality = QUALITY_WELDING))
 					build_step = 1
 					to_chat(user, "You remove the turret's interior metal armor.")
 					new /obj/item/stack/sheet/metal(loc, 2)
@@ -856,7 +868,7 @@ var/global/list/turret_icons
 				if(WT.get_fuel() < 5)
 					to_chat(user, "<span class='notice'>You need more fuel to complete this task.</span>")
 				if(user.is_busy(src)) return
-				if(WT.use_tool(src, user, 30, amount = 5, volume = 50))
+				if(WT.use_tool(src, user, 30, amount = 5, volume = 50, quality = QUALITY_WELDING))
 					build_step = 8
 					to_chat(user, "<span class='notice'>You weld the turret's armor down.</span>")
 

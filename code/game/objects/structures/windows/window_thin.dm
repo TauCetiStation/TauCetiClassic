@@ -32,7 +32,7 @@
 
 /obj/structure/window/thin/bullet_act(obj/item/projectile/Proj, def_zone)
 	if(Proj.checkpass(PASSGLASS))
-		return PROJECTILE_FORCE_MISS
+		return PROJECTILE_WEAKENED
 
 	return ..()
 
@@ -44,7 +44,7 @@
 	else
 		return TRUE
 
-/obj/structure/window/thin/CanAStarPass(obj/item/weapon/card/id/ID, to_dir, caller)
+/obj/structure/window/thin/CanAStarPass(obj/item/weapon/card/id/ID, to_dir, origin)
 	if(!density)
 		return TRUE
 	if(dir == to_dir)
@@ -98,6 +98,11 @@
 		to_chat(user, (state ? "<span class='notice'>You have pried the window into the frame.</span>" : "<span class='notice'>You have pried the window out of the frame.</span>"))
 	else
 		return ..()
+
+/obj/structure/window/thin/AltClick(mob/user)
+	if(!user || !Adjacent(user))
+		return
+	rotate()
 
 /obj/structure/window/thin/verb/rotate()
 	set name = "Rotate Window Counter-Clockwise"
@@ -165,6 +170,12 @@
 
 	max_integrity = 120
 
+	hit_particle_type = /particles/tool/digging/glass/phoron
+
+/obj/structure/window/thin/phoron/weld_react(mob/user, obj/item/weapon/weldingtool/WT)
+	weld_explode(0, 0, 2)
+	return TRUE
+
 /obj/structure/window/thin/phoron/fire_act(datum/gas_mixture/air, exposed_temperature, exposed_volume)
 	if(exposed_temperature > T0C + 32000)
 		take_damage(round(exposed_volume / 1000), BURN, FIRE, FALSE)
@@ -183,6 +194,8 @@
 
 	max_integrity = 100
 
+	repair_time = 22 SECONDS
+
 /**
  * Fulltile reinforced phoron
  */
@@ -196,6 +209,10 @@
 	drops = list(/obj/item/stack/rods, /obj/item/weapon/shard/phoron)
 
 	max_integrity = 160
+
+/obj/structure/window/thin/reinforced/phoron/weld_react(mob/user, obj/item/weapon/weldingtool/WT)
+	weld_explode(0, 1, 2)
+	return TRUE
 
 /obj/structure/window/fulltile/reinforced/phoron/fire_act(datum/gas_mixture/air, exposed_temperature, exposed_volume)
 	return

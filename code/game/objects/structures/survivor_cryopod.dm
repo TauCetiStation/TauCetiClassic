@@ -63,7 +63,8 @@
 			if("female")
 				H.gender = FEMALE
 
-		H.update_body()
+		H.set_bodytype_for_gender()
+		H.update_body(update_preferences = TRUE)
 
 	if(fixed_name)
 		H.name = fixed_name
