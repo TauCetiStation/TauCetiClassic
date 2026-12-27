@@ -29,18 +29,25 @@
 	end_day = 9
 	end_month = JANUARY
 
+	wall_decorations = list(
+		/obj/item/decoration/garland = 30,
+		/obj/item/decoration/snowflake = 15,
+		/obj/item/decoration/wreath = 5,
+	)
+
+	window_decorations = list(
+		/obj/item/decoration/garland = 50,
+	)
+
+	table_decorations = list(
+		/obj/item/decoration/snowman = 1,
+		/obj/item/device/flashlight/lamp/fir_small = 3,
+		/obj/item/weapon/cracker = 5,
+		/obj/item/weapon/sparkler = 5,
+	)
+
 /datum/holiday/new_year/getStationPrefix()
 	return pick("Party","New","Hangover","Resolution", "Auld")
-
-/datum/holiday/new_year/get_wall_decor()
-	return pick(\
-				10;/obj/item/decoration/garland,\
-				5;/obj/item/decoration/snowflake,\
-				2;/obj/item/decoration/wreath,\
-			)
-
-/datum/holiday/new_year/get_window_decor()
-	return /obj/item/decoration/garland
 
 /datum/holiday/new_year/celebrate()
 	for(var/obj/structure/flora/tree/pine/xmas in tree_xmas_list)

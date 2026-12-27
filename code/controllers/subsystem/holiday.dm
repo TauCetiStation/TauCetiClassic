@@ -5,6 +5,12 @@ SUBSYSTEM_DEF(holiday)
 	var/list/datum/holiday/holidays = list()
 	var/list/staffwho_prefix = list()
 
+	var/list/decorations = list(
+		WALL_DECOR = list(NO_DECOR = 100),
+		WINDOW_DECOR = list(NO_DECOR = 50),
+		TABLE_DECOR = list(NO_DECOR = 75),
+	)
+
 /datum/controller/subsystem/holiday/Initialize(start_timeofday)
 	if(!config.allow_holidays)
 		return ..() //Holiday stuff was not enabled in the config!
@@ -18,25 +24,22 @@ SUBSYSTEM_DEF(holiday)
 		if(holiday.shouldCelebrate(DD, MM, YY))
 			holiday.celebrate()
 			holidays[holiday.name] = holiday
+			if(holiday.wall_decorations)
+				for(var/decoration_type in holiday.wall_decorations)
+					decorations[WALL_DECOR][decoration_type] = holiday.wall_decorations[decoration_type]
+
+			if(holiday.window_decorations)
+				for(var/decoration_type in holiday.window_decorations)
+					decorations[WINDOW_DECOR][decoration_type] = holiday.window_decorations[decoration_type]
+
+			if(holiday.table_decorations)
+				for(var/decoration_type in holiday.table_decorations)
+					decorations[TABLE_DECOR][decoration_type] = holiday.table_decorations[decoration_type]
 
 	if(length(holidays))
 		world.update_status()
 
 	return ..()
-
-/datum/controller/subsystem/holiday/proc/get_holiday_decor(window = FALSE)
-	if(window)
-		for(var/holiday_name in holidays)
-			var/datum/holiday/holiday = holidays[holiday_name]
-			var/decor = holiday.get_window_decor()
-			if(decor)
-				return decor
-
-	for(var/holiday_name in holidays)
-		var/datum/holiday/holiday = holidays[holiday_name]
-		var/decor = holiday.get_wall_decor()
-		if(decor)
-			return decor
 
 /datum/controller/subsystem/holiday/proc/get_staffwho_prefix(ckey)
 	if(staffwho_prefix[ckey])

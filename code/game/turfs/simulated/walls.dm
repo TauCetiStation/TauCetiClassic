@@ -59,8 +59,8 @@
 
 	var/turf/T = get_turf(src)
 	if(mapload && is_station_level(T.z))
-		var/decor_type = SSholiday.get_holiday_decor()
-		if(!isnull(decor_type) && prob(25))
+		var/decor_type = pickweight(SSholiday.decorations[WALL_DECOR])
+		if(ispath(decor_type))
 			new decor_type(T)
 
 /turf/simulated/wall/proc/change_color(color)

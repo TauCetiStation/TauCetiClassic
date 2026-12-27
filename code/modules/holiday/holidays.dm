@@ -18,6 +18,10 @@
 	var/list/staffwho_prefixs
 	var/staffwho_no_staff
 
+	var/list/wall_decorations
+	var/list/window_decorations
+	var/list/table_decorations
+
 // This proc gets run before the game starts when the holiday is activated. Do festive shit here.
 /datum/holiday/proc/celebrate()
 	return
@@ -64,9 +68,3 @@
 			return TRUE
 
 	return FALSE
-
-/datum/holiday/proc/get_wall_decor()
-	return null
-
-/datum/holiday/proc/get_window_decor()
-	return null

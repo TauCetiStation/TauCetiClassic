@@ -426,3 +426,8 @@
 #define UPLINK_TYPE_NUCLEAR     "uplink_nuclear"
 #define UPLINK_TYPE_DEALER      "uplink_dealer"
 #define UPLINK_TYPE_REVOLUTION  "uplink_revolution"
+
+#define NO_DECOR "No_Decor"
+#define WALL_DECOR "Wall_Decor"
+#define WINDOW_DECOR "Window_Decor"
+#define TABLE_DECOR "Table_Decor"
