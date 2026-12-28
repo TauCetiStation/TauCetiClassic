@@ -119,7 +119,7 @@ export const Autodoc = (props, context) => {
                 )}
               </Box>
               <Box className="ContentsItem">
-                <span className="Beaker_Title">Баллон для анастезии:</span>
+                <span className="Beaker_Title">Баллон для анестезии:</span>
                 {!anesthetic_tank ? (
                   <Button
                     className="EmptyBeaker"
