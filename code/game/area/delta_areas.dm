@@ -25,7 +25,7 @@
 
 /area/station/bridge/corp_lounge
 	name = "Corporate Lounge"
-	cases = list("комната отдыха глав", "комнаты отдыха глав", "комнате отдыха глав", "комната отдыха глав", "комнатой отдыха глав", "комнате отдыха глав")
+	cases = list("комната отдыха глав", "комнаты отдыха глав", "комнате отдыха глав", "комнату отдыха глав", "комнатой отдыха глав", "комнате отдыха глав")
 	ambience = null
 
 /area/station/rnd/hallway/lobby
@@ -64,7 +64,7 @@
 
 /area/station/security/checkpoint/medbay
 	name = "Security Medbay Checkpoint"
-	cases = list("КПП медблока", "КПП медблока", "КПП медблока", "КПП медблока", "КПП медблока", "КПП медблока")
+	cases = list("КПП медицинского отдела", "КПП медицинского отдела", "КПП медицинского отдела", "КПП медицинского отдела", "КПП медицинского отдела", "КПП медицинского отдела")
 
 /area/station/security/checkpoint/engi
 	name = "Security Engi Checkpoint"
