@@ -457,7 +457,7 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/autodoc, autodoc_machines)
 
 	data["antibiotic_beaker"] = beaker_antibiotic ? list("name" = beaker_antibiotic.label_text ? beaker_antibiotic.label_text : beaker_antibiotic.reagents.get_master_reagent_name(), "amount" = round(beaker_antibiotic.reagents.total_volume / beaker_antibiotic.volume * 100)) : null
 
-	data["anesthetic_tank"] = anesthetic ? CASE(anesthetic, NOMINATIVE_CASE) : null
+	data["anesthetic_tank"] = anesthetic ? list("name" = CASE(anesthetic, NOMINATIVE_CASE), "amount" = round(anesthetic.air_contents.return_pressure() ? anesthetic.air_contents.return_pressure() : 0)) : null
 
 	data["chosen_surgeries"] = surgeries_queue
 	data["chosen_zone"] = chosen_zone

@@ -2,6 +2,7 @@ import { useBackend } from '../backend';
 import {
   Box,
   Button,
+  Dimmer,
   Flex,
   Icon,
   Section,
@@ -77,25 +78,17 @@ export const Autodoc = (props, context) => {
                     onClick={() => act('put_blood_beaker')}
                   />
                 ) : (
-                  <Box className="Beaker">
-                    <Button
-                      className="SubButton"
-                      disabled={!medical_access}
-                      content={blood_beaker.name ? blood_beaker.name : 'пусто'}
-                      onClick={() => act('eject_blood_beaker')}
-                    />
-                    <ProgressBar
-                      value={blood_beaker.amount / 100}
-                      ranges={{
-                        good: [0.7, Infinity],
-                        average: [0.3, 0.7],
-                        bad: [0, 0.3],
-                      }}>
-                      <AnimatedNumber
-                        value={Math.round(blood_beaker.amount) + '%'}
-                      />
-                    </ProgressBar>
-                  </Box>
+                  <Button
+                    className="Beaker"
+                    disabled={!medical_access}
+                    content=<div className="Beaker_Content">
+                      <div>
+                        {blood_beaker.name ? blood_beaker.name : 'пусто'}
+                      </div>
+                      <div>{blood_beaker.amount}%</div>
+                    </div>
+                    onClick={() => act('eject_blood_beaker')}
+                  />
                 )}
               </Box>
               <Box className="ContentsItem">
@@ -108,29 +101,21 @@ export const Autodoc = (props, context) => {
                     onClick={() => act('put_antibiotic_beaker')}
                   />
                 ) : (
-                  <Box className="Beaker">
-                    <Button
-                      className="SubButton"
-                      disabled={!medical_access}
-                      content={
-                        antibiotic_beaker.name
-                          ? antibiotic_beaker.name
-                          : 'пусто'
-                      }
-                      onClick={() => act('eject_antibiotic_beaker')}
-                    />
-                    <ProgressBar
-                      value={antibiotic_beaker.amount / 100}
-                      ranges={{
-                        good: [0.7, Infinity],
-                        average: [0.3, 0.7],
-                        bad: [0, 0.3],
-                      }}>
-                      <AnimatedNumber
-                        value={Math.round(antibiotic_beaker.amount) + '%'}
-                      />
-                    </ProgressBar>
-                  </Box>
+                  <Button
+                    className="Beaker"
+                    disabled={!medical_access}
+                    content={
+                      <div className="Beaker_Content">
+                        <div>
+                          {antibiotic_beaker.name
+                            ? antibiotic_beaker.name
+                            : 'пусто'}
+                        </div>
+                        <div>{antibiotic_beaker.amount}%</div>
+                      </div>
+                    }
+                    onClick={() => act('eject_antibiotic_beaker')}
+                  />
                 )}
               </Box>
               <Box className="ContentsItem">
@@ -144,9 +129,14 @@ export const Autodoc = (props, context) => {
                   />
                 ) : (
                   <Button
-                    className="TankButton"
+                    className="Beaker"
                     disabled={!medical_access}
-                    content={anesthetic_tank}
+                    content={
+                      <div className="Beaker_Content">
+                        <span>{anesthetic_tank.name}</span>
+                        <span>{anesthetic_tank.amount}кПа</span>
+                      </div>
+                    }
                     onClick={() => act('eject_tank')}
                   />
                 )}
@@ -169,6 +159,12 @@ export const Autodoc = (props, context) => {
           </Box>
         </Box>
       </Window.Content>
+      {!!operating && (
+        <Dimmer textAlign="center">
+          <h1 className="Operation_Text">Осуществляется операция</h1>
+          <Icon className="Operation_Icon" name="spinner" />
+        </Dimmer>
+      )}
     </Window>
   );
 };

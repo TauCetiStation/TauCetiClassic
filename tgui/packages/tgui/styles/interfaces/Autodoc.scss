@@ -102,8 +102,8 @@
 
   padding: 3vw 2vw 2vw 2vw;
 
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: 33% 33% 33%;
 
   justify-content: center;
 
@@ -155,13 +155,68 @@
   color: #8b95a3;
 }
 
+.Beaker_Content {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: 70% 25%;
+
+  gap: 15px;
+
+  align-items: center;
+
+  span {
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.Operation_Text {
+  width: 24ch;
+  text-align: left;
+}
+
+.Operation_Text::after {
+  content: '';
+  animation: loading 3s steps(1, end) infinite;
+}
+
+@keyframes loading {
+  0% {
+    content: '';
+  }
+  25% {
+    content: '.';
+  }
+  50% {
+    content: '..';
+  }
+  75% {
+    content: '...';
+  }
+  100% {
+    content: '';
+  }
+}
+
+.Operation_Icon {
+  font-size: 30px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
 .Beaker {
   width: 100%;
   height: 4vw;
-
-  display: flex;
-  flex-direction: row;
-  column-gap: 1vw;
 
   font-size: 1.5vw;
   font-weight: bold;
@@ -171,49 +226,23 @@
 
   border-radius: 7px;
 
-  align-items: center;
-
-  padding-right: 1vw;
-
   color: #d7dee8;
 
   &:hover {
     border-color: #3cb8a6;
     background-color: #3cb8a6;
+    color: #ffffff;
   }
 
-  .SubButton {
-    min-width: 20vw;
-    height: 3.1vw;
-    position: relative;
-    top: 0.125vw;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
+  &:focus {
     background-color: #1e5f58;
-    border-radius: 0px;
-
-    text-align: center;
-    padding: 1vw;
-
-    color: #d7dee8;
-
-    &:hover {
-      background-color: #3cb8a6 !important;
-      color: #ffffff;
-    }
   }
+}
 
-  .SubButton.Button--disabled {
-    background-color: #3a4453 !important;
-    border-color: #1e5f58;
-    color: #ecebe7 !important;
-  }
-
-  .ProgressBar {
-    height: 2vw;
-    border-radius: 0px;
-  }
+.Beaker.Button--disabled {
+  background-color: #3a4453 !important;
+  border-color: #1e5f58;
+  color: #ecebe7 !important;
 }
 
 .EmptyBeaker {
@@ -252,47 +281,6 @@
 .EmptyBeaker.Button--disabled {
   border: 0.5vw solid #1e5f58 !important;
   background-color: #3a4453 !important;
-  color: #ecebe7 !important;
-}
-
-.TankButton {
-  height: 4vw;
-  width: 100%;
-
-  font-size: 1.25vw;
-  font-weight: bold;
-
-  overflow: hidden;
-
-  border: 0.5vw solid #1e5f58;
-  background-color: #1e5f58;
-
-  text-align: center;
-  align-content: center;
-
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-
-  color: #d7dee8;
-
-  border-radius: 7px;
-
-  &:hover {
-    border-color: #3cb8a6;
-    background-color: #3cb8a6 !important;
-    color: #ffffff;
-  }
-
-  &:focus {
-    background-color: #3cb8a6 !important;
-    color: #ffffff;
-  }
-}
-
-.TankButton.Button--disabled {
-  background-color: #3a4453 !important;
-  border-color: #1e5f58;
   color: #ecebe7 !important;
 }
 
