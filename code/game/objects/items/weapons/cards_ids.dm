@@ -203,6 +203,14 @@
 		to_chat(usr, GetDisabilities())
 	return
 
+/// Only localize the automatic ID label. Custom names and credentials stay intact.
+/obj/item/weapon/card/id/proc/get_id_label_ru()
+	if(name == "[registered_name]'s ID Card[assignment ? " ([assignment])" : ""]")
+		return "[registered_name][assignment ? " ([job_title_ru(assignment)])" : ""]"
+	if(name == "identification card")
+		return "ID-карта"
+	return name
+
 /obj/item/weapon/card/id/proc/assign(real_name)
 	if(!istext(real_name))
 		stack_trace("Expected text, got reference")

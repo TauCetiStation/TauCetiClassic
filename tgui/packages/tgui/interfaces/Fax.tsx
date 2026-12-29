@@ -20,6 +20,31 @@ type Data = {
   allDepartments: string[];
 };
 
+const departmentLabels = new Map<string, string>([
+  ['Central Command', 'Центком'],
+  ['Bridge', 'Мостик'],
+  ["Captain's Office", 'Капитанская рубка'],
+  ['CE Office', 'Кабинет СИ'],
+  ['Chief Engineer Office', 'Кабинет старшего инженера'],
+  ['CMO Office', 'Кабинет главного врача'],
+  ['HoP Office', 'Кабинет главы персонала'],
+  ['HoS Office', 'Кабинет главы СБ'],
+  ['Internal Affairs', 'Внутренние дела'],
+  ['RD Office', 'Кабинет директора исследований'],
+  ['Velocity', 'Велосити'],
+  ['Unknown', 'Неизвестный отдел'],
+  ['All', 'Все отделы'],
+  ['AI', 'ИИ'],
+  ['Cargo', 'Снабжение'],
+  ['Command', 'Командование'],
+  ['Engineering', 'Инженерный отдел'],
+  ['Medical', 'Медблок'],
+  ['Science', 'Научный отдел'],
+  ['Security', 'Служба безопасности'],
+]);
+
+const departmentLabel = (key: string) => departmentLabels.get(key) ?? key;
+
 export const Fax = (props, context) => {
   const { act, data } = useBackend<Data>(context);
   const {
@@ -51,7 +76,7 @@ export const Fax = (props, context) => {
       <Window.Content>
         <Stack width="100%" textAlign="base">
           <Stack.Item grow bold={1}>
-            Confirm identity:
+            Подтвердите личность:
           </Stack.Item>
           <Stack.Item>
             <Button
@@ -61,21 +86,22 @@ export const Fax = (props, context) => {
               color={!scan ? 'default' : authenticated ? 'green' : 'red'}
               tooltip={
                 !scan
-                  ? 'Insert the ID-card'
+                  ? 'Вставьте ID-карту'
                   : authenticated
-                    ? 'Access granted'
-                    : 'Access denied'
+                    ? 'Доступ разрешён'
+                    : 'Доступ запрещён'
               }
             />
           </Stack.Item>
         </Stack>
         <Stack mt={1} width="100%" textAlign="base">
           <Stack.Item grow bold={1}>
-            Sending to:
+            Получатель:
           </Stack.Item>
           <Stack.Item>
             <Dropdown
-              minWidth={12}
+              minWidth={19}
+              formatOption={departmentLabel}
               textAlign="base"
               selected={destination}
               options={allDepartments}
@@ -85,14 +111,14 @@ export const Fax = (props, context) => {
         </Stack>
         <Stack>
           <Stack.Item width="100%" textAlign="base" mt={1} bold={1}>
-            Currently sending:
+            Вложение:
           </Stack.Item>
           <Stack.Item>
             <Button
               mt={1}
               icon={paperIcon}
-              content={paper ? paperName : 'Nothing'}
-              tooltip={!paper ? 'Add attachment' : 'Remove attachment'}
+              content={paper ? paperName : 'Нет вложения'}
+              tooltip={!paper ? 'Добавить вложение' : 'Извлечь вложение'}
               onClick={() => act('paperinteraction')}
             />
           </Stack.Item>
@@ -101,7 +127,7 @@ export const Fax = (props, context) => {
           <Divider />
           <Button
             icon="fa-solid fa-paper-plane"
-            content={'Send message'}
+            content={'Отправить сообщение'}
             onClick={() => act('send')}
             disabled={sendCooldown || !paper || !authenticated}
           />

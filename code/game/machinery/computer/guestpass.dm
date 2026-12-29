@@ -93,9 +93,7 @@
 /obj/machinery/computer/guestpass/tgui_data(mob/user)
 	var/list/data = list()
 	data["showlogs"] = mode
-	data["scan_name"] = scan ? scan.name : FALSE
-	if(scan && scan.name == "[scan.registered_name]'s ID Card[scan.assignment ? " ([scan.assignment])" : ""]")
-		data["scan_name"] = "[scan.registered_name][scan.assignment ? " ([job_title_ru(scan.assignment)])" : ""]"
+	data["scan_name"] = scan ? scan.get_id_label_ru() : FALSE
 	data["issue_log"] = internal_log ? internal_log : list()
 	data["giv_name"] = giv_name
 	data["reason"] = reason

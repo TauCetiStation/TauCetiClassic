@@ -7,6 +7,8 @@ var/global/list/alldepartments = list("Central Command")
 
 /obj/machinery/faxmachine
 	name = "fax machine"
+	cases = list("факс", "факса", "факсу", "факс", "факсом", "факсе")
+	gender = MALE
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "fax"
 	req_one_access = list(access_lawyer, access_heads)
@@ -45,15 +47,15 @@ var/global/list/alldepartments = list("Central Command")
 /obj/machinery/faxmachine/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "Fax", name)
+		ui = new(user, src, "Fax", C_CASE(src, NOMINATIVE_CASE))
 		ui.open()
 
 /obj/machinery/faxmachine/tgui_data(mob/user)
 	var/list/data = list(
-		"scan" = scan?.name,
+		"scan" = scan?.get_id_label_ru(),
 		"authenticated" = authenticated,
 		"sendCooldown" = sendcooldown,
-		"paperName" = tofax?.name,
+		"paperName" = tofax?.get_document_label_ru(),
 		"paper" = tofax,
 		"destination" = dptdest
 	)
@@ -97,7 +99,7 @@ var/global/list/alldepartments = list("Central Command")
 					sendcooldown = 600
 					send_fax(usr, tofax, dptdest)
 
-				audible_message("Message transmitted successfully.")
+				audible_message("Сообщение отправлено.")
 				spawn(sendcooldown) // cooldown time
 					sendcooldown = 0
 
@@ -109,7 +111,7 @@ var/global/list/alldepartments = list("Central Command")
 				else
 					tofax.forceMove(loc)
 
-				to_chat(usr, "<span class='notice'>You take the item out of \the [src].</span>")
+				to_chat(usr, "<span class='notice'>Вы забираете вложение из факса.</span>")
 				tofax = null
 			else
 				var/obj/item/I = usr.get_active_hand()
@@ -152,11 +154,11 @@ var/global/list/alldepartments = list("Central Command")
 		if(!tofax)
 			user.drop_from_inventory(O, src)
 			tofax = O
-			to_chat(user, "<span class='notice'>You insert \the [O] into \the [src].</span>")
+			to_chat(user, "<span class='notice'>Вы помещаете в факс вложение «[O.get_document_label_ru()]».</span>")
 			flick("faxsend", src)
 			SStgui.update_uis(src)
 		else
-			to_chat(user, "<span class='notice'>There is already something in \the [src].</span>")
+			to_chat(user, "<span class='notice'>В факсе уже есть вложение.</span>")
 	else if(istype(O, /obj/item/weapon/card/id))
 		var/obj/item/weapon/card/id/idcard = O
 		if(!scan)
@@ -172,6 +174,19 @@ var/global/list/alldepartments = list("Central Command")
 	else if(iswrenching(O))
 		default_unfasten_wrench(user, O)
 
+/// Keep handwritten document titles and photo captions.
+/obj/item/proc/get_document_label_ru()
+	if(name != initial(name))
+		return name
+	switch(name)
+		if("paper")
+			return "лист бумаги"
+		if("photo")
+			return "фотография"
+		if("paper bundle")
+			return "пачка документов"
+	return CASE(src, NOMINATIVE_CASE)
+
 /obj/item/proc/get_fax_info()
 	return null
 
@@ -183,12 +198,12 @@ var/global/list/alldepartments = list("Central Command")
 	return desc
 
 /obj/item/weapon/paper_bundle/get_fax_info()
-	. = "This is a bundle containing [pages.len] items."
+	. = "В пачке [pages.len] [pluralize_russian(pages.len, "вложение", "вложения", "вложений")]."
 	for(var/obj/item/page in pages)
 		if(istype(page, /obj/item/weapon/photo))
-			. += "\nPhoto: [page.get_fax_info()]"
+			. += "\nФотография: [page.get_fax_info()]"
 		else if(istype(page, /obj/item/weapon/paper))
-			. += "\nPaper: [page.get_fax_info()]"
+			. += "\nДокумент: [page.get_fax_info()]"
 
 /obj/item/proc/get_fax_copy()
 	return null
@@ -243,15 +258,15 @@ var/global/list/alldepartments = list("Central Command")
 /proc/centcomm_fax(mob/sender, obj/item/weapon/P, obj/machinery/faxmachine/fax)
 	var/item_info = P.get_fax_info()
 
-	var/msg = text("<span class='notice'><b>[] [] [] [] [] [] []</b>: Receiving '[P.name]' via secure connection ... []</span>",
-	"<font color='orange'>CENTCOMM FAX: </font>[key_name(sender, 1)]",
+	var/msg = text("<span class='notice'><b>[] [] [] [] [] [] []</b> Получено по защищённому каналу — «[P.get_document_label_ru()]». []</span>",
+	"<font color='orange'>ФАКС В ЦЕНТКОМ: </font>[key_name(sender, 1)]",
 	"(<a href='byond://?_src_=holder;adminplayeropts=\ref[sender]'>PP</a>)",
 	"(<a href='byond://?_src_=vars;Vars=\ref[sender]'>VV</a>)",
 	"(<a href='byond://?_src_=holder;subtlemessage=\ref[sender]'>SM</a>)",
 	ADMIN_JMP(sender),
 	"(<a href='byond://?_src_=holder;secretsadmin=check_antagonist'>CA</a>)",
-	"(<a href='byond://?_src_=holder;CentcommFaxReply=\ref[sender];CentcommFaxReplyDestination=\ref[fax.department]'>RPLY</a>)",
-	"<a href='byond://?_src_=holder;CentcommFaxViewInfo=\ref[item_info]'>view message</a>") // Some weird BYOND bug doesn't allow to send \ref like `[P.info + P.stamp_text]`.
+	"(<a href='byond://?_src_=holder;CentcommFaxReply=\ref[sender];CentcommFaxReplyDestination=\ref[fax.department]'>Ответить</a>)",
+	"<a href='byond://?_src_=holder;CentcommFaxViewInfo=\ref[item_info]'>Открыть сообщение</a>") // Some weird BYOND bug doesn't allow to send \ref like `[P.info + P.stamp_text]`.
 
 	for(var/client/C as anything in admins)
 		to_chat(C, msg)
@@ -265,7 +280,7 @@ var/global/list/alldepartments = list("Central Command")
 
 	world.send2bridge(
 		type = list(BRIDGE_ADMINCOM),
-		attachment_title = ":fax: **[key_name(sender)]** sent fax to ***Centcomm***",
+		attachment_title = ":fax: Факс в ***Центком*** от **[key_name(sender)]**",
 		attachment_msg = strip_html_properly(replacetext(item_info,"<br>", "\n")),
 		attachment_footer = get_admin_counts_formatted(),
 		attachment_color = BRIDGE_COLOR_ADMINCOM,
@@ -290,7 +305,7 @@ var/global/list/alldepartments = list("Central Command")
 	sleep(20)
 
 	P.loc = loc
-	audible_message("Received message.")
+	audible_message("Получено сообщение.")
 
 #undef TYPE_PAPER
 #undef TYPE_PHOTO
