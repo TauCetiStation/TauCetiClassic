@@ -1,5 +1,7 @@
 /obj/machinery/photocopier
 	name = "photocopier"
+	cases = list("копировальный аппарат", "копировального аппарата", "копировальному аппарату", "копировальный аппарат", "копировальным аппаратом", "копировальном аппарате")
+	gender = MALE
 	icon = 'icons/obj/library.dmi'
 	icon_state = "bigscanner"
 	anchored = TRUE
@@ -23,7 +25,7 @@
 /obj/machinery/photocopier/tgui_interact(mob/user, datum/tgui/ui, datum/tgui/parent_ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "Photocopier", name)
+		ui = new(user, src, "Photocopier", C_CASE(src, NOMINATIVE_CASE))
 		ui.open()
 
 /obj/machinery/photocopier/tgui_data(mob/user, datum/tgui/ui, datum/tgui_state/state)
@@ -52,7 +54,7 @@
 			if(copyitem)
 				copyitem.loc = usr.loc
 				usr.put_in_hands(copyitem)
-				to_chat(usr, "<span class='notice'>You take \the [copyitem] out of \the [src].</span>")
+				to_chat(usr, "<span class='notice'>Вы забираете из копира оригинал «[copyitem.get_document_label_ru()]».</span>")
 				copyitem = null
 			. = TRUE
 		if("set_copies")
@@ -77,9 +79,9 @@
 				var/obj/item/weapon/photo/p = new /obj/item/weapon/photo(loc)
 				p.construct(selection)
 				if (p.desc == "")
-					p.desc += "Copied by [tempAI.name]"
+					p.desc += "Источник копии — [tempAI.name]"
 				else
-					p.desc += " - Copied by [tempAI.name]"
+					p.desc += " - Источник копии — [tempAI.name]"
 				toner -= 5
 			. = TRUE
 
@@ -122,7 +124,7 @@
 			break
 		var/delay = get_copy_delay(copyitem)
 		if(delay == 0)
-			to_chat(user, "<span class='warning'>\The [copyitem] can't be copied by [src].</span>")
+			to_chat(user, "<span class='warning'>Не удалось скопировать «[copyitem.get_document_label_ru()]».</span>")
 			break
 
 		if(user.is_busy() || !do_after(user, delay, target = src))
@@ -164,18 +166,18 @@
 		if(!copyitem)
 			user.drop_from_inventory(O, src)
 			copyitem = O
-			to_chat(user, "<span class='notice'>You insert \the [O] into \the [src].</span>")
+			to_chat(user, "<span class='notice'>Вы помещаете в копир оригинал «[O.get_document_label_ru()]».</span>")
 		else
-			to_chat(user, "<span class='notice'>There is already something in \the [src].</span>")
+			to_chat(user, "<span class='notice'>Сначала заберите предыдущий оригинал из копира.</span>")
 	else if(istype(O, /obj/item/device/toner))
 		if(toner == 0)
 			user.drop_item()
 			qdel(O)
 			toner = 30
-			to_chat(user, "<span class='notice'>You insert the toner cartridge into \the [src].</span>")
+			to_chat(user, "<span class='notice'>Вы устанавливаете в копир картридж с тонером.</span>")
 			updateUsrDialog()
 		else
-			to_chat(user, "<span class='notice'>This cartridge is not yet ready for replacement! Use up the rest of the toner.</span>")
+			to_chat(user, "<span class='notice'>В картридже ещё есть тонер. Израсходуйте его перед заменой.</span>")
 	else if(iswrenching(O))
 		default_unfasten_wrench(user, O)
 
@@ -247,6 +249,8 @@
 
 /obj/item/device/toner
 	name = "toner cartridge"
+	cases = list("картридж с тонером", "картриджа с тонером", "картриджу с тонером", "картридж с тонером", "картриджем с тонером", "картридже с тонером")
+	gender = MALE
 	icon_state = "tonercartridge"
 	w_class = SIZE_TINY
 	var/charges = 50

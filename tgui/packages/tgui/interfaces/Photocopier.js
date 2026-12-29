@@ -14,20 +14,20 @@ export const Photocopier = (props, context) => {
   const { isAI, has_toner, has_item } = data;
 
   return (
-    <Window title="Photocopier" width={240} height={isAI ? 309 : 234}>
+    <Window title="Копировальный аппарат" width={320} height={isAI ? 309 : 234}>
       <Window.Content>
         {has_toner ? (
           <Toner />
         ) : (
-          <Section title="Toner">
-            <Box color="average">No inserted toner cartridge.</Box>
+          <Section title="Тонер">
+            <Box color="average">Нет тонера. Установите картридж.</Box>
           </Section>
         )}
         {has_item ? (
           <Options />
         ) : (
-          <Section title="Options">
-            <Box color="average">No inserted item.</Box>
+          <Section title="Копирование">
+            <Box color="average">Поместите оригинал в копир.</Box>
           </Section>
         )}
         {!!isAI && <AIOptions />}
@@ -44,7 +44,7 @@ const Toner = (props, context) => {
   const bad_toner = max_toner * 0.33;
 
   return (
-    <Section title="Toner">
+    <Section title="Тонер">
       <ProgressBar
         ranges={{
           good: [average_toner, max_toner],
@@ -64,10 +64,10 @@ const Options = (props, context) => {
   const { num_copies, has_enough_toner } = data;
 
   return (
-    <Section title="Options">
+    <Section title="Копирование">
       <Flex>
         <Flex.Item mt={0.4} width={11} color="label">
-          Make copies:
+          Число копий:
         </Flex.Item>
         <Flex.Item>
           <NumberInput
@@ -92,7 +92,7 @@ const Options = (props, context) => {
             icon="copy"
             textAlign="center"
             onClick={() => act('make_copy')}>
-            Copy
+            Копировать
           </Button>
         </Flex.Item>
       </Flex>
@@ -102,7 +102,7 @@ const Options = (props, context) => {
         icon="reply"
         fluid
         onClick={() => act('remove')}>
-        Remove item
+        Забрать оригинал
       </Button>
     </Section>
   );
@@ -113,7 +113,7 @@ const AIOptions = (props, context) => {
   const { can_AI_print } = data;
 
   return (
-    <Section title="AI Options">
+    <Section title="Для ИИ">
       <Box>
         <Button
           fluid
@@ -121,7 +121,7 @@ const AIOptions = (props, context) => {
           textAlign="center"
           disabled={!can_AI_print}
           onClick={() => act('ai_photo')}>
-          Print photo from database
+          Напечатать фото из базы данных
         </Button>
       </Box>
     </Section>
