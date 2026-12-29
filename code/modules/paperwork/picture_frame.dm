@@ -158,7 +158,7 @@
 	return new /datum/validated_set(list(
 			"canvas_grid" = new /datum/validator/canvas_grid(),
 			"canvas_name" = new /datum/validator/text(
-				max_length = 100
+				max_length = MAX_NAME_LEN
 			)
 	))
 
