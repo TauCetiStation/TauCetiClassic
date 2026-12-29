@@ -29,6 +29,9 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 	set_dir(turn(dir, 90))
 
 /obj/structure/toilet/attack_hand(mob/living/user)
+	if(!anchored)
+		return
+
 	user.SetNextMove(CLICK_CD_MELEE * 1.5)
 	if(swirlie)
 		user.visible_message("<span class='danger'>[user] slams the toilet seat onto [swirlie.name]'s head!</span>", "<span class='notice'>You slam the toilet seat onto [swirlie.name]'s head!</span>", "You hear reverberating porcelain.")
@@ -92,17 +95,30 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 	update_icon()
 
 /obj/structure/toilet/process()
-	if(!broken)
+	if(!broken || !anchored)
 		STOP_PROCESSING(SSobj, src)
 		return
 
 	spawn_fluid(loc, 20)
+
+/obj/structure/toilet/set_dir(new_dir)
+	. = ..()
+	switch(dir)
+		if(SOUTH)
+			pixel_y = 8
+			pixel_x = 0
+		else
+			pixel_y = 0
+			pixel_x = 0
 
 /obj/structure/toilet/update_icon()
 	icon_state = "toilet[lid_open][cistern_open]"
 
 /obj/structure/toilet/attackby(obj/item/I, mob/living/user)
 	if(..())
+		return
+
+	if(!anchored)
 		return
 
 	if(iswrenching(I))
@@ -232,6 +248,9 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 	if(!Adjacent(user))
 		return
 
+	if(!anchored)
+		return
+
 	if(user.is_busy())
 		return
 
@@ -263,10 +282,41 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 	else
 		busy = FALSE
 
+/obj/structure/dryer/set_dir(new_dir)
+	. = ..()
+	switch(dir)
+		if(SOUTH)
+			pixel_y = 20
+			pixel_x = 0
+		if(NORTH)
+			pixel_y = -24
+			pixel_x = 0
+		if(WEST)
+			pixel_y = 0
+			pixel_x = 6
+		if(EAST)
+			pixel_y = 0
+			pixel_x = -6
+
+/obj/structure/dryer/AltClick(mob/user)
+	if(!user || user.incapacitated() || !Adjacent(user))
+		return
+	if(anchored)
+		to_chat(user, "You must unfasten the dryer before rotating it.")
+		return
+	set_dir(turn(dir, 90))
+
 /obj/structure/dryer/attackby(obj/item/O, mob/user)
 	user.SetNextMove(CLICK_CD_INTERACT)
 
 	if(user.is_busy())
+		return
+
+	if(iswrenching(O))
+		default_unfasten_wrench(user, O)
+		return
+
+	if(!anchored)
 		return
 
 	if((istype(O, /obj/item/weapon/grab)) && !emagged)
@@ -366,6 +416,10 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 	if(emagged)
 		to_chat(user, "<span class='warning'>[src] is already cracked.</span>")
 		return FALSE
+
+	if(!anchored)
+		return FALSE
+
 	add_fingerprint(user)
 	emagged = TRUE
 	flick("dryer-broken",src)
@@ -408,6 +462,10 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 	. = ..()
 	if(.)
 		return
+
+	if(!anchored)
+		return
+
 	user.SetNextMove(CLICK_CD_RAPID)
 	if(is_paid())
 		on = !on
@@ -423,18 +481,50 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 	else
 		to_chat(user, "You didn't pay for that. Swipe a card against [src].")
 
+/obj/machinery/shower/set_dir(new_dir)
+	. = ..()
+	switch(dir)
+		if(SOUTH)
+			pixel_y = 24
+			pixel_x = 0
+		else
+			pixel_y = 0
+			pixel_x = 0
+
+/obj/machinery/shower/wrenched_change()
+	. = ..()
+
+	if(!anchored)
+		on = FALSE
+		update_icon()
+
 /obj/machinery/shower/proc/is_paid()
 	if(payed_time)
 		return TRUE
 	return FALSE
 
+/obj/machinery/shower/AltClick(mob/user)
+	if(!user || user.incapacitated() || !Adjacent(user))
+		return
+	if(anchored)
+		to_chat(user, "You must unfasten the shower before rotating it.")
+		return
+	set_dir(turn(dir, 90))
+
 /obj/machinery/shower/attackby(obj/item/I, mob/user)
+	if(iswrenching(I))
+		default_unfasten_wrench(user, I)
+		return
+
+	if(!anchored)
+		return
+
 	if(I.type == /obj/item/device/analyzer) // istype?
 		to_chat(user, "<span class='notice'>The water temperature seems to be [watertemp].</span>")
-	else if(iswrenching(I))
+	else if(isscrewing(I))
 		if(user.is_busy()) return
 		to_chat(user, "<span class='notice'>You begin to adjust the temperature valve with \the [I].</span>")
-		if(I.use_tool(src, user, 50, volume = 100, quality = QUALITY_WRENCHING))
+		if(I.use_tool(src, user, 50, volume = 100, quality = QUALITY_SCREWING))
 			switch(watertemp)
 				if("normal")
 					watertemp = "freezing"
@@ -710,6 +800,9 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 	if(!Adjacent(user))
 		return
 
+	if(!anchored)
+		return
+
 	if(user.is_busy())
 		return
 	if(busy)
@@ -740,6 +833,13 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 		to_chat(user, "<span class='warning'>Someone's already washing here.</span>")
 		return
 	user.SetNextMove(CLICK_CD_INTERACT)
+
+	if(iswrenching(O))
+		default_unfasten_wrench(user, O)
+		return
+
+	if(!anchored)
+		return
 
 	if (istype(O, /obj/item/weapon/reagent_containers) && O.is_open_container())
 		var/obj/item/weapon/reagent_containers/RG = O
@@ -794,6 +894,30 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 	else
 		busy = FALSE
 
+/obj/structure/sink/AltClick(mob/user)
+	if(!user || user.incapacitated() || !Adjacent(user))
+		return
+	if(anchored)
+		to_chat(user, "You must unfasten the toilet before rotating it.")
+		return
+	set_dir(turn(dir, 90))
+
+/obj/structure/sink/set_dir(new_dir)
+	. = ..()
+	switch(dir)
+		if(SOUTH)
+			pixel_y = 24
+			pixel_x = 0
+		if(NORTH)
+			pixel_y = 0
+			pixel_x = 0
+		if(EAST)
+			pixel_y = 0
+			pixel_x = 12
+		if(WEST)
+			pixel_y = 0
+			pixel_x = -12
+
 /obj/structure/sink/deconstruct()
 	if(flags & NODECONSTRUCT)
 		return ..()
@@ -814,6 +938,9 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 	. = ..()
 	AddComponent(/datum/component/fishing, list(/obj/item/fish_carp = 10, /obj/item/fish_carp/mega = 2), 10 SECONDS, rand(1, 30) , 20)
 
+/obj/structure/sink/puddle/default_unfasten_wrench(mob/user, obj/item/weapon/I, time = SKILL_TASK_VERY_EASY)
+	return FALSE
+
 /obj/structure/sink/puddle/attack_hand(mob/M)
 	icon_state = "puddle-splash"
 	..()
@@ -830,7 +957,40 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 	desc = "Питьевой фонтанчик с чистой водой."
 	icon_state = "drinking_fountain"
 
+	var/obj/effect/abstract/particle_holder/particle
+
 /obj/structure/sink/drinking_fountain/atom_init()
 	. = ..()
 
-	new /obj/effect/abstract/particle_holder(src, /particles/drinking_fountain, PARTICLE_FADEOUT)
+	particle = new /obj/effect/abstract/particle_holder(src, /particles/drinking_fountain, PARTICLE_FADEOUT)
+
+/obj/structure/sink/drinking_fountain/Destroy()
+	particle?.delete_particle()
+	particle = null
+	return ..()
+
+/obj/structure/sink/drinking_fountain/set_dir(new_dir)
+	. = ..()
+	switch(dir)
+		if(NORTH)
+			pixel_y = 18
+			pixel_x = 0
+		if(SOUTH)
+			pixel_y = 0
+			pixel_x = 0
+		if(EAST)
+			pixel_y = 8
+			pixel_x = 10
+		if(WEST)
+			pixel_y = 8
+			pixel_x = -10
+
+/obj/structure/sink/drinking_fountain/wrenched_change()
+	. = ..()
+
+	if(!anchored)
+		particle?.delete_particle()
+		particle = null
+		return
+
+	particle = new /obj/effect/abstract/particle_holder(src, /particles/drinking_fountain, PARTICLE_FADEOUT)
