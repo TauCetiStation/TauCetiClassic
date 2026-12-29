@@ -972,10 +972,10 @@ ADD_TO_GLOBAL_LIST(/obj/structure/toilet, toilet_list)
 /obj/structure/sink/drinking_fountain/set_dir(new_dir)
 	. = ..()
 	switch(dir)
-		if(NORTH)
+		if(SOUTH)
 			pixel_y = 18
 			pixel_x = 0
-		if(SOUTH)
+		if(NORTH)
 			pixel_y = 0
 			pixel_x = 0
 		if(EAST)
