@@ -107,27 +107,26 @@
 	data["all_centcom_access"] = null
 	data["regions"] = null
 
-	data["engineering_jobs"] = format_jobs(engineering_positions)
-	data["medical_jobs"] = format_jobs(medical_positions)
-	data["science_jobs"] = format_jobs(science_positions)
-	data["security_jobs"] = format_jobs(security_positions)
-	data["civilian_jobs"] = format_jobs(civilian_positions)
-	data["representative_jobs"] = format_jobs(centcom_positions)
-	data["centcom_jobs"] = format_jobs(get_all_centcom_jobs())
+	data["engineering_jobs"] = format_jobs(SSjob.departments_occupations[DEP_ENGINEERING])
+	data["medical_jobs"] = format_jobs(SSjob.departments_occupations[DEP_MEDICAL])
+	data["science_jobs"] = format_jobs(SSjob.departments_occupations[DEP_SCIENCE])
+	data["security_jobs"] = format_jobs(SSjob.departments_occupations[DEP_SECURITY])
+	data["civilian_jobs"] = format_jobs(SSjob.departments_occupations[DEP_CIVILIAN])
+	data["representative_jobs"] = format_jobs(SSjob.departments_occupations[DEP_SPECIAL])
 
 	data["fast_modify_region"] = is_skill_competent(user, list(/datum/skill/command = SKILL_LEVEL_PRO))
 	data["fast_full_access"] = is_skill_competent(user, list(/datum/skill/command = SKILL_LEVEL_MASTER))
 
 	if(mode == 2)
 		var/list/jobsCategories = list(
-			list(title = "Command", jobs = command_positions, color = "#aac1ee"),
-			list(title = "NT Representatives", jobs = centcom_positions, color = "#6c7391"),
-			list(title = "Engineering", jobs = engineering_positions, color = "#ffd699"),
-			list(title = "Security", jobs = security_positions, color = "#ff9999"),
-			list(title = "Synthetic", jobs = nonhuman_positions, color = "#ccffcc"),
-			list(title = "Service", jobs = civilian_positions, color = "#cccccc"),
-			list(title = "Medical", jobs = medical_positions, color = "#99ffe6"),
-			list(title = "Science", jobs = science_positions, color = "#e6b3e6"),
+			list(title = "Command", jobs = SSjob.departments_occupations[DEP_COMMAND], color = "#aac1ee"),
+			list(title = "Special", jobs = SSjob.departments_occupations[DEP_SPECIAL], color = "#6c7391"),
+			list(title = "Engineering", jobs = SSjob.departments_occupations[DEP_ENGINEERING], color = "#ffd699"),
+			list(title = "Security", jobs = SSjob.departments_occupations[DEP_SECURITY], color = "#ff9999"),
+			list(title = "Synthetic", jobs = SSjob.departments_occupations[DEP_SILICON], color = "#ccffcc"),
+			list(title = "Service", jobs = SSjob.departments_occupations[DEP_CIVILIAN], color = "#cccccc"),
+			list(title = "Medical", jobs = SSjob.departments_occupations[DEP_MEDICAL], color = "#99ffe6"),
+			list(title = "Science", jobs = SSjob.departments_occupations[DEP_SCIENCE], color = "#e6b3e6"),
 		)
 
 		for(var/jobCategory in jobsCategories)
@@ -188,7 +187,7 @@
 	switch(href_list["choice"])
 		if ("modify")
 			if (modify)
-				data_core.manifest_modify(modify.registered_name, modify.assignment)
+				data_core.manifest_modify(modify.registered_name, modify.assignment, modify.custom_department)
 				modify.name = text("[modify.registered_name]'s ID Card ([modify.assignment])")
 				if(ishuman(usr))
 					modify.loc = usr.loc
@@ -265,21 +264,29 @@
 					//let custom jobs function as an impromptu alt title, mainly for sechuds
 					if(temp_t && modify)
 						modify.assignment = temp_t
+						var/list/dep_choices = list(
+							DEP_COMMAND,
+							DEP_SPECIAL,
+							DEP_SECURITY,
+							DEP_ENGINEERING,
+							DEP_MEDICAL,
+							DEP_SCIENCE,
+							DEP_CIVILIAN
+						)
+						var/chosen_dep = input("Select department for '[temp_t]' (determines position in crew manifest):", "Department") as anything in dep_choices | null
+						modify.custom_department = chosen_dep
 				else
 					var/list/access = list()
-					if(is_centcom())
-						access = get_centcom_access(t1)
-					else
-						for(var/datum/job/J in SSjob.occupations)
-							if(ckey(J.title) == ckey(t1))
-								jobdatum = J
-								break
-						if(!jobdatum)
-							to_chat(usr, "<span class='warning'>No log exists for this job: [t1]</span>")
-							return
+					for(var/datum/job/J as anything in SSjob.active_occupations)
+						if(ckey(J.title) == ckey(t1))
+							jobdatum = J
+							break
+					if(!jobdatum)
+						to_chat(usr, "<span class='warning'>No log exists for this job: [t1]</span>")
+						return
 
-						access = jobdatum.get_access()
-						new_salary = jobdatum.salary
+					access = jobdatum.get_access()
+					new_salary = jobdatum.salary
 
 					modify.access = access
 					modify.assignment = t1

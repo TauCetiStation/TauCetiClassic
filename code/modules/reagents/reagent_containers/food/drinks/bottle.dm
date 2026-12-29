@@ -259,6 +259,9 @@
 		flags |= OPENCONTAINER
 		update_icon()
 
+/obj/item/weapon/reagent_containers/food/drinks/bottle/try_wrap_up(wrap_type, wrap_icon_state = "deliverybottle")
+	. = ..()
+
 //Keeping this here for now, I'll ask if I should keep it here.
 /obj/item/weapon/broken_bottle
 	name = "Broken Bottle"
@@ -459,7 +462,7 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/beer
 	name = "Space Beer"
-	desc = "Contains only water, malt and hops."
+	desc = "Contains only water, malt, hops and antibiotics."
 	icon_state = "beer"
-	list_reagents = list("beer" = 100)
+	list_reagents = list("beer" = 90, "spaceacillin" = 10)
 

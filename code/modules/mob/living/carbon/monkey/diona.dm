@@ -61,8 +61,7 @@
 	gender = NEUTER
 	greaterform = DIONA
 	add_language(LANGUAGE_ROOTSPEAK)
-	eyes = image(icon, "eyes_[icon_state]", layer = ABOVE_LIGHTING_LAYER)
-	eyes.plane = LIGHTING_LAMPS_PLANE
+	eyes = emissive_appearance(icon, "eyes_[icon_state]")
 	luminosity = 1
 
 /mob/living/carbon/monkey/diona/podman/atom_init()
@@ -335,7 +334,7 @@
 
 	if(!M || !src) return
 
-	if(M.species.flags[NO_BLOOD])
+	if(HAS_TRAIT(M, TRAIT_NO_BLOOD))
 		to_chat(src, "<span class='warning'>That donor has no blood to take.</span>")
 		return
 

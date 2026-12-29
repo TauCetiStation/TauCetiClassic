@@ -25,7 +25,7 @@
 	return 0
 
 /mob/living/proc/is_impact_force_affected(impact_force, impact_dir)
-	if(status_flags & GODMODE)
+	if(HAS_TRAIT(src, TRAIT_IMMOVABLE))
 		return FALSE
 	if(buckled || anchored)
 		return FALSE
@@ -42,15 +42,12 @@
 
 	return ..()
 
-/mob/living/proc/get_projectile_impact_force(obj/item/projectile/P, def_zone)
-	return P.impact_force
-
 /mob/living/proc/prob_miss(obj/item/projectile/P)
 	return prob(20 + P.get_miss_modifier()) // no bopyparts -> no reason to check def_zone
 
 /mob/living/bullet_act(obj/item/projectile/P, def_zone)
-	var/impact_force = get_projectile_impact_force(P, def_zone)
-	if(impact_force && is_impact_force_affected(P.impact_force, get_dir(P, src)))
+	var/impact_force = P.get_full_impact_force(src)
+	if(impact_force && is_impact_force_affected(impact_force, get_dir(P, src)))
 		if(isturf(loc))
 			loc.add_blood(src)
 		throw_at(get_edge_target_turf(src, P.dir), impact_force, 1, P.firer, spin = TRUE)
@@ -100,9 +97,27 @@
 		flags &= ~(DAM_SHARP | DAM_EDGE | DAM_LASER)
 
 	if(!P.nodamage)
-		apply_damage(damage, P.damage_type, def_zone, (absorb * P.armor_multiplier), flags, P)
+		var/applied_damage = apply_damage(damage, P.damage_type, def_zone, (absorb * P.armor_multiplier), flags, P)
 		if(length(P.proj_act_sound))
 			playsound(src, pick(P.proj_act_sound), VOL_EFFECTS_MASTER, null, FALSE, null, -5)
+
+		if(applied_damage && (P.damage_type == BRUTE))
+			var/hit_dir = get_dir(P, src)
+
+			var/travel_x = round(sin(dir2angle(hit_dir)) * (24 + impact_force * 4))
+			var/travel_y = round(cos(dir2angle(hit_dir)) * (24 + impact_force * 4))
+
+			var/dispersion_y = round(sin(dir2angle(hit_dir)) * 4)
+			var/dispersion_x = round(sin(dir2angle(hit_dir)) * 4)
+
+			var/datum/dirt_cover/blood_datum = get_blood_datum()
+
+			var/obj/effect/abstract/particle_holder/Holder = new(src, /particles/blood_hit, PARTICLE_FADEOUT|PARTICLE_FLICK|PARTICLE_NO_TRANSFORM)
+			Holder.modify_particles_value("count", damage)
+			Holder.modify_particles_value("color", "[blood_datum::color]")
+			Holder.modify_particles_value("velocity", generator("vector", list(travel_x + dispersion_x, travel_y + dispersion_y), list(travel_x - dispersion_x, travel_y - dispersion_y), "NORMAL_RAND"))
+
+
 	P.on_hit(src, def_zone, absorb)
 
 	return absorb
@@ -158,7 +173,7 @@
 				"<span class='danger'>You stagger under the impact!</span>")
 
 			var/atom/throw_target = get_edge_target_turf(src, get_dir(O.throw_source, src))
-			throw_at(throw_target, 5, 1, throwingdatum.thrower, FALSE, null, null, CALLBACK(src, PROC_REF(pin_to_turf), W))
+			throw_at(throw_target, 5, 1, throwingdatum.thrower, FALSE, null, null, null, CALLBACK(src, PROC_REF(pin_to_turf), W))
 
 
 /mob/living/proc/resolve_thrown_attack(obj/O, throw_damage, dtype, zone, armor)
@@ -336,7 +351,7 @@
 	update_action_buttons()
 
 /mob/living/incapacitated(restrained_type = ARMS)
-	return stat || HAS_TRAIT(src, TRAIT_INCAPACITATED) || restrained(restrained_type)
+	return stat || HAS_TRAIT(src, TRAIT_INCAPACITATED) || (status_flags & FAKEDEATH) || restrained(restrained_type)
 
 // These procs define whether this mob has a usable limb at a given targetzone. Heavily used in combo-combat.
 // If targetzone is not specified, returns TRUE if the mob has the bodypart in general.
@@ -351,6 +366,10 @@
 
 /mob/living/proc/is_usable_leg(targetzone = null)
 	return FALSE
+
+// Whether worn gear is in the way of the mouth right now. Rig faceplates flip the flag while worn.
+/mob/living/proc/is_mouth_covered()
+	return wear_mask && (wear_mask.flags & MASKCOVERSMOUTH)
 
 /mob/living/proc/can_hit_zone(mob/living/attacker, targetzone)
 	switch(targetzone)

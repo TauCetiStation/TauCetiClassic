@@ -207,7 +207,8 @@
 	icon_state = "straight_jacket"
 	item_state = "straight_jacket"
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS
-	flags_inv = HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT|HIDETAIL
+	flags_inv = HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT
+	render_flags = parent_type::render_flags | HIDE_TAIL
 
 /obj/item/clothing/suit/ianshirt
 	name = "worn shirt"
@@ -457,9 +458,11 @@
 	desc = "Initially designed for the US military under the MIL-DTL-43455K standard, it is now also worn as a civilian item of clothing. Classic olive."
 	icon_state = "miljacket_army"
 	item_state = "miljacket_army"
+	item_state_world = "miljacket_army_w"
 	var/can_button_up = 1
 	var/is_button_up = 1
 	cold_protection = UPPER_TORSO|LOWER_TORSO|ARMS
+	flags = ONESIZEFITSALL|HEAR_TALK
 
 /obj/item/clothing/suit/storage/miljacket_army/verb/toggle()
 	set name = "Toggle Jacket Buttons"
@@ -487,12 +490,14 @@
 	desc = "Initially designed for the US military under the MIL-DTL-43455K standard, it is now also worn as a civilian item of clothing. Marine cold desert."
 	icon_state = "miljacket_ranger"
 	item_state = "miljacket_ranger"
+	item_state_world = "miljacket_ranger_w"
 
 /obj/item/clothing/suit/storage/miljacket_army/miljacket_navy
 	name = "field jacket navy"
 	desc = "Initially designed for the US military under the MIL-DTL-43455K standard, it is now also worn as a civilian item of clothing. Like a navy seal,"
 	icon_state = "miljacket_navy"
 	item_state = "miljacket_navy"
+	item_state_world = "miljacket_navy_w"
 
 /obj/item/clothing/suit/poncho
 	name = "poncho"

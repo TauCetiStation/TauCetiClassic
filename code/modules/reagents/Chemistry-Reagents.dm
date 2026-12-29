@@ -113,25 +113,19 @@
 	SEND_SIGNAL(src, COMSIG_REAGENT_REACTION_TURF, T, volume)
 	return
 
-/datum/reagent/proc/on_mob_life(mob/living/M)
+/datum/reagent/proc/on_mob_life(mob/living/M, remove_amount)
 	if(!M || !holder)
 		return
-	//Noticed runtime errors from pacid trying to damage ghosts, this should fix. --NEO
-	// hey, so, how is your ghost runtime doing? ~Luduk
-	if(!isliving(M))
-		return
+
 	if(!on_general_digest(M)) // You can't overdose on what you can't digest
-		return FALSE
+		return
 
 	if((overdose > 0) && (volume >= overdose))//Overdosing, wooo
 		M.adjustToxLoss(overdose_dam)
 
 	if(allergen && allergen[ALLERGY_INGESTION] && ishuman(M))
 		var/mob/living/carbon/human/H = M
-		H.trigger_allergy(id, custom_metabolism * H.mob_metabolism_mod.Get())
-		return FALSE
-
-	return TRUE
+		H.trigger_allergy(id, remove_amount)
 
 /datum/reagent/proc/on_move(mob/M)
 	return
@@ -164,13 +158,11 @@
 			. = on_diona_digest(M)
 		if(VOX, VOX_ARMALIS)
 			. = on_vox_digest(M)
-		if(SLIME, SLIME_UNATHI, SLIME_VOX, SLIME_TAJARAN, SLIME_SKRELL) // slime trait is coming
-			. = on_slime_digest(M)
 		if(SERPENTID)
 			. = on_serpentid_digest(M)
 		else
 			return TRUE
-	return TRUE
+	return .
 
 /datum/reagent/proc/on_skrell_digest(mob/living/M)
 	return TRUE
@@ -182,9 +174,6 @@
 	return TRUE
 
 /datum/reagent/proc/on_vox_digest(mob/living/M)
-	return TRUE
-
-/datum/reagent/proc/on_slime_digest(mob/living/M)
 	return TRUE
 
 // huh, serpentids can digest only one reagent

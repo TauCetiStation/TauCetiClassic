@@ -193,6 +193,10 @@
 	icon_state = "combat_knife"
 	origin_tech = "materials=1;combat=1"
 
+/obj/item/weapon/kitchenknife/combat/atom_init()
+	. = ..()
+	AddComponent(/datum/component/serial_number)
+
 /obj/item/weapon/kitchenknife/throwing
 	name = "throwing knife"
 	desc = "A blade designed to be apparently useless for normal melee combat, but very useful for throwing."
@@ -354,7 +358,7 @@
 			T = locate(T.x + rand(-2, 2), T.y + rand(-2, 2), T.z)
 			I.throw_at(T, rand(1, 2), 1, user)
 
-/obj/item/weapon/storage/visuals/tray/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback)
+/obj/item/weapon/storage/visuals/tray/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, parabola = TRUE, datum/callback/callback)
 	..()
 	dropitems(user = thrower, target = target, scatter = TRUE)
 

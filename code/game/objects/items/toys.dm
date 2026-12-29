@@ -152,7 +152,7 @@
 
 	. = ..()
 
-/obj/item/toy/spinningtoy/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, datum/callback/callback)
+/obj/item/toy/spinningtoy/throw_at(atom/target, range, speed, mob/thrower, spin = TRUE, diagonals_first = FALSE, parabola = TRUE, datum/callback/callback)
 	return
 
 /obj/item/toy/spinningtoy/attack_hand(mob/user)
@@ -1398,11 +1398,10 @@ Owl & Griffin toys
 	var/cardname = null
 	var/obj/item/toy/cards/parentdeck = null
 	var/flipped = 0
-	pixel_x = -5
 
 /obj/item/toy/singlecard/examine(mob/user)
 	..()
-	if(src in user && ishuman(user))
+	if((src in user) && ishuman(user))
 		var/mob/living/carbon/human/cardUser = user
 		if(cardUser.get_item_by_slot(SLOT_L_HAND) == src || cardUser.get_item_by_slot(SLOT_R_HAND) == src)
 			cardUser.visible_message("<span class='notice'>[cardUser] checks \his card.</span>", "<span class='notice'>The card reads: [src.cardname]</span>")
@@ -1424,12 +1423,10 @@ Owl & Griffin toys
 		else
 			src.icon_state = "sc_Ace of Spades"
 			src.name = "What Card"
-		src.pixel_x = 5
 	else if(flipped)
 		src.flipped = 0
 		src.icon_state = "singlecard_down"
 		src.name = "card"
-		src.pixel_x = -5
 
 /obj/item/toy/singlecard/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/toy/singlecard))

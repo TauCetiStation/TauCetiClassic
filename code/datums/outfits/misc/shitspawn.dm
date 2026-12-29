@@ -109,7 +109,7 @@
 	uniform = /obj/item/clothing/under/rank/clown
 	shoes = /obj/item/clothing/shoes/clown_shoes
 	gloves = /obj/item/clothing/gloves/black
-	mask = /obj/item/clothing/mask/gas/clown_hat
+	mask = /obj/item/clothing/mask/breath/gas/clown_hat
 	head = /obj/item/clothing/head/chaplain_hood
 	l_ear = /obj/item/device/radio/headset
 	glasses = /obj/item/clothing/glasses/thermal/monocle
@@ -188,7 +188,7 @@
 	suit = /obj/item/clothing/suit/armor/swat
 	gloves = /obj/item/clothing/gloves/combat
 	head = /obj/item/clothing/head/helmet/space/deathsquad
-	mask = /obj/item/clothing/mask/gas/swat
+	mask = /obj/item/clothing/mask/breath/gas/swat
 	glasses = /obj/item/clothing/glasses/thermal
 	back = /obj/item/weapon/storage/backpack/security
 
@@ -261,7 +261,7 @@
 	implants = list(/obj/item/weapon/implant/dexplosive)
 	shoes = /obj/item/clothing/shoes/boots/combat
 	gloves = /obj/item/clothing/gloves/combat
-	mask = /obj/item/clothing/mask/gas/syndicate
+	mask = /obj/item/clothing/mask/breath/gas/syndicate
 	glasses = /obj/item/clothing/glasses/thermal
 	back = /obj/item/weapon/storage/backpack/security
 	l_pocket = /obj/item/weapon/melee/energy/sword
@@ -387,6 +387,7 @@
 
 	H.mutations += list(NO_SHOCK, TK, REMOTE_TALK)
 	H.update_mutations()
+	H.update_body(update_preferences = TRUE)
 
 /datum/outfit/velocity
 	belt = /obj/item/device/pda/velocity
@@ -555,10 +556,8 @@
 /datum/outfit/jolly_gravedigger/post_equip(mob/living/carbon/human/H)
 	H.real_name = pick("Tyler", "Tyrone", "Tom", "Timmy", "Takeuchi", "Timber", "Tyrell")
 
-	H.s_tone = max(min(round(rand(130, 170)), 220), 1)
-	H.s_tone = -H.s_tone + 35
-
-	H.apply_recolor()
+	H.s_tone = random_skin_tone()
+	H.update_body(update_preferences = TRUE)
 
 /datum/outfit/jolly_gravedigger/surpeme
 	name = "jolly gravedigger supreme"

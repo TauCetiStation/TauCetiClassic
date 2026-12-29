@@ -62,7 +62,7 @@
 				if(V.on)
 					INVOKE_ASYNC(V, TYPE_PROC_REF(/obj/item/clothing/suit/space/vox/stealth, overload))
 
-		H.throw_at(target, MAX_LEAP_DIST, 2, null, FALSE, TRUE, CALLBACK(src, PROC_REF(leap_end), prev_intent))
+		H.throw_at(target, MAX_LEAP_DIST, 2, null, FALSE, TRUE, TRUE, CALLBACK(src, PROC_REF(leap_end), prev_intent))
 		RegisterSignal(H, COMSIG_ATOM_PREHITBY, PROC_REF(impact))
 		return COMPONENT_CANCEL_CLICK
 
@@ -222,7 +222,7 @@
 	if(h_style == /datum/sprite_accessory/hair/ipc_screen_off::name)
 		random_hair_style(gender, get_species(), BP.ipc_head)
 
-	update_hair()
+	update_body(BP_HEAD, update_preferences = TRUE)
 
 /mob/living/carbon/human/proc/IPC_toggle_screen()
 	set category = "IPC"
@@ -247,7 +247,7 @@
 		set_light(0)
 		if(BP.ipc_head == "Default")
 			h_style = /datum/sprite_accessory/hair/ipc_screen_off::name
-		update_hair()
+		update_body(BP_HEAD, update_preferences = TRUE)
 
 /mob/living/carbon/human/proc/IPC_display_text()
 	set category = "IPC"
@@ -280,7 +280,7 @@
 
 	BP.display_text = S
 	h_style = "IPC text screen"
-	update_hair()
+	update_body(BP_HEAD, update_preferences = TRUE)
 
 	var/skipface = FALSE
 	if(head)

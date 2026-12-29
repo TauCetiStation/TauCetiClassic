@@ -260,6 +260,9 @@
 	if(target && prob(60))
 		movement_dir = get_dir(src,target) //moves to a singulo beacon, if there is one
 
+	else if(prob(round(length(orbiters) * 2.5))) //These ghosts are griefers
+		movement_dir = get_dir(src, get_turf(length(global.living_list) ? pick(global.living_list) : get_turf(src)))
+
 	step(src, movement_dir)
 
 /obj/singularity/proc/check_turfs_in(direction = 0, step = 0)
@@ -323,8 +326,8 @@
 		var/obj/machinery/field_generator/G = locate(/obj/machinery/field_generator) in T
 		if(G && G.active)
 			return 0
-	else if(locate(/obj/machinery/shieldwallgen) in T)
-		var/obj/machinery/shieldwallgen/S = locate(/obj/machinery/shieldwallgen) in T
+	else if(locate(/obj/machinery/power/shieldwallgen) in T)
+		var/obj/machinery/power/shieldwallgen/S = locate(/obj/machinery/power/shieldwallgen) in T
 		if(S && S.active)
 			return 0
 	return 1

@@ -11,7 +11,6 @@
 	health = 150
 	gender = NEUTER
 
-	update_icon = 0
 	nutrition = 700 // 1000 = max
 
 	see_in_dark = 8
@@ -65,6 +64,12 @@
 	var/coretype = /obj/item/slime_extract/grey
 	var/mob/living/last_pointed = null
 
+	var/jump_height = 18
+
+/mob/living/carbon/slime/atom_init()
+	. = ..()
+	ADD_TRAIT(src, TRAIT_NO_PAIN, INNATE_TRAIT)
+
 /mob/living/carbon/slime/adult
 	name = "adult slime"
 	icon = 'icons/mob/slimes.dmi'
@@ -74,9 +79,10 @@
 	health = 200
 	gender = NEUTER
 
-	update_icon = 0
 	nutrition = 800 // 1200 = max
 	w_class = SIZE_HUMAN
+
+	jump_height = 12
 
 
 /mob/living/carbon/slime/atom_init()
@@ -89,6 +95,8 @@
 	else
 		name = text("[colour] adult slime ([number])")
 	real_name = name
+
+	ADD_TRAIT(src, ELEMENT_TRAIT_SLIME, INNATE_TRAIT) // i think it's not used for non-humans and useless here, but maybe someday
 
 	. = ..()
 
@@ -107,6 +115,8 @@
 	Leader = null
 	if(Friends.len)
 		Friends.Cut()
+
+	UnregisterSignal(src, list(COMSIG_CLIENTMOB_MOVING))
 	return ..()
 
 /mob/living/carbon/slime/regenerate_icons()
@@ -144,6 +154,16 @@
 	tally += count_pull_debuff()
 
 	return tally + config.slime_delay
+
+/mob/living/carbon/slime/handle_slime_step()
+	var/matrix/M = matrix()
+	M.Scale(1, 1.5)
+
+	animate(src, time = 2, pixel_y = jump_height, transform = M, easing = BACK_EASING|EASE_IN)
+	animate(time = 3, pixel_y = 0, transform = null, easing = BACK_EASING|EASE_OUT)
+
+	var/obj/effect/abstract/particle_holder/Holder = new /obj/effect/abstract/particle_holder(loc, /particles/splash/slime, PARTICLE_FADEOUT|PARTICLE_FLICK)
+	Holder.modify_particles_value("color", global.slime_colors[colour])
 
 /mob/living/carbon/slime/ObjBump(obj/O)
 	if(!client && powerlevel > 0)
@@ -312,22 +332,15 @@
 	return
 
 /mob/living/carbon/slime/updatehealth()
-	if(status_flags & GODMODE)
-		if(isslimeadult(src))
-			health = 200
-		else
-			health = 150
-		stat = CONSCIOUS
+	// slimes can't suffocate unless they suicide. They are also not harmed by fire
+	if(isslimeadult(src))
+		health = 200 - (getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss())
 	else
-		// slimes can't suffocate unless they suicide. They are also not harmed by fire
-		if(isslimeadult(src))
-			health = 200 - (getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss())
-		else
-			health = 150 - (getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss())
+		health = 150 - (getOxyLoss() + getToxLoss() + getFireLoss() + getBruteLoss() + getCloneLoss())
 	med_hud_set_health()
 	med_hud_set_status()
 
-/mob/living/carbon/slime/getTrail()
+/mob/living/carbon/slime/get_trail_state()
 	return null
 
 /mob/living/carbon/slime/is_usable_head(targetzone = null)
@@ -342,8 +355,8 @@
 /mob/living/carbon/slime/can_pickup(obj/O)
 	return FALSE
 
-/mob/living/carbon/slime/get_species()
-	return SLIME
+/mob/living/carbon/slime/proc/handle_slime_step()
+	return
 
 /obj/item/slime_extract
 	name = "slime extract"
@@ -602,11 +615,12 @@
 	icon_state = "golem"
 	item_state = null
 	canremove = 0
-	flags = ABSTRACT | DROPDEL | NOSLIP | AIR_FLOW_PROTECT
+	flags = ABSTRACT | DROPDEL | AIR_FLOW_PROTECT
+	clothing_traits = list(TRAIT_NOSLIP)
 	unacidable = 1
 
 
-/obj/item/clothing/mask/gas/golem
+/obj/item/clothing/mask/breath/gas/golem
 	name = "golem's face"
 	desc = "The imposing face of an adamantine golem."
 	icon_state = "golem"

@@ -16,6 +16,7 @@
 
 	var/state_broken_preset = null // used if we want to choose icon_state that is going to be used
 	var/state_nopower_preset = null
+	var/mutable_appearance/emissive_overlay
 
 /obj/machinery/computer/atom_init(mapload, obj/item/weapon/circuitboard/C)
 	. = ..()
@@ -41,6 +42,11 @@
 /obj/machinery/computer/Destroy()
 	computer_list -= src
 	return ..()
+
+/obj/machinery/computer/set_dir(new_dir)
+	. = ..()
+	if(.)
+		update_emissive()
 
 /obj/machinery/computer/process()
 	if(stat & (NOPOWER|BROKEN))
@@ -137,6 +143,15 @@
 			icon_state = state_nopower_preset
 		else
 			icon_state = "[initial(icon_state)]0"
+	update_emissive()
+
+/obj/machinery/computer/proc/update_emissive()
+	cut_overlay(emissive_overlay)
+	emissive_overlay = null
+	if((stat & (NOPOWER|BROKEN)) || icon != 'icons/obj/computer.dmi' || !icon_exists('icons/obj/computer_emissive.dmi', icon_state))
+		return
+	emissive_overlay = get_emissive_overlay('icons/obj/computer_emissive.dmi', icon_state, dir, mask_only = TRUE)
+	add_overlay(emissive_overlay)
 
 /obj/machinery/computer/power_change()
 	..()
@@ -171,7 +186,7 @@
 		return
 	if(isscrewing(I) && circuit && !(flags&NODECONSTRUCT))
 		if(user.is_busy(src)) return
-		if(I.use_tool(src, user, 20, volume = 50))
+		if(I.use_tool(src, user, 20, volume = 50, quality = QUALITY_SCREWING))
 			deconstruct(TRUE)
 	if(iswrenching(I))
 		if(user.is_busy(src))
@@ -186,9 +201,12 @@
 		if(!dir_choise || !user || !(user in range(1, src)) || user.is_busy(src))
 			return
 
-		if(I.use_tool(src, user, 20, volume = 50) && src && I)
+		if(I.use_tool(src, user, 20, volume = 50, quality = QUALITY_WRENCHING) && src && I)
 			user.visible_message("<span class='notice'>[user] turns \the [src] [dir_choise].</span>", "<span class='notice'>You turn \the [src] [dir_choise].</span>")
 			set_dir(text2dir(dir_choise))
+
+/obj/machinery/computer/AltClick(mob/user)
+	rotate()
 
 /obj/machinery/computer/verb/rotate()
 	set category = "Object"
@@ -221,7 +239,7 @@
 	if(!dir_choise || !usr || !(usr in range(1, src)) || usr.is_busy(src))
 		return
 
-	if(I.use_tool(src, usr, 20, volume = 50) && src && I)
+	if(I.use_tool(src, usr, 20, volume = 50, quality = QUALITY_WRENCHING) && src && I)
 		usr.visible_message("<span class='notice'>[usr] turns \the [src] [dir_choise].</span>","<span class='notice'>You turn \the [src] [dir_choise].</span>")
 		set_dir(text2dir(dir_choise))
 

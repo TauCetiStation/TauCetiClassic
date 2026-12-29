@@ -154,3 +154,28 @@
 	var/atom/A = src//Here's a "Fint Ushami" and this will work even with images.
 	filter_data = null
 	A.filters = null
+
+/**
+ * For SScontinuity, should return [/datum/validated_set] object with schema
+ */
+/datum/proc/continuity_scheme() as /datum/validated_set
+	RETURN_TYPE(/datum/validated_set)
+
+	stack_trace("continuity_scheme is called on the object with no continuity_scheme() declared.")
+	return
+
+/**
+ * For SScontinuity, receives [/datum/validated_set] with schema to be filled with data to save
+ */
+/datum/proc/continuity_save(datum/validated_set/data) as /datum/validated_set
+	RETURN_TYPE(/datum/validated_set)
+
+	stack_trace("continuity_save is called on the object with no continuity_save() declared.")
+	return
+
+/**
+ * For SScontinuity, receives [/datum/validated_set] with schema and values to read cached continuity data to the object
+ */
+/datum/proc/continuity_load(datum/validated_set/data)
+	stack_trace("continuity_load is called on the object with no continuity_load() declared.")
+	return

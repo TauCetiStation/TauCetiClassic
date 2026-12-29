@@ -5,6 +5,7 @@
 //////////////////////////////////////////////////////////////////
 
 /datum/surgery_step/cavity
+	name = "Cavity surgery"
 	priority = 1
 	allowed_species = null
 
@@ -35,7 +36,7 @@
 	return ""
 
 /datum/surgery_step/cavity/proc/remove_from_cavity(mob/user, mob/target, obj/obj_to_remove, obj/item/organ/external/BP, obj/tool)
-	BP.implants -= obj_to_remove
+	BP.embedded_objects -= obj_to_remove
 	for(var/datum/wound/W in BP.wounds)
 		if(obj_to_remove in W.embedded_objects)
 			W.embedded_objects -= obj_to_remove
@@ -49,6 +50,7 @@
 	"<span class='notice'>You take [obj_to_remove] out of incision on [target]'s [BP.name]s with \the [tool].</span>" )
 
 /datum/surgery_step/cavity/make_space
+	name = "Drill cavity space"
 	allowed_tools = list(
 	/obj/item/weapon/surgicaldrill = 100,	\
 	/obj/item/weapon/pen = 75
@@ -82,6 +84,7 @@
 	BP.take_damage(20, 0, DAM_SHARP|DAM_EDGE, tool)
 
 /datum/surgery_step/cavity/close_space
+	name = "Seal cavity"
 	priority = 2
 	allowed_tools = list(
 	/obj/item/weapon/cautery = 100,			\
@@ -118,6 +121,7 @@
 	BP.take_damage(0, 20, used_weapon = tool)
 
 /datum/surgery_step/cavity/place_item
+	name = "Place item in cavity"
 	priority = 0
 	allowed_tools = list(/obj/item = 100)
 
@@ -170,6 +174,7 @@
 //////////////////////////////////////////////////////////////////
 
 /datum/surgery_step/cavity/implant_removal
+	name = "Remove implant"
 	allowed_tools = list(
 	/obj/item/weapon/hemostat = 100,	\
 	/obj/item/weapon/wirecutters = 75,	\
@@ -196,12 +201,12 @@
 
 /datum/surgery_step/cavity/implant_removal/end_step(mob/living/user, mob/living/carbon/human/target, target_zone, obj/item/tool)
 	var/obj/item/organ/external/chest/BP = target.get_bodypart(target_zone)
-	if(BP.implants.len)
+	if(length(BP.embedded_objects))
 		var/list/list_of_embed_types = list()
 		var/list/embed_object_shrapnel = list()
 		var/list/embed_object_implants = list()
 		var/list/embed_object_else = list()
-		for(var/embed_object in BP.implants)
+		for(var/embed_object in BP.embedded_objects)
 			if(istype(embed_object, /obj/item/weapon/shard/shrapnel))
 				embed_object_shrapnel += embed_object
 				continue
@@ -232,19 +237,7 @@
 				var/choosen_object = show_radial_menu(user, target, embed_object_implants, radius = 50, require_near = TRUE, tooltips = TRUE)
 				if(choosen_object)
 					var/obj/item/weapon/implant/imp = choosen_object
-					for(var/datum/wound/W in BP.wounds)
-						if(imp in W.embedded_objects)
-							W.embedded_objects -= imp
-							break
-					if(istype(imp, /obj/item/weapon/implant/skill))
-						var/obj/item/weapon/implant/skill/skill_impant = imp
-						skill_impant.removed()
-					imp.implant_removal(target)
-					imp.imp_in = null
-					imp.implanted = FALSE
-					if(istype(imp, /obj/item/weapon/implant/storage))
-						var/obj/item/weapon/implant/storage/Simp = imp
-						Simp.removed()
+					imp.eject()
 					remove_from_cavity(user, target, choosen_object, BP, tool)
 					target.sec_hud_set_implants()
 			if("Else")
@@ -278,12 +271,11 @@
 	user.visible_message("<span class='warning'>[user]'s hand slips, scraping tissue inside [target]'s [BP.name] with \the [tool]!</span>", \
 	"<span class='warning'>Your hand slips, scraping tissue inside [target]'s [BP.name] with \the [tool]!</span>")
 	BP.take_damage(20, 0, DAM_SHARP|DAM_EDGE, tool)
-	if (BP.implants.len)
+	if (length(BP.embedded_objects))
 		var/fail_prob = 10
 		fail_prob += 100 - tool_quality(tool)
+		var/obj/item/weapon/implant/imp = locate(/obj/item/weapon/implant) in BP.embedded_objects
 		if (prob(fail_prob))
-			var/obj/item/weapon/implant/imp = BP.implants[1]
 			user.visible_message("<span class='warning'>Внутри [CASE(BP, GENITIVE_CASE)] [target] что-то пищит!</span>")
 			playsound(imp, 'sound/items/countdown.ogg', VOL_EFFECTS_MASTER, null, FALSE, null, -3)
-			spawn(25)
-				imp.activate()
+			addtimer(CALLBACK(imp, TYPE_PROC_REF(/obj/item/weapon/implant, use_implant)), 3 SECONDS)

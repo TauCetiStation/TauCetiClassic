@@ -16,17 +16,17 @@ components:
   ## Код ##
   
   # /code/
+  code/__DEFINES/_translation.dm: AzzyDreemurr13
   code/modules/client/preferences_savefile.dm: volas
 
   ## Конфиги ##
   config/: volas
 
   ## Иконки ##
-  icons/:
-    TauCetiStation/sprites-department
+  #icons/: TauCetiStation/sprites-department
 
   ## Карты ##
-  maps/boxstation/: TauCetiStation/maps-department
+  #maps/boxstation/: TauCetiStation/maps-department
   #maps/delta/: Deahaka
   #maps/falcon/: Tap0r
   #maps/gamma/: AgRevol
@@ -42,6 +42,7 @@ components:
   "*.sh": volas
 
   .github/: TauCetiStation/maintainers
+  .github/wiki/TRANSLATION.md: AzzyDreemurr13
 
 ignored-authors:
   - dependabot
