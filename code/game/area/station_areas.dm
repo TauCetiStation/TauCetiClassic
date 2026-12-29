@@ -447,7 +447,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/civilian/janitor
 	name = "Custodial Closet"
-	cases = list("коморка уборщика", "коморки уборщика", "коморке уборщика", "коморку уборщика", "коморкой уборщика", "коморке уборщика")
+	cases = list("каморка уборщика", "каморки уборщика", "каморке уборщика", "каморку уборщика", "каморкой уборщика", "каморке уборщика")
 	icon_state = "janitor"
 
 /area/station/civilian/hydroponics
