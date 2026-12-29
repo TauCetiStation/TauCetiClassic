@@ -1,5 +1,6 @@
 # Перевод на русский язык
 
+* [План и очередь задач](../../tools/translation/README.md) и [глоссарий в CSV](../../tools/translation/glossary.csv).
 * Координация ведется в канале [#build-translation](https://discord.gg/5E9fh4rXjc) нашего дискорда.
 * Общий план и некоторые словари: https://wiki.taucetistation.org/Перевод
 * [Макросы для работы с переводами](/code/__DEFINES/_translation.dm)
