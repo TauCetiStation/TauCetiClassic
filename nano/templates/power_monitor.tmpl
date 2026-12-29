@@ -1,62 +1,62 @@
 {{if data.focus}}
 	<div class="notice" style="height: 22px">
-		{{:helper.link('Show List', 'cancel', { 'clear' : 1})}}   Sensor selected: {{:data.focus.name}}
+		{{:helper.link('К списку', 'cancel', { 'clear' : 1})}}   Выбран датчик: {{:data.focus.name}}
 	</div>
 	{{if data.focus.error}}
 		{{:data.focus.error}}
 	{{else}}
-		<h3>Network Information</h3>
+		<h3>Состояние электросети</h3>
 		<div class="itemLabel">
-			Network Load Status:
+			Нагрузка:
 		</div>
 		{{if data.focus.load_percentage >= 95}}
-			<div class="itemContent"><span class='bad'>DANGER: Overload</span></div>
+			<div class="itemContent"><span class='bad'>Опасно! Перегрузка</span></div>
 		{{else data.focus.load_percentage >= 85}}
-			<div class="itemContent"><span class='average'>WARNING: High Load</span></div>
+			<div class="itemContent"><span class='average'>Высокая нагрузка</span></div>
 		{{else}}
-			<div class="itemContent"><span class='good'>Optimal</span></div>
+			<div class="itemContent"><span class='good'>В норме</span></div>
 		{{/if}}
 		<div class="itemLabel">
-			Network Security Status:
+			Безопасность:
 		</div>
 		{{if data.focus.alarm}}
-			<div class="itemContent"><span class='bad'>WARNING: Abnormal activity detected!</span></div>
+			<div class="itemContent"><span class='bad'>Обнаружена аномальная активность!</span></div>
 		{{else}}
-			<div class="itemContent"><span class='good'>Secure</span></div>
+			<div class="itemContent"><span class='good'>Угроз нет</span></div>
 		{{/if}}
 
 		<div class="itemLabel">
-			Load Percentage:
+			Загрузка:
 		</div>
 		<div class="itemContent">
 			{{:helper.displayBar(data.focus.load_percentage, 0, 100, (data.focus.load_percentage <= 75) ? 'good' : (data.focus.load_percentage <= 90) ? 'average' : 'bad')}}{{:data.focus.load_percentage}}%
 		</div>
 		<div class="itemLabel">
-			Available Power:
+			Доступная мощность:
 		</div>
 		<div class="itemContent">
 			{{:data.focus.total_avail}}
 		</div>
 		<div class="itemLabel">
-			APC Power Usage:
+			Через контроллеры:
 		</div>
 		<div class="itemContent">
 			{{:data.focus.total_used_apc}}
 		</div>
 		<div class="itemLabel">
-			Other Power Usage:
+			Прочие потребители:
 		</div>
 		<div class="itemContent">
 			{{:data.focus.total_used_other}}
 		</div>
 		<div class="itemLabel">
-			Total Usage:
+			Общее потребление:
 		</div>
 		<div class="itemContent">
 			{{:data.focus.total_used_all}}
 		</div>
-		<h3>Sensor Readings</h3>
-		<table><tr><th>APC Name<th>Equipment<th>Lighting<th>Environment<th>Cell Status<th>APC Load
+		<h3>Показания датчика</h3>
+		<table><tr><th>Контроллер<th>Оборудование<th>Свет<th>Среда<th>Батарея<th>Нагрузка
 		{{for data.focus.apc_data}}
 			<tr>
 			<td>{{:value.name}}
@@ -72,13 +72,13 @@
 			{{/if}}
 			<td>{{:value.total_load}}
 		{{empty}}
-			<tr><td>No APCs detected in connected powernet.
+			<tr><td>В этой сети нет контроллеров питания.
 		{{/for}}
 		</table>
 	{{/if}}
 {{else}}
 	<div class="notice" style="height: 22px">
-		{{:helper.link('Scan For Sensors', 'refresh', { 'refresh' : 1})}}   No active sensor. Printing sensor list.
+		{{:helper.link('Найти датчики', 'refresh', { 'refresh' : 1})}}   Датчик не выбран. Список доступных датчиков приведён ниже.
 	</div><br><table>
 	{{for data.all_sensors}}
 		{{if value.alarm}}
@@ -87,7 +87,7 @@
 			<tr><td>{{:helper.link(value.name, '' , { 'setsensor' : value.name})}}
 		{{/if}}
 	{{empty}}
-		<b>WARN: No Sensors Detected!</b>
+		<b>Датчики не найдены!</b>
 	{{/for}}
 	</table>
 {{/if}}

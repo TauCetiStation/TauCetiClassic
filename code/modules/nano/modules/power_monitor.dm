@@ -1,5 +1,7 @@
 /obj/nano_module/power_monitor
 	name = "Power monitor"
+	cases = list("монитор электросети", "монитора электросети", "монитору электросети", "монитор электросети", "монитором электросети", "мониторе электросети")
+	gender = MALE
 	var/list/grid_sensors
 	var/active_sensor = null	//name_tag of the currently selected sensor
 
@@ -28,7 +30,7 @@
 
 	ui = nanomanager.try_update_ui(user, src, ui_key, ui, data, force_open)
 	if (!ui)
-		ui = new(user, src, ui_key, "power_monitor.tmpl", "Power Monitoring Console", 800, 500)
+		ui = new(user, src, ui_key, "power_monitor.tmpl", "Консоль контроля электросети", 800, 500)
 		ui.set_initial_data(data)
 		ui.open()
 		ui.set_auto_update(1)
