@@ -10,9 +10,41 @@
 	return pick("Mike","Friday","Evil","Myers","Murder","Deathly","Stabby")
 
 
+/datum/holiday/maslenitsa
+	name = MASLENITSA
 
-#define DAYS_EARLY 1 //to make editing the holiday easier
-#define DAYS_EXTRA 1
+/datum/holiday/maslenitsa/greet()
+	return "С масленицей! Вкусно покушайте блинчиков!"
+
+/datum/holiday/maslenitsa/getStationPrefix()
+	return pick("Solar","Yellow","Blinny", "Pancakey")
+
+/datum/holiday/maslenitsa/shouldCelebrate(dd, mm, yyyy, ddd)
+	if(!begin_month)
+		/// Held variable to better calculate when certain holidays may fall on, like easter.
+		var/current_year = text2num(time2text(world.timeofday, "YYYY"))
+		var/list/easterResults = EasterDate(current_year)
+
+		var/list/StartDay = add_days_to_date(list("year" = current_year, "month" = easterResults["month"], "day" = easterResults["day"]), -56)
+		var/list/EndDay = add_days_to_date(list("year" = current_year, "month" = StartDay["month"], "day" = StartDay["day"]), 7)
+
+		begin_day = StartDay["day"]
+		begin_month = StartDay["month"]
+
+		end_day = EndDay["day"]
+		end_month = EndDay["month"]
+
+	return ..()
+
+/datum/holiday/maslenitsa/celebrate()
+	. = ..()
+	global.maintenance_loot += list(
+		list(
+			/obj/item/clothing/head/jesterhat = 5,
+		) = maint_holiday_weight,
+	)
+
+
 /datum/holiday/easter
 	name = EASTER
 
@@ -31,8 +63,8 @@
 		begin_day = easterResults["day"]
 		begin_month = easterResults["month"]
 
-		var/list/StartDay = add_days_to_date(list("year" = current_year, "month" = begin_month, "day" = begin_day), -DAYS_EARLY)
-		var/list/EndDay = add_days_to_date(list("year" = current_year, "month" = begin_month, "day" = begin_day), DAYS_EXTRA)
+		var/list/StartDay = add_days_to_date(list("year" = current_year, "month" = begin_month, "day" = begin_day), -1)
+		var/list/EndDay = add_days_to_date(list("year" = current_year, "month" = begin_month, "day" = begin_day), 1)
 
 		begin_day = StartDay["day"]
 		begin_month = StartDay["month"]
@@ -49,9 +81,6 @@
 			/obj/random/foods/boiledegg = 15,
 		) = maint_holiday_weight,
 	)
-
-#undef DAYS_EARLY
-#undef DAYS_EXTRA
 
 
 //Y, eg: 2017, 2018, 2019, in num form (not string)
