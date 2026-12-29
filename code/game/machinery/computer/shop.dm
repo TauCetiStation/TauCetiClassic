@@ -1,6 +1,8 @@
 /obj/machinery/computer/shop
 	name = "Ordering terminal"
-	desc = "Заказ предметов для отдела."
+	cases = list("терминал заказов", "терминала заказов", "терминалу заказов", "терминал заказов", "терминалом заказов", "терминале заказов")
+	gender = MALE
+	desc = "Позволяет заказывать товары для отдела в «ГрузТорге»."
 	icon_state = "shop"
 	state_broken_preset = "shopoff"
 	state_nopower_preset = "shopoff"
@@ -30,14 +32,14 @@
 
 	lastmode = mode
 
-	var/title = "Терминал заказов."
+	var/title = C_CASE(src, NOMINATIVE_CASE)
 
 	var/datum/money_account/MA = global.department_accounts[department]
 
 	var/data[0]
 
 	data["stationTime"] = worldtime2text()
-	var/secLevelStr = code_name_eng[security_level]
+	var/secLevelStr = code_name_ru[security_level]
 	if(security_level == SEC_LEVEL_GREEN)
 		secLevelStr = {"<div class="circle circle_green"></div>"}
 	if(security_level == SEC_LEVEL_BLUE)
@@ -50,7 +52,7 @@
 
 	data["mode"] = mode
 
-	data["money"] = MA ? MA.money : "error"
+	data["money"] = MA ? "[MA.money]$" : "нет счёта"
 
 	var/manifest = global.data_core.get_manifest()
 	var/no_cargonauts = TRUE
@@ -122,14 +124,14 @@
 			var/list/Item = MA.shopping_cart[index]
 			shopping_cart_frontend.len++
 			shopping_cart_frontend[shopping_cart_frontend.len] = Item
-			shopping_cart_frontend[shopping_cart_frontend.len]["area"] = "Unknown"
+			shopping_cart_frontend[shopping_cart_frontend.len]["area"] = "неизвестно"
 			if(Item["lot_item_ref"])
 				var/atom/A = locate(Item["lot_item_ref"])
 				var/area/A_area = get_area(A)
 				if(A && A_area)
-					var/dist_str = "([get_dist(A, src)]m)"
+					var/dist_str = " ([get_dist(A, src)] м)"
 
-					shopping_cart_frontend[shopping_cart_frontend.len]["area"] = "[A_area.name][dist_str]"
+					shopping_cart_frontend[shopping_cart_frontend.len]["area"] = "[C_CASE(A_area, NOMINATIVE_CASE)][dist_str]"
 	data["shopping_cart"] = shopping_cart_frontend
 
 	data["shopping_cart_amount"] = shopping_cart_frontend.len
@@ -191,20 +193,20 @@
 		//Maintain Orders and Offers
 		if("Shop_Add_Order_or_Offer")
 			if(!global.check_cargo_consoles_operational(src))
-				to_chat(user, "<span class='notice'>ОШИБКА: КПК сервер не отвечает.</span>")
+				to_chat(user, "<span class='notice'>Сервер КПК не отвечает.</span>")
 				mode = 1
 				return
-			var/T = sanitize(input(user, "Введите описание заказа или предложения", "Комментарий", "Куплю Гараж") as text)
+			var/T = sanitize(input(user, "Введите описание заказа или предложения", "Комментарий", "Куплю гараж") as text)
 			if(T && istext(T) && owner && owner_account)
 				global.add_order_and_offer(MA.owner_name, T)
 				mode = 1
 			else
-				to_chat(user, "<span class='notice'>ОШИБКА: Не введено описание заказа.</span>")
+				to_chat(user, "<span class='notice'>Укажите описание заказа или предложения.</span>")
 
 		//Buy Item
 		if("Shop_Order")
 			if(!global.check_cargo_consoles_operational(src))
-				to_chat(user, "<span class='notice'>ОШИБКА: КПК сервер не отвечает.</span>")
+				to_chat(user, "<span class='notice'>Сервер КПК не отвечает.</span>")
 				mode = 1
 				return
 			var/id = href_list["order_item"]
@@ -225,29 +227,29 @@
 									if(order_onlineshop_item(owner + orderer, owner_account, NewLot, T))
 										MA.shopping_cart["[NewLot.number]"] = Lot.to_list()
 									else
-										to_chat(user, "<span class='notice'>ОШИБКА: Недостаточно средств.</span>")
+										to_chat(user, "<span class='notice'>Недостаточно средств.</span>")
 										return
-						to_chat(user, "<span class='notice'>ОШИБКА: Этот предмет уже куплен.</span>")
+						to_chat(user, "<span class='notice'>Этот товар уже купили.</span>")
 						return
 
 					else if(order_onlineshop_item(owner + orderer, owner_account, Lot, T))
 						MA.shopping_cart["[Lot.number]"] = Lot.to_list()
 					else
-						to_chat(user, "<span class='notice'>ОШИБКА: Недостаточно средств.</span>")
+						to_chat(user, "<span class='notice'>Недостаточно средств.</span>")
 				else
-					to_chat(user, "<span class='notice'>ОШИБКА: Не введён адрес доставки.</span>")
+					to_chat(user, "<span class='notice'>Укажите адрес доставки.</span>")
 
 		//Shopping Cart
 		if("Shop_Shopping_Cart")
 			mode = 12
 		if("Shop_Mark_As_Delivered")
 			if(!global.check_cargo_consoles_operational(src))
-				to_chat(user, "<span class='notice'>ОШИБКА: КПК сервер не отвечает.</span>")
+				to_chat(user, "<span class='notice'>Сервер КПК не отвечает.</span>")
 				mode = 1
 				return
 			var/lot_id = href_list["delivered_item"]
 			if(!MA.shopping_cart["[lot_id]"])
-				to_chat(user, "<span class='notice'>Это не один из твоих заказов. Это заказ номер №[lot_id].</span>")
+				to_chat(user, "<span class='notice'>Заказ №[lot_id] оформлен на другой счёт.</span>")
 				return
 			if(onlineshop_mark_as_delivered(user, lot_id, owner_account, MA.shopping_cart["[lot_id]"]["postpayment"]))
 				MA.shopping_cart -= "[lot_id]"

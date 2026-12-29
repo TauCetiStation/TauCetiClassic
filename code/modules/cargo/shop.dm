@@ -25,6 +25,8 @@ var/global/online_shop_referrer_revenue = 0.50
 
 /datum/shop_lot
 	var/name = "Лот"
+	/// Keep the original item name in the lot hash, even if a Russian label is available.
+	var/display_name
 	var/description = "Описание лота"
 	var/price = 0
 	var/number = 1
@@ -46,6 +48,7 @@ var/global/online_shop_referrer_revenue = 0.50
 	global.online_shop_lots["[global.online_shop_number]"] = src
 
 	src.name = name
+	display_name = name
 	src.description = description
 	src.price = price
 	src.category = category
@@ -76,7 +79,7 @@ var/global/online_shop_referrer_revenue = 0.50
 /datum/shop_lot/proc/get_seller()
 	var/datum/money_account/MA = get_account(account)
 
-	return MA ? MA.owner_name : "Unknown"
+	return MA ? MA.owner_name : "неизвестен"
 
 /datum/shop_lot/proc/get_price_string()
 	var/price_str = "[get_discounted_price() + get_delivery_cost()]"
@@ -87,7 +90,7 @@ var/global/online_shop_referrer_revenue = 0.50
 
 /datum/shop_lot/proc/to_list()
 	return list(
-		"name" = name,
+		"name" = display_name,
 		"description" = src.description,
 		"price" = get_price_string(),
 		"number" = number,
@@ -133,14 +136,17 @@ var/global/online_shop_referrer_revenue = 0.50
 		package.lot_lock_image = null
 		return
 
-/proc/create_onlineshop_item(obj/Item, lot_name, lot_desc, lot_price, lot_category, lot_account, item_icon)
+/proc/create_onlineshop_item(obj/Item, lot_name, lot_desc, lot_price, lot_category, lot_account, item_icon, lot_label)
 	var/market_price = export_item_and_contents(Item, FALSE, FALSE, dry_run=TRUE)
 	var/datum/shop_lot/Lot = new /datum/shop_lot(lot_name, lot_desc, lot_price, lot_category, lot_account, item_icon, "[REF(Item)]", market_price)
 
+	if(lot_label)
+		Lot.display_name = lot_label
+
 	global.shop_categories[lot_category]++
 
-	Item.name = "Посылка номер: [global.online_shop_number]"
-	Item.desc = "Наименование: [lot_name], Описание: [lot_desc], Цена: [lot_price]"
+	Item.name = "Посылка №[global.online_shop_number]"
+	Item.desc = "Товар — [Lot.display_name]. Описание — [lot_desc]. Цена — [lot_price]$."
 
 	if(istype(Item, /obj/structure/bigDelivery))
 		var/obj/structure/bigDelivery/Package = Item
@@ -178,8 +184,8 @@ var/global/online_shop_referrer_revenue = 0.50
 
 	global.shop_categories[Lot.category]--
 
-	charge_to_account(MA.account_number, global.cargo_account.account_number, "Предоплата за покупку [Lot.name] в магазине '[CARGOSHOPNAME]'", CARGOSHOPNAME, -delivery_cost)
-	charge_to_account(global.cargo_account.account_number, MA.account_number, "Предоплата за покупку [Lot.name] в магазине '[CARGOSHOPNAME]'", CARGOSHOPNAME, delivery_cost)
+	charge_to_account(MA.account_number, global.cargo_account.account_number, "Предоплата за покупку [Lot.display_name] в магазине '[CARGOSHOPNAME]'", CARGOSHOPNAME, -delivery_cost)
+	charge_to_account(global.cargo_account.account_number, MA.account_number, "Предоплата за покупку [Lot.display_name] в магазине '[CARGOSHOPNAME]'", CARGOSHOPNAME, delivery_cost)
 
 	for(var/obj/machinery/computer/cargo/Console in global.cargo_consoles)
 		if(istype(Console, /obj/machinery/computer/cargo/request))
@@ -192,12 +198,12 @@ var/global/online_shop_referrer_revenue = 0.50
 		var/obj/item/weapon/paper/P = new(get_turf(Console.loc))
 
 		P.name = "Заказ предмета №[Lot.number] из магазина"
-		P.info += "Посылка номер №[Lot.number]<br>"
-		P.info += "Наименование: [Lot.name]<br>"
+		P.info += "Посылка №[Lot.number]<br>"
+		P.info += "Наименование: [Lot.display_name]<br>"
 		P.info += "Цена: [Lot.price]$<br>"
 		P.info += "Категория: [Lot.category][color_string]<br>"
 		P.info += "Время заказа: [worldtime2text()]<br>"
-		P.info += "Заказал: [orderer_name ? orderer_name : "Unknown"]<br>"
+		P.info += "Заказчик: [orderer_name ? orderer_name : "неизвестен"]<br>"
 		P.info += "Подпись заказчика: <span class=\"sign_field\"></span><br>"
 		P.info += "Комментарий: [destination]<br>"
 		P.info += "<hr>"
@@ -224,22 +230,22 @@ var/global/online_shop_referrer_revenue = 0.50
 	var/datum/money_account/MA = get_account(account_number)
 	if(!MA)
 		if(user)
-			to_chat(user, "<span class='notice'>ОШИБКА: Никакой счёт не подвязан к данному КПК.</span>")
+			to_chat(user, "<span class='notice'>К этому КПК не привязан счёт.</span>")
 		return FALSE
 
 	if(postpayment > MA.money)
 		if(user)
-			to_chat(user, "<span class='notice'>ОШИБКА: Недостаточно средств.</span>")
+			to_chat(user, "<span class='notice'>Недостаточно средств.</span>")
 		return FALSE
 
 	Lot.mark_delivered()
 
 	if(global.online_shop_discount)
-		charge_to_account(Lot.account, global.cargo_account.account_number, "Возмещение скидки на [Lot.name] в магазине '[CARGOSHOPNAME]'", CARGOSHOPNAME, Lot.price - postpayment)
-		charge_to_account(global.cargo_account.account_number, MA.account_number, "Возмещение скидки на [Lot.name] в магазине '[CARGOSHOPNAME]'", CARGOSHOPNAME, -(Lot.price - postpayment))
+		charge_to_account(Lot.account, global.cargo_account.account_number, "Возмещение скидки на [Lot.display_name] в магазине '[CARGOSHOPNAME]'", CARGOSHOPNAME, Lot.price - postpayment)
+		charge_to_account(global.cargo_account.account_number, MA.account_number, "Возмещение скидки на [Lot.display_name] в магазине '[CARGOSHOPNAME]'", CARGOSHOPNAME, -(Lot.price - postpayment))
 
-	charge_to_account(MA.account_number, global.cargo_account.account_number, "Счёт за покупку [Lot.name] в магазине '[CARGOSHOPNAME]'", CARGOSHOPNAME, -postpayment)
-	charge_to_account(Lot.account, global.cargo_account.account_number, "Прибыль за продажу [Lot.name] в магазине '[CARGOSHOPNAME]'", CARGOSHOPNAME, postpayment)
+	charge_to_account(MA.account_number, global.cargo_account.account_number, "Счёт за покупку [Lot.display_name] в магазине '[CARGOSHOPNAME]'", CARGOSHOPNAME, -postpayment)
+	charge_to_account(Lot.account, global.cargo_account.account_number, "Прибыль за продажу [Lot.display_name] в магазине '[CARGOSHOPNAME]'", CARGOSHOPNAME, postpayment)
 
 	if(Lot.referrer_account)
 		var/datum/money_account/referrer_acc = get_account(Lot.referrer_account)
@@ -307,8 +313,11 @@ var/global/online_shop_referrer_revenue = 0.50
 
 /proc/object2onlineshop_package(obj/Item, force_color = null, hide_info = FALSE)
 	var/lot_name = Item.name
+	var/lot_label
 	if(hide_info)
 		lot_name = "Почтовое отправление"
+	else if(Item.name == initial(Item.name) && Item.cases)
+		lot_label = C_CASE(Item, NOMINATIVE_CASE)
 	var/lot_desc = Item.price_tag["description"]
 	var/lot_price = Item.price_tag["price"]
 	var/lot_category = Item.price_tag["category"]
@@ -327,7 +336,7 @@ var/global/online_shop_referrer_revenue = 0.50
 	if(hide_info)
 		item_icon = bicon(Item)
 
-	create_onlineshop_item(Item, lot_name, lot_desc, lot_price, lot_category, lot_account, item_icon)
+	create_onlineshop_item(Item, lot_name, lot_desc, lot_price, lot_category, lot_account, item_icon, lot_label)
 
 	return Item
 
@@ -335,7 +344,9 @@ var/global/list/random_onlineshop_items = list()
 ADD_TO_GLOBAL_LIST(/obj/random_shop_item, random_onlineshop_items)
 /obj/random_shop_item
 	name = "Random OnlineShop item"
-	desc = "Случайный товар для грузторга."
+	cases = list("случайный товар для «ГрузТорга»", "случайного товара для «ГрузТорга»", "случайному товару для «ГрузТорга»", "случайный товар для «ГрузТорга»", "случайным товаром для «ГрузТорга»", "случайном товаре для «ГрузТорга»")
+	gender = MALE
+	desc = "На месте этой метки появится случайный товар для «ГрузТорга»."
 	icon = 'icons/obj/package_wrap.dmi'
 	icon_state = "deliverycrateSmall"
 	flags = ABSTRACT
@@ -367,7 +378,7 @@ ADD_TO_GLOBAL_LIST(/obj/random_shop_item, random_onlineshop_items)
 		return
 
 	var/data = "<div class='Section'><center><table class='shop' style='width: 100%;'><tbody>"
-	data += "<tr><th colspan='4' class='cargo'>Успейте купить [lot.name] <B>в магазине '[CARGOSHOPNAME]'!</B></th></tr>"
+	data += "<tr><th colspan='4' class='cargo'>Предложение магазина <B>«[CARGOSHOPNAME]»</B> — [lot.display_name]</th></tr>"
 	data += "<tr><td rowspan='2'>[lot.item_icon]<br></td>"
 	data += "<td colspan='2'><B>Цена: </B><span class='good'><SMALL><I>[lot.get_price_string()]$</I></SMALL></span></td>"
 
