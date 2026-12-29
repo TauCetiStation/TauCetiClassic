@@ -1,6 +1,8 @@
 /obj/machinery/computer/card
 	name = "Identification Computer"
-	desc = "Terminal for programming NanoTrasen employee ID cards to access parts of the station."
+	cases = list("консоль управления ID-картами", "консоли управления ID-картами", "консоли управления ID-картами", "консоль управления ID-картами", "консолью управления ID-картами", "консоли управления ID-картами")
+	gender = FEMALE
+	desc = "Позволяет менять должности и права доступа на ID-картах сотрудников NanoTrasen."
 	icon_state = "id"
 	light_color = "#0099ff"
 	req_access = list(access_change_ids)
@@ -27,7 +29,7 @@
 	var/list/formatted = list()
 	for(var/job in jobs)
 		formatted.Add(list(list(
-			"display_name" = replacetext(job, " ", "&nbsp"),
+			"display_name" = job_title_ru(job),
 			"target_rank" = get_target_rank(),
 				"job" = job)))
 
@@ -35,14 +37,14 @@
 
 /obj/machinery/computer/card/AltClick(mob/user)
 	if(!user.IsAdvancedToolUser())
-		to_chat(user, "<span class='warning'>You can not comprehend what to do with this.</span>")
+		to_chat(user, "<span class='warning'>Вы не понимаете, как пользоваться консолью.</span>")
 		return
 	if(Adjacent(user))
 		eject_id()
 
 /obj/machinery/computer/card/verb/eject_id()
 	set category = "Object"
-	set name = "Eject ID Card"
+	set name = "Извлечь ID-карту"
 	set src in oview(1)
 
 	if(!usr || usr.incapacitated() || issilicon(usr))	return
@@ -50,7 +52,7 @@
 	if(modify)
 		if(!do_skill_checks(usr))
 			return
-		to_chat(usr, "You remove \the [modify] from \the [src].")
+		to_chat(usr, "Вы извлекаете из консоли карту «[modify.get_id_label_ru()]».")
 		modify.loc = get_turf(src)
 		if(!usr.get_active_hand())
 			usr.put_in_hands(modify)
@@ -59,14 +61,14 @@
 	else if(scan)
 		if(!do_skill_checks(usr))
 			return
-		to_chat(usr, "You remove \the [scan] from \the [src].")
+		to_chat(usr, "Вы извлекаете из консоли карту «[scan.get_id_label_ru()]».")
 		scan.loc = get_turf(src)
 		if(!usr.get_active_hand())
 			usr.put_in_hands(scan)
 		scan = null
 		playsound(src, 'sound/machines/terminal_insert.ogg', VOL_EFFECTS_MASTER, null, FALSE)
 	else
-		to_chat(usr, "There is nothing to remove from the console.")
+		to_chat(usr, "В консоли нет карт.")
 	return
 
 /obj/machinery/computer/card/attackby(obj/item/weapon/card/id/id_card, mob/user)
@@ -91,14 +93,15 @@
 /obj/machinery/computer/card/ui_interact(mob/user, ui_key="main", datum/nanoui/ui=null)
 	var/data[0]
 	data["src"] = "\ref[src]"
-	data["station_name"] = station_name()
+	data["station_name"] = station_name_ru()
 	data["mode"] = mode
 	data["printing"] = printing
 	data["manifest"] = data_core ? data_core.html_manifest(monochrome=0) : null
-	data["target_name"] = modify ? modify.name : "-----"
+	data["target_name"] = modify ? modify.get_id_label_ru() : "-----"
 	data["target_owner"] = modify && modify.registered_name ? modify.registered_name : "-----"
 	data["target_rank"] = get_target_rank()
-	data["scan_name"] = scan ? scan.name : "-----"
+	data["target_rank_label"] = job_title_ru(data["target_rank"])
+	data["scan_name"] = scan ? scan.get_id_label_ru() : "-----"
 	data["authenticated"] = is_authenticated()
 	data["has_modify"] = !!modify
 	data["account_number"] = modify ? modify.associated_account_number : null
@@ -119,14 +122,14 @@
 
 	if(mode == 2)
 		var/list/jobsCategories = list(
-			list(title = "Command", jobs = SSjob.departments_occupations[DEP_COMMAND], color = "#aac1ee"),
-			list(title = "Special", jobs = SSjob.departments_occupations[DEP_SPECIAL], color = "#6c7391"),
-			list(title = "Engineering", jobs = SSjob.departments_occupations[DEP_ENGINEERING], color = "#ffd699"),
-			list(title = "Security", jobs = SSjob.departments_occupations[DEP_SECURITY], color = "#ff9999"),
-			list(title = "Synthetic", jobs = SSjob.departments_occupations[DEP_SILICON], color = "#ccffcc"),
-			list(title = "Service", jobs = SSjob.departments_occupations[DEP_CIVILIAN], color = "#cccccc"),
-			list(title = "Medical", jobs = SSjob.departments_occupations[DEP_MEDICAL], color = "#99ffe6"),
-			list(title = "Science", jobs = SSjob.departments_occupations[DEP_SCIENCE], color = "#e6b3e6"),
+			list(title = "Командование", jobs = SSjob.departments_occupations[DEP_COMMAND], color = "#aac1ee"),
+			list(title = "Особый отдел", jobs = SSjob.departments_occupations[DEP_SPECIAL], color = "#6c7391"),
+			list(title = "Инженерия", jobs = SSjob.departments_occupations[DEP_ENGINEERING], color = "#ffd699"),
+			list(title = "Служба безопасности", jobs = SSjob.departments_occupations[DEP_SECURITY], color = "#ff9999"),
+			list(title = "Синтетики", jobs = SSjob.departments_occupations[DEP_SILICON], color = "#ccffcc"),
+			list(title = "Обслуживание", jobs = SSjob.departments_occupations[DEP_CIVILIAN], color = "#cccccc"),
+			list(title = "Медицина", jobs = SSjob.departments_occupations[DEP_MEDICAL], color = "#99ffe6"),
+			list(title = "Наука", jobs = SSjob.departments_occupations[DEP_SCIENCE], color = "#e6b3e6"),
 		)
 
 		for(var/jobCategory in jobsCategories)
@@ -137,7 +140,7 @@
 				var/datum/job/job = SSjob.name_occupations[jobTitle]
 				if(!job)
 					continue
-				newJobsList += list(list("name" = jobTitle, "quota" = job.quota))
+				newJobsList += list(list("name" = jobTitle, "label" = job_title_ru(jobTitle), "quota" = job.quota))
 
 			jobCategory["jobs"] = newJobsList
 
@@ -147,7 +150,7 @@
 		var/list/all_centcom_access = list()
 		for(var/access in get_all_centcom_access())
 			all_centcom_access.Add(list(list(
-				"desc" = replacetext(get_centcom_access_desc(access), " ", "&nbsp"),
+				"desc" = get_centcom_access_desc(access),
 				"ref" = access,
 				"allowed" = (access in modify.access) ? 1 : 0)))
 
@@ -161,7 +164,7 @@
 				if (get_access_desc(access))
 					region_allowed += (access in modify.access) ? 1 : 0
 					accesses.Add(list(list(
-						"desc" = replacetext(get_access_desc(access), " ", "&nbsp"),
+						"desc" = get_access_desc(access),
 						"ref" = access,
 						"allowed" = (access in modify.access) ? 1 : 0)))
 
@@ -175,7 +178,7 @@
 
 	ui = nanomanager.try_update_ui(user, src, ui_key, ui, data)
 	if (!ui)
-		ui = new(user, src, ui_key, "identification_computer.tmpl", src.name, 600, 700)
+		ui = new(user, src, ui_key, "identification_computer.tmpl", C_CASE(src, NOMINATIVE_CASE), 780, 700)
 		ui.set_initial_data(data)
 		ui.open()
 
@@ -260,21 +263,21 @@
 				var/new_salary = 0
 				var/datum/job/jobdatum
 				if(t1 == "Custom")
-					var/temp_t = sanitize(input("Enter a custom job assignment.","Assignment"), 45)
+					var/temp_t = sanitize(input("Введите название должности.","Своя должность"), 45)
 					//let custom jobs function as an impromptu alt title, mainly for sechuds
 					if(temp_t && modify)
 						modify.assignment = temp_t
 						var/list/dep_choices = list(
-							DEP_COMMAND,
-							DEP_SPECIAL,
-							DEP_SECURITY,
-							DEP_ENGINEERING,
-							DEP_MEDICAL,
-							DEP_SCIENCE,
-							DEP_CIVILIAN
+							"Командование" = DEP_COMMAND,
+							"Особый отдел" = DEP_SPECIAL,
+							"Служба безопасности" = DEP_SECURITY,
+							"Инженерия" = DEP_ENGINEERING,
+							"Медицина" = DEP_MEDICAL,
+							"Наука" = DEP_SCIENCE,
+							"Гражданский персонал" = DEP_CIVILIAN
 						)
-						var/chosen_dep = input("Select department for '[temp_t]' (determines position in crew manifest):", "Department") as anything in dep_choices | null
-						modify.custom_department = chosen_dep
+						var/chosen_dep = input("В каком отделе показать должность «[temp_t]» в списке экипажа?", "Отдел") as anything in dep_choices | null
+						modify.custom_department = chosen_dep ? dep_choices[chosen_dep] : null
 				else
 					var/list/access = list()
 					for(var/datum/job/J as anything in SSjob.active_occupations)
@@ -282,7 +285,7 @@
 							jobdatum = J
 							break
 					if(!jobdatum)
-						to_chat(usr, "<span class='warning'>No log exists for this job: [t1]</span>")
+						to_chat(usr, "<span class='warning'>Должность «[t1]» не найдена.</span>")
 						return
 
 					access = jobdatum.get_access()
@@ -302,7 +305,7 @@
 					if(temp_name)
 						modify.registered_name = temp_name
 					else
-						visible_message("<span class='notice'>[src] buzzes rudely.</span>")
+						visible_message("<span class='notice'>Консоль раздражённо гудит.</span>")
 			nanomanager.update_uis(src)
 
 		if ("account")
@@ -312,7 +315,7 @@
 					if(account)
 						modify.associated_account_number = account.account_number
 					else
-						to_chat(usr, "<span class='warning'> Account with such number does not exist!</span>")
+						to_chat(usr, "<span class='warning'>Счёта с таким номером нет!</span>")
 			nanomanager.update_uis(src)
 
 		if ("mode")
@@ -327,27 +330,27 @@
 
 					var/obj/item/weapon/paper/P = new(loc)
 					if (mode)
-						P.name = text("crew manifest ([])", worldtime2text())
-						P.info = {"<h4>Crew Manifest</h4>
+						P.name = text("список экипажа ([])", worldtime2text())
+						P.info = {"<h4>Список экипажа</h4>
 							<br>
 							[data_core ? data_core.html_manifest(monochrome=0) : ""]
 						"}
 						P.update_icon()
 					else if (modify)
-						P.name = "access report"
-						P.info = {"<h4>Access Report</h4>
-							<u>Prepared By:</u> [scan?.registered_name ? scan.registered_name : "Unknown"]<br>
-							<u>For:</u> [modify.registered_name ? modify.registered_name : "Unregistered"]<br>
+						P.name = "отчёт о правах доступа"
+						P.info = {"<h4>Отчёт о правах доступа</h4>
+							<u>Составитель:</u> [scan?.registered_name ? scan.registered_name : "неизвестен"]<br>
+							<u>Владелец карты:</u> [modify.registered_name ? modify.registered_name : "не зарегистрирован"]<br>
 							<hr>
-							<u>Assignment:</u> [modify.assignment]<br>
-							<u>Account Number:</u> #[modify.associated_account_number]<br>
-							<u>Blood Type:</u> [modify.blood_type]<br><br>
-							<u>Access:</u><br>
+							<u>Должность:</u> [job_title_ru(get_target_rank())]<br>
+							<u>Номер счёта:</u> #[modify.associated_account_number]<br>
+							<u>Группа крови:</u> [modify.blood_type]<br><br>
+							<u>Права доступа:</u><br>
 						"}
 						P.update_icon()
 
 						for(var/A in modify.access)
-							P.info += "  [get_access_desc(A)]"
+							P.info += "[is_centcom() ? (get_centcom_access_desc(A) || get_access_desc(A)) : get_access_desc(A)]<br>"
 
 		if ("terminate")
 			if (is_authenticated())
@@ -381,5 +384,6 @@
 
 /obj/machinery/computer/card/centcom
 	name = "CentCom Identification Computer"
+	cases = list("консоль управления ID-картами Центкома", "консоли управления ID-картами Центкома", "консоли управления ID-картами Центкома", "консоль управления ID-картами Центкома", "консолью управления ID-картами Центкома", "консоли управления ID-картами Центкома")
 	circuit = /obj/item/weapon/circuitboard/card/centcom
 	req_access = list(access_cent_captain)

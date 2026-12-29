@@ -174,20 +174,29 @@ using /obj/effect/datacore/proc/manifest_inject( )
 		.manifest tr.alt td {[monochrome?"border-top-width: 2px":"background-color: #DEF"]}
 	</style></head>
 	<table class="manifest" width='350px'>
-	<tr class='head'><th>Name</th><th>Rank</th><th>Status</th></tr>
+	<tr class='head'><th>Имя</th><th>Должность</th><th>Состояние</th></tr>
 	"}
+	var/static/list/status_labels = list(
+		"Active" = "Активен",
+		"Inactive" = "Неактивен",
+		"*Deceased*" = "*Погиб*",
+		"*SSD*" = "*ССД*",
+		"Physically Unfit" = "Не годен к работе",
+		"Disabled" = "Нетрудоспособен",
+		"Unknown" = "Неизвестно",
+	)
 	var/even = 0
 	// Formating keyword -> Description
 	var/list/departments_list = list(\
-		"heads" = "Heads",\
-		"centcom" = "Special Department",\
-		"sec" = "Security",\
-		"eng" = "Engineering",\
-		"med" = "Medical",\
-		"sci" = "Science",\
-		"civ" = "Civilian",\
-		"bot" = "Silicon",\
-		"misc" = "Miscellaneous"\
+		"heads" = "Командование",\
+		"centcom" = "Особый отдел",\
+		"sec" = "Служба безопасности",\
+		"eng" = "Инженерный отдел",\
+		"med" = "Медицинский отдел",\
+		"sci" = "Научный отдел",\
+		"civ" = "Гражданский персонал",\
+		"bot" = "Синтетики",\
+		"misc" = "Прочие"\
 	)
 	var/list/inactive_players_namejob = new()
 	// Collect inactive players-jobs if OOC
@@ -203,22 +212,22 @@ using /obj/effect/datacore/proc/manifest_inject( )
 			for(person in PDA_Manifest[dep])
 				dat += "<tr[even ? " class='alt'" : ""]>"
 				dat += "<td>[person["name"]]</td>"
-				dat += "<td>[person["rank"]]</td>"
+				dat += "<td>[job_title_ru(person["rank"])]</td>"
 				// Show real activity player
 				if (OOC)
 					var/namejob = "[person["name"]]/[person["rank"]]"
 					if(namejob in inactive_players_namejob)
-						dat += "<td>Inactive</td>"
+						dat += "<td>Неактивен</td>"
 					else
-						dat += "<td>[person["active"]]</td>"
+						dat += "<td>[status_labels[person["active"]] || person["active"]]</td>"
 				// Show record activity
 				else
-					dat += "<td>[person["active"]]</td>"
+					dat += "<td>[status_labels[person["active"]] || person["active"]]</td>"
 				dat +="</tr>"
 				even = !even
 		even = 0
 	if ((OOC || silicon) && Silicon_Manifest.len)
-		dat += "<tr><th colspan=3>Silicon</th></tr>"
+		dat += "<tr><th colspan=3>Синтетики</th></tr>"
 		for (var/list/D in Silicon_Manifest)
 			if (!istype(D))
 				continue
@@ -235,7 +244,7 @@ using /obj/effect/datacore/proc/manifest_inject( )
 				if (!usr_net || (usr_net != D["net"]))
 					continue
 			dat += "<tr[even ? " class='alt'" : ""]>"
-			dat += "<td>[D["name"]]</td><td>[D["rank"]]</td><td>[D["active"]]</td>"
+			dat += "<td>[D["name"]]</td><td>[job_title_ru(D["rank"])]</td><td>[status_labels[D["active"]] || D["active"]]</td>"
 			dat += "</tr>"
 			even = !even
 	dat += "</table>"

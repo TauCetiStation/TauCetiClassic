@@ -72,6 +72,9 @@
 		"Mechatronic Engineer" = "Инженер-мехатроник",
 		"Android" = "Андроид",
 		"Robot" = "Робот",
+		"Unassigned" = "Без должности",
+		"Terminated" = "Уволен",
+		"Unknown" = "Неизвестно",
 	)
 	return labels[title] || title
 
