@@ -76427,6 +76427,9 @@
 	icon_state = "dark"
 	},
 /area/station/cargo/recycleroffice)
+"izd" = (
+/turf/simulated/wall/r_wall,
+/area/station/civilian/library)
 "iAb" = (
 /obj/structure/sign/warning/securearea{
 	desc = "A warning sign which reads 'HIGH VOLTAGE'";
@@ -135443,16 +135446,16 @@ byB
 byZ
 bPu
 ctz
-aKs
-aKs
-aKs
-aKs
-aKs
-aKs
-aKs
+izd
+izd
+izd
+izd
+izd
+izd
+izd
 hQu
-aKs
-aKs
+izd
+izd
 cIA
 cak
 cGP
@@ -135700,7 +135703,7 @@ rRE
 azm
 cjG
 jvb
-aKs
+izd
 bXV
 cbR
 cxk
@@ -135709,7 +135712,7 @@ fPM
 aSq
 cBk
 aSo
-aKs
+izd
 aKs
 aKs
 hrb
@@ -135957,7 +135960,7 @@ uqx
 bab
 bPL
 bSy
-aKs
+izd
 jab
 dZb
 dZb
@@ -135966,7 +135969,7 @@ fyp
 iTb
 aVk
 aSs
-aKs
+izd
 oUd
 juH
 bhD
@@ -136214,7 +136217,7 @@ uqx
 awC
 bPE
 bSy
-aKs
+izd
 jab
 dZb
 dZb
@@ -136223,7 +136226,7 @@ xhz
 iWb
 cBl
 bHv
-aKs
+izd
 aYp
 baH
 cJF
@@ -136471,16 +136474,16 @@ crY
 awC
 bPu
 jvb
-aKs
+izd
 coN
 czO
 coQ
 aVj
-aKs
-aKs
+izd
+izd
 aQi
-aKs
-aKs
+izd
+izd
 jTn
 baH
 cLD
@@ -136728,12 +136731,12 @@ aIU
 bOp
 aGc
 coK
-aKs
-aKs
-aKs
-aKs
-aKs
-aKs
+izd
+izd
+izd
+izd
+izd
+izd
 idb
 arG
 awi
