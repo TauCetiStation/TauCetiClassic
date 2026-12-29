@@ -1,5 +1,7 @@
 /obj/nano_module/alarm_monitor
 	name = "Alarm monitor"
+	cases = list("монитор тревог", "монитора тревог", "монитору тревог", "монитор тревог", "монитором тревог", "мониторе тревог")
+	gender = MALE
 	var/list_cameras = 0						// Whether or not to list camera references. A future goal would be to merge this with the enginering/security camera console. Currently really only for AI-use.
 	var/list/datum/alarm_handler/alarm_handlers // The particular list of alarm handlers this alarm monitor should present to the user.
 
@@ -90,7 +92,7 @@
 
 	ui = nanomanager.try_update_ui(user, src, ui_key, ui, data, force_open)
 	if (!ui)
-		ui = new(user, src, ui_key, "alarm_monitor.tmpl", "Alarm Monitoring Console", 800, 600)
+		ui = new(user, src, ui_key, "alarm_monitor.tmpl", "Монитор тревог", 800, 600)
 		ui.set_initial_data(data)
 		ui.open()
 		ui.set_auto_update(1)
