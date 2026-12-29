@@ -5,10 +5,22 @@
 //BIG NOTE: Don't add living things to crates, that's bad, it will break the shuttle.
 //NEW NOTE: Do NOT set the price of any crates below 7 points. Doing so allows infinite points.
 
-var/global/list/all_supply_groups = list("Operations","Security","Hospitality","Engineering","Medical / Science","Hydroponics","Mining","Supply","Miscellaneous")
+var/global/list/all_supply_groups = list(
+	"Operations" = "Обеспечение станции",
+	"Security" = "Безопасность",
+	"Hospitality" = "Обслуживание",
+	"Engineering" = "Инженерия",
+	"Medical / Science" = "Медицина и наука",
+	"Hydroponics" = "Гидропоника",
+	"Mining" = "Горное дело",
+	"Supply" = "Снабжение",
+	"Miscellaneous" = "Разное",
+)
 
 /datum/supply_pack
 	var/name = "Crate"
+	/// Display text only. The shuttle indexes orders by ckey(name).
+	var/name_ru
 	var/group = "Operations"
 	var/true_manifest = ""
 	var/hidden = FALSE
@@ -32,12 +44,13 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/New()
 	all_supply_pack += src
+	if(!name_ru)
+		name_ru = name == "Crate" ? "Ящик" : name
 	true_manifest += "<ul>"
 	for(var/path in contains)
 		if(!path)
 			continue
-		var/atom/movable/AM = path
-		true_manifest += "<li>[initial(AM.name)]</li>"
+		true_manifest += "<li>[supply_item_name(path)]</li>"
 	true_manifest += "</ul>"
 
 	calculate_cost()
@@ -89,6 +102,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/mule
 	name = "MULEbot Crate"
+	name_ru = "Грузовой робот MULE"
 	contains = list(/obj/machinery/bot/mulebot)
 	additional_costs = 500
 	crate_type = /obj/structure/largecrate/mule
@@ -97,6 +111,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/artscrafts
 	name = "Arts and Crafts supplies"
+	name_ru = "Набор для творчества"
 	contains = list(/obj/item/weapon/storage/fancy/crayons,
 					/obj/item/device/camera,
 					/obj/item/device/camera_film,
@@ -124,6 +139,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/price_scanner
 	name = "Export scanners"
+	name_ru = "Экспортные сканеры"
 	contains = list(/obj/item/device/export_scanner,
 					/obj/item/device/export_scanner)
 	crate_name = "Export scanners crate"
@@ -131,6 +147,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/bureaucracy
 	name = "Bureaucracy Crate"
+	name_ru = "Канцелярские принадлежности"
 	contains = list(/obj/item/weapon/stamp/denied,
 					/obj/item/weapon/stamp/approve,
 					/obj/item/weapon/clipboard,
@@ -151,6 +168,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/specialops
 	name = "Special Ops supplies"
+	name_ru = "Снаряжение спецназа"
 	contains = list(/obj/item/weapon/storage/box/emps,
 					/obj/item/weapon/grenade/smokebomb,
 					/obj/item/weapon/grenade/smokebomb,
@@ -165,6 +183,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/energy
 	name = "Weapons crate"
+	name_ru = "Оружие"
 	contains = list(/obj/item/weapon/melee/baton,
 					/obj/item/weapon/melee/baton,
 					/obj/item/weapon/gun/energy/laser/big,
@@ -179,6 +198,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/ballistic/smg
 	name = ".38 SMG crate"
+	name_ru = "Пистолеты-пулемёты калибра .38"
 	contains = list(/obj/item/weapon/gun/projectile/automatic/l13,
 					/obj/item/weapon/gun/projectile/automatic/l13,
 					/obj/item/weapon/gun/projectile/automatic/l13)
@@ -190,6 +210,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/ballistic/smg_magazine
 	name = ".38 magazine"
+	name_ru = "Магазины калибра .38"
 	contains = list(/obj/item/ammo_box/magazine/l13/lethal,
 					/obj/item/ammo_box/magazine/l13/lethal,
 					/obj/item/ammo_box/magazine/l13/lethal,
@@ -204,6 +225,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/ballistic/smg_magazine_rubber
 	name = ".38 magazine (rubber)"
+	name_ru = "Магазины калибра .38 с резиновыми пулями"
 	contains = list(/obj/item/ammo_box/magazine/l13,
 					/obj/item/ammo_box/magazine/l13,
 					/obj/item/ammo_box/magazine/l13,
@@ -219,6 +241,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/ballistic/pistol
 	name = "9mm pistol crate"
+	name_ru = "Пистолеты калибра 9 мм"
 	contains = list(/obj/item/weapon/gun/projectile/automatic/pistol/glock,
 					/obj/item/weapon/gun/projectile/automatic/pistol/glock,
 					/obj/item/weapon/gun/projectile/automatic/pistol/glock)
@@ -230,6 +253,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/ballistic/pistol_magazine
 	name = "9mm magazine"
+	name_ru = "Магазины калибра 9 мм"
 	contains = list(/obj/item/ammo_box/magazine/glock,
 					/obj/item/ammo_box/magazine/glock,
 					/obj/item/ammo_box/magazine/glock,
@@ -244,6 +268,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/ballistic/pistol_magazine_rubber
 	name = "9mm magazine (rubber)"
+	name_ru = "Магазины калибра 9 мм с резиновыми пулями"
 	contains = list(/obj/item/ammo_box/magazine/glock/rubber,
 					/obj/item/ammo_box/magazine/glock/rubber,
 					/obj/item/ammo_box/magazine/glock/rubber,
@@ -258,6 +283,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/eweapons
 	name = "Experimental weapons crate"
+	name_ru = "Экспериментальное оружие"
 	contains = list(/obj/item/weapon/flamethrower/full,
 					/obj/item/weapon/tank/phoron,
 					/obj/item/weapon/tank/phoron,
@@ -270,6 +296,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/armor
 	name = "Armor crate"
+	name_ru = "Бронежилеты и шлемы"
 	contains = list(/obj/item/clothing/head/helmet,
 					/obj/item/clothing/head/helmet,
 					/obj/item/clothing/suit/storage/flak,
@@ -281,6 +308,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/riot
 	name = "Riot gear crate"
+	name_ru = "Снаряжение для подавления беспорядков"
 	contains = list(/obj/item/weapon/melee/baton,
 					/obj/item/weapon/melee/baton,
 					/obj/item/weapon/melee/baton,
@@ -306,6 +334,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/mind_shields
 	name = "Mind shields implant crate"
+	name_ru = "Импланты защиты разума"
 	contains = list (/obj/item/weapon/storage/lockbox/mind_shields)
 	additional_costs = 200
 	crate_type = /obj/structure/closet/crate/secure
@@ -315,6 +344,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/loyalty
 	name = "Loyalty implant crate"
+	name_ru = "Импланты лояльности"
 	contains = list (/obj/item/weapon/storage/lockbox/loyalty)
 	additional_costs = 200
 	crate_type = /obj/structure/closet/crate/secure
@@ -324,6 +354,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/ballistic
 	name = "Ballistic gear crate"
+	name_ru = "Дробовики и пуленепробиваемая броня"
 	contains = list(/obj/item/clothing/suit/storage/flak/bulletproof,
 					/obj/item/clothing/suit/storage/flak/bulletproof,
 					/obj/item/clothing/head/helmet/bulletproof,
@@ -338,6 +369,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/energy/erifle
 	name = "Energy marksman crate"
+	name_ru = "Снаряжение снайпера с энергетической винтовкой"
 	contains = list(/obj/item/clothing/suit/armor/laserproof,
 					/obj/item/clothing/suit/armor/laserproof,
 					/obj/item/clothing/head/helmet/laserproof,
@@ -352,6 +384,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/ballistic/shotgunammo_nonlethal
 	name = "Shotgun shells (non-lethal)"
+	name_ru = "Нелетальные патроны для дробовика"
 	contains = list(/obj/item/ammo_box/eight_shells/beanbag,
 					/obj/item/ammo_box/eight_shells/beanbag,
 					/obj/item/ammo_box/eight_shells/beanbag,
@@ -368,6 +401,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/ballistic/shotgunammo_slug
 	name = "Shotgun shells (slug)"
+	name_ru = "Пулевые патроны для дробовика"
 	contains = list(/obj/item/ammo_box/eight_shells,
 					/obj/item/ammo_box/eight_shells,
 					/obj/item/ammo_box/eight_shells,
@@ -381,6 +415,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/ballistic/shotgunammo_buckshot
 	name = "Shotgun shells (buckshot)"
+	name_ru = "Патроны с картечью для дробовика"
 	contains = list(/obj/item/ammo_box/eight_shells/buckshot,
 					/obj/item/ammo_box/eight_shells/buckshot,
 					/obj/item/ammo_box/eight_shells/buckshot,
@@ -394,6 +429,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/shotgunammo_incendiary
 	name = "Shotgun shells (incendiary)"
+	name_ru = "Зажигательные патроны для дробовика"
 	contains = list(/obj/item/ammo_box/eight_shells/incendiary,
 					/obj/item/ammo_box/eight_shells/incendiary,
 					/obj/item/ammo_box/eight_shells/incendiary,
@@ -405,6 +441,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/ballistic/r4046
 	name = "40x46mm rubber grenades"
+	name_ru = "Травматические гранаты 40×46 мм"
 	contains = list(/obj/item/weapon/storage/box/r4046/rubber,
 					/obj/item/weapon/storage/box/r4046/rubber)
 	additional_costs = 260
@@ -415,6 +452,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/ballistic/exp4046
 	name = "40x46mm explosive grenades"
+	name_ru = "Разрывные гранаты 40×46 мм"
 	contains = list(/obj/item/weapon/storage/box/r4046/explosion,
 					/obj/item/weapon/storage/box/r4046/explosion)
 	additional_costs = 520
@@ -426,6 +464,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/ballistic/m79
 	name = "m79 grenade launcher"
+	name_ru = "Гранатомёт M79"
 	contains = list(/obj/item/weapon/gun/projectile/grenade_launcher/m79,
 					/obj/item/weapon/storage/box/r4046/rubber)
 	additional_costs = 110
@@ -436,6 +475,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/energy/ion_rifle
 	name = "ion rifles"
+	name_ru = "Ионные винтовки"
 	contains = list(/obj/item/weapon/gun/energy/ionrifle,
 					/obj/item/weapon/gun/energy/ionrifle)
 	additional_costs = 1900
@@ -446,6 +486,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/energy/expenergy
 	name = "Experimental energy gear crate"
+	name_ru = "Экспериментальное энергетическое снаряжение"
 	contains = list(/obj/item/clothing/suit/armor/laserproof,
 					/obj/item/clothing/suit/armor/laserproof,
 					/obj/item/clothing/head/helmet/laserproof,
@@ -460,6 +501,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/exparmor
 	name = "Experimental armor crate"
+	name_ru = "Экспериментальная броня"
 	contains = list(/obj/item/clothing/suit/armor/laserproof,
 					/obj/item/clothing/head/helmet/laserproof,
 					/obj/item/clothing/suit/storage/flak/bulletproof,
@@ -473,6 +515,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/securitybarriers
 	name = "Security barrier crate"
+	name_ru = "Защитные барьеры"
 	contains = list(/obj/machinery/deployable/barrier,
 					/obj/machinery/deployable/barrier,
 					/obj/machinery/deployable/barrier,
@@ -484,6 +527,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/securitywallshield
 	name = "Wall shield Generators"
+	name_ru = "Генераторы силовых стен"
 	contains = list(/obj/machinery/power/shieldwallgen,
 					/obj/machinery/power/shieldwallgen,
 					/obj/machinery/power/shieldwallgen,
@@ -496,6 +540,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/investigation
 	name = "Investigation Crate"
+	name_ru = "Набор криминалиста"
 	contains = list(/obj/item/weapon/autopsy_scanner,
 					/obj/item/weapon/scalpel,
 					/obj/item/device/taperecorder,
@@ -513,6 +558,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/shockmines
 	name = "Shock Mines"
+	name_ru = "Электрошоковые мины"
 	contains = list(/obj/item/weapon/storage/box/mines/shock)
 	crate_type = /obj/structure/closet/crate/secure
 	crate_name = "Shock Mines Crate"
@@ -524,6 +570,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_bar
 	name = "Bartending supply crate"
+	name_ru = "Пополнение автомата с алкоголем"
 	contains = list(/obj/item/weapon/vending_refill/boozeomat,
 					/obj/item/weapon/vending_refill/boozeomat,
 					/obj/item/weapon/vending_refill/boozeomat)
@@ -534,6 +581,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_coffee
 	name = "Hotdrinks supply crate"
+	name_ru = "Пополнение автомата горячих напитков"
 	contains = list(/obj/item/weapon/vending_refill/coffee,
 					/obj/item/weapon/vending_refill/coffee,
 					/obj/item/weapon/vending_refill/coffee)
@@ -544,6 +592,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_snack
 	name = "Snack supply crate"
+	name_ru = "Пополнение автомата с закусками"
 	contains = list(/obj/item/weapon/vending_refill/snack,
 					/obj/item/weapon/vending_refill/snack,
 					/obj/item/weapon/vending_refill/snack)
@@ -554,6 +603,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_cola
 	name = "Softdrinks supply crate"
+	name_ru = "Пополнение автомата с газировкой"
 	contains = list(/obj/item/weapon/vending_refill/cola,
 					/obj/item/weapon/vending_refill/cola,
 					/obj/item/weapon/vending_refill/cola)
@@ -564,6 +614,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_cigarette
 	name = "Cigarette supply crate"
+	name_ru = "Пополнение сигаретного автомата"
 	contains = list(/obj/item/weapon/vending_refill/cigarette,
 					/obj/item/weapon/vending_refill/cigarette,
 					/obj/item/weapon/vending_refill/cigarette)
@@ -574,6 +625,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_barber
 	name = "Barbershop supply crate"
+	name_ru = "Пополнение автомата парикмахерской"
 	contains = list(/obj/item/weapon/vending_refill/barbervend,
 					/obj/item/weapon/vending_refill/barbervend,
 					/obj/item/weapon/vending_refill/barbervend)
@@ -584,6 +636,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_clothing
 	name = "ClothesMate supply crate"
+	name_ru = "Пополнение автомата ClothesMate"
 	contains = list(/obj/item/weapon/vending_refill/clothing,
 					/obj/item/weapon/vending_refill/clothing,
 					/obj/item/weapon/vending_refill/clothing)
@@ -594,6 +647,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_hydroseeds
 	name = "MegaSeed supply crate"
+	name_ru = "Пополнение автомата MegaSeed"
 	contains = list(/obj/item/weapon/vending_refill/hydroseeds,
 					/obj/item/weapon/vending_refill/hydroseeds,
 					/obj/item/weapon/vending_refill/hydroseeds)
@@ -604,6 +658,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_hydronutrients
 	name = "NutriMax supply crate"
+	name_ru = "Пополнение автомата NutriMax"
 	contains = list(/obj/item/weapon/vending_refill/hydronutrients,
 					/obj/item/weapon/vending_refill/hydronutrients,
 					/obj/item/weapon/vending_refill/hydronutrients)
@@ -614,6 +669,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_medical
 	name = "NanoMed Plus supply crate"
+	name_ru = "Пополнение автомата NanoMed Plus"
 	contains = list(/obj/item/weapon/vending_refill/medical,
 					/obj/item/weapon/vending_refill/medical,
 					/obj/item/weapon/vending_refill/medical)
@@ -624,6 +680,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_chinese
 	name = "Mr. Chang supply crate"
+	name_ru = "Пополнение автомата Mr. Chang"
 	contains = list(/obj/item/weapon/vending_refill/chinese,
 					/obj/item/weapon/vending_refill/chinese,
 					/obj/item/weapon/vending_refill/chinese)
@@ -634,6 +691,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_tool
 	name = "YouTool supply crate"
+	name_ru = "Пополнение автомата YouTool"
 	contains = list(/obj/item/weapon/vending_refill/tool,
 					/obj/item/weapon/vending_refill/tool,
 					/obj/item/weapon/vending_refill/tool)
@@ -644,6 +702,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_engivend
 	name = "Engi-Vend supply crate"
+	name_ru = "Пополнение автомата Engi-Vend"
 	contains = list(/obj/item/weapon/vending_refill/engivend,
 					/obj/item/weapon/vending_refill/engivend,
 					/obj/item/weapon/vending_refill/engivend)
@@ -654,6 +713,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_blood
 	name = "Blood'O'Matic supply crate"
+	name_ru = "Пополнение автомата Blood'O'Matic"
 	contains = list(/obj/item/weapon/vending_refill/blood,
 					/obj/item/weapon/vending_refill/blood,
 					/obj/item/weapon/vending_refill/blood)
@@ -664,6 +724,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_junkfood
 	name = "Fast Food supply crate"
+	name_ru = "Пополнение автомата с фастфудом"
 	contains = list(/obj/item/weapon/vending_refill/junkfood,
 					/obj/item/weapon/vending_refill/junkfood,
 					/obj/item/weapon/vending_refill/junkfood)
@@ -674,6 +735,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_donut
 	name = "Monkin' Donuts supply crate"
+	name_ru = "Пополнение автомата Monkin' Donuts"
 	contains = list(/obj/item/weapon/vending_refill/donut,
 					/obj/item/weapon/vending_refill/donut,
 					/obj/item/weapon/vending_refill/donut)
@@ -684,6 +746,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_assist
 	name = "Vendomat supply crate"
+	name_ru = "Пополнение автомата Vendomat"
 	contains = list(/obj/item/weapon/vending_refill/assist,
 					/obj/item/weapon/vending_refill/assist,
 					/obj/item/weapon/vending_refill/assist)
@@ -694,6 +757,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/kvasstank
 	name = "Kvass tank crate"
+	name_ru = "Бочка кваса"
 	contains = list(/obj/structure/reagent_dispensers/kvasstank)
 	crate_type = /obj/structure/largecrate
 	crate_name = "Kvass tank crate"
@@ -701,6 +765,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vending_dinnerware
 	name = "Dinnerware supply crate"
+	name_ru = "Пополнение автомата с посудой"
 	contains = list(/obj/item/weapon/vending_refill/dinnerware,
 					/obj/item/weapon/vending_refill/dinnerware,
 					/obj/item/weapon/vending_refill/dinnerware)
@@ -711,6 +776,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/party
 	name = "Party equipment"
+	name_ru = "Всё для вечеринки"
 	contains = list(/obj/item/weapon/storage/box/drinkingglasses,
 					/obj/item/weapon/reagent_containers/food/drinks/shaker,
 					/obj/item/weapon/reagent_containers/food/drinks/flask/barflask,
@@ -731,6 +797,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/shashlik
 	name = "BBQ equipment"
+	name_ru = "Набор для барбекю"
 	contains = list(/obj/item/weapon/mangal_parts,
 					/obj/item/weapon/storage/bag/plasticbag/coal,
 					/obj/item/weapon/storage/bag/plasticbag/coal,
@@ -745,6 +812,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/ramens
 	name = "Ramens supply crate"
+	name_ru = "Лапша быстрого приготовления"
 	contains = list(/obj/random/foods/ramens,
 					/obj/random/foods/ramens,
 					/obj/random/foods/ramens,
@@ -762,6 +830,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/drinks
 	name = "Drinks supply crate"
+	name_ru = "Напитки"
 	contains = list(/obj/random/foods/drink_can,
 					/obj/random/foods/drink_can,
 					/obj/random/foods/drink_can,
@@ -778,6 +847,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/cigarettes
 	name = "Cigarettes supply crate"
+	name_ru = "Сигареты"
 	contains = list(/obj/random/misc/cigarettes,
 					/obj/random/misc/cigarettes,
 					/obj/random/misc/cigarettes,
@@ -799,6 +869,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/internals
 	name = "Internals crate"
+	name_ru = "Дыхательное оборудование"
 	contains = list(/obj/item/clothing/mask/breath/gas/coloured,
 					/obj/item/clothing/mask/breath/gas/coloured,
 					/obj/item/clothing/mask/breath/gas/coloured,
@@ -811,6 +882,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/sleeping_agent
 	name = "Canister: \[N2O\]"
+	name_ru = "Канистра с закисью азота (N2O)"
 	contains = list(/obj/machinery/portable_atmospherics/canister/sleeping_agent)
 	additional_costs = 300
 	crate_type = /obj/structure/largecrate
@@ -819,6 +891,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/oxygen
 	name = "Canister: \[O2\]"
+	name_ru = "Канистра с кислородом (O2)"
 	contains = list(/obj/machinery/portable_atmospherics/canister/oxygen)
 	additional_costs = 300
 	crate_type = /obj/structure/largecrate
@@ -827,6 +900,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/nitrogen
 	name = "Canister: \[N2\]"
+	name_ru = "Канистра с азотом (N2)"
 	contains = list(/obj/machinery/portable_atmospherics/canister/nitrogen)
 	additional_costs = 300
 	crate_type = /obj/structure/largecrate
@@ -835,6 +909,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/air
 	name = "Canister \[Air\]"
+	name_ru = "Канистра с воздухом"
 	contains = list(/obj/machinery/portable_atmospherics/canister/air)
 	additional_costs = 200
 	crate_type = /obj/structure/largecrate
@@ -843,6 +918,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/evacuation
 	name = "Emergency equipment"
+	name_ru = "Аварийное снаряжение"
 	contains = list(/obj/item/weapon/storage/toolbox/emergency,
 					/obj/item/weapon/storage/toolbox/emergency,
 					/obj/item/clothing/suit/storage/hazardvest,
@@ -863,6 +939,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/inflatable
 	name = "Inflatable barriers"
+	name_ru = "Надувные барьеры"
 	contains = list(/obj/item/weapon/storage/briefcase/inflatable,
 					/obj/item/weapon/storage/briefcase/inflatable,
 					/obj/item/weapon/storage/briefcase/inflatable)
@@ -872,6 +949,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/lightbulbs
 	name = "Replacement lights"
+	name_ru = "Запасные лампы"
 	contains = list(/obj/item/weapon/storage/box/lights/mixed,
 					/obj/item/weapon/storage/box/lights/mixed,
 					/obj/item/weapon/storage/box/lights/mixed)
@@ -881,6 +959,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/metal50
 	name = "50 metal sheets"
+	name_ru = "50 листов металла"
 	contains = list(/obj/item/stack/sheet/metal)
 	sheet_amount = 50
 	crate_type = /obj/structure/closet/crate/engi
@@ -889,6 +968,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/glass50
 	name = "50 glass sheets"
+	name_ru = "50 листов стекла"
 	contains = list(/obj/item/stack/sheet/glass)
 	sheet_amount = 50
 	crate_type = /obj/structure/closet/crate/engi
@@ -897,6 +977,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/wood50
 	name = "50 wooden planks"
+	name_ru = "50 досок"
 	contains = list(/obj/item/stack/sheet/wood)
 	sheet_amount = 50
 	crate_type = /obj/structure/closet/crate/engi
@@ -905,6 +986,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/carpets
 	name = "Random carpets"
+	name_ru = "Случайный набор ковровых покрытий"
 	contains = list(/obj/item/stack/tile/carpet, /obj/item/stack/tile/carpet/black, /obj/item/stack/tile/carpet/purple, /obj/item/stack/tile/carpet/orange, /obj/item/stack/tile/carpet/green,
 					/obj/item/stack/tile/carpet/blue, /obj/item/stack/tile/carpet/blue2, /obj/item/stack/tile/carpet/red, /obj/item/stack/tile/carpet/cyan
 	)
@@ -934,6 +1016,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/electrical
 	name = "Electrical maintenance crate"
+	name_ru = "Набор электрика"
 	contains = list(/obj/item/weapon/storage/toolbox/electrical,
 					/obj/item/weapon/storage/toolbox/electrical,
 					/obj/item/clothing/gloves/insulated,
@@ -951,6 +1034,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/mechanical
 	name = "Mechanical maintenance crate"
+	name_ru = "Набор механика"
 	contains = list(/obj/item/weapon/storage/belt/utility/full,
 					/obj/item/weapon/storage/belt/utility/full,
 					/obj/item/weapon/storage/belt/utility/full,
@@ -967,6 +1051,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/fueltank
 	name = "Fuel tank crate"
+	name_ru = "Бак с топливом"
 	contains = list(/obj/structure/reagent_dispensers/fueltank)
 	crate_type = /obj/structure/largecrate
 	crate_name = "fuel tank crate"
@@ -974,6 +1059,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/aqueous_foam_tank
 	name = "AFFF crate"
+	name_ru = "Бак с противопожарной пеной AFFF"
 	contains = list(/obj/structure/reagent_dispensers/aqueous_foam_tank)
 	crate_type = /obj/structure/largecrate
 	crate_name = "AFFF crate"
@@ -981,6 +1067,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/solar
 	name = "Solar Pack crate"
+	name_ru = "Комплект солнечных панелей"
 	contains  = list(/obj/item/solar_assembly,
 					/obj/item/solar_assembly,
 					/obj/item/solar_assembly,
@@ -1011,6 +1098,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/engine
 	name = "Emitter crate"
+	name_ru = "Излучатели"
 	contains = list(/obj/machinery/power/emitter,
 					/obj/machinery/power/emitter)
 	crate_type = /obj/structure/closet/crate/secure/large
@@ -1020,6 +1108,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/engine/field_gen
 	name = "Field Generator crate"
+	name_ru = "Генератор поля"
 	contains = list(/obj/machinery/field_generator,
 					/obj/machinery/field_generator)
 	crate_type = /obj/structure/closet/crate/secure/large
@@ -1027,6 +1116,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/engine/sing_gen
 	name = "Singularity Generator crate"
+	name_ru = "Генератор сингулярности"
 	contains = list(/obj/machinery/the_singularitygen)
 	crate_type = /obj/structure/closet/crate/secure/large
 	access = access_engine
@@ -1034,6 +1124,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/engine/tesla_gen
 	name = "Energy Ball Generator crate"
+	name_ru = "Генератор энергетического шара"
 	contains = list(/obj/machinery/the_singularitygen/tesla)
 	crate_type = /obj/structure/closet/crate/secure/large
 	access = access_engine
@@ -1041,6 +1132,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/engine/collector
 	name = "Collector crate"
+	name_ru = "Коллекторы излучения"
 	contains = list(/obj/machinery/power/rad_collector,
 					/obj/machinery/power/rad_collector,
 					/obj/machinery/power/rad_collector)
@@ -1050,6 +1142,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/engine/ground_rod
 	name = "Grounding Rod crate"
+	name_ru = "Заземляющий стержень"
 	contains = list(/obj/machinery/power/grounding_rod,
 					/obj/machinery/power/grounding_rod)
 	crate_type = /obj/structure/closet/crate/secure/large
@@ -1058,6 +1151,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/engine/tesla_coil
 	name = "Tesla Coil crate"
+	name_ru = "Катушка Теслы"
 	contains = list(/obj/machinery/power/tesla_coil,
 					/obj/machinery/power/tesla_coil,
 					/obj/machinery/power/tesla_coil)
@@ -1067,6 +1161,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/engine/PA
 	name = "Particle Accelerator crate"
+	name_ru = "Ускоритель частиц"
 	contains = list(/obj/structure/particle_accelerator/fuel_chamber,
 					/obj/machinery/particle_accelerator/control_box,
 					/obj/structure/particle_accelerator/particle_emitter/center,
@@ -1080,6 +1175,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/mecha_ripley
 	name = "Circuit Crate (\"Ripley\" APLU)"
+	name_ru = "Платы погрузчика «Рипли»"
 	contains = list(/obj/item/weapon/book/manual/wiki/guide_to_exosuits,
 					/obj/item/weapon/circuitboard/mecha/ripley/main, //TEMPORARY due to lack of circuitboard printer,
 					/obj/item/weapon/circuitboard/mecha/ripley/peripherals) //TEMPORARY due to lack of circuitboard printer
@@ -1091,6 +1187,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/mecha_odysseus
 	name = "Circuit Crate (\"Odysseus\")"
+	name_ru = "Платы меха «Одиссей»"
 	contains = list(/obj/item/weapon/circuitboard/mecha/odysseus/peripherals, //TEMPORARY due to lack of circuitboard printer,
 					/obj/item/weapon/circuitboard/mecha/odysseus/main) //TEMPORARY due to lack of circuitboard printer
 	crate_type = /obj/structure/closet/crate/secure/scisecurecrate
@@ -1101,6 +1198,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/robotics
 	name = "Robotics assembly crate"
+	name_ru = "Комплект для сборки роботов"
 	contains = list(/obj/item/device/assembly/prox_sensor,
 					/obj/item/device/assembly/prox_sensor,
 					/obj/item/device/assembly/prox_sensor,
@@ -1121,6 +1219,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 /datum/supply_pack/shield_gen
 	contains = list(/obj/item/weapon/circuitboard/shield_gen)
 	name = "Bubble shield generator circuitry"
+	name_ru = "Плата генератора купольного щита"
 	crate_type = /obj/structure/closet/crate/secure/engisec
 	crate_name = "bubble shield generator circuitry crate"
 	group = "Engineering"
@@ -1129,6 +1228,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 /datum/supply_pack/shield_gen_ex
 	contains = list(/obj/item/weapon/circuitboard/shield_gen_ex)
 	name = "Hull shield generator circuitry"
+	name_ru = "Плата генератора щита корпуса"
 	crate_type = /obj/structure/closet/crate/secure/engisec
 	crate_name = "hull shield generator circuitry crate"
 	additional_costs = 250
@@ -1138,6 +1238,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 /datum/supply_pack/shield_cap
 	contains = list(/obj/item/weapon/circuitboard/shield_cap)
 	name = "Bubble shield capacitor circuitry"
+	name_ru = "Плата конденсатора купольного щита"
 	crate_type = /obj/structure/closet/crate/secure/engisec
 	crate_name = "shield capacitor circuitry crate"
 	additional_costs = 250
@@ -1146,6 +1247,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/smbig
 	name = "Supermatter Core"
+	name_ru = "Ядро суперматерии"
 	contains = list(/obj/machinery/power/supermatter)
 	crate_type = /obj/structure/closet/crate/secure/woodseccrate
 	crate_name = "Supermatter crate (CAUTION)"
@@ -1155,6 +1257,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 /datum/supply_pack/teg
 	contains = list(/obj/machinery/power/generator)
 	name = "Mark I Thermoelectric Generator"
+	name_ru = "Термоэлектрический генератор Mk I"
 	crate_type = /obj/structure/closet/crate/secure/large
 	crate_name = "Mk1 TEG crate"
 	group = "Engineering"
@@ -1164,6 +1267,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 	contains = list(/obj/machinery/atmospherics/components/binary/circulator,
 					/obj/machinery/atmospherics/components/binary/circulator)
 	name = "Binary atmospheric circulator"
+	name_ru = "Двухпортовый газовый циркулятор"
 	crate_type = /obj/structure/closet/crate/secure/large
 	crate_name = "Atmospheric circulator crate"
 	group = "Engineering"
@@ -1173,6 +1277,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 /datum/supply_pack/air_dispenser
 	contains = list(/obj/machinery/pipedispenser/orderable)
 	name = "Pipe Dispenser"
+	name_ru = "Раздатчик труб"
 	crate_type = /obj/structure/closet/crate/secure/large
 	crate_name = "Pipe Dispenser Crate"
 	group = "Engineering"
@@ -1181,6 +1286,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 /datum/supply_pack/disposals_dispenser
 	contains = list(/obj/machinery/pipedispenser/disposal/orderable)
 	name = "Disposals Pipe Dispenser"
+	name_ru = "Раздатчик труб мусоропровода"
 	crate_type = /obj/structure/closet/crate/secure/large
 	crate_name = "Disposal Dispenser Crate"
 	group = "Engineering"
@@ -1188,6 +1294,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/anti_singulo
 	name = "Singularity Buster Rockets crate"
+	name_ru = "Ракеты для уничтожения сингулярности"
 	contains  = list(/obj/item/ammo_casing/caseless/rocket/anti_singulo,
 					/obj/item/ammo_casing/caseless/rocket/anti_singulo,
 					/obj/item/ammo_casing/caseless/rocket/anti_singulo,
@@ -1203,6 +1310,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/bonebreaker
 	name = "BB EX-01 crate"
+	name_ru = "Препарат BB EX-01"
 	contains = list(/obj/item/weapon/reagent_containers/glass/bottle/bonebreaker)
 	cost = 1000
 	crate_name = "BB EX-01 crate"
@@ -1211,6 +1319,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/medical
 	name = "Medical crate"
+	name_ru = "Медицинские принадлежности"
 	contains = list(/obj/item/weapon/storage/firstaid/regular,
 					/obj/item/weapon/storage/firstaid/fire,
 					/obj/item/weapon/storage/firstaid/toxin,
@@ -1229,6 +1338,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/med_injectors
 	name = "Space First-Aid kits"
+	name_ru = "Космические аптечки"
 	contains = list(/obj/item/weapon/storage/firstaid/small_firstaid_kit/space,
 					/obj/item/weapon/storage/firstaid/small_firstaid_kit/space,
 					/obj/item/weapon/storage/firstaid/small_firstaid_kit/space,
@@ -1240,6 +1350,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/civ_medkit
 	name = "Civilian Medkits"
+	name_ru = "Гражданские аптечки"
 	contains = list(/obj/item/weapon/storage/firstaid/small_firstaid_kit/civilian,
 					/obj/item/weapon/storage/firstaid/small_firstaid_kit/civilian,
 					/obj/item/weapon/storage/firstaid/small_firstaid_kit/civilian,
@@ -1250,6 +1361,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/adv_medkit
 	name = "Advanced Medkits"
+	name_ru = "Расширенные аптечки"
 	contains = list(/obj/item/weapon/storage/firstaid/adv,
 					/obj/item/weapon/storage/firstaid/adv,
 					/obj/item/weapon/storage/firstaid/adv)
@@ -1259,6 +1371,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/roller_beds
 	name = "Roller beds crate"
+	name_ru = "Медицинские каталки"
 	contains = list(/obj/item/roller, /obj/item/roller,
 					/obj/item/roller, /obj/item/roller)
 	crate_type = /obj/structure/closet/crate
@@ -1267,6 +1380,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/virus
 	name = "Virus sample crate"
+	name_ru = "Образцы вирусов"
 	contains = list(/obj/item/weapon/virusdish/random,
 					/obj/item/weapon/virusdish/random,
 					/obj/item/weapon/virusdish/random,
@@ -1279,6 +1393,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/coolanttank
 	name = "Coolant tank crate"
+	name_ru = "Бак с хладагентом"
 	contains = list(/obj/structure/reagent_dispensers/coolanttank)
 	additional_costs = 300
 	crate_type = /obj/structure/largecrate
@@ -1287,6 +1402,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/phoron
 	name = "Phoron assembly crate"
+	name_ru = "Комплект для работы с фороном"
 	contains = list(/obj/item/weapon/tank/phoron,
 					/obj/item/weapon/tank/phoron,
 					/obj/item/weapon/tank/phoron,
@@ -1307,6 +1423,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/surgery
 	name = "Surgery crate"
+	name_ru = "Хирургический набор"
 	contains = list(/obj/item/clothing/mask/breath/medical,
 					/obj/item/weapon/tank/anesthetic,
 					/obj/item/weapon/storage/visuals/surgery/full)
@@ -1318,6 +1435,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/sterile
 	name = "Sterile equipment crate"
+	name_ru = "Стерильные принадлежности"
 	contains = list(/obj/item/clothing/under/rank/medical/green,
 					/obj/item/clothing/under/rank/medical/green,
 					/obj/item/clothing/head/surgery/green,
@@ -1330,6 +1448,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/bloodpacks
 	name = "Blood Pack Variety Crate"
+	name_ru = "Пакеты крови разных групп"
 	contains = list(/obj/item/weapon/reagent_containers/blood/empty,
 					/obj/item/weapon/reagent_containers/blood/empty,
 					/obj/item/weapon/reagent_containers/blood/APlus,
@@ -1345,6 +1464,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/iv_drip
 	name = "IV Drip Crate"
+	name_ru = "Капельница"
 	contains = list(/obj/machinery/iv_drip)
 	crate_type = /obj/structure/closet/crate/medical
 	crate_name = "iv drip crate"
@@ -1352,6 +1472,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/body_bags
 	name = "Body Bags Crate"
+	name_ru = "Мешки для тел"
 	contains = list(/obj/item/weapon/storage/box/bodybags,
 					/obj/item/weapon/storage/box/bodybags,
 					/obj/item/weapon/storage/box/bodybags)
@@ -1360,6 +1481,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/body_bags
 	name = "Stasis Bags Crate"
+	name_ru = "Стазисные мешки"
 	contains = list(/obj/item/bodybag/cryobag,
 					/obj/item/bodybag/cryobag,
 					/obj/item/bodybag/cryobag,
@@ -1374,6 +1496,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/suspension_gen
 	name = "Suspension Field Generetor Crate"
+	name_ru = "Генератор стазисного поля"
 	contains = list(/obj/machinery/suspension_gen)
 	crate_type = /obj/structure/closet/crate/secure/scisecurecrate
 	crate_name = "Suspension Field Generetor Crate"
@@ -1382,6 +1505,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/floodlight
 	name = "Emergency Floodlight Crate"
+	name_ru = "Аварийный прожектор"
 	contains = list(/obj/machinery/floodlight,
 					/obj/machinery/floodlight)
 	crate_type = /obj/structure/closet/crate/scicrate
@@ -1390,6 +1514,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/artifical_ventilation_machine
 	name = "Artifical Ventilation Machine"
+	name_ru = "Аппарат искусственной вентиляции лёгких"
 	contains = list(/obj/machinery/life_assist/artificial_ventilation)
 	crate_type = /obj/structure/largecrate
 	crate_name = "AVM Crate"
@@ -1397,6 +1522,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/cardiopulmonary_bypass_machine
 	name = "Cardiopulmonary Bypass Machine"
+	name_ru = "Аппарат искусственного кровообращения"
 	contains = list(/obj/machinery/life_assist/cardiopulmonary_bypass)
 	crate_type = /obj/structure/largecrate
 	crate_name = "CBM crate"
@@ -1408,6 +1534,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/monkey
 	name = "Monkey crate"
+	name_ru = "Кубики с обезьянами"
 	contains = list (/obj/item/weapon/storage/box/monkeycubes)
 	crate_type = /obj/structure/closet/crate/freezer
 	crate_name = "Monkey crate"
@@ -1415,6 +1542,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/farwa
 	name = "Farwa crate"
+	name_ru = "Кубики с фарвами"
 	contains = list (/obj/item/weapon/storage/box/monkeycubes/farwacubes)
 	crate_type = /obj/structure/closet/crate/freezer
 	crate_name = "Farwa crate"
@@ -1422,6 +1550,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/skrell
 	name = "Neaera crate"
+	name_ru = "Кубики с ниайрами"
 	contains = list (/obj/item/weapon/storage/box/monkeycubes/neaeracubes)
 	crate_type = /obj/structure/closet/crate/freezer
 	crate_name = "Neaera crate"
@@ -1429,6 +1558,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/stok
 	name = "Stok crate"
+	name_ru = "Кубики со стоками"
 	contains = list (/obj/item/weapon/storage/box/monkeycubes/stokcubes)
 	crate_type = /obj/structure/closet/crate/freezer
 	crate_name = "Stok crate"
@@ -1436,6 +1566,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/hydroponics // -- Skie
 	name = "Hydroponics Supply Crate"
+	name_ru = "Принадлежности для гидропоники"
 	contains = list(/obj/item/weapon/reagent_containers/spray/plantbgone,
 					/obj/item/weapon/reagent_containers/spray/plantbgone,
 					/obj/item/weapon/reagent_containers/glass/bottle/ammonia,
@@ -1454,6 +1585,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 //farm animals - useless and annoying, but potentially a good source of food
 /datum/supply_pack/cow
 	name = "Cow crate"
+	name_ru = "Корова"
 	crate_type = /obj/structure/closet/critter/cow
 	crate_name = "Cow crate"
 	access = access_hydroponics
@@ -1461,6 +1593,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/goat
 	name = "Goat crate"
+	name_ru = "Коза"
 	crate_type = /obj/structure/closet/critter/goat
 	crate_name = "Goat crate"
 	access = access_hydroponics
@@ -1468,6 +1601,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/chicken
 	name = "Chicken crate"
+	name_ru = "Цыплята"
 	crate_type = /obj/structure/closet/critter/chick
 	crate_name = "Chicken crate"
 	access = access_hydroponics
@@ -1475,66 +1609,77 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/corgi
 	name = "Corgi crate"
+	name_ru = "Корги"
 	crate_type = /obj/structure/closet/critter/corgi
 	crate_name = "Corgi crate"
 	group = "Hydroponics"
 
 /datum/supply_pack/shiba
 	name = "Shiba crate"
+	name_ru = "Сиба-ину"
 	crate_type = /obj/structure/closet/critter/shiba
 	crate_name = "Shiba crate"
 	group = "Hydroponics"
 
 /datum/supply_pack/cat
 	name = "Cat crate"
+	name_ru = "Кошка"
 	crate_type = /obj/structure/closet/critter/cat
 	crate_name = "Cat crate"
 	group = "Hydroponics"
 
 /datum/supply_pack/pug
 	name = "Pug crate"
+	name_ru = "Мопс"
 	crate_type = /obj/structure/closet/critter/pug
 	crate_name = "Pug crate"
 	group = "Hydroponics"
 
 /datum/supply_pack/pig
 	name = "Pig crate"
+	name_ru = "Свинья"
 	crate_type = /obj/structure/closet/critter/pig
 	crate_name = "Pig crate"
 	group = "Hydroponics"
 
 /datum/supply_pack/turkey
 	name = "Turkey crate"
+	name_ru = "Индейка"
 	crate_type = /obj/structure/closet/critter/turkey
 	crate_name = "Turkey crate"
 	group = "Hydroponics"
 
 /datum/supply_pack/goose
 	name = "Goose crate"
+	name_ru = "Гусь"
 	crate_type = /obj/structure/closet/critter/goose
 	crate_name = "Goose crate"
 	group = "Hydroponics"
 
 /datum/supply_pack/seal
 	name = "Seal crate"
+	name_ru = "Тюлень"
 	crate_type = /obj/structure/closet/critter/seal
 	crate_name = "Seal crate"
 	group = "Hydroponics"
 
 /datum/supply_pack/walrus
 	name = "Walrus crate"
+	name_ru = "Морж"
 	crate_type = /obj/structure/closet/critter/walrus
 	crate_name = "Walrus crate"
 	group = "Hydroponics"
 
 /datum/supply_pack/larva
 	name = "Sugar larva crate"
+	name_ru = "Сахарная личинка"
 	crate_type = /obj/structure/closet/critter/larva
 	crate_name = "Sugar larva crate"
 	group = "Hydroponics"
 
 /datum/supply_pack/seeds
 	name = "Seeds crate"
+	name_ru = "Семена"
 	contains = list(/obj/item/seeds/chiliseed,
 					/obj/item/seeds/berryseed,
 					/obj/item/seeds/cornseed,
@@ -1559,6 +1704,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/weedcontrol
 	name = "Weed control crate"
+	name_ru = "Средства от сорняков"
 	contains = list(/obj/item/weapon/scythe,
 					/obj/item/clothing/mask/breath/gas/coloured,
 					/obj/item/weapon/grenade/chem_grenade/antiweed,
@@ -1570,6 +1716,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/exoticseeds
 	name = "Exotic seeds crate"
+	name_ru = "Экзотические семена"
 	contains = list(/obj/item/seeds/nettleseed,
 					/obj/item/seeds/replicapod,
 					/obj/item/seeds/replicapod,
@@ -1591,6 +1738,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/watertank
 	name = "Water tank crate"
+	name_ru = "Бак с водой"
 	contains = list(/obj/structure/reagent_dispensers/watertank)
 	crate_type = /obj/structure/largecrate
 	crate_name = "Water tank crate"
@@ -1598,6 +1746,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/bee_keeper
 	name = "Beekeeping crate"
+	name_ru = "Набор пчеловода"
 	contains = list(/obj/item/beezeez,
 					/obj/item/weapon/bee_net,
 					/obj/item/apiary,
@@ -1614,6 +1763,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/mining
 	name = "Mining Explosives Crate"
+	name_ru = "Взрывчатка для горных работ"
 	contains = list(/obj/item/weapon/mining_charge,
 					/obj/item/weapon/mining_charge,
 					/obj/item/weapon/mining_charge,
@@ -1631,6 +1781,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/mining_drill
 	name = "Drill Crate"
+	name_ru = "Буровая установка"
 	contains = list(/obj/machinery/mining/drill)
 	crate_type = /obj/structure/closet/crate/secure/large
 	crate_name = "Drill Crate"
@@ -1639,6 +1790,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/mining_brace
 	name = "Brace Crate"
+	name_ru = "Опоры для буровой установки"
 	contains = list(/obj/machinery/mining/brace)
 	crate_type = /obj/structure/closet/crate/secure/large
 	crate_name = "Brace Crate"
@@ -1647,6 +1799,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/mining_supply
 	name = "Mining Supply Crate"
+	name_ru = "Шахтёрские принадлежности"
 	contains = list(/obj/item/weapon/mining_scanner/improved,
 					/obj/item/weapon/storage/firstaid/small_firstaid_kit/space,
 					/obj/item/weapon/storage/firstaid/small_firstaid_kit/space,
@@ -1661,6 +1814,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/mining_starterkit
 	name = "Shaft Miner Gear"
+	name_ru = "Снаряжение шахтёра"
 	contains = list(/obj/item/clothing/head/helmet/space/globose/mining,
 					/obj/item/clothing/suit/space/globose/mining,
 					/obj/item/device/radio/headset/headset_cargo,
@@ -1681,6 +1835,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/food
 	name = "Kitchen supply crate"
+	name_ru = "Продукты для кухни"
 	contains = list(/obj/item/weapon/reagent_containers/food/condiment/flour,
 					/obj/item/weapon/reagent_containers/food/condiment/flour,
 					/obj/item/weapon/reagent_containers/food/condiment/flour,
@@ -1701,6 +1856,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/condiments
 	name = "Condiment supply crate"
+	name_ru = "Приправы"
 	contains = list(/obj/item/weapon/reagent_containers/food/condiment/sugar,
 					/obj/item/weapon/reagent_containers/food/condiment/rice,
 					/obj/item/weapon/reagent_containers/food/condiment/soysauce,
@@ -1716,6 +1872,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/toner
 	name = "Toner cartridges"
+	name_ru = "Картриджи с тонером"
 	contains = list(/obj/item/device/toner,
 					/obj/item/device/toner,
 					/obj/item/device/toner,
@@ -1727,6 +1884,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/papers
 	name = "Paper packs"
+	name_ru = "Пачки бумаги"
 	contains = list(/obj/item/weapon/paper_refill,
 					/obj/item/weapon/paper_refill,
 					/obj/item/weapon/paper_refill,
@@ -1738,6 +1896,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/vest
 	name = "Vest Crate"
+	name_ru = "Жилеты"
 	contains = list(/obj/item/clothing/accessory/storage/brown_vest,
 					/obj/item/clothing/accessory/storage/brown_vest,
 					/obj/item/clothing/accessory/storage/black_vest)
@@ -1746,6 +1905,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/misc/posters
 	name = "Corporate Posters Crate"
+	name_ru = "Корпоративные плакаты"
 	contains = list(/obj/item/weapon/poster/legit,
 					/obj/item/weapon/poster/legit,
 					/obj/item/weapon/poster/legit,
@@ -1756,6 +1916,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/janitor
 	name = "Janitorial supplies"
+	name_ru = "Инвентарь уборщика"
 	contains = list(/obj/item/weapon/reagent_containers/glass/bucket,
 					/obj/item/weapon/reagent_containers/glass/bucket,
 					/obj/item/weapon/reagent_containers/glass/bucket,
@@ -1778,6 +1939,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/boxes
 	name = "Empty boxes"
+	name_ru = "Пустые коробки"
 	contains = list(/obj/item/weapon/storage/box,
 	/obj/item/weapon/storage/box,
 	/obj/item/weapon/storage/box,
@@ -1793,6 +1955,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/barber
 	name = "Barber supplies"
+	name_ru = "Принадлежности парикмахера"
 	contains = list(/obj/item/weapon/storage/box/hairdyes,
 	/obj/item/weapon/reagent_containers/spray/hair_color_spray,
 	/obj/item/weapon/reagent_containers/glass/bottle/hair_growth_accelerator,
@@ -1803,6 +1966,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/clown
 	name = "Clown supply crate"
+	name_ru = "Реквизит клоуна"
 	contains = list(/obj/item/weapon/bikehorn,
 					/obj/item/weapon/bikehorn,
 					/obj/item/weapon/bikehorn,
@@ -1818,6 +1982,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/wizard
 	name = "Wizard costume"
+	name_ru = "Костюм волшебника"
 	contains = list(/obj/item/weapon/staff,
 					/obj/item/clothing/suit/wizrobe/fake,
 					/obj/item/clothing/shoes/sandal,
@@ -1827,6 +1992,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/conveyor
 	name = "Conveyor Assembly Crate"
+	name_ru = "Комплект для сборки конвейера"
 	contains = list(/obj/item/conveyor_construct,
 					/obj/item/conveyor_construct,
 					/obj/item/conveyor_construct,
@@ -1859,12 +2025,14 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 					/obj/item/clothing/under/suit_jacket/checkered,
 					/obj/item/clothing/under/suit_jacket/tan)
 	name = "Formalwear closet"
+	name_ru = "Шкаф с парадной одеждой"
 	crate_type = /obj/structure/closet
 	crate_name = "Formalwear for the best occasions."
 	group = "Miscellaneous"
 
 /datum/supply_pack/laser_tag
 	name = "Laser Tag Crate"
+	name_ru = "Набор для лазертага"
 	contains = list(/obj/item/weapon/gun/energy/laser/selfcharging/lasertag/redtag,
 					/obj/item/weapon/gun/energy/laser/selfcharging/lasertag/redtag,
 					/obj/item/weapon/gun/energy/laser/selfcharging/lasertag/redtag,
@@ -1881,6 +2049,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/casino
 	name = "Casino Starter Pack"
+	name_ru = "Набор для открытия казино"
 	contains = list(/obj/item/device/cardpay/casino,
 					/obj/item/toy/cards,
 					/obj/item/toy/cards,
@@ -1891,6 +2060,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/stallcart
 	name = "Stall Cart"
+	name_ru = "Магнитная тележка"
 	contains = list(/obj/structure/table/reinforced/stall/movable)
 	additional_costs = 350
 	crate_type = /obj/structure/largecrate
@@ -1902,6 +2072,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/randomised
 	name = "Collectable Hats Crate!"
+	name_ru = "Коллекционные головные уборы"
 	var/num_contained = 4 //number of items picked to be contained in a randomised crate
 	contains = list(/obj/item/clothing/head/collectable/chef,
 					/obj/item/clothing/head/collectable/paper,
@@ -1947,6 +2118,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 					/obj/item/weapon/poster/contraband,
 					/obj/item/weapon/reagent_containers/food/drinks/bottle/pwine)
 	name = "Contraband crate"
+	name_ru = "Контрабанда"
 	// Selling back contraband is quite hard. An illiquid asset.
 	overprice = 1.5
 	additional_costs = 500
@@ -1968,6 +2140,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 	                /obj/item/toy/crossbow,
 	                /obj/item/toy/katana)
 	name = "Toy Crate"
+	name_ru = "Игрушки"
 	additional_costs = 200
 	crate_name ="Toy crate"
 	group = "Miscellaneous"
@@ -1980,6 +2153,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 					/obj/item/pizzabox/vegetable)
 	additional_costs = 250
 	name = "Surprise pack of five pizzas"
+	name_ru = "Пять случайных пицц"
 	crate_type = /obj/structure/closet/crate/freezer
 	crate_name = "Pizza crate"
 	group = "Hospitality"
@@ -2015,6 +2189,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 					/obj/item/clothing/under/redcoat,
 					/obj/item/clothing/under/kilt)
 	name = "Costumes crate"
+	name_ru = "Маскарадные костюмы"
 	crate_type = /obj/structure/closet/crate/secure
 	crate_name = "Actor Costumes"
 	access = access_theatre
@@ -2023,6 +2198,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/willpower
 	name = "Volitional Neuroinhibitor Implanter"
+	name_ru = "Имплантер с волевым нейроингибитором"
 	contains = list(/obj/item/weapon/implanter/willpower)
 	additional_costs = 10000
 	group = "Miscellaneous"
@@ -2034,6 +2210,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 //----------------------------------------------
 /datum/supply_pack/xeno_laser
 	name = "Xeno liquidator"
+	name_ru = "Комплект «Ликвидатор ксеноморфов»"
 	contains = list(/obj/item/clothing/suit/space/globose/recycler,
 					/obj/item/clothing/head/helmet/space/globose/recycler,
 					/obj/item/weapon/gun/energy/laser/big,
@@ -2049,6 +2226,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/xeno_incendiary
 	name = "Xeno arsonist"
+	name_ru = "Комплект «Поджигатель ксеноморфов»"
 	contains = list(/obj/item/clothing/head/helmet/space/rig/security,
 					/obj/item/clothing/suit/space/rig/security,
 					/obj/item/weapon/gun/projectile/shotgun/combat,
@@ -2070,6 +2248,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 //----------------------------------------------
 /datum/supply_pack/blob_equipment
 	name = "Anti-blob equipment: Personal set"
+	name_ru = "Личный набор для борьбы с блобом"
 	contains = list(/obj/item/clothing/suit/space/rig/atmos,
 					/obj/item/clothing/head/helmet/space/rig/atmos,
 					/obj/item/clothing/shoes/magboots,
@@ -2088,6 +2267,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/blob_equipment/group
 	name = "Anti-blob equipment: Group supply"
+	name_ru = "Групповой набор для борьбы с блобом"
 	contains = list(/obj/item/weapon/gun/energy/laser/big,
 					/obj/item/weapon/gun/energy/laser/big,
 					/obj/item/weapon/gun/energy/laser/big,
@@ -2118,6 +2298,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/smartlight_standart
 	name = "Smartlight programms set: Standart"
+	name_ru = "Программы освещения «Стандарт»"
 	contains = list(
 		/obj/item/weapon/disk/smartlight_programm/soft,
 		/obj/item/weapon/disk/smartlight_programm/hard,
@@ -2131,6 +2312,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/smartlight_neon
 	name = "Smartlight programms set: Neon"
+	name_ru = "Программы освещения «Неон»"
 	contains = list(
 		/obj/item/weapon/disk/smartlight_programm/neon,
 		/obj/item/weapon/disk/smartlight_programm/neon_dark,
@@ -2140,6 +2322,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/smartlight_blue
 	name = "Smartlight programms set: Blue"
+	name_ru = "Программы освещения «Синий»"
 	contains = list(
 		/obj/item/weapon/disk/smartlight_programm/blue_night,
 		/obj/item/weapon/disk/smartlight_programm/soft_blue,
@@ -2149,6 +2332,7 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/smartlight_shadows
 	name = "Smartlight programms set: Shadows"
+	name_ru = "Программы освещения «Тени»"
 	contains = list(
 		/obj/item/weapon/disk/smartlight_programm/shadows_soft,
 		/obj/item/weapon/disk/smartlight_programm/shadows_hard,

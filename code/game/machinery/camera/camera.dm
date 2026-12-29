@@ -12,6 +12,8 @@
 	integrity_failure = 0.2
 	var/list/network = list("SS13")
 	var/c_tag = null
+	/// Optional display label. Never used for camera lookups.
+	var/c_tag_ru
 	var/c_tag_order = 999
 	var/status = 1
 	anchored = TRUE
@@ -35,6 +37,8 @@
 
 /obj/machinery/camera/atom_init(mapload, obj/item/weapon/camera_assembly/CA)
 	. = ..()
+	if(mapload && c_tag)
+		c_tag_ru = get_map_label()
 	cameranet.cameras += src //Camera must be added to global list of all cameras no matter what...
 	var/list/open_networks = difflist(network,RESTRICTED_CAMERA_NETWORKS) //...but if all of camera's networks are restricted, it only works for specific camera consoles.
 	if(open_networks.len) //If there is at least one open network, chunk is available for AI usage.

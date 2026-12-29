@@ -3,23 +3,23 @@
 // Crates, boxes, lockers.
 /datum/export/large/crate
 	cost = CARGO_CRATE_COST
-	unit_name = "crate"
+	unit_name = "ящик"
 	export_types = list(/obj/structure/closet/crate)
 	exclude_types = list(/obj/structure/closet/crate/large)
 
 /datum/export/large/crate/total_printout() // That's why a goddamn metal crate costs that much.
 	. = ..()
 	if(.)
-		. += " Thanks for participating in Nanotrasen Crates Recycling Program."
+		. += " Спасибо за участие в программе НаноТрейзен по переработке ящиков."
 
 /datum/export/large/crate/wooden
 	cost = CARGO_CRATE_COST / 5
-	unit_name = "wooden crate"
+	unit_name = "деревянный ящик"
 	export_types = list(/obj/structure/closet/crate/large)
 	exclude_types = list()
 
 /datum/export/large/crate/wooden/ore
-	unit_name = "ore box"
+	unit_name = "ящик для руды"
 	export_types = list(/obj/structure/ore_box)
 
 
@@ -38,27 +38,27 @@
 	return amount * (cost + contents_cost)
 
 /datum/export/large/reagent_dispenser/water
-	unit_name = "watertank"
+	unit_name = "бак с водой"
 	export_types = list(/obj/structure/reagent_dispensers/watertank)
 	contents_cost = 20
 
 /datum/export/large/reagent_dispenser/aqueous_foam
-	unit_name = "foamtank"
+	unit_name = "бак с пеной"
 	export_types = list(/obj/structure/reagent_dispensers/aqueous_foam_tank)
 	contents_cost = 40
 
 /datum/export/large/reagent_dispenser/fuel
-	unit_name = "fueltank"
+	unit_name = "бак с топливом"
 	export_types = list(/obj/structure/reagent_dispensers/fueltank)
 	contents_cost = 40
 
 /datum/export/large/reagent_dispenser/beer
-	unit_name = "beer keg"
+	unit_name = "пивная бочка"
 	contents_cost = 80
 	export_types = list(/obj/structure/reagent_dispensers/beerkeg)
 
 /datum/export/large/reagent_dispenser/kvass
-	unit_name = "kvass tank"
+	unit_name = "бочка кваса"
 	cost = 20
 	contents_cost = 80
 	export_types = list(/obj/structure/reagent_dispensers/kvasstank)
@@ -66,102 +66,102 @@
 // Heavy engineering equipment. Singulo/Tesla parts mostly.
 /datum/export/large/emitter
 	cost = 200
-	unit_name = "emitter"
+	unit_name = "излучатель"
 	export_types = list(/obj/machinery/power/emitter)
 
 /datum/export/large/field_generator
 	cost = 80
-	unit_name = "field generator"
+	unit_name = "генератор поля"
 	export_types = list(/obj/machinery/field_generator)
 
 /datum/export/large/collector
 	cost = 150
-	unit_name = "collector"
+	unit_name = "коллектор излучения"
 	export_types = list(/obj/machinery/power/rad_collector)
 
 /datum/export/large/collector/pa
 	cost = 90
-	unit_name = "particle accelerator part"
+	unit_name = "деталь ускорителя частиц"
 	export_types = list(/obj/structure/particle_accelerator)
 
 /datum/export/large/collector/pa/controls
 	cost = 100
-	unit_name = "particle accelerator control console"
+	unit_name = "консоль управления ускорителем частиц"
 	export_types = list(/obj/machinery/particle_accelerator/control_box)
 
 /datum/export/large/pipedispenser
 	cost = 500
-	unit_name = "pipe dispenser"
+	unit_name = "раздатчик труб"
 	export_types = list(/obj/machinery/pipedispenser)
 
 /datum/export/large/grounding_rod
 	cost = 100
-	unit_name = "grounding rod"
+	unit_name = "заземляющий стержень"
 	export_types = list(/obj/machinery/power/grounding_rod)
 
 /datum/export/large/tesla_coil
 	cost = 150
-	unit_name = "tesla coil"
+	unit_name = "катушка Теслы"
 	export_types = list(/obj/machinery/power/tesla_coil)
 
 /datum/export/large/particle_accelerator
 	cost = 200
-	unit_name = "Particle Accelerator"
+	unit_name = "ускоритель частиц"
 	export_types = list(/obj/structure/particle_accelerator)
 
 /datum/export/large/singularitygen
 	cost = 1500 // If you have one left after engine setup, sell it.
-	unit_name = "unused gravitational singularity generator"
+	unit_name = "неиспользованный генератор сингулярности"
 	export_types = list(/obj/machinery/the_singularitygen)
 	include_subtypes = FALSE
 
 /datum/export/large/singularitygen/tesla
-	unit_name = "unused energy ball generator"
+	unit_name = "неиспользованный генератор энергетического шара"
 	export_types = list(/obj/machinery/the_singularitygen/tesla)
 
 /datum/export/large/supermatter
-	unit_name = "supermatter core"
+	unit_name = "ядро суперматерии"
 	include_subtypes = TRUE
 	cost = 2000
 	export_types = list(/obj/machinery/power/supermatter)
 
 /datum/export/large/riteg
-	unit_name = "Mk1 TEG"
+	unit_name = "термоэлектрический генератор Mk I"
 	cost = 2000
 	export_types = list(/obj/machinery/power/generator)
 
 // Misc
 /datum/export/large/iv
 	cost = 60
-	unit_name = "iv drip"
+	unit_name = "капельница"
 	export_types = list(/obj/machinery/iv_drip)
 
 /datum/export/large/cardiopulmonary_bypass
 	cost = 300
-	unit_name = "cardiopulmonary bypass machine"
+	unit_name = "аппарат искусственного кровообращения"
 	export_types = list(/obj/machinery/life_assist/cardiopulmonary_bypass)
 
 /datum/export/large/artificial_ventilation
 	cost = 300
-	unit_name = "artifical ventilation machine"
+	unit_name = "аппарат искусственной вентиляции лёгких"
 	export_types = list(/obj/machinery/life_assist/artificial_ventilation)
 
 /datum/export/large/barrier
 	cost = 65
-	unit_name = "security barrier"
+	unit_name = "защитный барьер"
 	export_types = list(/obj/machinery/deployable/barrier)
 
 /datum/export/large/floodlight
 	cost = 50
-	unit_name = "floodlight"
+	unit_name = "прожектор"
 	export_types = list(/obj/machinery/floodlight)
 
 /datum/export/large/drill_brace
 	cost = 150
-	unit_name = "mining drill brace"
+	unit_name = "опора буровой установки"
 	export_types = list(/obj/machinery/mining/brace)
 
 /datum/export/large/drill_head
 	cost = 300
-	unit_name = "mining drill head"
+	unit_name = "буровая головка"
 	export_types = list(/obj/machinery/mining/drill)

@@ -1,7 +1,7 @@
 // Approved manifest.
 /datum/export/manifest_correct
 	cost = CARGO_MANIFEST_COST
-	unit_name = "approved manifest"
+	unit_name = "одобренная накладная"
 	export_types = list(/obj/item/weapon/paper/manifest)
 
 /datum/export/manifest_correct/applies_to(obj/O)
@@ -17,7 +17,7 @@
 // Correctly denied manifest.
 /datum/export/manifest_error_denied
 	cost = CARGO_MANIFEST_COST
-	unit_name = "correctly denied manifest"
+	unit_name = "обоснованно отклонённая накладная"
 	export_types = list(/obj/item/weapon/paper/manifest)
 
 /datum/export/manifest_error_denied/applies_to(obj/O)
@@ -33,7 +33,7 @@
 // Erroneously approved manifest.
 /datum/export/manifest_error
 	cost = -CARGO_MANIFEST_COST
-	unit_name = "erroneously approved manifest"
+	unit_name = "ошибочно одобренная накладная"
 	export_types = list(/obj/item/weapon/paper/manifest)
 
 /datum/export/manifest_error/applies_to(obj/O)
@@ -49,7 +49,7 @@
 // Erroneously denied manifest.
 /datum/export/manifest_correct_denied
 	cost = -CARGO_MANIFEST_COST
-	unit_name = "erroneously denied manifest"
+	unit_name = "ошибочно отклонённая накладная"
 	export_types = list(/obj/item/weapon/paper/manifest)
 
 /datum/export/manifest_correct_denied/applies_to(obj/O)

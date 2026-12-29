@@ -1,7 +1,7 @@
 // Space Cash. Now it isn't that useless.
 /datum/export/cash
 	cost = 1 // Multiplied both by value of each bill and by amount of bills in stack.
-	unit_name = "credit chip"
+	unit_name = "наличные (кредиты)"
 	export_types = list(/obj/item/weapon/spacecash)
 
 /datum/export/cash/get_amount(obj/O)
@@ -12,7 +12,7 @@
 // EWallets.
 /datum/export/ewallet
 	cost = 1 // Multiplied both by value of each bill and by amount of bills in stack.
-	unit_name = "charge card"
+	unit_name = "баланс платёжной карты (кредиты)"
 	export_types = list(/obj/item/weapon/ewallet)
 
 /datum/export/ewallet/get_amount(obj/O)
@@ -24,8 +24,7 @@
 // Material-containing coins cost just as much as their materials do, see materials.dm for exact rates.
 /datum/export/coin
 	cost = 1 // Multiplied by coin's value
-	unit_name = "credit coin"
-	message = "worth of rare coins"
+	unit_name = "редкая монета"
 	export_types = list(/obj/item/weapon/coin)
 
 /datum/export/coin/get_cost(obj/O, contr = 0, emag = 0)

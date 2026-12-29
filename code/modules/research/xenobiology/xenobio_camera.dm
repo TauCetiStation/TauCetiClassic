@@ -6,7 +6,8 @@
 
 /obj/machinery/computer/camera_advanced/xenobio
 	name = "Slime management console"
-	desc = "A computer used for remotely handling slimes."
+	cases = list("консоль управления слаймами", "консоли управления слаймами", "консоли управления слаймами", "консоль управления слаймами", "консолью управления слаймами", "консоли управления слаймами")
+	desc = "Позволяет работать со слаймами на расстоянии."
 	icon_state = "rdcomp"
 
 	circuit = /obj/item/weapon/circuitboard/camera_advanced/xenobio

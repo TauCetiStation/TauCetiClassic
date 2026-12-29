@@ -82,7 +82,14 @@ export const NanoMapMarkerIcon = (
   );
 };
 
+type NanoMapLabels = {
+  zoom: string;
+  resetView: string;
+  levelName: (name: string | undefined, zLevel: number) => string;
+};
+
 type NanoMapZoomerProps = {
+  labels?: NanoMapLabels;
   zoom: number;
   onZoom: (number: number) => void;
   onReset: () => void;
@@ -96,7 +103,9 @@ type NanoMapZoomerProps = {
 export const NanoMapZoomer = (props: NanoMapZoomerProps, context: any) => {
   const buildDropdown = (): InfernoNode => {
     const levelName = (zLevel: number): string =>
-      props.nanomapPayload[zLevel]?.name ?? `UNKNOWN ${props.zLevel}`;
+      props.labels?.levelName(props.nanomapPayload[zLevel]?.name, zLevel) ??
+      props.nanomapPayload[zLevel]?.name ??
+      `UNKNOWN ${props.zLevel}`;
 
     const map: string[] = props.availableZLevels.reduce(
       (map: string[], zLevel: number) => {
@@ -130,7 +139,7 @@ export const NanoMapZoomer = (props: NanoMapZoomerProps, context: any) => {
       <Stack align="baseline">
         <Stack.Item grow>
           <LabeledList>
-            <LabeledList.Item label="Zoom">
+            <LabeledList.Item label={props.labels?.zoom ?? 'Zoom'}>
               <Stack>
                 <Stack.Item grow>
                   <Slider
@@ -147,7 +156,7 @@ export const NanoMapZoomer = (props: NanoMapZoomerProps, context: any) => {
                   <Button
                     float="right"
                     icon="sync"
-                    tooltip="Reset View"
+                    tooltip={props.labels?.resetView ?? 'Reset View'}
                     onClick={(_: MouseEvent) => props.onReset()}
                   />
                 </Stack.Item>
@@ -188,6 +197,7 @@ type NanoMapLevelData = {
 export type NanoMapStaticPayload = NanoMapLevelData[];
 
 type Props = {
+  labels?: NanoMapLabels;
   nanomapPayload: NanoMapStaticPayload;
   availableZLevels: number[];
   zLevel: number;
@@ -460,6 +470,7 @@ export class NanoMap extends Component<Props, State> {
 
     const zoomer = (
       <NanoMapZoomer
+        labels={this.props.labels}
         zoom={zoom}
         onZoom={this.handleZoom}
         zLevel={this.state.zLevel}
