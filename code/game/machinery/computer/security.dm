@@ -1,6 +1,8 @@
 /obj/machinery/computer/secure_data//TODO:SANITY
 	name = "Security Records"
-	desc = "Used to view and edit personnel's security records."
+	cases = list("консоль досье СБ", "консоли досье СБ", "консоли досье СБ", "консоль досье СБ", "консолью досье СБ", "консоли досье СБ")
+	gender = FEMALE
+	desc = "Позволяет просматривать и редактировать досье службы безопасности на членов экипажа."
 	icon_state = "security"
 	light_color = "#a91515"
 	req_one_access = list(access_security, access_forensics_lockers)
@@ -29,41 +31,41 @@
 		usr.drop_from_inventory(O, src)
 		O.loc = src
 		scan = O
-		to_chat(user, "You insert [O].")
+		to_chat(user, "Вы вставляете карту «[scan.get_id_label_ru()]».")
 	else
 		..()
 
 //Someone needs to break down the dat += into chunks instead of long ass lines.
 /obj/machinery/computer/secure_data/ui_interact(mob/user)
 	if (!SSmapping.has_level(z))
-		to_chat(user, "<span class='warning'><b>Unable to establish a connection</b>:</span> You're too far away from the station!")
+		to_chat(user, "<span class='warning'><b>Невозможно установить соединение.</b></span> Вы слишком далеко от станции!")
 		return
 	var/dat
 	if (temp)
-		dat = "<TT>[temp]</TT><BR><BR><A href='byond://?src=\ref[src];choice=Clear Screen'>Clear Screen</A>"
+		dat = "<TT>[temp]</TT><BR><BR><A href='byond://?src=\ref[src];choice=Clear Screen'>Очистить экран</A>"
 	else
-		dat = "Confirm Identity: <A href='byond://?src=\ref[src];choice=Confirm Identity'>[scan ? "[scan.name]" : "----------"]</A><HR>"
+		dat = "ID-карта: <A href='byond://?src=\ref[src];choice=Confirm Identity'>[scan ? "[scan.get_id_label_ru()]" : "----------"]</A><HR>"
 		if (authenticated)
 			switch(screen)
 				if(1.0)
 					dat += {"
 						<p style='text-align:center;'>"}
-					dat += "<A href='byond://?src=\ref[src];choice=Search Records'>Search Records</A><BR>"
-					dat += "<A href='byond://?src=\ref[src];choice=New Record (General)'>New Record</A><BR>"
+					dat += "<A href='byond://?src=\ref[src];choice=Search Records'>Поиск по записям</A><BR>"
+					dat += "<A href='byond://?src=\ref[src];choice=New Record (General)'>Создать запись</A><BR>"
 					dat += {"
 						</p>
 						<table style="text-align:center;" cellspacing="0" width="100%">
 						<tr>
-						<th>Records:</th>
+						<th>Записи:</th>
 						</tr>
 						</table>
 						<table style="text-align:center;" border="1" cellspacing="0" width="100%">
 						<tr>
-						<th><A href='byond://?src=\ref[src];choice=Sorting;sort=name'>Name</A></th>
+						<th><A href='byond://?src=\ref[src];choice=Sorting;sort=name'>Имя</A></th>
 						<th><A href='byond://?src=\ref[src];choice=Sorting;sort=id'>ID</A></th>
-						<th><A href='byond://?src=\ref[src];choice=Sorting;sort=rank'>Rank</A></th>
-						<th><A href='byond://?src=\ref[src];choice=Sorting;sort=fingerprint'>Fingerprints</A></th>
-						<th>Criminal Status</th>
+						<th><A href='byond://?src=\ref[src];choice=Sorting;sort=rank'>Должность</A></th>
+						<th><A href='byond://?src=\ref[src];choice=Sorting;sort=fingerprint'>Отпечатки</A></th>
+						<th>Уголовный статус</th>
 						</tr>"}
 					if(!isnull(data_core.general))
 						for(var/datum/data/record/R in sortRecord(data_core.general, sortBy, order))
@@ -85,20 +87,20 @@
 									background = "'bggood'"
 								if("")
 									background = "''"
-									crimstat = "No Record"
+									crimstat = "Нет досье"
 							dat += "<tr class=[background]><td><A href='byond://?src=\ref[src];choice=Browse Record;d_rec=\ref[R]'>[R.fields["name"]]</a></td>"
 							dat += "<td>[R.fields["id"]]</td>"
-							dat += "<td>[R.fields["rank"]]</td>"
-							dat += "<td>[R.fields["fingerprint"]]</td>"
-							dat += "<td>[crimstat]</td></tr>"
+							dat += "<td>[job_title_ru(R.fields["rank"])]</td>"
+							dat += "<td>[record_text_ru(R.fields["fingerprint"])]</td>"
+							dat += "<td>[criminal_status_ru(crimstat)]</td></tr>"
 						dat += "</table><hr width='75%' />"
-					dat += "<A href='byond://?src=\ref[src];choice=Record Maintenance'>Record Maintenance</A><br><br>"
-					dat += "<A href='byond://?src=\ref[src];choice=Log Out'>Log Out</A>"
+					dat += "<A href='byond://?src=\ref[src];choice=Record Maintenance'>Управление записями</A><br><br>"
+					dat += "<A href='byond://?src=\ref[src];choice=Log Out'>Выйти</A>"
 				if(2.0)
-					dat += "<B>Records Maintenance</B><HR>"
-					dat += "<BR><A href='byond://?src=\ref[src];choice=Delete All Records'>Delete All Records</A><BR><BR><A href='byond://?src=\ref[src];choice=Return'>Back</A>"
+					dat += "<B>Управление записями</B><HR>"
+					dat += "<BR><A href='byond://?src=\ref[src];choice=Delete All Records'>Удалить все записи</A><BR><BR><A href='byond://?src=\ref[src];choice=Return'>Назад</A>"
 				if(3.0)
-					dat += "<CENTER><B>Security Record</B></CENTER><BR>"
+					dat += "<CENTER><B>Досье СБ</B></CENTER><BR>"
 					if ((istype(active1, /datum/data/record) && data_core.general.Find(active1)))
 						if(istype(active1.fields["photo_f"], /icon))
 							var/icon/front = active1.fields["photo_f"]
@@ -109,63 +111,63 @@
 							side.Blend(mugshot,ICON_UNDERLAY,1,1)
 							user << browse_rsc(side, "side.png")
 						dat += "<style>img.nearest { -ms-interpolation-mode:nearest-neighbor }</style><table><tr><td>	\
-							Name: <A href='byond://?src=\ref[src];choice=Edit Field;field=name'>[active1.fields["name"]]</A><BR> \
+							Имя: <A href='byond://?src=\ref[src];choice=Edit Field;field=name'>[active1.fields["name"]]</A><BR> \
 							ID: [active1.fields["id"]]<BR>\n	\
-							Sex: <A href='byond://?src=\ref[src];choice=Edit Field;field=sex'>[active1.fields["sex"]]</A><BR>\n	\
-							Age: <A href='byond://?src=\ref[src];choice=Edit Field;field=age'>[active1.fields["age"]]</A><BR>\n	\
-							Home system: [active1.fields["home_system"]]<BR>\n	\
-							Citizenship: [active1.fields["citizenship"]]<BR>\n	\
-							Faction: [active1.fields["faction"]]<BR>\n	\
-							Religion: [active1.fields["religion"]]<BR>\n	\
-							Rank: <A href='byond://?src=\ref[src];choice=Edit Field;field=rank'>[active1.fields["rank"]]</A><BR>\n	\
-							Fingerprint: <A href='byond://?src=\ref[src];choice=Edit Field;field=fingerprint'>[active1.fields["fingerprint"]]</A><BR>\n	\
-							Insurance Account Number: [active1.fields["insurance_account_number"]]<BR>\n \
-							Insurance Type: [active1.fields["insurance_type"]]<BR>\n \
-							Physical Status: [active1.fields["p_stat"]]<BR>\n	\
-							Mental Status: [active1.fields["m_stat"]]<BR></td>	\
-							<td align = center valign = top>Photo:<br><img src=front.png height=80 width=80 border=4 class=nearest>	\
+							Пол: <A href='byond://?src=\ref[src];choice=Edit Field;field=sex'>[record_status_ru(active1.fields["sex"])]</A><BR>\n	\
+							Возраст: <A href='byond://?src=\ref[src];choice=Edit Field;field=age'>[record_text_ru(active1.fields["age"])]</A><BR>\n	\
+							Родная система: [record_text_ru(active1.fields["home_system"])]<BR>\n	\
+							Гражданство: [record_text_ru(active1.fields["citizenship"])]<BR>\n	\
+							Фракция: [record_text_ru(active1.fields["faction"])]<BR>\n	\
+							Религия: [record_text_ru(active1.fields["religion"])]<BR>\n	\
+							Должность: <A href='byond://?src=\ref[src];choice=Edit Field;field=rank'>[job_title_ru(active1.fields["rank"])]</A><BR>\n	\
+							Хеш отпечатка: <A href='byond://?src=\ref[src];choice=Edit Field;field=fingerprint'>[record_text_ru(active1.fields["fingerprint"])]</A><BR>\n	\
+							Номер счёта для страховки: [record_text_ru(active1.fields["insurance_account_number"])]<BR>\n \
+							Страховка: [record_text_ru(insurance_label_ru(active1.fields["insurance_type"]))]<BR>\n \
+							Физическое состояние: [record_status_ru(active1.fields["p_stat"])]<BR>\n	\
+							Психическое состояние: [record_status_ru(active1.fields["m_stat"])]<BR></td>	\
+							<td align = center valign = top>Фото:<br><img src=front.png height=80 width=80 border=4 class=nearest>	\
 							<img src=side.png height=80 width=80 border=4 class=nearest><BR>\n	\
-							Upload new photo: <A href='byond://?src=\ref[src];choice=Edit Field;field=photo_f'>front</A> <A href='byond://?src=\ref[src];choice=Edit Field;field=photo_s'>side</A></td></tr></table>"
+							Загрузить новое фото: <A href='byond://?src=\ref[src];choice=Edit Field;field=photo_f'>анфас</A> <A href='byond://?src=\ref[src];choice=Edit Field;field=photo_s'>в профиль</A></td></tr></table>"
 					else
-						dat += "<B>General Record Lost!</B><BR>"
+						dat += "<B>Общая запись не найдена.</B><BR>"
 					if ((istype(active2, /datum/data/record) && data_core.security.Find(active2)))
 						dat += text(
-							"<BR>\n<CENTER><B>Security Data</B></CENTER><BR>\nCriminal Status: <A href='byond://?src=\ref[src];choice=Edit Field;field=criminal'>[]</A><BR>\n<BR>\nMinor Crimes: <A href='byond://?src=\ref[src];choice=Edit Field;field=mi_crim'>[]</A><BR>\nDetails: <A href='byond://?src=\ref[src];choice=Edit Field;field=mi_crim_d'>[]</A><BR>\n<BR>\nMajor Crimes: <A href='byond://?src=\ref[src];choice=Edit Field;field=ma_crim'>[]</A><BR>\nDetails: <A href='byond://?src=\ref[src];choice=Edit Field;field=ma_crim_d'>[]</A><BR>\n<BR>\nImportant Notes:<BR>\n\t<A href='byond://?src=\ref[src];choice=Edit Field;field=notes'>[]</A><BR>\n<BR>\n<CENTER><B>Comments/Log</B></CENTER><HR>",
-							active2.fields["criminal"],
-							active2.fields["mi_crim"],
-							active2.fields["mi_crim_d"],
-							active2.fields["ma_crim"],
-							active2.fields["ma_crim_d"],
-							decode(active2.fields["notes"])
+							"<BR>\n<CENTER><B>Сведения СБ</B></CENTER><BR>\nУголовный статус: <A href='byond://?src=\ref[src];choice=Edit Field;field=criminal'>[]</A><BR>\n<BR>\nМелкие правонарушения: <A href='byond://?src=\ref[src];choice=Edit Field;field=mi_crim'>[]</A><BR>\nПодробности: <A href='byond://?src=\ref[src];choice=Edit Field;field=mi_crim_d'>[]</A><BR>\n<BR>\nТяжкие преступления: <A href='byond://?src=\ref[src];choice=Edit Field;field=ma_crim'>[]</A><BR>\nПодробности: <A href='byond://?src=\ref[src];choice=Edit Field;field=ma_crim_d'>[]</A><BR>\n<BR>\nВажные примечания:<BR>\n\t<A href='byond://?src=\ref[src];choice=Edit Field;field=notes'>[]</A><BR>\n<BR>\n<CENTER><B>Журнал и комментарии</B></CENTER><HR>",
+							criminal_status_ru(active2.fields["criminal"]),
+							record_text_ru(active2.fields["mi_crim"]),
+							record_text_ru(active2.fields["mi_crim_d"]),
+							record_text_ru(active2.fields["ma_crim"]),
+							record_text_ru(active2.fields["ma_crim_d"]),
+							record_text_ru(decode(active2.fields["notes"]))
 						)
 						var/counter = 1
 						while(active2.fields["com_[counter]"])
-							dat += "[active2.fields["com_[counter]"]]<BR><A href='byond://?src=\ref[src];choice=Delete Entry;del_c=[counter]'>Delete Entry</A><HR>"
+							dat += "[active2.fields["com_[counter]"]]<BR><A href='byond://?src=\ref[src];choice=Delete Entry;del_c=[counter]'>Удалить комментарий</A><HR>"
 							counter++
-						dat += "<A href='byond://?src=\ref[src];choice=Add Entry'>Add Entry</A><BR>"
-						dat += "<A href='byond://?src=\ref[src];choice=Delete Record (Security)'>Delete Record (Security Only)</A><BR>"
+						dat += "<A href='byond://?src=\ref[src];choice=Add Entry'>Добавить комментарий</A><BR>"
+						dat += "<A href='byond://?src=\ref[src];choice=Delete Record (Security)'>Удалить только досье СБ</A><BR>"
 					else
-						dat += "<B>Security Record Lost!</B><BR>"
-						dat += "<A href='byond://?src=\ref[src];choice=New Record (Security)'>New Security Record</A><BR><BR>"
-					dat += "\n<A href='byond://?src=\ref[src];choice=Delete Record (ALL)'>Delete Record (ALL)</A><BR>\n<A href='byond://?src=\ref[src];choice=Print Record'>Print Record</A><BR>\n<A href='byond://?src=\ref[src];choice=Print Photos'>Print Photos</A><BR>\n<A href='byond://?src=\ref[src];choice=Return'>Back</A><BR>"
+						dat += "<B>Досье СБ не найдено.</B><BR>"
+						dat += "<A href='byond://?src=\ref[src];choice=New Record (Security)'>Создать досье СБ</A><BR><BR>"
+					dat += "\n<A href='byond://?src=\ref[src];choice=Delete Record (ALL)'>Удалить все записи о сотруднике</A><BR>\n<A href='byond://?src=\ref[src];choice=Print Record'>Распечатать запись</A><BR>\n<A href='byond://?src=\ref[src];choice=Print Photos'>Распечатать фотографии</A><BR>\n<A href='byond://?src=\ref[src];choice=Return'>Назад</A><BR>"
 				if(4.0)
 					if(!Perp.len)
-						dat += "ERROR.  String could not be located.<br><br><A href='byond://?src=\ref[src];choice=Return'>Back</A>"
+						dat += "По запросу «[tempname]» ничего не найдено.<br><br><A href='byond://?src=\ref[src];choice=Return'>Назад</A>"
 					else
 						dat += {"
 							<table style="text-align:center;" cellspacing="0" width="100%">
 							<tr>					"}
-						dat += "<th>Search Results for '[tempname]':</th>"
+						dat += "<th>Результаты поиска по запросу «[tempname]»</th>"
 						dat += {"
 							</tr>
 							</table>
 							<table style="text-align:center;" border="1" cellspacing="0" width="100%">
 							<tr>
-							<th>Name</th>
+							<th>Имя</th>
 							<th>ID</th>
-							<th>Rank</th>
-							<th>Fingerprints</th>
-							<th>Criminal Status</th>
+							<th>Должность</th>
+							<th>Отпечатки</th>
+							<th>Уголовный статус</th>
 							</tr>					"}
 						for(var/i=1, i<=Perp.len, i += 2)
 							var/crimstat = ""
@@ -187,18 +189,18 @@
 									background = "'background-color:#00FF7F;'"
 								if("")
 									background = "'background-color:#FFFFFF;'"
-									crimstat = "No Record."
+									crimstat = "Нет досье"
 							dat += "<tr style=[background]><td><A href='byond://?src=\ref[src];choice=Browse Record;d_rec=\ref[R]'>[R.fields["name"]]</a></td>"
 							dat += "<td>[R.fields["id"]]</td>"
-							dat += "<td>[R.fields["rank"]]</td>"
-							dat += "<td>[R.fields["fingerprint"]]</td>"
-							dat += "<td>[crimstat]</td></tr>"
+							dat += "<td>[job_title_ru(R.fields["rank"])]</td>"
+							dat += "<td>[record_text_ru(R.fields["fingerprint"])]</td>"
+							dat += "<td>[criminal_status_ru(crimstat)]</td></tr>"
 						dat += "</table><hr width='75%' />"
-						dat += "<br><A href='byond://?src=\ref[src];choice=Return'>Return to index</a>"
+						dat += "<br><A href='byond://?src=\ref[src];choice=Return'>К списку записей</a>"
 		else
-			dat += "<A href='byond://?src=\ref[src];choice=Log In'>Log In</A>"
+			dat += "<A href='byond://?src=\ref[src];choice=Log In'>Войти</A>"
 
-	var/datum/browser/popup = new(user, "secure_rec", "Security Records", 600, 400)
+	var/datum/browser/popup = new(user, "secure_rec", "Досье СБ", 780, 500)
 	popup.set_content("<TT>[dat]</TT>")
 	popup.open()
 
@@ -293,7 +295,7 @@ What a mess.*/
 					screen = 1
 //RECORD FUNCTIONS
 		if("Search Records")
-			var/t1 = sanitize(input("Search String: (Partial Name or ID or Fingerprints or Rank)", "Secure. records", null, null)  as text, ascii_only = TRUE)
+			var/t1 = sanitize(input("Введите часть имени, ID, хеш отпечатка или должность на русском или английском языке. Не более пяти слов.", "Досье СБ", null, null) as text)
 			if(!t1 || is_not_allowed(usr))
 				return
 			Perp = list()
@@ -302,12 +304,14 @@ What a mess.*/
 			if(components.len > 5)
 				return //Lets not let them search too greedily.
 			for(var/datum/data/record/R in data_core.general)
-				var/temptext = R.fields["name"] + " " + R.fields["id"] + " " + R.fields["fingerprint"] + " " + R.fields["rank"]
+				var/job_title = R.fields["rank"]
+				var/temptext = lowertext("[R.fields["name"]] [R.fields["id"]] [R.fields["fingerprint"]] [job_title] [job_title_ru(job_title)]")
 				for(var/i = 1, i<=components.len, i++)
 					if(findtext(temptext,components[i]))
 						var/list/prelist[2]
 						prelist[1] = R
 						Perp += prelist
+						break
 			for(var/i = 1, i<=Perp.len, i+=2)
 				for(var/datum/data/record/E in data_core.security)
 					var/datum/data/record/R = Perp[i]
@@ -325,7 +329,7 @@ What a mess.*/
 			var/datum/data/record/R = locate(href_list["d_rec"])
 			var/S = locate(href_list["d_rec"])
 			if(!data_core.general.Find(R))
-				temp = "Record Not Found!"
+				temp = "Запись не найдена."
 			else
 				for(var/datum/data/record/E in data_core.security)
 					if ((E.fields["name"] == R.fields["name"] && E.fields["id"] == R.fields["id"]))
@@ -343,38 +347,38 @@ What a mess.*/
 				record1 = active1
 			if (istype(active2, /datum/data/record) && data_core.security.Find(active2))
 				record2 = active2
-			var/info = "<CENTER><B>Security Record</B></CENTER><BR>"
+			var/info = "<CENTER><B>Досье СБ</B></CENTER><BR>"
 			if (record1)
 				info += text(
-					"Name: [] ID: []<BR>\nSex: []<BR>\nAge: []<BR>\nFingerprint: []<BR>\nPhysical Status: []<BR>\nMental Status: []<BR>",
+					"Имя: [] ID: []<BR>\nПол: []<BR>\nВозраст: []<BR>\nХеш отпечатка: []<BR>\nФизическое состояние: []<BR>\nПсихическое состояние: []<BR>",
 					record1.fields["name"],
 					record1.fields["id"],
-					record1.fields["sex"],
-					record1.fields["age"],
-					record1.fields["fingerprint"],
-					record1.fields["p_stat"],
-					record1.fields["m_stat"]
+					record_status_ru(record1.fields["sex"]),
+					record_text_ru(record1.fields["age"]),
+					record_text_ru(record1.fields["fingerprint"]),
+					record_status_ru(record1.fields["p_stat"]),
+					record_status_ru(record1.fields["m_stat"])
 				)
-				docname = "Security Record ([record1.fields["name"]])"
+				docname = "Досье СБ ([record1.fields["name"]])"
 			else
-				info += "<B>General Record Lost!</B><BR>"
-				docname = "Security Record"
+				info += "<B>Общая запись не найдена.</B><BR>"
+				docname = "Досье СБ"
 			if (record2)
 				info += text(
-					"<BR>\n<CENTER><B>Security Data</B></CENTER><BR>\nCriminal Status: []<BR>\n<BR>\nMinor Crimes: []<BR>\nDetails: []<BR>\n<BR>\nMajor Crimes: []<BR>\nDetails: []<BR>\n<BR>\nImportant Notes:<BR>\n\t[]<BR>\n<BR>\n<CENTER><B>Comments/Log</B></CENTER><BR>",
-					record2.fields["criminal"],
-					record2.fields["mi_crim"],
-					record2.fields["mi_crim_d"],
-					record2.fields["ma_crim"],
-					record2.fields["ma_crim_d"],
-					decode(record2.fields["notes"])
+					"<BR>\n<CENTER><B>Сведения СБ</B></CENTER><BR>\nУголовный статус: []<BR>\n<BR>\nМелкие правонарушения: []<BR>\nПодробности: []<BR>\n<BR>\nТяжкие преступления: []<BR>\nПодробности: []<BR>\n<BR>\nВажные примечания:<BR>\n\t[]<BR>\n<BR>\n<CENTER><B>Журнал и комментарии</B></CENTER><BR>",
+					criminal_status_ru(record2.fields["criminal"]),
+					record_text_ru(record2.fields["mi_crim"]),
+					record_text_ru(record2.fields["mi_crim_d"]),
+					record_text_ru(record2.fields["ma_crim"]),
+					record_text_ru(record2.fields["ma_crim_d"]),
+					record_text_ru(decode(record2.fields["notes"]))
 				)
 				var/counter = 1
 				while(record2.fields["com_[counter]"])
 					info += "[record2.fields["com_[counter]"]]<BR>"
 					counter++
 			else
-				info += "<B>Security Record Lost!</B><BR>"
+				info += "<B>Досье СБ не найдено.</B><BR>"
 			info += "</TT>"
 			print_document(info, docname)
 			next_print = world.time + 50
@@ -385,7 +389,7 @@ What a mess.*/
 			if (istype(active1, /datum/data/record) && data_core.general.Find(active1))
 				var/datum/data/record/photo = active1
 				photo.fields["image"] = photo.fields["photo_f"]
-				docname = "Security Record's photo"
+				docname = "Фото из досье СБ"
 				photo.fields["author"] = usr
 				photo.fields["icon"] = icon('icons/obj/mugshot.dmi',"photo")
 				photo.fields["small_icon"] = icon('icons/obj/mugshot.dmi',"small_photo")
@@ -399,20 +403,20 @@ What a mess.*/
 //RECORD DELETE
 		if("Delete All Records")
 			temp = ""
-			temp += "Are you sure you wish to delete all Security records?<br>"
-			temp += "<a href='byond://?src=\ref[src];choice=Purge All Records'>Yes</a><br>"
-			temp += "<a href='byond://?src=\ref[src];choice=Clear Screen'>No</a>"
+			temp += "Удалить все досье службы безопасности?<br>"
+			temp += "<a href='byond://?src=\ref[src];choice=Purge All Records'>Да</a><br>"
+			temp += "<a href='byond://?src=\ref[src];choice=Clear Screen'>Нет</a>"
 
 		if("Purge All Records")
 			for(var/datum/data/record/R in data_core.security)
 				qdel(R)
-			temp = "All Security records deleted."
+			temp = "Все досье СБ удалены."
 
 		if("Add Entry")
 			if(!istype(active2, /datum/data/record))
 				return
 			var/a2 = active2
-			var/t1 = sanitize(input("Add Comment:", "Secure. records", null, null)  as message)
+			var/t1 = sanitize(input("Введите комментарий.", "Досье СБ", null, null)  as message)
 			if ((!( t1 ) || !( authenticated ) || usr.incapacitated() || (!Adjacent(usr) && !issilicon(usr) && !isobserver(usr)) || active2 != a2))
 				return FALSE
 			if(scan)
@@ -422,19 +426,19 @@ What a mess.*/
 
 		if("Delete Record (ALL)")
 			if(active1)
-				temp = "<h5>Are you sure you wish to delete the record (ALL)?</h5>"
-				temp += "<a href='byond://?src=\ref[src];choice=Delete Record (ALL) Execute'>Yes</a><br>"
-				temp += "<a href='byond://?src=\ref[src];choice=Clear Screen'>No</a>"
+				temp = "<h5>Удалить общую запись, медицинскую карту и досье СБ этого сотрудника?</h5>"
+				temp += "<a href='byond://?src=\ref[src];choice=Delete Record (ALL) Execute'>Да</a><br>"
+				temp += "<a href='byond://?src=\ref[src];choice=Clear Screen'>Нет</a>"
 
 		if("Delete Record (Security)")
 			if(active2)
-				temp = "<h5>Are you sure you wish to delete the record (Security Portion Only)?</h5>"
-				temp += "<a href='byond://?src=\ref[src];choice=Delete Record (Security) Execute'>Yes</a><br>"
-				temp += "<a href='byond://?src=\ref[src];choice=Clear Screen'>No</a>"
+				temp = "<h5>Удалить только досье СБ этого сотрудника?</h5>"
+				temp += "<a href='byond://?src=\ref[src];choice=Delete Record (Security) Execute'>Да</a><br>"
+				temp += "<a href='byond://?src=\ref[src];choice=Clear Screen'>Нет</a>"
 
 		if("Delete Entry")
 			if ((istype(active2, /datum/data/record) && active2.fields["com_[href_list["del_c"]]"]))
-				active2.fields["com_[href_list["del_c"]]"] = "<B>Deleted</B>"
+				active2.fields["com_[href_list["del_c"]]"] = "<B>Удалено</B>"
 //RECORD CREATE
 		if("New Record (Security)")
 			if ((istype(active1, /datum/data/record) && !( istype(active2, /datum/data/record) )))
@@ -454,13 +458,13 @@ What a mess.*/
 			switch(href_list["field"])
 				if("name")
 					if(istype(active1, /datum/data/record))
-						var/t1 = sanitize(input("Please input name:", "Secure. records", input_default(active1.fields["name"]), null)  as text)
+						var/t1 = sanitize(input("Введите имя.", "Досье СБ", input_default(active1.fields["name"]), null)  as text)
 						if(!t1 || active1 != a1)
 							return FALSE
 						active1.fields["name"] = t1
 				if("fingerprint")
 					if(istype(active1, /datum/data/record))
-						var/t1 = sanitize(input("Please input fingerprint hash:", "Secure. records", input_default(active1.fields["fingerprint"]), null)  as text)
+						var/t1 = sanitize(input("Введите хеш отпечатка пальца.", "Досье СБ", input_default(active1.fields["fingerprint"]), null)  as text)
 						if(!t1 || active1 != a1 || t1 == active1.fields["fingerprint"])
 							return FALSE
 
@@ -476,37 +480,37 @@ What a mess.*/
 							active1.fields["sex"] = "Male"
 				if("age")
 					if(istype(active1, /datum/data/record))
-						var/t1 = input("Please input age:", "Secure. records", active1.fields["age"], null)  as num
+						var/t1 = input("Введите возраст.", "Досье СБ", active1.fields["age"], null)  as num
 						if(!t1 || active1 != a1)
 							return FALSE
 						active1.fields["age"] = t1
 				if("mi_crim")
 					if(istype(active2, /datum/data/record))
-						var/t1 = sanitize(input("Please input minor disabilities list:", "Secure. records", input_default(active2.fields["mi_crim"]), null)  as text)
+						var/t1 = sanitize(input("Перечислите мелкие правонарушения.", "Досье СБ", input_default(active2.fields["mi_crim"]), null)  as text)
 						if (!t1 || active2 != a2)
 							return FALSE
 						active2.fields["mi_crim"] = t1
 				if("mi_crim_d")
 					if(istype(active2, /datum/data/record))
-						var/t1 = sanitize(input("Please summarize minor dis.:", "Secure. records", input_default(active2.fields["mi_crim_d"]), null)  as message)
+						var/t1 = sanitize(input("Опишите мелкие правонарушения.", "Досье СБ", input_default(active2.fields["mi_crim_d"]), null)  as message)
 						if (!t1 || active2 != a2)
 							return FALSE
 						active2.fields["mi_crim_d"] = t1
 				if("ma_crim")
 					if(istype(active2, /datum/data/record))
-						var/t1 = sanitize(input("Please input major diabilities list:", "Secure. records", input_default(active2.fields["ma_crim"]), null)  as text)
+						var/t1 = sanitize(input("Перечислите тяжкие преступления.", "Досье СБ", input_default(active2.fields["ma_crim"]), null)  as text)
 						if (!t1 || active2 != a2)
 							return FALSE
 						active2.fields["ma_crim"] = t1
 				if("ma_crim_d")
 					if (istype(active2, /datum/data/record))
-						var/t1 = sanitize(input("Please summarize major dis.:", "Secure. records", input_default(active2.fields["ma_crim_d"]), null)  as message)
+						var/t1 = sanitize(input("Опишите тяжкие преступления.", "Досье СБ", input_default(active2.fields["ma_crim_d"]), null)  as message)
 						if(!t1 || active2 != a2)
 							return FALSE
 						active2.fields["ma_crim_d"] = t1
 				if("notes")
 					if(istype(active2, /datum/data/record))
-						var/t1 = sanitize(input("Please summarize notes:", "Secure. records", input_default(active2.fields["notes"]), null)  as message)
+						var/t1 = sanitize(input("Введите примечания.", "Досье СБ", input_default(active2.fields["notes"]), null)  as message)
 						if (!t1 || active2 != a2)
 							return FALSE
 						active2.fields["notes"] = t1
@@ -520,16 +524,16 @@ What a mess.*/
 					var/list/L = list( "Head of Personnel", "Captain", "AI" )
 					//This was so silly before the change. Now it actually works without beating your head against the keyboard. /N
 					if((istype(active1, /datum/data/record) && L.Find(rank)))
-						temp = "<h5>Rank:</h5>"
+						temp = "<h5>Должность:</h5>"
 						temp += "<ul>"
 						for(var/rank in SSjob.GetHumanJobs())
-							temp += "<li><a href='byond://?src=\ref[src];choice=Change Rank;rank=[rank]'>[rank]</a></li>"
+							temp += "<li><a href='byond://?src=\ref[src];choice=Change Rank;rank=[rank]'>[job_title_ru(rank)]</a></li>"
 						temp += "</ul>"
 					else
-						tgui_alert(usr, "You do not have the required rank to do this!")
+						tgui_alert(usr, "Ваша должность не позволяет менять это поле.")
 				if("species")
 					if (istype(active1, /datum/data/record))
-						var/t1 = sanitize(input("Please enter race:", "General records", input_default(active1.fields["species"]), null) as message)
+						var/t1 = sanitize(input("Укажите вид.", "Общие записи", input_default(active1.fields["species"]), null) as message)
 						if(!t1 || is_not_allowed(usr) || (active1 != a1))
 							return FALSE
 						active1.fields["species"] = t1
@@ -574,7 +578,7 @@ What a mess.*/
 					if (active2)
 						qdel(active2)
 				else
-					temp = "This function does not appear to be working at the moment. Our apologies."
+					temp = "Эта функция временно недоступна."
 
 	updateUsrDialog()
 

@@ -188,6 +188,8 @@ using /obj/effect/datacore/proc/manifest_inject( )
 		"None" = "Нет",
 		"Unknown" = "Неизвестно",
 		"No notes." = "Примечаний нет.",
+		"No minor crime convictions." = "Нет судимостей за мелкие правонарушения.",
+		"No major crime convictions." = "Нет судимостей за тяжкие преступления.",
 		"No notes found." = "Примечаний нет.",
 		"No minor disabilities have been declared." = "Лёгкие нарушения не заявлены.",
 		"No major disabilities have been diagnosed." = "Тяжёлые нарушения не выявлены.",

@@ -1,5 +1,7 @@
 /obj/machinery/computer/prison
 	name = "Prison Computer"
+	cases = list("тюремный компьютер", "тюремного компьютера", "тюремному компьютеру", "тюремный компьютер", "тюремным компьютером", "тюремном компьютере")
+	gender = MALE
 	density = TRUE
 	anchored = TRUE
 	icon_state = "computer_old"
@@ -30,7 +32,7 @@
 	data["grid"] = Game.grid
 	data["width"] = Game.grid_x*30
 	data["height"] = Game.grid_y*30
-	data["mines"] = "Сапёр. [num2text(Game.grid_mines)] мин."
+	data["mines"] = "Сапёр — [num2text(Game.grid_mines)] [pluralize_russian(Game.grid_mines, "мина", "мины", "мин")]"
 
 	return data
 

@@ -1,6 +1,6 @@
 /proc/CreateGeneralRecord()
 	var/datum/data/record/G = new /datum/data/record()
-	G.fields["name"] = "New Record"
+	G.fields["name"] = "Новая запись"
 	G.fields["id"] = add_zero(num2hex(rand(1, 1.6777215E7), 6), 6)
 	G.fields["rank"] = "Unassigned"
 	G.fields["real_rank"] = "Unassigned"
@@ -63,7 +63,7 @@
 	var/record_name = null
 	for(var/datum/data/record/E in data_core.general)
 		if(E.fields["name"] == target_name)
-			record_name = "[E.fields["name"]] ([E.fields["rank"]]) ID=[E.fields["id"]]"
+			record_name = "[E.fields["name"]] ([job_title_ru(E.fields["rank"])]) ID=[E.fields["id"]]"
 			possible_records[record_name] = E.fields["id"]
 	if(!possible_records.len)
 		return null
@@ -75,14 +75,14 @@
 	else
 		return possible_records[record_name]
 
-/proc/add_record(user, datum/data/record/R, message, name = "Unknown")
+/proc/add_record(user, datum/data/record/R, message, name = "Неизвестно")
 	var/counter = 1
 	while(R.fields[text("com_[]", counter)])
 		counter++
 	if(user)
 		if(ishuman(user))
 			var/mob/living/carbon/human/U = user
-			name = "[U.get_authentification_name()] ([U.get_assignment()])"
+			name = "[U.get_authentification_name()] ([job_title_ru(U.get_assignment())])"
 		if(isrobot(user))
 			var/mob/living/silicon/robot/U = user
 			name = "[U.name] ([U.modtype] [U.braintype])"
@@ -91,8 +91,19 @@
 			name = "[U.name]"
 		if(istype(user, /obj/item/weapon/card/id))
 			var/obj/item/weapon/card/id/U = user
-			name = "[U.registered_name] ([U.assignment])"
-	R.fields[text("com_[counter]")] = text("<b>Made by [name] on [worldtime2text()], [time2text(world.realtime, "DD/MM")]/[game_year]:</b> <BR>[message]")
+			name = "[U.registered_name] ([job_title_ru(U.assignment)])"
+	R.fields[text("com_[counter]")] = text("<b>Автор — [name], [worldtime2text()], [time2text(world.realtime, "DD/MM")]/[game_year]:</b> <BR>[message]")
+
+/// Display labels only. The HUD and record colours use the original status.
+/proc/criminal_status_ru(status)
+	var/static/list/labels = list(
+		"None" = "Нет отметок",
+		"*Arrest*" = "*Арестовать*",
+		"Incarcerated" = "Под стражей",
+		"Paroled" = "Условно освобождён",
+		"Released" = "Освобождён",
+	)
+	return labels[status] || status
 
 /* The function changes the criminal status in the database. Used by securityHUD or machinery
  * Arguments:
@@ -115,9 +126,14 @@
 	if(!S)
 		to_chat(user, "<span class='warning'>Человек с таким именем не найден в базе данных службы безопасности.</span>")
 		return
-	var/criminal_status = input(user, "Укажите новый уголовный статус для этого человека.", "Уголовный статус", S.fields["criminal"]) in list("None", "*Arrest*", "Incarcerated", "Paroled", "Released", "Cancel")
-	if(criminal_status == "Cancel")
+	var/list/choices = list()
+	for(var/status in list("None", "*Arrest*", "Incarcerated", "Paroled", "Released"))
+		choices[criminal_status_ru(status)] = status
+	choices += "Отмена"
+	var/choice = input(user, "Выберите новый уголовный статус.", "Уголовный статус", criminal_status_ru(S.fields["criminal"])) in choices
+	if(!choice || choice == "Отмена")
 		return
+	var/criminal_status = choices[choice]
 	if(criminal_status == S.fields["criminal"]) //if nothing has changed
 		return
 	var/reason = sanitize(input(user, "Укажите причину:", "Причина", "не указана")  as message)
@@ -125,7 +141,7 @@
 		if(user.incapacitated() || ((!user.Adjacent(source) || !isliving(user)) && !issilicon(user)))
 			return
 	S.fields["criminal"] = criminal_status
-	add_record(author, S, "Уголовный статус статус был изменен на <b>[criminal_status]</b><BR><b>Причина:</b> [reason]")
+	add_record(author, S, "Новый уголовный статус — <b>[criminal_status_ru(criminal_status)]</b><BR><b>Причина:</b> [reason]")
 	for(var/mob/living/carbon/human/H in global.human_list)
 		if(H.real_name == target_name)
 			H.sec_hud_set_security_status()
