@@ -12,7 +12,7 @@ RU-0010,consoles,code/game/machinery/fax.dm|tgui/packages/tgui/interfaces/Fax.ts
 RU-0011,consoles,code/modules/paperwork/photocopier.dm|tgui/packages/tgui/interfaces/Photocopier.js,done,0e3b071d03f278501c28,"BYOND 516.1663, TypeScript, ESLint, Jest, production-сборка. Сверены операции и ограничения копий.","Печать из базы ИИ, пустой копир, замена тонера и возврат оригинала. Клиент не запускался."
 RU-0012,consoles,code/modules/telesci/gps.dm|tgui/packages/tgui/interfaces/GPS.js,done,2a2470824fb0b7b0cb46,"BYOND 516.1663, TypeScript, ESLint, Jest, production-сборка. Проверены команды, фильтры и координаты.","Метки игроков и частоты сохранены. Сигнал на другом уровне, выключение и ЭМИ проверены по коду. Без запуска клиента."
 RU-0013,trade,code/modules/economy/cardpay.dm|tgui/packages/tgui/interfaces/CardPay.js,done,dc5702276b10952368d3,"BYOND 516.1663, TypeScript, ESLint, Jest, production-сборка. Сверены режимы, суммы и команды.","Оплата, привязка счёта, возврат, сообщения об отказе и обмен фишек. Без запуска клиента."
-RU-0014,trade,code/modules/economy/ATM.dm|code/modules/economy/cash.dm,todo,,,
+RU-0014,trade,code/modules/economy/ATM.dm|code/modules/economy/cash.dm,done,cda62d4361dc2e3a7b4f,"BYOND 516.1663 без ошибок и предупреждений. Сверены 80 полей и ссылок, 22 операции с номиналами и картой.","В интерфейсе рядом с отделами сохранены коды акций для ввода. Проверить в клиенте выдачу наличных и карты, печать и страховку."
 RU-0015,trade,code/modules/economy/Accounts_DB.dm|nano/templates/accounts_terminal.tmpl,todo,,,
 RU-0016,consoles,code/game/machinery/computer/card.dm|nano/templates/identification_computer.tmpl,todo,,,
 RU-0017,consoles,code/game/machinery/computer/communications.dm,todo,,,
