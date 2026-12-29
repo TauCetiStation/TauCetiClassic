@@ -104,3 +104,32 @@ var/global/rollovercheck_last_timeofday = 0
 
 /proc/is_leap_year(year)
 	return (year && isnum(year) && (((year % 400) == 0) || ((year % 100 != 0) && (year % 4 == 0))))
+
+/proc/get_month_length(year, month)
+	var/list/months_length = list(31, is_leap_year(year) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+	return months_length[month]
+
+/proc/add_days_to_date(list/date, days)
+	var/new_year = date["year"]
+	var/new_month = date["month"]
+	var/new_day = date["day"] + days
+
+	if((new_day > 0) && (new_day <= get_month_length(new_year, new_month)))
+		return list("year" = date["year"], "day" = new_day, "month" = new_month)
+
+	while(new_day > get_month_length(new_year, new_month))
+		new_day -= get_month_length(new_year, new_month)
+		new_month++
+		if(new_month > 12)
+			new_month -= 12
+			new_year++
+
+	while(new_day < 1)
+		new_day += get_month_length(new_year, new_month > 1 ? new_month - 1 : 12)
+		new_month--
+
+		if(new_month < 1)
+			new_month += 12
+			new_year--
+
+	return list("year" = new_year, "day" = new_day, "month" = new_month)
