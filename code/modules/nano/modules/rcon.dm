@@ -1,5 +1,7 @@
 /obj/nano_module/rcon
 	name = "Power RCON"
+	cases = list("консоль дистанционного управления питанием", "консоли дистанционного управления питанием", "консоли дистанционного управления питанием", "консоль дистанционного управления питанием", "консолью дистанционного управления питанием", "консоли дистанционного управления питанием")
+	gender = FEMALE
 
 	var/list/known_SMESs = null
 	var/list/known_breakers = null
@@ -41,7 +43,7 @@
 
 	ui = nanomanager.try_update_ui(user, src, ui_key, ui, data, force_open)
 	if (!ui)
-		ui = new(user, src, ui_key, "rcon.tmpl", "RCON Console", 600, 400)
+		ui = new(user, src, ui_key, "rcon.tmpl", "Дистанционное управление питанием", 600, 400)
 		ui.set_initial_data(data)
 		ui.open()
 		ui.set_auto_update(1)
@@ -64,12 +66,12 @@
 	if(href_list["smes_in_set"])
 		var/obj/machinery/power/smes/buildable/SMES = GetSMESByTag(href_list["smes_in_set"])
 		if(SMES)
-			var/inputset = input(usr, "Enter new input level (0-[SMES.input_level_max])", "SMES Input Power Control") as num
+			var/inputset = input(usr, "Укажите входную мощность от 0 до [SMES.input_level_max] Вт.", "Входная мощность СПИН") as num
 			SMES.set_input(inputset)
 	if(href_list["smes_out_set"])
 		var/obj/machinery/power/smes/buildable/SMES = GetSMESByTag(href_list["smes_out_set"])
 		if(SMES)
-			var/outputset = input(usr, "Enter new output level (0-[SMES.output_level_max])", "SMES Input Power Control") as num
+			var/outputset = input(usr, "Укажите выходную мощность от 0 до [SMES.output_level_max] Вт.", "Выходная мощность СПИН") as num
 			SMES.set_output(outputset)
 
 	if(href_list["toggle_breaker"])
@@ -79,7 +81,7 @@
 				toggle = breaker
 		if(toggle)
 			if(toggle.update_locked)
-				to_chat(usr, "The breaker box was recently toggled. Please wait before toggling it again.")
+				to_chat(usr, "Автоматический выключатель только что переключили. Подождите немного.")
 			else
 				toggle.auto_toggle()
 	if(href_list["hide_smes"])
