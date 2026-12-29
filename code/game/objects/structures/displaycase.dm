@@ -44,6 +44,9 @@
 	))
 
 /obj/structure/displaycase/continuity_save(datum/validated_set/data)
+	if(open || broken)
+		return data
+
 	if(!showpiece || ispath(showpiece))
 		return data
 
@@ -53,19 +56,20 @@
 		data.set_raw_value("showpiece_name", sanitize(sp.name, MAX_LNAME_LEN))
 		return data
 
-	var/obj/item/I = showpiece
 	var/list/new_grid[32][32]
 
 	for(var/px in 1 to 32)
 		for(var/py in 1 to 32)
-			var/icon/item_icon = icon(I.icon, I.icon_state)
-			var/pixel = item_icon.GetPixel(px, 33 - py, I.icon_state, I.dir)
-			if(!pixel)
-				pixel = "#FFFFFF00"
+			var/icon/item_icon = icon(icon = showpiece.icon, icon_state = showpiece.icon_state, dir = showpiece.dir)
+			var/pixel = item_icon.GetPixel(x = px, y = 33 - py)
+			if(isnull(pixel))
+				pixel = "#ffffff00"
+			if(length(pixel) < 9)
+				pixel += "ff"
 			new_grid[px][py] = pixel
 
 	data.set_raw_value("showpiece_grid", new_grid)
-	data.set_raw_value("showpiece_name", sanitize(I.name, MAX_LNAME_LEN))
+	data.set_raw_value("showpiece_name", sanitize(showpiece.name, MAX_LNAME_LEN))
 
 	return data
 
@@ -186,14 +190,13 @@
 	. = list()
 	if(showpiece)
 		var/mutable_appearance/showpiece_overlay = mutable_appearance(showpiece.icon, showpiece.icon_state)
-		showpiece_overlay.copy_overlays(showpiece)
-		showpiece_overlay.transform *= 0.75
+		showpiece_overlay.layer = layer + 0.01
 		. += showpiece_overlay
 	if(broken)
-		. += "[initial(icon_state)]_broken"
+		. += image("[initial(icon_state)]_broken", layer = layer + 0.02)
 		return
 	if(!open)
-		. += "[initial(icon_state)]_closed"
+		. += image("[initial(icon_state)]_closed", layer = layer + 0.02)
 		return
 
 /obj/structure/displaycase/attackby(obj/item/W, mob/living/user, params)
@@ -365,13 +368,13 @@
 	name = "showpiece"
 	cases = list("экспонат", "экспоната", "экспонату", "экспонат", "экспонатом", "экспонате")
 	desc = "Музейный экспонат. Никто не знает, сколько он пролежал под стеклом."
-	icon = null
+	icon = 'icons/effects/32x32.dmi'
 
 	var/list/grid = list()
 
 /obj/item/showpiece/proc/set_showpiece(grid, name)
 	if(name)
-		name = name
+		src.name = name
 
 	if(grid)
 		src.grid = grid
@@ -385,16 +388,20 @@
 	return data.Join("")
 
 /obj/item/showpiece/proc/generate_proper_icon()
-	if(icon)
-		return
 	var/data = get_data_string()
 	var/png_filename = "cache/paintings/showpiece[md5(lowertext(data))].png"
 
 	var/static/regex/r = regex(@"^(?!.*#[0-9a-fA-F]{8}$).*$", "g")
-	// checks that the data string does not contain anything besides the hex colors
 	ASSERT(!r.Find(data))
 
-	world.ext_python("create_png.py", "'[png_filename]' '32' '32' '[data]' 'RGBA'")
-	var/icon/this_icon = new(png_filename)
-	icon = this_icon
-	fdel(png_filename) // don't need this anymore
+	var/txt_filename = "cache/paintings/showpiece[md5(lowertext(data))].txt"
+	text2file(data, file(txt_filename))
+
+	world.ext_python("create_png.py", "'[png_filename]' '32' '32' '[txt_filename]' 'RGBA'")
+	var/icon/new_icon = new(png_filename)
+	if(new_icon)
+		icon = new_icon
+	else
+		qdel(src)
+	fdel(png_filename)
+	fdel(txt_filename)

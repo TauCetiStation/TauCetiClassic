@@ -14,8 +14,11 @@ def main():
 	path = sys.argv[1].strip("'")
 	width = int(sys.argv[2].strip("'"))
 	height = int(sys.argv[3].strip("'"))
-	data = sys.argv[4].strip("'")
+	datafile = sys.argv[4].strip("'")
 	colorcode = sys.argv[5].strip("'")
+
+	with open(datafile, encoding='utf-8') as f:
+		data = f.read().strip().strip("'").replace(' ', '')
 
 
 	if colorcode == "RGB":

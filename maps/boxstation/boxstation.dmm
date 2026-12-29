@@ -71522,7 +71522,7 @@
 	pixel_y = 6
 	},
 /obj/item/weapon/stickers{
-	pixel_x = -13;
+	pixel_x = -10;
 	pixel_y = 7
 	},
 /obj/item/weapon/flora/deskferntrim{

@@ -272,9 +272,13 @@
 	// checks that the data string does not contain anything besides the hex colors
 	ASSERT(!r.Find(data))
 
-	world.ext_python("create_png.py", "'[png_filename]' '[width]' '[height]' '[data]' 'RGB'")
+	var/txt_filename = "cache/paintings/painting[md5(lowertext(data))].txt"
+	text2file(data, file(txt_filename))
+
+	world.ext_python("create_png.py", "'[png_filename]' '[width]' '[height]' '[txt_filename]' 'RGB'")
 	generated_icon = new(png_filename)
-	fdel(png_filename) // don't need this anymore
+	//fdel(png_filename) // don't need this anymore
+	//fdel(txt_filename)
 	icon_generated = TRUE
 	update_overlays()
 
