@@ -1,6 +1,8 @@
 /obj/machinery/computer/area_atmos
 	name = "Area Air Control"
-	desc = "A computer used to control the stationary scrubbers and pumps in the area."
+	cases = list("консоль управления воздухоочистителями", "консоли управления воздухоочистителями", "консоли управления воздухоочистителями", "консоль управления воздухоочистителями", "консолью управления воздухоочистителями", "консоли управления воздухоочистителями")
+	gender = FEMALE
+	desc = "Управляет стационарными воздухоочистителями в зоне действия консоли."
 	icon_state = "area_atmos"
 	state_broken_preset = "atmosb"
 	state_nopower_preset = "atmos0"
@@ -13,7 +15,7 @@
 	var/range = 25
 
 	//Simple variable to prevent me from doing attack_hand in both this and the child computer
-	var/zone = "This computer is working on a wireless range, the range is currently limited to 25 meters."
+	var/zone = "Радиус беспроводной связи — 25 м."
 
 /obj/machinery/computer/area_atmos/atom_init()
 	..()
@@ -53,13 +55,13 @@
 	var/dat = {"
 			<center><h1></h1></center>
 			<font color="red">[status]</font><br>
-			<a href="byond://?src=\ref[src];scan=1">Scan</a>
+			<a href="byond://?src=\ref[src];scan=1">Найти устройства</a>
 			<table border="1" width="90%">"}
 	for(var/obj/machinery/portable_atmospherics/powered/scrubber/huge/scrubber in connectedscrubbers)
 		dat += {"
 				<tr>
-					<td>[scrubber.name]</td>
-					<td width="150"><a class="green" href="byond://?src=\ref[src];scrub=\ref[scrubber];toggle=1">Turn On</a> <a class="red" href="byond://?src=\ref[src];scrub=\ref[scrubber];toggle=0">Turn Off</a></td>
+					<td>[scrubber.name == "Huge Air Scrubber (ID [scrubber.id])" ? "Промышленный воздухоочиститель (ID [scrubber.id])" : scrubber.name]</td>
+					<td width="200"><a class="green" href="byond://?src=\ref[src];scrub=\ref[scrubber];toggle=1">Включить</a> <a class="red" href="byond://?src=\ref[src];scrub=\ref[scrubber];toggle=0">Выключить</a></td>
 				</tr>"}
 
 	dat += {"
@@ -67,7 +69,7 @@
 			<i>[zone]</i>
 			"}
 
-	var/datum/browser/popup = new(user, "miningshuttle", "Area Air Control", ntheme = CSS_THEME_LIGHT)
+	var/datum/browser/popup = new(user, "miningshuttle", C_CASE(src, NOMINATIVE_CASE), ntheme = CSS_THEME_LIGHT)
 	popup.add_head_content(area_atmos_css)
 	popup.set_content(dat)
 	popup.open()
@@ -86,7 +88,7 @@
 
 		if(!validscrubber(scrubber))
 			spawn(20)
-				status = "ERROR: Couldn't connect to scrubber! (timeout)"
+				status = "Воздухоочиститель не ответил вовремя."
 				connectedscrubbers -= scrubber
 				updateUsrDialog()
 			return
@@ -112,13 +114,13 @@
 			connectedscrubbers += scrubber
 
 	if(!found)
-		status = "ERROR: No scrubber found!"
+		status = "Воздухоочистители не найдены."
 
 	updateUsrDialog()
 
 
 /obj/machinery/computer/area_atmos/area
-	zone = "This computer is working in a wired network limited to this area."
+	zone = "Проводная сеть охватывает только это помещение."
 
 /obj/machinery/computer/area_atmos/area/validscrubber(obj/machinery/portable_atmospherics/powered/scrubber/huge/scrubber)
 	if(!isobj(scrubber))
@@ -147,6 +149,6 @@
 			connectedscrubbers += scrubber
 
 	if(!length(connectedscrubbers))
-		status = "ERROR: No scrubber found!"
+		status = "Воздухоочистители не найдены."
 
 	updateUsrDialog()
