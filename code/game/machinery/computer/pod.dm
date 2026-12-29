@@ -1,6 +1,8 @@
 /obj/machinery/computer/pod
 	name = "Pod Launch Control"
-	desc = "A controll for launching pods. Some people prefer firing Mechas."
+	cases = list("консоль запуска капсул", "консоли запуска капсул", "консоли запуска капсул", "консоль запуска капсул", "консолью запуска капсул", "консоли запуска капсул")
+	gender = FEMALE
+	desc = "Управляет запуском капсул. Некоторые предпочитают запускать мехи."
 	icon_state = "computer_generic"
 	light_color = "#00b000"
 	circuit = /obj/item/weapon/circuitboard/pod
@@ -8,7 +10,7 @@
 	var/obj/machinery/mass_driver/connected = null
 	var/timing = 0.0
 	var/time = 30.0
-	var/title = "Mass Driver Controls"
+	var/title = "Управление электромагнитной катапультой"
 
 
 /obj/machinery/computer/pod/atom_init()
@@ -25,7 +27,7 @@
 		return
 
 	if(!connected)
-		to_chat(viewers(), "Cannot locate mass driver connector. Cancelling firing sequence!")
+		to_chat(viewers(), "Нет связи с электромагнитной катапультой. Запуск отменён!")
 		return
 
 	for(var/obj/machinery/door/poddoor/M in poddoor_list)
@@ -51,12 +53,12 @@
 	if(connected)
 		var/d2
 		if(timing)	//door controls do not need timers.
-			d2 = "<A href='byond://?src=\ref[src];time=0'>Stop Time Launch</A>"
+			d2 = "<A href='byond://?src=\ref[src];time=0'>Остановить таймер</A>"
 		else
-			d2 = "<A href='byond://?src=\ref[src];time=1'>Initiate Time Launch</A>"
+			d2 = "<A href='byond://?src=\ref[src];time=1'>Запустить таймер</A>"
 		var/second = time % 60
 		var/minute = (time - second) / 60
-		dat += "<HR>\nTimer System: [d2]\nTime Left: [minute ? "[minute]:" : null][second] <A href='byond://?src=\ref[src];tp=-30'>-</A> <A href='byond://?src=\ref[src];tp=-1'>-</A> <A href='byond://?src=\ref[src];tp=1'>+</A> <A href='byond://?src=\ref[src];tp=30'>+</A>"
+		dat += "<HR>\nТаймер запуска: [d2]\nОсталось: [minute ? "[minute]:" : null][second] <A href='byond://?src=\ref[src];tp=-30'>-</A> <A href='byond://?src=\ref[src];tp=-1'>-</A> <A href='byond://?src=\ref[src];tp=1'>+</A> <A href='byond://?src=\ref[src];tp=30'>+</A>"
 		var/temp = ""
 		var/list/L = list( 0.25, 0.5, 1, 2, 4, 8, 16 )
 		for(var/t in L)
@@ -64,9 +66,9 @@
 				temp += "[t] "
 			else
 				temp += "<A href = 'byond://?src=\ref[src];power=[t]'>[t]</A> "
-		dat += "<HR>\nPower Level: [temp]<BR>\n<A href = 'byond://?src=\ref[src];alarm=1'>Firing Sequence</A><BR>\n<A href = 'byond://?src=\ref[src];drive=1'>Test Fire Driver</A><BR>\n<A href = 'byond://?src=\ref[src];door=1'>Toggle Outer Door</A><BR>"
+		dat += "<HR>\nМощность: [temp]<BR>\n<A href = 'byond://?src=\ref[src];alarm=1'>Запустить катапульту</A><BR>\n<A href = 'byond://?src=\ref[src];drive=1'>Пробный запуск</A><BR>\n<A href = 'byond://?src=\ref[src];door=1'>Открыть или закрыть внешнюю дверь</A><BR>"
 	else
-		dat += "<BR>\n<A href = 'byond://?src=\ref[src];door=1'>Toggle Outer Door</A><BR>"
+		dat += "<BR>\n<A href = 'byond://?src=\ref[src];door=1'>Открыть или закрыть внешнюю дверь</A><BR>"
 	dat += "</TT>"
 
 	var/datum/browser/popup = new(user, "computer", "[title]", 400, 500)
@@ -125,15 +127,19 @@
 /obj/machinery/computer/pod/old
 	icon_state = "computer_old"
 	name = "DoorMex Control Computer"
-	title = "Door Controls"
+	cases = list("консоль управления дверями DoorMex", "консоли управления дверями DoorMex", "консоли управления дверями DoorMex", "консоль управления дверями DoorMex", "консолью управления дверями DoorMex", "консоли управления дверями DoorMex")
+	title = "Управление дверями"
+	desc = "Управляет внешними дверями."
 
 /obj/machinery/computer/pod/old/syndicate
 	name = "ProComp Executive IIc"
+	cases = list("консоль ProComp Executive IIc", "консоли ProComp Executive IIc", "консоли ProComp Executive IIc", "консоль ProComp Executive IIc", "консолью ProComp Executive IIc", "консоли ProComp Executive IIc")
 	icon_state = "computer_regular"
-	desc = "The Syndicate operate on a tight budget. Operates external airlocks."
-	title = "External Airlock Controls"
+	desc = "Даже Синдикату приходится экономить. Управляет внешними шлюзами."
+	title = "Управление внешними шлюзами"
 	req_access = list(access_syndicate)
 
 /obj/machinery/computer/pod/old/swf
 	name = "Magix System IV"
-	desc = "An arcane artifact that holds much magic. Running E-Knock 2.2: Sorceror's Edition."
+	cases = list("консоль Magix System IV", "консоли Magix System IV", "консоли Magix System IV", "консоль Magix System IV", "консолью Magix System IV", "консоли Magix System IV")
+	desc = "Таинственный артефакт, полный магической силы. Работает на E-Knock 2.2, издание для чародеев."

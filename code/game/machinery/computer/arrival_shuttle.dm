@@ -12,6 +12,7 @@ var/global/lastMove = 0
 
 /obj/machinery/computer/arrival_shuttle
 	name = "Arrival Shuttle Console"
+	gender = FEMALE
 	cases = list("консоль трансферного шаттла", "консоли трансферного шаттла", "консоли трансферного шаттла", "консоль трансферного шаттла", "консолью трансферного шаттла", "консоли трансферного шаттла")
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "wagon"
@@ -141,7 +142,7 @@ var/global/lastMove = 0
 /obj/machinery/computer/arrival_shuttle/ui_interact(user)
 	var/seconds = max(round((lastMove + ARRIVAL_SHUTTLE_COOLDOWN - world.time) * 0.1), 0)
 	var/seconds_word = pluralize_russian(seconds, "секунду", "секунды", "секунд")
-	var/dat = "<center><div class='Section'>Местоположение: <b>[capitalize(CASE(curr_location, NOMINATIVE_CASE))]</b><br>Готов к полёту[!arrival_shuttle_ready_move() ? " через [seconds] [seconds_word]" : ": сейчас"]<br><A href='byond://?src=\ref[src];move=1'>Начать полёт</A></div></center>"
+	var/dat = "<center><div class='Section'>Местоположение: <b>[capitalize(CASE(curr_location, NOMINATIVE_CASE))]</b><br>[arrival_shuttle_ready_move() ? "Шаттл готов к вылету" : "До готовности — [seconds] [seconds_word]"]<br><A href='byond://?src=\ref[src];move=1'>Начать полёт</A></div></center>"
 	var/datum/browser/popup = new(user, "researchshuttle", "[capitalize(CASE(src, NOMINATIVE_CASE))]", 330, 130)
 	popup.set_content(dat)
 	popup.open()
@@ -156,10 +157,10 @@ var/global/lastMove = 0
 		if(!arrival_shuttle_ready_move())
 			to_chat(usr, "<span class='notice'>Шаттл ещё не готов к полёту.</span>")
 		else if(!moving && location == ARRIVAL_SHUTTLE_VELOCITY)
-			to_chat(usr, "<span class='notice'>Шаттл получил запрос и будет отправлен в ближайшее время.</span>")
+			to_chat(usr, "<span class='notice'>Запрос принят. Шаттл скоро отправится.</span>")
 			arrival_shuttle_move()
 		else
-			to_chat(usr, "<span class='notice'>Шаттл уже движется или состыкован со станцией.</span>")
+			to_chat(usr, "<span class='notice'>Шаттл уже в пути или пристыкован к станции.</span>")
 
 		usr.client.prefs.guard.velocity_console = TRUE
 
@@ -172,7 +173,7 @@ var/global/lastMove = 0
 /obj/machinery/computer/arrival_shuttle/dock/ui_interact(user)
 	var/seconds = max(round((lastMove + ARRIVAL_SHUTTLE_COOLDOWN - world.time) * 0.1), 0)
 	var/seconds_word = pluralize_russian(seconds, "секунду", "секунды", "секунд")
-	var/dat = "<center>Местоположение: <b>[capitalize(CASE(curr_location, NOMINATIVE_CASE))]</b><br>Готов к полёту[!arrival_shuttle_ready_move() ? " через [seconds] [seconds_word]" : ": сейчас"]<br><b><A href='byond://?src=\ref[src];back=1'>Запросить шаттл обратно</A></b></center><br>"
+	var/dat = "<center>Местоположение: <b>[capitalize(CASE(curr_location, NOMINATIVE_CASE))]</b><br>[arrival_shuttle_ready_move() ? "Шаттл готов к вылету" : "До готовности — [seconds] [seconds_word]"]<br><b><A href='byond://?src=\ref[src];back=1'>Отправить шаттл обратно</A></b></center><br>"
 	var/datum/browser/popup = new(user, "researchshuttle", "[capitalize(CASE(src, NOMINATIVE_CASE))]", 290, 130)
 	popup.set_content(dat)
 	popup.open()
@@ -186,10 +187,10 @@ var/global/lastMove = 0
 		if(!arrival_shuttle_ready_move())
 			to_chat(usr, "<span class='notice'>Шаттл ещё не готов к полёту.</span>")
 		else if(!moving && location == ARRIVAL_SHUTTLE_STATION)
-			to_chat(usr, "<span class='notice'>Шаттл получил запрос и будет отправлен в ближайшее время.</span>")
+			to_chat(usr, "<span class='notice'>Запрос принят. Шаттл скоро отправится.</span>")
 			arrival_shuttle_move()
 		else
-			to_chat(usr, "<span class='notice'>Шаттл уже движется или состыкован со станцией.</span>")
+			to_chat(usr, "<span class='notice'>Шаттл уже в пути или пристыкован к станции.</span>")
 
 		usr.client.prefs.guard.velocity_console_dock = TRUE
 
