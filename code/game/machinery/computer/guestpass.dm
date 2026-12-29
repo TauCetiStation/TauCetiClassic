@@ -3,14 +3,16 @@
 /////////////////////////////////////////////
 /obj/item/weapon/card/id/guest
 	name = "guest pass"
-	desc = "Allows temporary access to station areas."
+	cases = list("гостевой пропуск", "гостевого пропуска", "гостевому пропуску", "гостевой пропуск", "гостевым пропуском", "гостевом пропуске")
+	gender = MALE
+	desc = "Даёт временный доступ в указанные помещения станции."
 	icon_state = "guest"
 	item_state_world = "guest_world"
 	light_color = "#0099ff"
 	customizable_view = FORDBIDDEN_VIEW
 
 	var/temp_access = list() // to prevent agent cards stealing access as permanent
-	var/reason = "NOT SPECIFIED"
+	var/reason = "не указана"
 	var/expiration_time = 0
 
 	required_skills = list(/datum/skill/command = SKILL_LEVEL_NOVICE)
@@ -24,13 +26,13 @@
 /obj/item/weapon/card/id/guest/examine(mob/user)
 	. = ..()
 	if(world.time < expiration_time)
-		to_chat(user, "<span class='notice'>This pass expires at [time_stamp("hh:mm:ss", expiration_time)].</span>")
+		to_chat(user, "<span class='notice'>Пропуск действует до [time_stamp("hh:mm:ss", expiration_time)].</span>")
 	else
-		to_chat(user,  "<span class='warning'>It expired at [time_stamp("hh:mm:ss", expiration_time)].</span>")
-	to_chat(user,  "<span class='notice'>It grants access to following areas:</span>")
+		to_chat(user,  "<span class='warning'>Срок действия пропуска истёк в [time_stamp("hh:mm:ss", expiration_time)].</span>")
+	to_chat(user,  "<span class='notice'>Права доступа по пропуску:</span>")
 	for(var/A in temp_access)
 		to_chat(user,  "<span class='notice'>[get_access_desc(A)].</span>")
-	to_chat(user,  "<span class='notice'>Issuing reason: [reason].</span>")
+	to_chat(user,  "<span class='notice'>Основание выдачи: [reason].</span>")
 
 /////////////////////////////////////////////
 //Guest pass terminal////////////////////////
@@ -38,15 +40,17 @@
 
 /obj/machinery/computer/guestpass
 	name = "guest pass terminal"
+	cases = list("терминал гостевых пропусков", "терминала гостевых пропусков", "терминалу гостевых пропусков", "терминал гостевых пропусков", "терминалом гостевых пропусков", "терминале гостевых пропусков")
+	gender = MALE
 	icon_state = "guest"
-	desc = "It's a wall-mounted console that allows you to issue temporary access. Be careful when issuing guest passes. Maximum guest pass card time - one hour."
+	desc = "Настенный терминал для выдачи гостевых пропусков на срок до часа. Внимательно проверяйте права доступа перед выдачей."
 	density = FALSE
 
 
 	var/obj/item/weapon/card/id/scan
 	var/list/accesses = list()
-	var/giv_name = "NOT SPECIFIED"
-	var/reason = "NOT SPECIFIED"
+	var/giv_name = "не указано"
+	var/reason = "не указана"
 	var/duration = 5
 	var/next_print = 0
 
@@ -65,7 +69,7 @@
 				scan = I
 				updateUsrDialog()
 		else
-			to_chat(user, "<span class='warning'>There is already ID card inside.</span>")
+			to_chat(user, "<span class='warning'>В терминал уже вставлена ID-карта.</span>")
 		return
 	return ..()
 
@@ -83,13 +87,15 @@
 /obj/machinery/computer/guestpass/tgui_interact(mob/user, datum/tgui/ui = null)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "GuestPass",  name, 500, 850)
+		ui = new(user, src, "GuestPass", C_CASE(src, NOMINATIVE_CASE), 560, 850)
 		ui.open()
 
 /obj/machinery/computer/guestpass/tgui_data(mob/user)
 	var/list/data = list()
 	data["showlogs"] = mode
 	data["scan_name"] = scan ? scan.name : FALSE
+	if(scan && scan.name == "[scan.registered_name]'s ID Card[scan.assignment ? " ([scan.assignment])" : ""]")
+		data["scan_name"] = "[scan.registered_name][scan.assignment ? " ([job_title_ru(scan.assignment)])" : ""]"
 	data["issue_log"] = internal_log ? internal_log : list()
 	data["giv_name"] = giv_name
 	data["reason"] = reason
@@ -98,15 +104,15 @@
 		data["grantableList"] = scan ? scan.access : list()
 	data["canprint"] = FALSE
 	if(!scan)
-		data["printmsg"] = "No card inserted."
+		data["printmsg"] = "Вставьте ID-карту."
 	else if(!length(scan.access))
-		data["printmsg"] = "Card has no access."
+		data["printmsg"] = "На карте нет прав доступа."
 	else if(!length(accesses))
-		data["printmsg"] = "No access types selected."
+		data["printmsg"] = "Выберите права доступа."
 	else if(next_print > world.time)
-		data["printmsg"] = "Busy for [(round((next_print - world.time) / 10))]s.."
+		data["printmsg"] = "Печать будет доступна через [ceil((next_print - world.time) / 10)] с."
 	else
-		data["printmsg"] = "Print Pass"
+		data["printmsg"] = "Напечатать пропуск"
 		data["canprint"] = TRUE
 
 	data["selectedAccess"] = accesses ? accesses : list()
@@ -145,26 +151,26 @@
 		return // everything below here requires card auth
 	switch(action)
 		if("giv_name")
-			var/nam = sanitize(input("Person pass is issued to", "Name", giv_name) as text | null)
+			var/nam = sanitize(input("Кому выдать пропуск?", "Имя получателя", giv_name) as text | null)
 			if(nam)
 				giv_name = nam
 		if("reason")
-			var/reas = sanitize(input("Reason why pass is issued", "Reason", reason) as text | null)
+			var/reas = sanitize(input("Укажите основание для выдачи пропуска.", "Основание выдачи", reason) as text | null)
 			if(reas)
 				reason = reas
 		if("duration")
-			var/dur = input("Duration (in minutes) during which pass is valid (up to 60 minutes).", "Duration") as num | null
+			var/dur = input("На сколько минут выдать пропуск? Максимум — 60 минут.", "Срок действия") as num | null
 			if(dur)
 				if(dur > 0 && dur <= 60)
 					duration = dur
 				else
-					to_chat(usr, "<span class='warning'>Invalid duration.</span>")
+					to_chat(usr, "<span class='warning'>Укажите срок действия от 1 до 60 минут.</span>")
 		if("print")
-			var/dat = "<h3>Activity log of guest pass terminal #[uid]</h3><br>"
+			var/dat = "<h3>Журнал выдачи гостевых пропусков. Терминал №[uid]</h3><br>"
 			for(var/entry in internal_log)
 				dat += "[entry]<br><hr>"
 			var/obj/item/weapon/paper/P = new /obj/item/weapon/paper(loc)
-			P.name = "activity log"
+			P.name = "журнал выдачи гостевых пропусков"
 			P.info = dat
 			P.update_icon()
 		if("issue")
@@ -173,7 +179,7 @@
 			if(next_print > world.time)
 				return
 			var/number = add_zero("[rand(0, 9999)]", 4)
-			var/entry = "\[[worldtime2text()]] Pass #[number] issued by [scan.registered_name] ([scan.assignment]) to [giv_name]. Reason: [reason]. Grants access to following areas: "
+			var/entry = "\[[worldtime2text()]] Пропуск №[number]. Сотрудник — [scan.registered_name][scan.assignment ? " ([job_title_ru(scan.assignment)])" : ""]. Получатель — [giv_name]. Основание — [reason]. Права доступа: "
 			for(var/i in 1 to length(accesses))
 				var/A = accesses[i]
 				if(A)
@@ -184,9 +190,12 @@
 			pass.registered_name = giv_name
 			pass.expiration_time = world.time + duration MINUTES
 			pass.reason = reason
-			pass.name = "guest pass #[number]"
+			pass.name = "гостевой пропуск №[number]"
+			pass.cases = pass.cases.Copy()
+			for(var/i in 1 to length(pass.cases))
+				pass.cases[i] += " №[number]"
 			next_print = world.time + 10 SECONDS
-			entry += ". Expires at [time_stamp("hh:mm:ss", pass.expiration_time)]."
+			entry += ". Действует до [time_stamp("hh:mm:ss", pass.expiration_time)]."
 			internal_log += entry
 		if("access")
 			var/A = text2num(params["access"])
