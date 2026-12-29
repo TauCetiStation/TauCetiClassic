@@ -156,6 +156,46 @@ using /obj/effect/datacore/proc/manifest_inject( )
 	load_manifest()
 	return PDA_Manifest
 
+/// Keep the original values for HUDs, searches and record updates.
+/proc/record_status_ru(status)
+	if(!istext(status))
+		return status
+	var/static/list/status_labels = list(
+		"Active" = "Активен",
+		"Inactive" = "Неактивен",
+		"*Deceased*" = "*Погиб*",
+		"*SSD*" = "*ССД*",
+		"Physically Unfit" = "Не годен к работе",
+		"Disabled" = "Нетрудоспособен",
+		"Unknown" = "Неизвестно",
+		"*Insane*" = "*Невменяем*",
+		"*Unstable*" = "*Нестабилен*",
+		"*Watch*" = "*Под наблюдением*",
+		"Stable" = "Стабилен",
+		"male" = "Мужской",
+		"Male" = "Мужской",
+		"female" = "Женский",
+		"Female" = "Женский",
+		"neuter" = "Не указан",
+	)
+	return status_labels[status] || status
+
+/// Only translate the stock placeholders for empty fields.
+/proc/record_text_ru(value)
+	if(!istext(value))
+		return value
+	var/static/list/defaults = list(
+		"None" = "Нет",
+		"Unknown" = "Неизвестно",
+		"No notes." = "Примечаний нет.",
+		"No notes found." = "Примечаний нет.",
+		"No minor disabilities have been declared." = "Лёгкие нарушения не заявлены.",
+		"No major disabilities have been diagnosed." = "Тяжёлые нарушения не выявлены.",
+		"No allergies have been detected in this patient." = "Аллергии не выявлены.",
+		"No diseases have been diagnosed at the moment." = "На данный момент заболеваний не выявлено.",
+	)
+	return defaults[value] || value
+
 // Using json manifest for html manifest. One proc for manifest generation
 /obj/effect/datacore/proc/html_manifest(monochrome, OOC, silicon)
 	// monochrome - render without color
@@ -176,15 +216,6 @@ using /obj/effect/datacore/proc/manifest_inject( )
 	<table class="manifest" width='350px'>
 	<tr class='head'><th>Имя</th><th>Должность</th><th>Состояние</th></tr>
 	"}
-	var/static/list/status_labels = list(
-		"Active" = "Активен",
-		"Inactive" = "Неактивен",
-		"*Deceased*" = "*Погиб*",
-		"*SSD*" = "*ССД*",
-		"Physically Unfit" = "Не годен к работе",
-		"Disabled" = "Нетрудоспособен",
-		"Unknown" = "Неизвестно",
-	)
 	var/even = 0
 	// Formating keyword -> Description
 	var/list/departments_list = list(\
@@ -219,10 +250,10 @@ using /obj/effect/datacore/proc/manifest_inject( )
 					if(namejob in inactive_players_namejob)
 						dat += "<td>Неактивен</td>"
 					else
-						dat += "<td>[status_labels[person["active"]] || person["active"]]</td>"
+						dat += "<td>[record_status_ru(person["active"])]</td>"
 				// Show record activity
 				else
-					dat += "<td>[status_labels[person["active"]] || person["active"]]</td>"
+					dat += "<td>[record_status_ru(person["active"])]</td>"
 				dat +="</tr>"
 				even = !even
 		even = 0
@@ -244,7 +275,7 @@ using /obj/effect/datacore/proc/manifest_inject( )
 				if (!usr_net || (usr_net != D["net"]))
 					continue
 			dat += "<tr[even ? " class='alt'" : ""]>"
-			dat += "<td>[D["name"]]</td><td>[job_title_ru(D["rank"])]</td><td>[status_labels[D["active"]] || D["active"]]</td>"
+			dat += "<td>[D["name"]]</td><td>[job_title_ru(D["rank"])]</td><td>[record_status_ru(D["active"])]</td>"
 			dat += "</tr>"
 			even = !even
 	dat += "</table>"
