@@ -31,20 +31,14 @@
 		begin_day = easterResults["day"]
 		begin_month = easterResults["month"]
 
-		end_day = begin_day + DAYS_EXTRA
-		end_month = begin_month
-		if(end_day >= 32 && end_month == MARCH) //begins in march, ends in april
-			end_day -= 31
-			end_month++
-		if(end_day >= 31 && end_month == APRIL) //begins in april, ends in june
-			end_day -= 30
-			end_month++
+		var/list/StartDay = add_days_to_date(list("year" = current_year, "month" = begin_month, "day" = begin_day), -DAYS_EARLY)
+		var/list/EndDay = add_days_to_date(list("year" = current_year, "month" = begin_month, "day" = begin_day), DAYS_EXTRA)
 
-		begin_day -= DAYS_EARLY
-		if(begin_day <= 0)
-			if(begin_month == APRIL)
-				begin_day += 31
-				begin_month-- //begins in march, ends in april
+		begin_day = StartDay["day"]
+		begin_month = StartDay["month"]
+
+		end_day = EndDay["day"]
+		end_month = EndDay["month"]
 
 	return ..()
 
@@ -108,49 +102,75 @@
 	name = CHINESE_NEW_YEAR
 
 /datum/holiday/chinese_new_year/greet()
-	return "Greetings! May the Chinese New Year bring you joy, health, and prosperity!"
+	return "Счастливого лунного нового года [get_zodiac_animal(text2num(time2text(world.timeofday, "YYYY")))]! Пусть новый год принесёт вам счастье, радость и процветание!"
 
 /datum/holiday/chinese_new_year/getStationPrefix()
 	return pick("Red","Chinese","Lunar")
 
 /datum/holiday/chinese_new_year/shouldCelebrate(dd, mm, yyyy, ddd)
 	if(!begin_month)
-		var/alist/year_to_date = alist(2027 = list(2, 6), 2028 = list(1, 26), 2029 = list(2, 13), 2030 = list(2, 3), //Turns out, you can't calculate this with low effort, as it is tied to real world astronomy.
-			2031 = list(1, 23), 2032 = list(2, 11), 2033 = list(1, 31), 2034 = list(2, 19), 2035 = list(2, 8),
-			2036 = list(1, 28), 2037 = list(2, 15), 2038 = list(2, 4), 2039 = list(1, 24), 2040 = list(2, 12),
-			2041 = list(2, 1), 2042 = list(1, 22), 2043 = list(2, 10), 2044 = list(1, 30), 2045 = list(2, 17),
-			2046 = list(2, 6), 2047 = list(1, 26), 2048 = list(2, 14), 2049 = list(2, 2), 2050 = list(1, 23))
-
 		/// Held variable to better calculate when certain holidays may fall on, like easter.
 		var/current_year = text2num(time2text(world.timeofday, "YYYY"))
-		var/list/results = year_to_date[current_year]
-		if(!results || !results.len)
-			results = list(01, 21)
+		var/list/LunarResults = Lunar_Year_Date(current_year)
 
-		begin_day = results[2]
-		begin_month = results[1]
+		begin_day = LunarResults["day"]
+		begin_month = LunarResults["month"]
 
-		end_day = begin_day + 15
-		end_month = begin_month
-		if(end_day >= 32 && end_month == MARCH) //begins in march, ends in april
-			end_day -= 31
-			end_month++
-		if(end_day >= 31 && end_month == APRIL) //begins in april, ends in june
-			end_day -= 30
-			end_month++
+		var/list/EndDay = add_days_to_date(list("year" = current_year, "month" = begin_month, "day" = begin_day), 15)
 
-		begin_day -= 1
-		if(begin_day <= 0)
-			if(begin_month == FEBRUARY)
-				begin_day += 31
-				begin_month-- //begins in march, ends in april
+		end_day = EndDay["day"]
+		end_month = EndDay["month"]
 
 	return ..()
+
+#define NM_EPOCH    4976400.0
+#define SYNODIC     29.530588861
+#define BEIJING     180000
+
+/proc/ly_newmoon(var/k)
+	return NM_EPOCH + k * SYNODIC * 864000
+
+/proc/Lunar_Year_Date(year)
+	var/days = -11
+	for(var/y = 2000, y < year, y++)
+		days += (y % 4 == 0 && (y % 100 != 0 || y % 400 == 0) ? 366 : 365)
+
+	var/sol_day = FLOOR((days * 864000 + BEIJING) / 864000, 1)
+
+	var/k = FLOOR((days * 864000 - NM_EPOCH) / (SYNODIC * 864000), 1)
+	while(FLOOR((ly_newmoon(k) + BEIJING) / 864000, 1) > sol_day)
+		k--
+
+	var/cny_ds = ly_newmoon(k + 2) + BEIJING
+	return list("day" = text2num(time2text(cny_ds, "DD")), "month" = text2num(time2text(cny_ds, "MM")))
+
+#undef NM_EPOCH
+#undef SYNODIC
+#undef BEIJING
+
+/proc/get_zodiac_animal(y)
+	var/animals = list("Крысы", "Быка", "Тигра", "Кролика", "Дракона", "Змеи", "Лошади", "Козы", "Обезьяны", "Петуха", "Собаки", "Свиньи")
+	var/elements = list(list("Деревянного", "Деревянной"), list("Огненного", "Огненной"), list("Земляного", "Земляной"), list("Металлического", "Металлической"), list("Водяного", "Водяной"))
+
+	var/animal_index = (y % 12) - 3
+	if(animal_index < 1)
+		animal_index = 12 + animal_index
+	var/element_index = FLOOR((y % 10) / 2, 1) - 1
+	if(element_index < 1)
+		element_index = 5 + element_index
+
+	var/list/element = elements[element_index]
+
+	switch(animal_index)
+		if(1, 6, 7, 8, 9, 11, 12)
+			return "[element[2]] [animals[animal_index]]"
+		else
+			return "[element[1]] [animals[animal_index]]"
 
 /datum/holiday/chinese_new_year/celebrate()
 	. = ..()
 	global.maintenance_loot += list(
 		list(
-			/obj/item/weapon/reagent_containers/food/snacks/fortunecookie = 15,
+			/obj/random/foods/fortunecookie = 15,
 		) = maint_holiday_weight,
 	)

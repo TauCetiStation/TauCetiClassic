@@ -210,7 +210,7 @@
 	name = "Random Fortune Cookie"
 	desc = "This is a random fortune cookie."
 	icon = 'icons/obj/food.dmi'
-	icon_state = "egg-rainbow"
+	icon_state = "fortune_cookie"
 
 /obj/random/foods/fortunecookie/atom_init(mapload, no_spawn = FALSE)
 	no_spawn = TRUE
