@@ -1,5 +1,7 @@
 /obj/crew_monitor_module
 	name = "Crew monitor"
+	cases = list("монитор экипажа", "монитора экипажа", "монитору экипажа", "монитор экипажа", "монитором экипажа", "мониторе экипажа")
+	gender = MALE
 	flags = ABSTRACT
 	var/list/tracked = new
 
@@ -9,7 +11,7 @@
 /obj/crew_monitor_module/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "CrewMonitor", "Crew Monitoring Computer")
+		ui = new(user, src, "CrewMonitor", C_CASE(src, NOMINATIVE_CASE))
 		ui.open()
 
 /obj/crew_monitor_module/tgui_data(mob/user)
@@ -43,9 +45,11 @@
 		var/list/crewmemberData = list("dead"=FALSE)
 
 		crewmemberData["sensorType"] = tracking_sensor
-		crewmemberData["name"] = H.get_authentification_name(if_no_id="Unknown")
+		crewmemberData["name"] = H.get_authentification_name(if_no_id="Неизвестно")
 		crewmemberData["rank"] = H.get_authentification_rank(if_no_id="Unknown", if_no_job="No Job")
-		crewmemberData["assignment"] = H.get_assignment(if_no_id="Unknown", if_no_job="No Job")
+		var/assignment = H.get_assignment(if_no_id=null, if_no_job="No Job")
+		crewmemberData["assignment"] = assignment || "Unknown"
+		crewmemberData["assignmentLabel"] = !assignment ? "Нет ID" : (assignment == "No Job" ? "Без должности" : job_title_ru(assignment))
 		crewmemberData["ref"] = "\ref[H]"
 
 		if(tracking_sensor >= SUIT_SENSOR_BINARY)
@@ -63,6 +67,7 @@
 			var/area/A = get_area(H)
 			crewmemberData["position"] = list(
 				"area" = html_decode(A.name),
+				"areaLabel" = html_decode(C_CASE(A, NOMINATIVE_CASE)),
 				"x" = atom_position.x,
 				"y" = atom_position.y,
 				"z" = atom_position.z

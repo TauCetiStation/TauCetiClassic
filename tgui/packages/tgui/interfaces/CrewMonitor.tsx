@@ -86,6 +86,7 @@ enum SensorType {
 
 type CrewMemberPosition = {
   area: string;
+  areaLabel: string;
   x: number;
   y: number;
   z: number;
@@ -102,6 +103,7 @@ type CrewMember = {
   name: string;
   rank: string;
   assignment: string;
+  assignmentLabel: string;
   sensorType: SensorType;
   ref: string;
   dead: boolean;
@@ -120,12 +122,14 @@ export const selectMembers = (
   searchText: string = '',
   zLevel?: number
 ): [CrewMember] => {
-  const testSearch = createSearch(
-    searchText,
-    (crewMember: CrewMember) =>
-      crewMember.name +
-      crewMember.assignment +
-      (crewMember.position?.area ?? '')
+  const testSearch = createSearch(searchText, (crewMember: CrewMember) =>
+    [
+      crewMember.name,
+      crewMember.assignment,
+      crewMember.assignmentLabel,
+      crewMember.position?.area,
+      crewMember.position?.areaLabel,
+    ].join(' ')
   );
   return flow([
     filter((crewMember: CrewMember) => crewMember?.name),
@@ -233,16 +237,16 @@ const CrewMonitorDataContent = (
         <Input
           fluid
           onInput={(e, value) => setSearchText(value)}
-          placeholder="Search.."
+          placeholder="Имя, должность или помещение"
         />
       </Stack.Item>
       <Stack.Item grow>
         <Section fill scrollable textAlign="center">
           <Table>
             <Table.Row header>
-              <Table.Cell width="45%">Name</Table.Cell>
-              <Table.Cell>Status</Table.Cell>
-              <Table.Cell width="45%">Location</Table.Cell>
+              <Table.Cell width="45%">Имя</Table.Cell>
+              <Table.Cell>Состояние</Table.Cell>
+              <Table.Cell width="45%">Координаты</Table.Cell>
             </Table.Row>
             {crewMembers.map((crewMember: CrewMember) => {
               const { icon, color } = pickCrewIcon(crewMember);
@@ -267,12 +271,12 @@ const CrewMonitorDataContent = (
                   textColor={!!highlightColor && 'black'}>
                   <Table.Cell verticalAlign="middle">
                     <Tooltip
-                      content={`${crewMember.name} (${crewMember.assignment})`}>
+                      content={`${crewMember.name} (${crewMember.assignmentLabel})`}>
                       <Box m={0.5}>
                         <Stack vertical>
                           <Stack.Item>{crewMember.name}</Stack.Item>
                           <Stack.Item mt={0} fontSize="10px" textColor="label">
-                            {createAbbreviation(crewMember.assignment)}
+                            {createAbbreviation(crewMember.assignmentLabel)}
                           </Stack.Item>
                         </Stack>
                       </Box>
@@ -291,11 +295,11 @@ const CrewMonitorDataContent = (
                             <VitalsDisplay vitals={crewMember.vitals} />
                           ) : crewMember.dead ? (
                             <Box inline color="bad">
-                              Dead
+                              Нет признаков жизни
                             </Box>
                           ) : (
                             <Box inline color="good">
-                              Alive
+                              Есть признаки жизни
                             </Box>
                           )
                         }>
@@ -305,14 +309,14 @@ const CrewMonitorDataContent = (
                   </Table.Cell>
                   <Table.Cell verticalAlign="middle">
                     {crewMember.position ? (
-                      <Tooltip content={crewMember.position.area}>
+                      <Tooltip content={crewMember.position.areaLabel}>
                         <Box m={0.5} verticalAlign="center">
                           ({crewMember.position.x},{crewMember.position.y},
                           {crewMember.position.z})
                         </Box>
                       </Tooltip>
                     ) : (
-                      'N/A'
+                      'Нет данных'
                     )}
                   </Table.Cell>
                 </Table.Row>
@@ -360,7 +364,7 @@ const CrewMonitorMapContent = (
 
   const tooltipForMember = (crewMember: CrewMember) => (
     <Box textAlign="center">
-      {`${crewMember.name} (${crewMember.assignment})`}
+      {`${crewMember.name} (${crewMember.assignmentLabel})`}
       {crewMember.vitals && <VitalsDisplay vitals={crewMember.vitals} />}
     </Box>
   );

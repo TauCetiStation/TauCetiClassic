@@ -1,6 +1,8 @@
 /obj/machinery/computer/crew
 	name = "crew monitoring computer"
-	desc = "Used to monitor active health sensors built into most of the crew's uniforms."
+	cases = list("монитор экипажа", "монитора экипажа", "монитору экипажа", "монитор экипажа", "монитором экипажа", "мониторе экипажа")
+	gender = MALE
+	desc = "Показывает данные включённых датчиков, встроенных в униформу членов экипажа."
 	icon_state = "crew"
 	light_color = "#315ab4"
 	use_power = IDLE_POWER_USE

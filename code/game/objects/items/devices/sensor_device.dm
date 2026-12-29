@@ -1,6 +1,8 @@
 /obj/item/device/sensor_device
 	name = "handheld crew monitor"
-	desc = "A miniature machine that tracks suit sensors across the station."
+	cases = list("портативный монитор экипажа", "портативного монитора экипажа", "портативному монитору экипажа", "портативный монитор экипажа", "портативным монитором экипажа", "портативном мониторе экипажа")
+	gender = MALE
+	desc = "Портативное устройство для отслеживания датчиков униформы по всей станции."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "scanner"
 	w_class = SIZE_TINY
