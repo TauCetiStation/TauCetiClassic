@@ -127,7 +127,7 @@
 #define SYNODIC     29.530588861
 #define BEIJING     180000
 
-/proc/ly_newmoon(var/k)
+/proc/ly_newmoon(k)
 	return NM_EPOCH + k * SYNODIC * 864000
 
 /proc/Lunar_Year_Date(year)
