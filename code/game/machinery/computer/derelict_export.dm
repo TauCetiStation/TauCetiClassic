@@ -1,6 +1,8 @@
 /obj/machinery/computer/export
 	name = "export console"
-	desc = "No questions asked and zero fee."
+	cases = list("экспортная консоль", "экспортной консоли", "экспортной консоли", "экспортную консоль", "экспортной консолью", "экспортной консоли")
+	gender = FEMALE
+	desc = "Без лишних вопросов и комиссий."
 	icon_state = "export"
 	light_color = "#ff7f01"
 	allowed_checks = ALLOWED_CHECK_NONE
@@ -14,14 +16,14 @@
 /obj/machinery/computer/export/ui_interact(mob/user)
 	var/dat = ""
 
-	dat += "<center><h1>FTU Export Outpost TO-11312</h4></center>"
-	dat += "<center><h3>Welcome, dear customer!</h3></center>"
+	dat += "<center><h1>Экспортный аванпост FTU TO-11312</h1></center>"
+	dat += "<center><h3>Добро пожаловать!</h3></center>"
 	if(!pad)
-		dat+="<center><h3><span class='red'>Bluespace export pad is missing! Contact your local maintenance technician.</span></h3></center>"
+		dat+="<center><h3><span class='red'>Блюспейс-платформа для экспорта не найдена. Обратитесь к технику.</span></h3></center>"
 	else
-		dat += "<br><center><h3><a href='byond://?src=\ref[src];sell=1'>SELL</a> <a href='byond://?src=\ref[src];withdraw=1'>WITHDRAW</a></h3></center>"
-		dat += "<center><h3>Credits on hold: [holding_credits ? " <span class='green'><b>[holding_credits]</b></span>" : "<span class='red'><b>0 :(</b></span>"]</h3></center>"
-	var/datum/browser/popup = new(user, "export", "Free Trade Union", ntheme = CSS_THEME_LIGHT)
+		dat += "<br><center><h3><a href='byond://?src=\ref[src];sell=1'>Продать</a> <a href='byond://?src=\ref[src];withdraw=1'>Забрать деньги</a></h3></center>"
+		dat += "<center><h3>К выдаче (кр.): [holding_credits ? " <span class='green'><b>[holding_credits]</b></span>" : "<span class='red'><b>0 :(</b></span>"]</h3></center>"
+	var/datum/browser/popup = new(user, "export", "Союз свободной торговли", ntheme = CSS_THEME_LIGHT)
 	popup.set_content(dat)
 	popup.open()
 
@@ -47,7 +49,9 @@
 
 /obj/machinery/export_pad
 	name = "export bluespace pad"
-	desc = "Put your goods here!"
+	cases = list("блюспейс-платформа для экспорта", "блюспейс-платформы для экспорта", "блюспейс-платформе для экспорта", "блюспейс-платформу для экспорта", "блюспейс-платформой для экспорта", "блюспейс-платформе для экспорта")
+	gender = FEMALE
+	desc = "Положите сюда товары для продажи."
 	icon = 'icons/obj/telescience.dmi'
 	icon_state = "pad-idle_old"
 	anchored = TRUE
