@@ -78,7 +78,8 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 
 /datum/supply_pack/proc/fill(obj/structure/closet/crate/C)
 	for(var/item in contains)
-		var/n_item = new item(C)
+		var/atom/movable/n_item = new item(C)
+		n_item.anchored = FALSE
 		if(sheet_amount > 0 && (istype(n_item, /obj/item/stack/sheet) || istype(n_item, /obj/item/stack/tile)))
 			var/obj/item/stack/sheet/n_sheet = n_item
 			n_sheet.set_amount(sheet_amount)
@@ -1892,6 +1893,41 @@ var/global/list/all_supply_groups = list("Operations","Security","Hospitality","
 /datum/supply_pack/stallcart
 	name = "Stall Cart"
 	contains = list(/obj/structure/table/reinforced/stall/movable)
+	additional_costs = 350
+	crate_type = /obj/structure/largecrate
+	group = "Miscellaneous"
+
+/datum/supply_pack/toilet
+	name = "Toilet"
+	contains = list(/obj/structure/toilet)
+	additional_costs = 200
+	crate_type = /obj/structure/largecrate
+	group = "Miscellaneous"
+
+/datum/supply_pack/sink
+	name = "Sink"
+	contains = list(/obj/structure/sink)
+	additional_costs = 300
+	crate_type = /obj/structure/largecrate
+	group = "Miscellaneous"
+
+/datum/supply_pack/hand_dryer
+	name = "Hand Dryer"
+	contains = list(/obj/structure/dryer)
+	additional_costs = 100
+	crate_type = /obj/structure/largecrate
+	group = "Miscellaneous"
+
+/datum/supply_pack/drinking_fountain
+	name = "Drinking Fountain"
+	contains = list(/obj/structure/sink/drinking_fountain)
+	additional_costs = 400
+	crate_type = /obj/structure/largecrate
+	group = "Miscellaneous"
+
+/datum/supply_pack/shower
+	name = "Shower"
+	contains = list(/obj/machinery/shower)
 	additional_costs = 350
 	crate_type = /obj/structure/largecrate
 	group = "Miscellaneous"
