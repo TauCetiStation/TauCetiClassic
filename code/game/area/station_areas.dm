@@ -36,7 +36,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/engineering/singularity
 	name = "Singularity Area"
-	cases = list("двигательная", "двигательной", "двигательной", "двигательную", "двигательной", "двигательной")
+	cases = list("сектор удержания", "сектора удержания", "сектору удержания", "сектор удержания", "сектором удержания", "секторе удержания")
 	looped_ambience = 'sound/ambience/loop_space.ogg'
 
 /area/station/engineering/break_room
@@ -58,7 +58,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/engineering/drone_fabrication
 	name = "Drone Fabrication"
-	cases = list("дронная", "дронной", "дронной", "дронную", "дронной", "дронной")
+	cases = list("депо дронов", "депо дронов", "депо дронов", "депо дронов", "депо дронов", "депо дронов")
 
 //Maintenance
 /area/station/maintenance
@@ -871,7 +871,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/rnd/chargebay
 	name = "Mech Bay"
-	cases = list("склад мехов", "склада мехов", "складу мехов", "склад мехов", "складом мехов", "складе мехов")
+	cases = list("депо мехов", "депо мехов", "депо мехов", "депо мехов", "депо мехов", "депо мехов")
 	icon_state = "mechbay"
 
 /area/station/rnd/robotics
@@ -989,7 +989,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/tcommsat/cyborg
 	name = "Cyborg Station"
-	cases = list("зарядная станция киборгов", "зарядной станции киборгов", "зарядной станции киборгов", "зарядную станцию киборгов", "зарядной станцией киборгов", "зарядной станции киборгов")
+	cases = list("депо киборгов", "депо киборгов", "депо киборгов", "депо киборгов", "депо киборгов", "депо киборгов")
 	icon_state = "tcomsatcham"
 	ambience = 'sound/ambience/cyborgstation.ogg'
 	sound_environment = SOUND_AREA_SMALL_METALLIC
