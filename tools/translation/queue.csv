@@ -207,7 +207,7 @@ RU-0205,station,code/modules/atmospheric/machinery/pipes/manifold4w.dm|code/modu
 RU-0206,station,code/modules/atmospheric/machinery/pipes/heat_exchange/he_pipes.dm|code/modules/atmospheric/machinery/pipes/heat_exchange/junction.dm,todo,,,
 RU-0207,station,code/modules/atmospheric/machinery/portable/canister.dm|code/modules/atmospheric/machinery/portable/portable_atmospherics.dm|code/modules/atmospheric/machinery/portable/pump.dm,todo,,,
 RU-0208,station,code/modules/atmospheric/machinery/portable/scrubber.dm,todo,,,
-RU-0209,station,code/modules/atmospheric/xgm/gases.dm|code/modules/atmospheric/xgm/overlays.dm|code/modules/atmospheric/xgm/xgm_gas_data.dm|code/modules/atmospheric/xgm/xgm_gas_mixture.dm,todo,,,
+RU-0209,station,code/modules/atmospheric/xgm/gases.dm|code/modules/atmospheric/xgm/overlays.dm|code/modules/atmospheric/xgm/xgm_gas_data.dm|code/modules/atmospheric/xgm/xgm_gas_mixture.dm,done,d4c8514ec1d720d7dfd2,"BYOND 516.1663 без ошибок и предупреждений. Сверены 11 газов, все ID и свойства не изменились. Проверены обращения к названиям в приборах.",Отображаемые имена изменены в самих газах. В overlays и xgm_gas_mixture нет интерфейсных строк. В клиенте проверить анализатор и резервуары.
 RU-0210,station,code/modules/bridge/chat_bridge.dm,todo,,,
 RU-0211,station,code/modules/bridge/commands/bans.dm|code/modules/bridge/commands/communications.dm|code/modules/bridge/commands/help.dm|code/modules/bridge/commands/misc.dm|code/modules/bridge/commands/notes.dm|code/modules/bridge/commands/ooc_chat.dm,todo,,,
 RU-0212,station,code/modules/bridge/commands/player_panel.dm|code/modules/bridge/commands/round.dm|code/modules/bridge/commands/status.dm|code/modules/bridge/commands/tickets.dm|code/modules/bridge/commands/who.dm,todo,,,
