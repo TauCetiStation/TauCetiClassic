@@ -46,7 +46,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/engineering/chiefs_office
 	name = "Chief Engineer's office"
-	cases = list("кабинет старшего инженера", "кабинета старшего инженера", "кабинету старшего инженера", "кабинет старшего инженера", "кабинетом старшего инженера", "кабинете старшего инженера")
+	cases = list("кабинет главного инженера", "кабинета главного инженера", "кабинету главного инженера", "кабинет главного инженера", "кабинетом главного инженера", "кабинете главного инженера")
 	icon_state = "engine_control"
 	sound_environment = SOUND_AREA_DEFAULT
 
@@ -642,7 +642,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/security/main
 	name = "Security Office"
-	cases = list("офис отдела службы безопасности", "офиса отдела службы безопасности", "офису отдела службы безопасности", "офис отдела службы безопасности", "офисом отдела службы безопасности", "офисе отдела службы безопасности")
+	cases = list("гардеробная службы безопасности", "гардеробной службы безопасности", "гардеробной службы безопасности", "гардеробную службы безопасности", "гардеробной службы безопасности", "гардеробной службы безопасности")
 	icon_state = "security"
 
 /area/station/security/lobby
@@ -706,7 +706,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/security/forensic_office
 	name = "Forensic's Office"
-	cases = list("кабинет криминалистики", "кабинета криминалистики", "кабинету  криминалистики", "кабинет  криминалистики", "кабинетом  криминалистики", "кабинете  криминалистики")
+	cases = list("лаборатория криминалистики", "лаборатории криминалистики", "лаборатории  криминалистики", "лабораторию  криминалистики", "лабораторией  криминалистики", "лаборатории  криминалистики")
 	icon_state = "detective"
 	ambience = list('sound/ambience/detective_1.ogg')
 
@@ -785,7 +785,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/cargo/recycleroffice
 	name = "Recycleroffice"
-	cases = list("кабинет переработчиков", "кабинета переработчиков", "кабинету переработчиков", "кабинет переработчиков", "кабинетом переработчиков", "кабинете переработчиков")
+	cases = list("гардеробная переработчиков", "гердеробной переработчиков", "гардеробной переработчиков", "гардеробную переработчиков", "гардеробной переработчиков", "гардеробной переработчиков")
 	icon_state = "recycleroffice"
 	sound_environment = SOUND_AREA_STATION_HALLWAY
 
@@ -796,7 +796,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/cargo/miningoffice
 	name = "Mining office"
-	cases = list("кабинет шахтёров", "кабинета шахтёров", "кабинету шахтёров", "кабинет шахтёров", "кабинетом шахтёров", "кабинете шахтёров")
+	cases = list("гардеробная шахтёров", "гердеробной шахтёров", "гердеробной шахтёров", "гардеробную шахтёров", "гердеробной шахтёров", "гердеробной шахтёров")
 	icon_state = "miningoffice"
 
 //rnd (Research and Development)
