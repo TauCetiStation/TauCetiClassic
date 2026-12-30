@@ -358,3 +358,15 @@
 	reqs = list(/obj/item/stack/sheet/wood = 3)
 	result = /obj/item/weapon/kitchen/utensil/fork/sticks
 	time = 10
+
+/datum/crafting_recipe/gavelhammer
+	name = "gavel hammer"
+	reqs = list(/obj/item/stack/sheet/wood = 3)
+	result = /obj/item/weapon/gavelhammer
+	time = 0
+
+/datum/crafting_recipe/gavelblock
+	name = "gavel block"
+	reqs = list(/obj/item/stack/sheet/wood = 3)
+	result = /obj/item/weapon/gavelblock
+	time = 0
