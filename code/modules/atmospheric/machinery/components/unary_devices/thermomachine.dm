@@ -2,7 +2,9 @@
 
 /obj/machinery/atmospherics/components/unary/thermomachine
 	name = "thermomachine"
-	desc = "Heats or cools gas in connected pipes."
+	cases = list("терморегулятор газа", "терморегулятора газа", "терморегулятору газа", "терморегулятор газа", "терморегулятором газа", "терморегуляторе газа")
+	gender = MALE
+	desc = "Нагревает или охлаждает газ в подключённых трубах."
 	icon = 'icons/obj/Cryogenic3.dmi'
 	icon_state = "freezer"
 	density = TRUE
@@ -96,7 +98,7 @@
 
 	ui = nanomanager.try_update_ui(user, src, ui_key, ui, data)
 	if(!ui)
-		ui = new(user, src, ui_key, "freezer.tmpl", name, 440, 300)
+		ui = new(user, src, ui_key, "freezer.tmpl", C_CASE(src, NOMINATIVE_CASE), 440, 300)
 		ui.set_initial_data(data)
 		ui.open()
 		ui.set_auto_update(1)
@@ -156,11 +158,13 @@
 /obj/machinery/atmospherics/components/unary/thermomachine/examine(mob/user)
 	. = ..(user)
 	if(panel_open)
-		to_chat(user, "The maintenance hatch is open.")
+		to_chat(user, "Технический люк открыт.")
 
 /obj/machinery/atmospherics/components/unary/thermomachine/freezer
 	name = "gas cooling system"
-	desc = "Cools gas when connected to a pipe network."
+	cases = list("охладитель газа", "охладителя газа", "охладителю газа", "охладитель газа", "охладителем газа", "охладителе газа")
+	gender = MALE
+	desc = "Охлаждает газ в подключённом трубопроводе."
 
 	icon_state = "freezer"
 
@@ -197,7 +201,7 @@
 
 		var/removed = -air1.add_thermal_energy(-heat_transfer)           // remove the heat
 		if(debug)
-			visible_message("[src]: Removing [removed] W.")
+			visible_message("[C_CASE(src, NOMINATIVE_CASE)]: отвод тепла — [removed] Вт.")
 
 		working = TRUE
 		use_power(power_rating)
@@ -209,7 +213,9 @@
 
 /obj/machinery/atmospherics/components/unary/thermomachine/heater
 	name = "gas heating system"
-	desc = "Heats gas when connected to a pipe network."
+	cases = list("нагреватель газа", "нагревателя газа", "нагревателю газа", "нагреватель газа", "нагревателем газа", "нагревателе газа")
+	gender = MALE
+	desc = "Нагревает газ в подключённом трубопроводе."
 
 	icon_state = "heater"
 

@@ -1,37 +1,37 @@
 <div class="item">
 	<div class="itemLabel">
-		Status:
+		Питание:
 	</div>
 	<div class="itemContent">		
-		{{:helper.link('On', 'power', {'toggleStatus' : 1}, data.on ? 'selected' : null)}}{{:helper.link('Off', 'close', {'toggleStatus' : 1}, data.on ? null : 'selected')}}
+		{{:helper.link('Вкл.', 'power', {'toggleStatus' : 1}, data.on ? 'selected' : null)}}{{:helper.link('Выкл.', 'close', {'toggleStatus' : 1}, data.on ? null : 'selected')}}
 	</div>
 </div>
 
 <div class="item">
 	<div class="itemLabel">
-		Gas Pressure:
+		Давление газа:
 	</div>
 	<div class="itemContent">		
-		{{:data.gasPressure}} kPa
+		{{:data.gasPressure}} кПа
 	</div>
 </div>
 
-<h3>Gas Temperature</h3>
+<h3>Температура газа</h3>
 <div class="item">
 	<div class="itemLabel">
-		Current:
+		Текущая:
 	</div>
 	<div class="itemContent">		
 		{{:helper.displayBar(data.gasTemperature, data.minGasTemperature, data.maxGasTemperature, data.gasTemperatureClass)}}
 		<div class="statusValue">
-			<span class="{{:data.gasTemperatureClass}}">{{:data.gasTemperature}} K</span>
+			<span class="{{:data.gasTemperatureClass}}">{{:data.gasTemperature}} К</span>
 		</div>
 	</div>
 </div>
 
 <div class="item">
 	<div class="itemLabel">
-		Target:
+		Заданная:
 	</div>
 	<div class="itemContent">
 		{{:helper.displayBar(data.targetGasTemperature, data.minGasTemperature, data.maxGasTemperature)}}			
@@ -39,7 +39,7 @@
 			{{:helper.link('-', null, {'temp' : -100}, (data.targetGasTemperature > data.minGasTemperature) ? null : 'disabled')}}
 			{{:helper.link('-', null, {'temp' : -10}, (data.targetGasTemperature > data.minGasTemperature) ? null : 'disabled')}}
 			{{:helper.link('-', null, {'temp' : -1}, (data.targetGasTemperature > data.minGasTemperature) ? null : 'disabled')}}				
-			<div style="float: left; width: 80px; text-align: center;">&nbsp;{{:data.targetGasTemperature}} K&nbsp;</div>
+			<div style="float: left; width: 80px; text-align: center;">&nbsp;{{:data.targetGasTemperature}} К&nbsp;</div>
 			{{:helper.link('+', null, {'temp' : 1}, (data.targetGasTemperature < data.maxGasTemperature) ? null : 'disabled')}}
 			{{:helper.link('+', null, {'temp' : 10}, (data.targetGasTemperature < data.maxGasTemperature) ? null : 'disabled')}}
 			{{:helper.link('+', null, {'temp' : 100}, (data.targetGasTemperature < data.maxGasTemperature) ? null : 'disabled')}}	
