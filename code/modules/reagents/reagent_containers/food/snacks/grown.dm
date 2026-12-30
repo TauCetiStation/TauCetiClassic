@@ -671,6 +671,7 @@
 /obj/item/weapon/reagent_containers/food/snacks/grown/banana
 	seed_type = /obj/item/seeds/bananaseed
 	name = "banana"
+	catalog_name = "Банан"
 	cases = list("банан", "банана", "банану", "банан", "бананом", "банане")
 	desc = "Хороший реквизит для искрометных шуток."
 	icon = 'icons/obj/items.dmi'

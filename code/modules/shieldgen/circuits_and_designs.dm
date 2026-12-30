@@ -3,6 +3,7 @@
 // External Shield Generator
 
 /obj/item/weapon/circuitboard/shield_gen_ex
+	catalog_name = "Плата генератора щита корпуса"
 	details = "circuit board (Hull shield generator)"
 	board_type = "machine"
 	build_path = /obj/machinery/shield_gen/external
@@ -29,6 +30,7 @@
 // Shield Generator
 
 /obj/item/weapon/circuitboard/shield_gen
+	catalog_name = "Плата генератора купольного щита"
 	details = "circuit board (Bubble shield generator)"
 	board_type = "machine"
 	build_path = /obj/machinery/shield_gen/external
@@ -55,6 +57,7 @@
 // Shield Capacitor
 
 /obj/item/weapon/circuitboard/shield_cap
+	catalog_name = "Плата конденсатора купольного щита"
 	details = "circuit board (Shield capacitor)"
 	board_type = "machine"
 	build_path = /obj/machinery/shield_capacitor

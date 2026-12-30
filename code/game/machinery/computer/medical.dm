@@ -28,7 +28,7 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 	if(istype(O, /obj/item/weapon/card/id) && !scan)
 		usr.drop_from_inventory(O, src)
 		scan = O
-		to_chat(user, "Вы вставляете карту «[scan.get_id_label_ru()]».")
+		to_chat(user, "Вы вставляете карту «[scan.name]».")
 	..()
 
 /obj/machinery/computer/med_data/ui_interact(mob/user)
@@ -36,7 +36,7 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 	if (src.temp)
 		dat = "<TT>[src.temp]</TT><BR><BR><A href='byond://?src=\ref[src];temp=1'>Очистить экран</A>"
 	else
-		dat = "ID-карта: <A href='byond://?src=\ref[src];scan=1'>[src.scan ? "[src.scan.get_id_label_ru()]" : "----------"]</A><HR>"
+		dat = "ID-карта: <A href='byond://?src=\ref[src];scan=1'>[src.scan ? "[src.scan.name]" : "----------"]</A><HR>"
 		if (src.authenticated)
 			switch(src.screen)
 				if(1.0)
@@ -71,30 +71,30 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 
 						dat += "<style>img.nearest { -ms-interpolation-mode:nearest-neighbor }</style><table><tr><td>Имя: [active1.fields["name"]] \
 								ID: [active1.fields["id"]]<BR>\n	\
-								Пол: <A href='byond://?src=\ref[src];field=sex'>[record_status_ru(active1.fields["sex"])]</A><BR>\n	\
-								Возраст: <A href='byond://?src=\ref[src];field=age'>[record_text_ru(active1.fields["age"])]</A><BR>\n	\
-								Хеш отпечатка: <A href='byond://?src=\ref[src];field=fingerprint'>[record_text_ru(active1.fields["fingerprint"])]</A><BR>\n	\
-								Номер счёта для страховки: <A href='byond://?src=\ref[src];field=insurance_account_number'>[record_text_ru(active1.fields["insurance_account_number"])]</A><BR>\n	\
-								Страховка: [record_text_ru(insurance_label_ru(active1.fields["insurance_type"]))]<BR>\n \
-								Физическое состояние: <A href='byond://?src=\ref[src];field=p_stat'>[record_status_ru(active1.fields["p_stat"])]</A><BR>\n	\
-								Психическое состояние: <A href='byond://?src=\ref[src];field=m_stat'>[record_status_ru(active1.fields["m_stat"])]</A><BR></td><td align = center valign = top> \
+								Пол: <A href='byond://?src=\ref[src];field=sex'>[lowertext(active1.fields["sex"]) == MALE ? "Мужской" : (lowertext(active1.fields["sex"]) == FEMALE ? "Женский" : "Не указан")]</A><BR>\n	\
+								Возраст: <A href='byond://?src=\ref[src];field=age'>[active1.fields["age"]]</A><BR>\n	\
+								Хеш отпечатка: <A href='byond://?src=\ref[src];field=fingerprint'>[active1.fields["fingerprint"]]</A><BR>\n	\
+								Номер счёта для страховки: <A href='byond://?src=\ref[src];field=insurance_account_number'>[active1.fields["insurance_account_number"]]</A><BR>\n	\
+								Страховка: [active1.fields["insurance_type"]]<BR>\n \
+								Физическое состояние: <A href='byond://?src=\ref[src];field=p_stat'>[active1.fields["p_stat"]]</A><BR>\n	\
+								Психическое состояние: <A href='byond://?src=\ref[src];field=m_stat'>[active1.fields["m_stat"]]</A><BR></td><td align = center valign = top> \
 								Фото:<br><img src=front.png height=64 width=64 border=5 class=nearest><img src=side.png height=64 width=64 border=5 class=nearest></td></tr></table>"
 					else
 						dat += "<B>Общая запись не найдена.</B><BR>"
 					if ((istype(src.active2, /datum/data/record) && data_core.medical.Find(src.active2)))
 						dat += text(
 							"<BR>\n<CENTER><B>Медицинские данные</B></CENTER><BR>\nГруппа крови: <A href='byond://?src=\ref[src];field=b_type'>[]</A><BR>\nДНК: <A href='byond://?src=\ref[src];field=b_dna'>[]</A><BR>\n<BR>\nЛёгкие нарушения: <A href='byond://?src=\ref[src];field=mi_dis'>[]</A><BR>\nПодробности: <A href='byond://?src=\ref[src];field=mi_dis_d'>[]</A><BR>\n<BR>\nТяжёлые нарушения: <A href='byond://?src=\ref[src];field=ma_dis'>[]</A><BR>\nПодробности: <A href='byond://?src=\ref[src];field=ma_dis_d'>[]</A><BR>\n<BR>\nАллергии: <A href='byond://?src=\ref[src];field=alg'>[]</A><BR>\nПодробности: <A href='byond://?src=\ref[src];field=alg_d'>[]</A><BR>\n<BR>\nТекущие заболевания: <A href='byond://?src=\ref[src];field=cdi'>[]</A> (подробности по каждому заболеванию см. в журнале)<BR>\nПодробности: <A href='byond://?src=\ref[src];field=cdi_d'>[]</A><BR>\n<BR>\nВажные примечания:<BR>\n\t<A href='byond://?src=\ref[src];field=notes'>[]</A><BR>\n<BR>\n<CENTER><B>Журнал и комментарии</B></CENTER><BR>",
-							record_text_ru(src.active2.fields["b_type"]),
-							record_text_ru(src.active2.fields["b_dna"]),
-							record_text_ru(src.active2.fields["mi_dis"]),
-							record_text_ru(src.active2.fields["mi_dis_d"]),
-							record_text_ru(src.active2.fields["ma_dis"]),
-							record_text_ru(src.active2.fields["ma_dis_d"]),
-							record_text_ru(src.active2.fields["alg"]),
-							record_text_ru(src.active2.fields["alg_d"]),
-							record_text_ru(src.active2.fields["cdi"]),
-							record_text_ru(src.active2.fields["cdi_d"]),
-							record_text_ru(decode(src.active2.fields["notes"]))
+							src.active2.fields["b_type"],
+							src.active2.fields["b_dna"],
+							src.active2.fields["mi_dis"],
+							src.active2.fields["mi_dis_d"],
+							src.active2.fields["ma_dis"],
+							src.active2.fields["ma_dis_d"],
+							src.active2.fields["alg"],
+							src.active2.fields["alg_d"],
+							src.active2.fields["cdi"],
+							src.active2.fields["cdi_d"],
+							decode(src.active2.fields["notes"])
 						)
 						var/counter = 1
 						while(src.active2.fields["com_[counter]"])
@@ -123,8 +123,8 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 						if(M.z != src.z)	continue	//only find medibots on the same z-level as the computer
 						var/turf/bl = get_turf(M)
 						if(bl)	//if it can't find a turf for the medibot, then it probably shouldn't be showing up
-							var/static/list/bot_names = list("Medibot" = "Медбот", "Mysterious Medibot" = "Загадочный медбот")
-							bdat += "[bot_names[M.name] || M.name] - <b>\[[bl.x],[bl.y]\]</b> - [M.on ? "Включён" : "Выключен"]<br>"
+
+							bdat += "[M.name] - <b>\[[bl.x],[bl.y]\]</b> - [M.on ? "Включён" : "Выключен"]<br>"
 							if((!isnull(M.reagent_glass)) && M.use_beaker)
 								bdat += "Ёмкость: \[[M.reagent_glass.reagents.total_volume]/[M.reagent_glass.reagents.maximum_volume]\]<br>"
 							else
@@ -230,14 +230,18 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 			src.temp = "<center>Вирус на основе GNAv2, V-[v.fields["id"]]</center>"
 			src.temp += "<br><b>Название:</b> <A href='byond://?src=\ref[src];field=vir_name;edit_vir=\ref[v]'>[v.fields["name"]]</A>"
 			src.temp += "<br><b>Антиген:</b> [v.fields["antigen"]]"
-			var/static/list/spread_labels = list(
-				DISEASE_SPREAD_AIRBORNE = "Воздушно-капельный",
-				DISEASE_SPREAD_CONTACT = "Контактный",
-				DISEASE_SPREAD_BLOOD = "Через кровь",
-				DISEASE_SPREAD_REMISSIVE = "Ремиссия",
-			)
-			var/spread_type = v.fields["spread type"]
-			src.temp += "<br><b>Путь передачи:</b> [spread_labels[spread_type] || spread_type]"
+			src.temp += "<br><b>Путь передачи:</b> "
+			switch(v.fields["spread type"])
+				if(DISEASE_SPREAD_AIRBORNE)
+					src.temp += "Воздушно-капельный"
+				if(DISEASE_SPREAD_CONTACT)
+					src.temp += "Контактный"
+				if(DISEASE_SPREAD_BLOOD)
+					src.temp += "Через кровь"
+				if(DISEASE_SPREAD_REMISSIVE)
+					src.temp += "Ремиссия"
+				else
+					src.temp += v.fields["spread type"]
 			src.temp += "<br><b>Подробности:</b><br> <A href='byond://?src=\ref[src];field=vir_desc;edit_vir=\ref[v]'>[v.fields["description"]]</A>"
 
 		if (href_list["del_all"])
@@ -362,10 +366,10 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 						src.active2.fields["notes"] = t1
 				if("p_stat")
 					if (istype(src.active1, /datum/data/record))
-						src.temp = "<B>Физическое состояние:</B><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=deceased'>[record_status_ru("*Deceased*")]</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=ssd'>[record_status_ru("*SSD*")]</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=active'>[record_status_ru("Active")]</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=unfit'>[record_status_ru("Physically Unfit")]</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=disabled'>[record_status_ru("Disabled")]</A><BR>"
+						src.temp = "<B>Физическое состояние:</B><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=deceased'>*Погиб*</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=ssd'>*ССД*</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=active'>Активен</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=unfit'>Не годен к работе</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;p_stat=disabled'>Нетрудоспособен</A><BR>"
 				if("m_stat")
 					if (istype(src.active1, /datum/data/record))
-						src.temp = "<B>Психическое состояние:</B><BR>\n\t<A href='byond://?src=\ref[src];temp=1;m_stat=insane'>[record_status_ru("*Insane*")]</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;m_stat=unstable'>[record_status_ru("*Unstable*")]</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;m_stat=watch'>[record_status_ru("*Watch*")]</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;m_stat=stable'>[record_status_ru("Stable")]</A><BR>"
+						src.temp = "<B>Психическое состояние:</B><BR>\n\t<A href='byond://?src=\ref[src];temp=1;m_stat=insane'>*Невменяем*</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;m_stat=unstable'>*Нестабилен*</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;m_stat=watch'>*Под наблюдением*</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;m_stat=stable'>Стабилен</A><BR>"
 				if("b_type")
 					if (istype(src.active2, /datum/data/record))
 						src.temp = "<B>Группа крови:</B><BR>\n\t<A href='byond://?src=\ref[src];temp=1;b_type=an'>[BLOOD_A_MINUS]</A> <A href='byond://?src=\ref[src];temp=1;b_type=ap'>[BLOOD_A_PLUS]</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;b_type=bn'>[BLOOD_B_MINUS]</A> <A href='byond://?src=\ref[src];temp=1;b_type=bp'>[BLOOD_B_PLUS]</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;b_type=abn'>[BLOOD_AB_MINUS]</A> <A href='byond://?src=\ref[src];temp=1;b_type=abp'>[BLOOD_AB_PLUS]</A><BR>\n\t<A href='byond://?src=\ref[src];temp=1;b_type=on'>[BLOOD_O_MINUS]</A> <A href='byond://?src=\ref[src];temp=1;b_type=op'>[BLOOD_O_PLUS]</A><BR>"
@@ -394,28 +398,28 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 			if (src.active1)
 				switch(href_list["p_stat"])
 					if("deceased")
-						src.active1.fields["p_stat"] = "*Deceased*"
+						src.active1.fields["p_stat"] = "*Погиб*"
 					if("ssd")
-						src.active1.fields["p_stat"] = "*SSD*"
+						src.active1.fields["p_stat"] = "*ССД*"
 					if("active")
-						src.active1.fields["p_stat"] = "Active"
+						src.active1.fields["p_stat"] = "Активен"
 					if("unfit")
-						src.active1.fields["p_stat"] = "Physically Unfit"
+						src.active1.fields["p_stat"] = "Не годен к работе"
 					if("disabled")
-						src.active1.fields["p_stat"] = "Disabled"
+						src.active1.fields["p_stat"] = "Нетрудоспособен"
 				PDA_Manifest.Cut()
 
 		if (href_list["m_stat"])
 			if (src.active1)
 				switch(href_list["m_stat"])
 					if("insane")
-						src.active1.fields["m_stat"] = "*Insane*"
+						src.active1.fields["m_stat"] = "*Невменяем*"
 					if("unstable")
-						src.active1.fields["m_stat"] = "*Unstable*"
+						src.active1.fields["m_stat"] = "*Нестабилен*"
 					if("watch")
-						src.active1.fields["m_stat"] = "*Watch*"
+						src.active1.fields["m_stat"] = "*Под наблюдением*"
 					if("stable")
-						src.active1.fields["m_stat"] = "Stable"
+						src.active1.fields["m_stat"] = "Стабилен"
 
 
 		if (href_list["b_type"])
@@ -467,17 +471,17 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 				R.fields["name"] = src.active1.fields["name"]
 				R.fields["id"] = src.active1.fields["id"]
 				R.name = "Medical Record #[R.fields["id"]]"
-				R.fields["b_type"] = "Unknown"
-				R.fields["b_dna"] = "Unknown"
-				R.fields["mi_dis"] = "None"
-				R.fields["mi_dis_d"] = "No minor disabilities have been declared."
-				R.fields["ma_dis"] = "None"
-				R.fields["ma_dis_d"] = "No major disabilities have been diagnosed."
-				R.fields["alg"] = "None"
-				R.fields["alg_d"] = "No allergies have been detected in this patient."
-				R.fields["cdi"] = "None"
-				R.fields["cdi_d"] = "No diseases have been diagnosed at the moment."
-				R.fields["notes"] = "No notes."
+				R.fields["b_type"] = "Неизвестно"
+				R.fields["b_dna"] = "Неизвестно"
+				R.fields["mi_dis"] = "Нет"
+				R.fields["mi_dis_d"] = "Лёгкие нарушения не заявлены."
+				R.fields["ma_dis"] = "Нет"
+				R.fields["ma_dis_d"] = "Тяжёлые нарушения не выявлены."
+				R.fields["alg"] = "Нет"
+				R.fields["alg_d"] = "Аллергии не выявлены."
+				R.fields["cdi"] = "Нет"
+				R.fields["cdi_d"] = "На данный момент заболеваний не выявлено."
+				R.fields["notes"] = "Примечаний нет."
 				data_core.medical += R
 				src.active2 = R
 				src.screen = 4
@@ -492,7 +496,7 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 			var/counter = 1
 			while(src.active2.fields["com_[counter]"])
 				counter++
-			src.active2.fields["com_[counter]"] = "Автор — [authenticated] ([job_title_ru(rank)]), [worldtime2text()], [time2text(world.realtime, "DD/MM")]/[game_year]<BR>[t1]"
+			src.active2.fields["com_[counter]"] = "Автор — [authenticated] ([SSjob.name_occupations[rank]?.title_ru || rank]), [worldtime2text()], [time2text(world.realtime, "DD/MM")]/[game_year]<BR>[t1]"
 
 		if (href_list["del_c"])
 			if ((istype(src.active2, /datum/data/record) && src.active2.fields["com_[href_list["del_c"]]"]))
@@ -531,13 +535,13 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 					"Имя: [] ID: []<BR>\nПол: []<BR>\nВозраст: []<BR>\nХеш отпечатка: []<BR>\n<BR>Номер счёта для страховки: []<BR>\nСтраховка: []<BR>\nФизическое состояние: []<BR>\nПсихическое состояние: []<BR>",
 					record1.fields["name"],
 					record1.fields["id"],
-					record_status_ru(record1.fields["sex"]),
-					record_text_ru(record1.fields["age"]),
-					record_text_ru(record1.fields["fingerprint"]),
-					record_text_ru(record1.fields["insurance_account_number"]),
-					record_text_ru(insurance_label_ru(record1.fields["insurance_type"])),
-					record_status_ru(record1.fields["p_stat"]),
-					record_status_ru(record1.fields["m_stat"])
+					lowertext(record1.fields["sex"]) == MALE ? "Мужской" : (lowertext(record1.fields["sex"]) == FEMALE ? "Женский" : "Не указан"),
+					record1.fields["age"],
+					record1.fields["fingerprint"],
+					record1.fields["insurance_account_number"],
+					record1.fields["insurance_type"],
+					record1.fields["p_stat"],
+					record1.fields["m_stat"]
 				)
 				docname = "Медицинская карта ([record1.fields["name"]])"
 			else
@@ -546,17 +550,17 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 			if (record2)
 				info += text(
 					"<BR>\n<CENTER><B>Медицинские данные</B></CENTER><BR>\nГруппа крови: []<BR>\nДНК: []<BR>\n<BR>\nЛёгкие нарушения: []<BR>\nПодробности: []<BR>\n<BR>\nТяжёлые нарушения: []<BR>\nПодробности: []<BR>\n<BR>\nАллергии: []<BR>\nПодробности: []<BR>\n<BR>\nТекущие заболевания: [] (подробности по каждому заболеванию см. в журнале)<BR>\nПодробности: []<BR>\n<BR>\nВажные примечания:<BR>\n\t[]<BR>\n<BR>\n<CENTER><B>Журнал и комментарии</B></CENTER><BR>",
-					record_text_ru(record2.fields["b_type"]),
-					record_text_ru(record2.fields["b_dna"]),
-					record_text_ru(record2.fields["mi_dis"]),
-					record_text_ru(record2.fields["mi_dis_d"]),
-					record_text_ru(record2.fields["ma_dis"]),
-					record_text_ru(record2.fields["ma_dis_d"]),
-					record_text_ru(record2.fields["alg"]),
-					record_text_ru(record2.fields["alg_d"]),
-					record_text_ru(record2.fields["cdi"]),
-					record_text_ru(record2.fields["cdi_d"]),
-					record_text_ru(decode(record2.fields["notes"]))
+					record2.fields["b_type"],
+					record2.fields["b_dna"],
+					record2.fields["mi_dis"],
+					record2.fields["mi_dis_d"],
+					record2.fields["ma_dis"],
+					record2.fields["ma_dis_d"],
+					record2.fields["alg"],
+					record2.fields["alg_d"],
+					record2.fields["cdi"],
+					record2.fields["cdi_d"],
+					decode(record2.fields["notes"])
 				)
 				var/counter = 1
 				while(record2.fields["com_[counter]"])
@@ -603,9 +607,9 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/med_data, med_record_consoles_list)
 				if(4)
 					R.fields["b_type"] = random_blood_type()
 				if(5)
-					R.fields["p_stat"] = pick("*SSD*", "Active", "Physically Unfit", "Disabled")
+					R.fields["p_stat"] = pick("*ССД*", "Активен", "Не годен к работе", "Нетрудоспособен")
 				if(6)
-					R.fields["m_stat"] = pick("*Insane*", "*Unstable*", "*Watch*", "Stable")
+					R.fields["m_stat"] = pick("*Невменяем*", "*Нестабилен*", "*Под наблюдением*", "Стабилен")
 			continue
 
 		else if(prob(1))

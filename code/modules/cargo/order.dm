@@ -44,9 +44,9 @@
 	P.info += "<h3>Заявка на снабжение — [station_name_ru()]</h3><hr>"
 	P.info += "Заказ №[id]<br>"
 	P.info += "Груз: [object.name_ru]<br>"
-	P.info += "Доступ к грузу: [object.access ? supply_access_name(object.access) : "без ограничений"]<br>"
+	P.info += "Доступ к грузу: [object.access ? get_access_desc(object.access) : "без ограничений"]<br>"
 	P.info += "Заявитель: [orderer]<br>"
-	P.info += "Должность: [orderer_rank]<br>"
+	P.info += "Должность: [SSjob.name_occupations[orderer_rank]?.title_ru || orderer_rank]<br>"
 	P.info += "Содержимое:<br>"
 	P.info += object.true_manifest
 	P.info += "Обоснование: [reason]<br>"
@@ -72,10 +72,10 @@
 	for(var/atom/movable/AM in C.contents - P)
 		if((P.errors & MANIFEST_ERROR_CONTENTS))
 			if(prob(50))
-				P.info += "<li>[supply_item_name(AM)]</li>"
+				P.info += "<li>[AM.catalog_name || CASE(AM, NOMINATIVE_CASE)]</li>"
 			else
 				continue
-		P.info += "<li>[supply_item_name(AM)]</li>"
+		P.info += "<li>[AM.catalog_name || CASE(AM, NOMINATIVE_CASE)]</li>"
 	P.info += "</ul>"
 	P.info += "<h4>Подтвердите получение груза печатью ниже.</h4>"
 

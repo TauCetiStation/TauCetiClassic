@@ -131,6 +131,7 @@
 "aq" = (
 /obj/machinery/camera{
 	c_tag = "Mining Asteroid";
+	c_tag_ru = "Шахтёрский астероид";
 	network = list("SS13","MINE")
 	},
 /turf/simulated/floor/plating/airless/asteroid,
@@ -506,6 +507,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Mining Outpost Asteroid";
+	c_tag_ru = "Шахтёрская станция, астероид";
 	dir = 8;
 	network = list("SS13","MINE")
 	},
@@ -752,6 +754,7 @@
 "bJ" = (
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Isolation Room Two West";
+	c_tag_ru = "Научная станция, изолятор 2, запад";
 	dir = 1;
 	network = list("SS13","MINE","Research")
 	},
@@ -1072,6 +1075,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Dormitories";
+	c_tag_ru = "Научная станция, дормитории";
 	network = list("SS13","MINE","Research")
 	},
 /obj/effect/decal/turf_decal/set_damaged,
@@ -1896,6 +1900,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Isolation Room Two East";
+	c_tag_ru = "Научная станция, изолятор 2, восток";
 	dir = 1;
 	network = list("SS13","MINE","Research")
 	},
@@ -2050,6 +2055,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Mining Medical Checkpoint";
+	c_tag_ru = "Шахтёрский медпункт";
 	dir = 8;
 	network = list("SS13","MINE")
 	},
@@ -2173,6 +2179,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Spectrometry Lab";
+	c_tag_ru = "Научная станция, лаборатория спектрометрии";
 	network = list("SS13","MINE","Research")
 	},
 /obj/machinery/light/small{
@@ -2623,6 +2630,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Anomalous Materials";
+	c_tag_ru = "Научная станция, аномальные материалы";
 	dir = 1;
 	network = list("SS13","MINE","Research")
 	},
@@ -2704,6 +2712,7 @@
 "jF" = (
 /obj/machinery/camera{
 	c_tag = "Mining Outpost West";
+	c_tag_ru = "Шахтёрская станция, запад";
 	dir = 4;
 	network = list("SS13","MINE")
 	},
@@ -2878,6 +2887,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Isolation Room One East";
+	c_tag_ru = "Научная станция, изолятор 1, восток";
 	dir = 1;
 	network = list("SS13","MINE","Research")
 	},
@@ -4434,6 +4444,7 @@
 "qW" = (
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Isolation Room One West";
+	c_tag_ru = "Научная станция, изолятор 1, запад";
 	dir = 1;
 	network = list("SS13","MINE","Research")
 	},
@@ -4526,6 +4537,7 @@
 "rm" = (
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Asteroid";
+	c_tag_ru = "Научная станция, астероид";
 	network = list("SS13","MINE","Research")
 	},
 /obj/effect/decal/turf_decal{
@@ -4624,6 +4636,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Mining Shuttle Dock";
+	c_tag_ru = "Док шахтёрского шаттла";
 	network = list("SS13","MINE")
 	},
 /obj/effect/decal/turf_decal{
@@ -4878,6 +4891,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Mining Production Machine";
+	c_tag_ru = "Шахтёрская станция, производственная установка";
 	dir = 1;
 	network = list("SS13","MINE")
 	},
@@ -5124,6 +5138,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Sample Preparation";
+	c_tag_ru = "Научная станция, подготовка образцов";
 	dir = 8;
 	network = list("SS13","MINE","Research")
 	},
@@ -5303,6 +5318,7 @@
 /obj/item/device/gps/engineering,
 /obj/machinery/camera{
 	c_tag = "Mining Equipment";
+	c_tag_ru = "Шахтёрское снаряжение";
 	dir = 4;
 	network = list("SS13","MINE")
 	},
@@ -6186,6 +6202,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Hall South";
+	c_tag_ru = "Научная станция, зал, юг";
 	dir = 8;
 	network = list("SS13","MINE","Research")
 	},
@@ -6483,6 +6500,7 @@
 /obj/machinery/portable_atmospherics/powered/scrubber,
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Power";
+	c_tag_ru = "Научная станция, электропитание";
 	dir = 1;
 	network = list("SS13","MINE","Research")
 	},
@@ -6886,6 +6904,7 @@
 /obj/structure/cable,
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Long Term Storage";
+	c_tag_ru = "Научная станция, склад длительного хранения";
 	dir = 1;
 	network = list("SS13","MINE","Research")
 	},
@@ -7172,6 +7191,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Isolation Room Three East";
+	c_tag_ru = "Научная станция, изолятор 3, восток";
 	dir = 1;
 	network = list("SS13","MINE","Research")
 	},
@@ -7878,6 +7898,7 @@
 /obj/machinery/light/small,
 /obj/machinery/camera{
 	c_tag = "Mining Hall";
+	c_tag_ru = "Шахтёрский зал";
 	dir = 1;
 	network = list("SS13","MINE")
 	},
@@ -8364,6 +8385,7 @@
 /obj/structure/rack,
 /obj/machinery/camera{
 	c_tag = "Mining Outpost East";
+	c_tag_ru = "Шахтёрская станция, восток";
 	dir = 8;
 	network = list("SS13","MINE")
 	},
@@ -8750,6 +8772,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Mining Power";
+	c_tag_ru = "Шахтёрская станция, электропитание";
 	dir = 1;
 	network = list("SS13","MINE")
 	},
@@ -9542,6 +9565,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Hall North";
+	c_tag_ru = "Научная станция, зал, север";
 	dir = 8;
 	network = list("SS13","MINE","Research")
 	},
@@ -9712,6 +9736,7 @@
 /obj/item/weapon/reagent_containers/food/drinks/bottle/ale,
 /obj/machinery/camera{
 	c_tag = "Mining Outpost North";
+	c_tag_ru = "Шахтёрская станция, север";
 	network = list("SS13","MINE")
 	},
 /obj/machinery/atm{
@@ -10613,6 +10638,7 @@
 /obj/structure/cable,
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Isolation Room Three West";
+	c_tag_ru = "Научная станция, изолятор 3, запад";
 	dir = 1;
 	network = list("SS13","MINE","Research")
 	},
@@ -10649,6 +10675,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Mining Crew Area";
+	c_tag_ru = "Шахтёрская станция, зона экипажа";
 	network = list("SS13","MINE")
 	},
 /turf/simulated/floor{
@@ -10762,6 +10789,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Atmospherics";
+	c_tag_ru = "Научная станция, атмосферный отдел";
 	dir = 1;
 	network = list("SS13","MINE","Research")
 	},
@@ -10873,6 +10901,7 @@
 /obj/structure/closet/secure_closet/xenoarchaeologist_tools,
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Expedition Prep";
+	c_tag_ru = "Научная станция, подготовка экспедиции";
 	dir = 4;
 	network = list("SS13","MINE","Research")
 	},
@@ -11695,6 +11724,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Mining EVA";
+	c_tag_ru = "Шахтёрская станция, ВКД";
 	dir = 1;
 	network = list("SS13","MINE")
 	},
@@ -11759,6 +11789,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Outpost Hall North West";
+	c_tag_ru = "Научная станция, зал, северо-запад";
 	network = list("SS13","MINE","Research")
 	},
 /turf/simulated/floor{

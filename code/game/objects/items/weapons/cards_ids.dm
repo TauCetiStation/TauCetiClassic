@@ -129,8 +129,8 @@
  */
 
 /obj/item/weapon/card/id
-	name = "identification card"
-	desc = "ID карта, используемая для определения личности, должности и станционного доступа."
+	name = "ID-карта"
+	desc = "Удостоверяет личность и должность владельца и даёт доступ к помещениям станции."
 	icon_state = "id"
 	item_state = "card-id"
 	item_state_world = "id_world"
@@ -165,7 +165,7 @@
 	fingerprint_hash = md5(H.dna.uni_identity)
 
 /obj/item/weapon/card/id/attack_self(mob/user)
-	visible_message("[user] shows you: [bicon(src)] [src.name]: assignment: [src.assignment]")
+	visible_message("[user] показывает [bicon(src)] [name].")
 	add_fingerprint(user)
 	return
 
@@ -203,158 +203,151 @@
 		to_chat(usr, GetDisabilities())
 	return
 
-/// Only localize the automatic ID label. Custom names and credentials stay intact.
-/obj/item/weapon/card/id/proc/get_id_label_ru()
-	if(name == "[registered_name]'s ID Card[assignment ? " ([assignment])" : ""]")
-		return "[registered_name][assignment ? " ([job_title_ru(assignment)])" : ""]"
-	if(name == "identification card")
-		return "ID-карта"
-	return name
-
 /obj/item/weapon/card/id/proc/assign(real_name)
 	if(!istext(real_name))
 		stack_trace("Expected text, got reference")
 		real_name = "[real_name]"
 
-	name = "[real_name]'s ID Card[assignment ? " ([assignment])" : ""]"
+	var/datum/job/job = assignment ? SSjob.name_occupations[assignment] : null
+	name = "ID-карта [real_name][assignment ? " ([job?.title_ru || assignment])" : ""]"
 	registered_name = real_name
 
 
 /obj/item/weapon/card/id/silver
-	name = "identification card"
+	name = "ID-карта"
 	desc = "Серебряная ID карта, свидетельствующая о чести и преданности владельца."
 	icon_state = "silver"
 	item_state = "silver_id"
 	item_state_world = "silver_world"
 
 /obj/item/weapon/card/id/gold
-	name = "identification card"
+	name = "ID-карта"
 	desc = "Золотая ID карта, которая показывает силу и могущество владельца."
 	icon_state = "gold"
 	item_state = "gold_id"
 	item_state_world = "gold_world"
 
 /obj/item/weapon/card/id/civ
-	name = "identification card"
+	name = "ID-карта"
 	desc = "ID карта, выдаваемая сотрудникам обслуживающего персонала."
 	icon_state = "civ"
 	item_state = "civ_id"
 	item_state_world = "civ_world"
 
 /obj/item/weapon/card/id/civGold //This is not the HoP. There's no position that uses this right now.
-	name = "identification card"
+	name = "ID-карта"
 	desc = "ID карта начальника, олицетворяющая здравый смысл и ответственность владельца."
 	icon_state = "civGold"
 	item_state = "civGold_id"
 	item_state_world = "civGold_world"
 
 /obj/item/weapon/card/id/sec
-	name = "identification card"
+	name = "ID-карта"
 	desc = "ID карта, принадлежащая сотруднику службы безопасности."
 	icon_state = "sec"
 	item_state = "sec_id"
 	item_state_world = "sec_world"
 
 /obj/item/weapon/card/id/int
-	name = "identification card"
+	name = "ID-карта"
 	desc = "ID карта, принадлежащая агенту внутренних дел."
 	icon_state = "int"
 	item_state = "int_id"
 	item_state_world = "int_world"
 
 /obj/item/weapon/card/id/blueshield
-	name = "identification card"
+	name = "ID-карта"
 	desc = "ID карта офицера, которая олицетворяет личный щит командования станции и представителей Центрального Командования."
 	icon_state = "blueshield"
 	item_state = "int_id"
 	item_state_world = "blueshield_world"
 
 /obj/item/weapon/card/id/secGold
-	name = "identification card"
+	name = "ID-карта"
 	desc = "ID карта начальника, которая олицетворяет доблесть владельца и его покровительство над беззащитными."
 	icon_state = "secGold"
 	item_state = "secGold_id"
 	item_state_world = "secGold_world"
 
 /obj/item/weapon/card/id/eng
-	name = "identification card"
+	name = "ID-карта"
 	desc = "ID карта, принадлежащая сотруднику инженерного отдела."
 	icon_state = "eng"
 	item_state = "eng_id"
 	item_state_world = "eng_world"
 
 /obj/item/weapon/card/id/engGold
-	name = "identification card"
+	name = "ID-карта"
 	desc = "ID карта начальника, олицетворяющая креативность и изобретательность владельца."
 	icon_state = "engGold"
 	item_state = "engGold_id"
 	item_state_world = "engGold_world"
 
 /obj/item/weapon/card/id/med
-	name = "identification card"
+	name = "ID-карта"
 	desc = "ID карта, принадлежащая сотруднику медицинского отдела."
 	icon_state = "med"
 	item_state = "med_id"
 	item_state_world = "med_world"
 
 /obj/item/weapon/card/id/medGold
-	name = "identification card"
+	name = "ID-карта"
 	desc = "ID карта начальника, олицетворяющая заботу и сострадание к раненым и больным."
 	icon_state = "medGold"
 	item_state = "medGold_id"
 	item_state_world = "medGold_world"
 
 /obj/item/weapon/card/id/sci
-	name = "identification card"
+	name = "ID-карта"
 	desc = "ID карта, принадлежащая сотруднику научного отдела."
 	icon_state = "sci"
 	item_state = "sci_id"
 	item_state_world = "sci_world"
 
 /obj/item/weapon/card/id/sciGold
-	name = "identification card"
+	name = "ID-карта"
 	desc = "ID карта начальника, представляющая мудрость и рассудительность владельца."
 	icon_state = "sciGold"
 	item_state = "sciGold_id"
 	item_state_world = "sciGold_world"
 
 /obj/item/weapon/card/id/clown
-	name = "identification card"
+	name = "ID-карта"
 	desc = "Радужная ID карта, которая олицетворяет смех и несгибаемость владельца."
 	icon_state = "clown"
 	item_state = "clown_id"
 	item_state_world = "clown_world"
 
 /obj/item/weapon/card/id/clownGold //not in use
-	name = "identification card"
+	name = "ID-карта"
 	desc = "Радужная ID карта начальника, которая символизирует смех и несгибаемость владельца."
 	icon_state = "clownGold"
 	item_state = "clownGold_id"
 	item_state_world = "clownGold_world"
 
 /obj/item/weapon/card/id/mime
-	name = "identification card"
+	name = "ID-карта"
 	desc = "Чёрно-белая ID карта, которая символизирует слезы и молчаливость владельца."
 	icon_state = "mime"
 	item_state = "mime_id"
 	item_state_world = "mime_world"
 
 /obj/item/weapon/card/id/mimeGold //not in use
-	name = "identification card"
+	name = "ID-карта"
 	desc = "Чёрно-белая ID карта начальника, символизирующая слезы и молчаливость владельца."
 	icon_state = "mimeGold"
 	item_state = "mimeGold_id"
 	item_state_world = "mimeGold_world"
 
 /obj/item/weapon/card/id/cargo
-	name = "identification card"
+	name = "ID-карта"
 	desc = "ID карта, принадлежащая сотруднику отдела снабжения."
 	icon_state = "cargo"
 	item_state = "cargo_id"
 	item_state_world = "cargo_world"
 
 /obj/item/weapon/card/id/cargoGold
-	name = "identification card"
+	name = "ID-карта"
 	desc = "ID карта начальника, олицетворяющая умения владельца обеспечивать и планировать."
 	icon_state = "cargoGold"
 	item_state = "cargoGold_id"

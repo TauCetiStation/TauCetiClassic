@@ -1,5 +1,6 @@
 /obj/item/device/assembly/igniter
 	name = "igniter"
+	catalog_name = "Запал"
 	desc = "A small electronic device able to ignite combustable substances."
 	icon_state = "igniter"
 	m_amt = 500

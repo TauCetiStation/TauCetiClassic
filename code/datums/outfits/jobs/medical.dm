@@ -40,7 +40,7 @@
 
 // SURGEON OUTFIT
 /datum/outfit/job/surgeon
-	name = OUTFIT_JOB_NAME("Surgeon")
+	name = OUTFIT_JOB_NAME("Хирург")
 
 	uniform = /obj/item/clothing/under/rank/medical/blue
 	shoes = /obj/item/clothing/shoes/white
@@ -57,7 +57,7 @@
 
 // NURSE OUTFIT
 /datum/outfit/job/nurse
-	name = OUTFIT_JOB_NAME("Nurse")
+	name = OUTFIT_JOB_NAME("Медсестра")
 
 	uniform = /obj/item/clothing/under/rank/medical/purple
 	uniform_f = /obj/item/clothing/under/rank/nurse
@@ -152,7 +152,7 @@
 
 // PSYCHOLOGIST OUTFIT
 /datum/outfit/job/psychologist
-	name = OUTFIT_JOB_NAME("Psychologist")
+	name = OUTFIT_JOB_NAME("Психолог")
 
 	uniform = /obj/item/clothing/under/rank/psych/turtleneck
 	shoes = /obj/item/clothing/shoes/laceup

@@ -9,6 +9,7 @@
 
 /obj/random/foods/drink_can
 	name = "Random Drink Can Pile"
+	catalog_name = "Случайные банки с напитками"
 	desc = "This is a random drink can."
 	icon = 'icons/obj/drinks.dmi'
 	icon_state = "grapesoda"
@@ -34,6 +35,7 @@
 
 /obj/random/foods/ramens
 	name = "Random Ramen"
+	catalog_name = "Случайная лапша быстрого приготовления"
 	desc = "This is a random ramen."
 	icon = 'icons/obj/drinks.dmi'
 	icon_state = "ramen_open"

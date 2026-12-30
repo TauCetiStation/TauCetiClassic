@@ -137,6 +137,7 @@
 
 /mob/living/simple_animal/grown_larvae/newborn_moth
 	name = "Newborn moth"
+	catalog_name = "Личинка"
 	real_name = "Newborn moth"
 	desc = "It's a little alien skittery critter. Hiss."
 	maxHealth = 5

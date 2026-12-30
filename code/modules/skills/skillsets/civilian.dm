@@ -95,7 +95,7 @@
 	)
 
 /datum/skillset/assistant/lawyer
-	name = "Lawyer"
+	name = "Юрист"
 	initial_skills = list(
 		/datum/skill/command = SKILL_LEVEL_NOVICE
 	)
@@ -108,40 +108,40 @@
 	)
 
 /datum/skillset/assistant/detective
-	name = "Private Eye"
+	name = "Частный детектив"
 	initial_skills = list(
 		/datum/skill/firearms = SKILL_LEVEL_NOVICE
 	)
 
 /datum/skillset/assistant/journalist
-	name = "Journalist"
+	name = "Журналист"
 	initial_skills = list(
 		/datum/skill/command = SKILL_LEVEL_NOVICE
 	)
 
 /datum/skillset/assistant/waiter
-	name = "Waiter"
+	name = "Официант"
 	initial_skills = list(
 		/datum/skill/chemistry = SKILL_LEVEL_NOVICE,
 		/datum/skill/medical = SKILL_LEVEL_NOVICE
 	)
 
 /datum/skillset/assistant/vice_officer
-	name = "Vice Officer"
+	name = "Офицер полиции нравов"
 	initial_skills = list(
 		/datum/skill/command = SKILL_LEVEL_TRAINED,
 		/datum/skill/police = SKILL_LEVEL_NOVICE
 	)
 
 /datum/skillset/assistant/paranormal
-	name = "Paranormal Investigator"
+	name = "Исследователь паранормальных явлений"
 	initial_skills = list(
 		/datum/skill/research = SKILL_LEVEL_NOVICE,
 		/datum/skill/medical = SKILL_LEVEL_NOVICE
 	)
 
 /datum/skillset/assistant/test_subject
-	name = "Test Subject"
+	name = "Подопытный"
 	initial_skills = list(
 		/datum/skill/research = SKILL_LEVEL_TRAINED,
 	)

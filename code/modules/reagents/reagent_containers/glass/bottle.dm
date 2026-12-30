@@ -36,6 +36,7 @@
 
 /obj/item/weapon/reagent_containers/glass/bottle/inaprovaline
 	name = "inaprovaline bottle"
+	catalog_name = "Флакон инапровалина"
 	desc = "A small bottle. Contains inaprovaline - used to stabilize patients."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle1"
@@ -78,6 +79,7 @@
 
 /obj/item/weapon/reagent_containers/glass/bottle/stoxin
 	name = "sleep-toxin bottle"
+	catalog_name = "Флакон снотворного"
 	desc = "A small bottle of sleep toxins. Just the fumes make you sleepy."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle2"
@@ -99,6 +101,7 @@
 
 /obj/item/weapon/reagent_containers/glass/bottle/bonebreaker
 	name = "BB EX-01 Bottle"
+	catalog_name = "Флакон BB EX-01"
 	desc = "A small bottle of BB EX-01, also known as Bonebreaker toxin."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle2"
@@ -106,6 +109,7 @@
 
 /obj/item/weapon/reagent_containers/glass/bottle/antitoxin
 	name = "anti-toxin bottle"
+	catalog_name = "Бутылочка антитоксина"
 	desc = "A small bottle of Anti-toxins. Counters poisons, and repairs damage, a wonder drug."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle1"
@@ -120,6 +124,7 @@
 
 /obj/item/weapon/reagent_containers/glass/bottle/ammonia
 	name = "ammonia bottle"
+	catalog_name = "Бутылочка аммиака"
 	desc = "A small bottle."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle2"
@@ -262,6 +267,7 @@
 
 /obj/item/weapon/reagent_containers/glass/bottle/hair_growth_accelerator
 	name = "hair growth accelerator bottle"
+	catalog_name = "Флакон ускорителя роста волос"
 	desc = "A small bottle of hair growth accelerator."
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle2"

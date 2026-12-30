@@ -274,6 +274,7 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/flour
 	name = "flour sack"
+	catalog_name = "Мешок муки"
 	desc = "A small bag filled with some flour."
 	icon_state = "flour"
 	item_state = "flour"
@@ -282,6 +283,7 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/sugar
 	name = "sugar sack"
+	catalog_name = "Мешок сахара"
 	desc = "Tastey space sugar!"
 	icon_state = "sugar"
 	item_state = "sugar"
@@ -290,6 +292,7 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/rice
 	name = "rice sack"
+	catalog_name = "Мешок риса"
 	desc = "Salt. From space oceans, presumably. Good for cooking!"
 	icon_state = "rice"
 	item_state = "rice"
@@ -300,6 +303,7 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/soysauce
 	name = "soy sauce"
+	catalog_name = "Соевый соус"
 	desc = "A salty soy-based flavoring."
 	icon_state = "soysauce"
 	item_state = "soysauce"
@@ -308,6 +312,7 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/hotsauce
 	name = "hot sauce"
+	catalog_name = "Острый соус"
 	desc = "You can almost TASTE the stomach ulcers now!"
 	icon_state = "hotsauce"
 	item_state = "hotsauce"
@@ -316,6 +321,7 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/ketchup
 	name = "ketchup"
+	catalog_name = "Кетчуп"
 	desc = "You feel more American already."
 	icon_state = "ketchup"
 	item_state = "ketchup"
@@ -324,6 +330,7 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/coldsauce
 	name = "cold sauce"
+	catalog_name = "Холодный соус"
 	desc = "Leaves the tongue numb in its passage."
 	icon_state = "coldsauce"
 	item_state = "coldsauce"
@@ -332,6 +339,7 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/cornoil
 	name = "corn oil"
+	catalog_name = "Кукурузное масло"
 	desc = "A delicious oil used in cooking. Made from corn."
 	icon_state = "cornoil"
 	item_state = "cornoil"
@@ -342,6 +350,7 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/enzyme
 	name = "universal enzyme"
+	catalog_name = "Универсальный фермент"
 	desc = "Used in cooking various dishes."
 	icon_state = "enzyme"
 	item_state = "enzyme"
@@ -350,6 +359,7 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/saltshaker
 	name = "salt shaker"
+	catalog_name = "Солонка"
 	desc = "Salt. From space oceans, presumably."
 	icon_state = "saltshakersmall"
 	item_state = "saltshakersmall"
@@ -361,6 +371,7 @@
 
 /obj/item/weapon/reagent_containers/food/condiment/peppermill
 	name = "pepper mill"
+	catalog_name = "Мельница для перца"
 	desc = "Often used to flavor food or make people sneeze."
 	icon_state = "peppermillsmall"
 	item_state = "peppermillsmall"

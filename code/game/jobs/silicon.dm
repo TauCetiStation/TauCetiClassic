@@ -7,6 +7,7 @@
 
 /datum/job/ai
 	title = JOB_AI
+	title_ru = "ИИ"
 	departments = list(DEP_SILICON)
 	order = CREW_INTEND_EMPLOYEE(1)
 	total_positions = 0
@@ -31,6 +32,7 @@
 
 /datum/job/cyborg
 	title = JOB_CYBORG
+	title_ru = "Киборг"
 	departments = list(DEP_SILICON)
 	order = CREW_INTEND_EMPLOYEE(2)
 	total_positions = 0 // Not used for AI, see is_position_available below and modules/mob/living/silicon/ai/latejoin.dm
@@ -38,7 +40,7 @@
 	supervisors = "your laws and the AI"	//Nodrak
 	selection_color = "#ddffdd"
 	minimal_player_age = 1
-	alt_titles = list("Android", "Robot")
+	alt_titles = list("Андроид", "Робот")
 	minimal_player_ingame_minutes = 1800
 	give_loadout_items = FALSE
 

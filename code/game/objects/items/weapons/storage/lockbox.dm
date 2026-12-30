@@ -84,6 +84,7 @@
 
 /obj/item/weapon/storage/lockbox/mind_shields
 	name = "lockbox of Mind Shields implants"
+	catalog_name = "Защищённый футляр с имплантами защиты разума"
 	req_access = list(access_brig)
 
 /obj/item/weapon/storage/lockbox/mind_shields/atom_init()
@@ -94,6 +95,7 @@
 
 /obj/item/weapon/storage/lockbox/loyalty
 	name = "lockbox of Loyalty implants"
+	catalog_name = "Защищённый футляр с имплантами лояльности"
 	req_access = list(access_brig)
 
 /obj/item/weapon/storage/lockbox/loyalty/atom_init()

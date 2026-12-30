@@ -20,31 +20,6 @@ type Data = {
   allDepartments: string[];
 };
 
-const departmentLabels = new Map<string, string>([
-  ['Central Command', 'Центком'],
-  ['Bridge', 'Мостик'],
-  ["Captain's Office", 'Капитанская рубка'],
-  ['CE Office', 'Кабинет СИ'],
-  ['Chief Engineer Office', 'Кабинет старшего инженера'],
-  ['CMO Office', 'Кабинет главного врача'],
-  ['HoP Office', 'Кабинет главы персонала'],
-  ['HoS Office', 'Кабинет главы СБ'],
-  ['Internal Affairs', 'Внутренние дела'],
-  ['RD Office', 'Кабинет директора исследований'],
-  ['Velocity', 'Велосити'],
-  ['Unknown', 'Неизвестный отдел'],
-  ['All', 'Все отделы'],
-  ['AI', 'ИИ'],
-  ['Cargo', 'Снабжение'],
-  ['Command', 'Командование'],
-  ['Engineering', 'Инженерный отдел'],
-  ['Medical', 'Медблок'],
-  ['Science', 'Научный отдел'],
-  ['Security', 'Служба безопасности'],
-]);
-
-const departmentLabel = (key: string) => departmentLabels.get(key) ?? key;
-
 export const Fax = (props, context) => {
   const { act, data } = useBackend<Data>(context);
   const {
@@ -101,7 +76,6 @@ export const Fax = (props, context) => {
           <Stack.Item>
             <Dropdown
               minWidth={19}
-              formatOption={departmentLabel}
               textAlign="base"
               selected={destination}
               options={allDepartments}

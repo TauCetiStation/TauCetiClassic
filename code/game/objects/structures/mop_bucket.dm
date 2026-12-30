@@ -1,5 +1,6 @@
 /obj/structure/mopbucket
 	name = "mop bucket"
+	catalog_name = "Ведро на колёсах"
 	desc = "Fill it with water, but don't forget a mop!"
 	icon = 'icons/obj/janitor.dmi'
 	icon_state = "mopbucket"

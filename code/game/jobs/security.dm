@@ -6,6 +6,7 @@
 
 /datum/job/hos
 	title = JOB_HOS
+	title_ru = "Глава службы безопасности"
 	departments = list(DEP_SECURITY, DEP_COMMAND)
 	order = CREW_INTEND_HEADS(3)
 	total_positions = 1
@@ -35,6 +36,7 @@
 
 /datum/job/warden
 	title = JOB_WARDEN
+	title_ru = "Смотритель"
 	departments = list(DEP_SECURITY)
 	order = CREW_INTEND_EMPLOYEE(1)
 	total_positions = 1
@@ -62,6 +64,7 @@
 
 /datum/job/detective
 	title = JOB_DETECTIVE
+	title_ru = "Детектив"
 	departments = list(DEP_SECURITY)
 	order = CREW_INTEND_EMPLOYEE(2)
 	total_positions = 1
@@ -85,6 +88,7 @@
 
 /datum/job/forensic
 	title = JOB_FORENSIC
+	title_ru = "Криминалист"
 	departments = list(DEP_SECURITY)
 	order = CREW_INTEND_EMPLOYEE(3)
 	total_positions = 1
@@ -108,6 +112,7 @@
 
 /datum/job/officer
 	title = JOB_OFFICER
+	title_ru = "Офицер службы безопасности"
 	departments = list(DEP_SECURITY)
 	order = CREW_INTEND_EMPLOYEE(4)
 	total_positions = 5
@@ -136,6 +141,7 @@
 
 /datum/job/cadet
 	title = JOB_CADET
+	title_ru = "Кадет службы безопасности"
 	departments = list(DEP_SECURITY)
 	order = CREW_INTEND_ASSIST(1)
 	total_positions = 3

@@ -242,6 +242,7 @@
 	icon_state = "owl"
 
 /obj/item/clothing/mask/breath/gas/coloured
+	catalog_name = "Цветной противогаз"
 	icon_state = "gas_mask_orange"
 
 /obj/item/clothing/mask/breath/gas/coloured/examine(mob/user)

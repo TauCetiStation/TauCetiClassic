@@ -343,9 +343,9 @@
 	O.loc = loc
 	O.job = "Cyborg"
 	if(O.mind.assigned_role == "Cyborg")
-		if(O.mind.role_alt_title == "Android")
+		if(O.mind.role_alt_title == "Андроид")
 			O.mmi = new /obj/item/device/mmi/posibrain(O)
-		else if(O.mind.role_alt_title == "Robot")
+		else if(O.mind.role_alt_title == "Робот")
 			O.mmi = null //Robots do not have removable brains.
 		else
 			O.mmi = new /obj/item/device/mmi(O)

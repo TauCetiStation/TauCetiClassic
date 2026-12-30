@@ -257,6 +257,7 @@
 	details = "circuit board (Turbine control)"
 	build_path = /obj/machinery/computer/turbine_computer
 /obj/item/weapon/circuitboard/solar_control
+	catalog_name = "Плата управления солнечными панелями"
 	details = "circuit board (Solar Control)"  //details fixed 250810
 	build_path = /obj/machinery/power/solar_control
 	origin_tech = "programming=2;powerstorage=2"

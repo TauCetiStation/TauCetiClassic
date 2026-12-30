@@ -213,6 +213,7 @@
 
 /obj/item/weapon/book/manual/wiki/guide_to_exosuits
 	name = "Exosuits Construction"
+	catalog_name = "Руководство по сборке экзоскелетов"
 	icon_state = "bookExosuits"
 	item_state_world = "bookExosuits_world"
 	item_state ="book6"

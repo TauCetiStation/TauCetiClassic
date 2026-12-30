@@ -116,7 +116,7 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 	alarm_area = get_area(src)
 	area_uid = alarm_area.uid
 	if (name == "alarm")
-		name = "[alarm_area.name] Air Alarm"
+		name = "[C_CASE(alarm_area, NOMINATIVE_CASE)] — датчик атмосферы"
 	if(!wires)
 		wires = new(src)
 
@@ -353,10 +353,10 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 /obj/machinery/alarm/proc/register_env_machine(m_id, device_type)
 	var/new_name
 	if (device_type=="AVP")
-		new_name = "[alarm_area.name] Vent Pump #[alarm_area.air_vent_names.len+1]"
+		new_name = "[C_CASE(alarm_area, NOMINATIVE_CASE)] — вентиляционный насос №[alarm_area.air_vent_names.len+1]"
 		alarm_area.air_vent_names[m_id] = new_name
 	else if (device_type=="AScr")
-		new_name = "[alarm_area.name] Air Scrubber #[alarm_area.air_scrub_names.len+1]"
+		new_name = "[C_CASE(alarm_area, NOMINATIVE_CASE)] — воздухоочиститель №[alarm_area.air_scrub_names.len+1]"
 		alarm_area.air_scrub_names[m_id] = new_name
 	else
 		return

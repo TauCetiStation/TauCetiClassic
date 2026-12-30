@@ -1,5 +1,6 @@
 /obj/item/weapon/handcuffs
 	name = "handcuffs"
+	catalog_name = "Наручники"
 	desc = "Use this to keep prisoners in line."
 	gender = PLURAL
 	icon = 'icons/obj/items.dmi'

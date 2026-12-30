@@ -1,6 +1,7 @@
 
 /obj/item/queen_bee
 	name = "queen bee packet"
+	catalog_name = "Упаковка с пчелиной маткой"
 	desc = "Place her into an apiary so she can get busy."
 	icon = 'icons/obj/hydroponics/seeds.dmi'
 	icon_state = "seed-kudzu"
@@ -8,6 +9,7 @@
 
 /obj/item/weapon/bee_net
 	name = "bee net"
+	catalog_name = "Сачок для пчёл"
 	desc = "For catching rogue bees."
 	icon = 'icons/obj/apiary_bees_etc.dmi'
 	icon_state = "bee_net"
@@ -56,6 +58,7 @@
 
 /obj/item/apiary
 	name = "moveable apiary"
+	catalog_name = "Переносной улей"
 	icon = 'icons/obj/apiary_bees_etc.dmi'
 	icon_state = "apiary_item"
 	item_state = "giftbag"
@@ -63,6 +66,7 @@
 
 /obj/item/beezeez
 	name = "bottle of BeezEez"
+	catalog_name = "Флакон BeezEez"
 	icon = 'icons/obj/chemical.dmi'
 	icon_state = "bottle17"
 

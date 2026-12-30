@@ -151,6 +151,7 @@
 
 /obj/item/weapon/forensic_sample_kit
 	name = "fiber collection kit"
+	catalog_name = "Набор для сбора волокон"
 	desc = "Magnifying glass and tweezers. Used to collect fibers."
 	icon = 'icons/obj/detective_work.dmi'
 	icon_state = "m_glass"
@@ -196,6 +197,7 @@
 
 /obj/item/weapon/forensic_sample_kit/powder
 	name = "fingerprint powder"
+	catalog_name = "Дактилоскопический порошок"
 	desc = "A jar of aluminum powder and a specialized brush."
 	icon_state = "dust"
 	item_state_world = "dust_world"

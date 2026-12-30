@@ -2,6 +2,7 @@
 
 /obj/machinery/floodlight
 	name = "Emergency Floodlight"
+	catalog_name = "Аварийный прожектор"
 	icon = 'icons/obj/machines/floodlight.dmi'
 	icon_state = "flood00"
 	density = TRUE

@@ -54,7 +54,7 @@
 			if(copyitem)
 				copyitem.loc = usr.loc
 				usr.put_in_hands(copyitem)
-				to_chat(usr, "<span class='notice'>Вы забираете из копира оригинал «[copyitem.get_document_label_ru()]».</span>")
+				to_chat(usr, "<span class='notice'>Вы забираете из копира оригинал «[copyitem.name]».</span>")
 				copyitem = null
 			. = TRUE
 		if("set_copies")
@@ -124,7 +124,7 @@
 			break
 		var/delay = get_copy_delay(copyitem)
 		if(delay == 0)
-			to_chat(user, "<span class='warning'>Не удалось скопировать «[copyitem.get_document_label_ru()]».</span>")
+			to_chat(user, "<span class='warning'>Не удалось скопировать «[copyitem.name]».</span>")
 			break
 
 		if(user.is_busy() || !do_after(user, delay, target = src))
@@ -166,7 +166,7 @@
 		if(!copyitem)
 			user.drop_from_inventory(O, src)
 			copyitem = O
-			to_chat(user, "<span class='notice'>Вы помещаете в копир оригинал «[O.get_document_label_ru()]».</span>")
+			to_chat(user, "<span class='notice'>Вы помещаете в копир оригинал «[O.name]».</span>")
 		else
 			to_chat(user, "<span class='notice'>Сначала заберите предыдущий оригинал из копира.</span>")
 	else if(istype(O, /obj/item/device/toner))
@@ -249,6 +249,7 @@
 
 /obj/item/device/toner
 	name = "toner cartridge"
+	catalog_name = "Картридж с тонером"
 	cases = list("картридж с тонером", "картриджа с тонером", "картриджу с тонером", "картридж с тонером", "картриджем с тонером", "картридже с тонером")
 	gender = MALE
 	icon_state = "tonercartridge"

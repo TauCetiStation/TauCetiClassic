@@ -200,6 +200,9 @@
 		if((M.client && M.machine == src))
 			attack_self(M)
 
+/obj/item/weapon/flamethrower/full
+	catalog_name = "Огнемёт"
+
 /obj/item/weapon/flamethrower/full/atom_init()
 	. = ..()
 	weldtool = new /obj/item/weapon/weldingtool(src)

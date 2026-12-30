@@ -247,6 +247,7 @@
 ///////Antiweed
 /obj/item/weapon/grenade/chem_grenade/antiweed
 	name = "weedkiller grenade"
+	catalog_name = "Граната с гербицидом"
 	desc = "Используется для очистки больших площадей от инвазивных видов растений. Содержимое под давлением. Не вдыхайте содержимое напрямую."
 	path = 1
 	stage = 2
@@ -271,6 +272,7 @@
 ///////Cleaner
 /obj/item/weapon/grenade/chem_grenade/cleaner
 	name = "cleaner grenade"
+	catalog_name = "Граната с чистящим средством"
 	desc = "БЛАМ! – пенящееся чистящее средство в специальном аппликаторе для быстрой очистки больших площадей."
 	stage = 2
 	path = 1

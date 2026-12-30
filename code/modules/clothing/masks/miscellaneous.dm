@@ -19,6 +19,7 @@
 
 /obj/item/clothing/mask/surgical
 	name = "sterile mask"
+	catalog_name = "Стерильная маска"
 	desc = "A sterile mask designed to help prevent the spread of diseases."
 	icon_state = "sterile"
 	item_state = "m_mask"

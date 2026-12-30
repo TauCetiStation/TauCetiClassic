@@ -36,6 +36,7 @@
 	item_state = icon_state
 
 /obj/item/clothing/head/hardhat/yellow
+	catalog_name = "Жёлтая каска"
 	icon_state = "hardhat_yellow"
 
 /obj/item/clothing/head/hardhat/yellow/visor

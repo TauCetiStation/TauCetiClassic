@@ -1,5 +1,6 @@
 /obj/machinery/suspension_gen
 	name = "suspension field generator"
+	catalog_name = "Генератор стазисного поля"
 	desc = "It has stubby legs bolted up against it's body for stabilising."
 	icon = 'icons/obj/xenoarchaeology/machinery.dmi'
 	icon_state = "suspension_closed_panel"

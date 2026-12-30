@@ -96,6 +96,7 @@ var/global/list/datum/stack_recipe/metal_recipes = list (
 
 /obj/item/stack/sheet/metal
 	name = "metal"
+	catalog_name = "Лист металла"
 	desc = "Sheets made out off metal. It has been dubbed Metal Sheets."
 	singular_name = "metal sheet"
 	icon_state = "sheet-metal"
@@ -170,6 +171,7 @@ var/global/list/datum/stack_recipe/wood_recipes = list (
 
 /obj/item/stack/sheet/wood
 	name = "wooden plank"
+	catalog_name = "Доска"
 	desc = "One can only guess that this is a bunch of wood."
 	singular_name = "wood plank"
 	icon_state = "sheet-wood"

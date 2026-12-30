@@ -23,13 +23,13 @@
 	return scan ? check_access(scan) : 0
 
 /obj/machinery/computer/card/proc/get_target_rank()
-	return modify && modify.assignment ? modify.assignment : "Unassigned"
+	return modify && modify.assignment ? modify.assignment : "Без должности"
 
 /obj/machinery/computer/card/proc/format_jobs(list/jobs)
 	var/list/formatted = list()
 	for(var/job in jobs)
 		formatted.Add(list(list(
-			"display_name" = job_title_ru(job),
+			"display_name" = SSjob.name_occupations[job]?.title_ru || job,
 			"target_rank" = get_target_rank(),
 				"job" = job)))
 
@@ -52,7 +52,7 @@
 	if(modify)
 		if(!do_skill_checks(usr))
 			return
-		to_chat(usr, "Вы извлекаете из консоли карту «[modify.get_id_label_ru()]».")
+		to_chat(usr, "Вы извлекаете из консоли карту «[modify.name]».")
 		modify.loc = get_turf(src)
 		if(!usr.get_active_hand())
 			usr.put_in_hands(modify)
@@ -61,7 +61,7 @@
 	else if(scan)
 		if(!do_skill_checks(usr))
 			return
-		to_chat(usr, "Вы извлекаете из консоли карту «[scan.get_id_label_ru()]».")
+		to_chat(usr, "Вы извлекаете из консоли карту «[scan.name]».")
 		scan.loc = get_turf(src)
 		if(!usr.get_active_hand())
 			usr.put_in_hands(scan)
@@ -97,11 +97,11 @@
 	data["mode"] = mode
 	data["printing"] = printing
 	data["manifest"] = data_core ? data_core.html_manifest(monochrome=0) : null
-	data["target_name"] = modify ? modify.get_id_label_ru() : "-----"
+	data["target_name"] = modify ? modify.name : "-----"
 	data["target_owner"] = modify && modify.registered_name ? modify.registered_name : "-----"
 	data["target_rank"] = get_target_rank()
-	data["target_rank_label"] = job_title_ru(data["target_rank"])
-	data["scan_name"] = scan ? scan.get_id_label_ru() : "-----"
+	data["target_rank_label"] = SSjob.name_occupations[data["target_rank"]]?.title_ru || data["target_rank"]
+	data["scan_name"] = scan ? scan.name : "-----"
 	data["authenticated"] = is_authenticated()
 	data["has_modify"] = !!modify
 	data["account_number"] = modify ? modify.associated_account_number : null
@@ -140,7 +140,7 @@
 				var/datum/job/job = SSjob.name_occupations[jobTitle]
 				if(!job)
 					continue
-				newJobsList += list(list("name" = jobTitle, "label" = job_title_ru(jobTitle), "quota" = job.quota))
+				newJobsList += list(list("name" = jobTitle, "label" = job.title_ru || jobTitle, "quota" = job.quota))
 
 			jobCategory["jobs"] = newJobsList
 
@@ -191,7 +191,7 @@
 		if ("modify")
 			if (modify)
 				data_core.manifest_modify(modify.registered_name, modify.assignment, modify.custom_department)
-				modify.name = text("[modify.registered_name]'s ID Card ([modify.assignment])")
+				modify.assign(modify.registered_name || "Неизвестно")
 				if(ishuman(usr))
 					modify.loc = usr.loc
 					playsound(src, 'sound/machines/terminal_insert.ogg', VOL_EFFECTS_MASTER, null, FALSE)
@@ -342,7 +342,7 @@
 							<u>Составитель:</u> [scan?.registered_name ? scan.registered_name : "неизвестен"]<br>
 							<u>Владелец карты:</u> [modify.registered_name ? modify.registered_name : "не зарегистрирован"]<br>
 							<hr>
-							<u>Должность:</u> [job_title_ru(get_target_rank())]<br>
+							<u>Должность:</u> [SSjob.name_occupations[get_target_rank()]?.title_ru || get_target_rank()]<br>
 							<u>Номер счёта:</u> #[modify.associated_account_number]<br>
 							<u>Группа крови:</u> [modify.blood_type]<br><br>
 							<u>Права доступа:</u><br>
@@ -354,7 +354,7 @@
 
 		if ("terminate")
 			if (is_authenticated())
-				modify.assignment = "Terminated"
+				modify.assignment = "Уволен"
 				modify.access = list()
 				if(datum_account)
 					datum_account.set_salary(0)		//no salary
@@ -378,7 +378,7 @@
 					Job.quota = QUOTA_UNWANTED
 
 	if (modify)
-		modify.name = text("[modify.registered_name]'s ID Card ([modify.assignment])")
+		modify.assign(modify.registered_name || "Неизвестно")
 
 	return 1
 

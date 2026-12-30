@@ -1,5 +1,6 @@
 /obj/item/weapon/gun/energy/ionrifle
 	name = "ion rifle"
+	catalog_name = "Ионная винтовка"
 	desc = "Портативная винтовка, созданная для уничтожения механизированных и механических противников."
 	icon_state = "ionrifle"
 	item_state = null
@@ -122,6 +123,7 @@
 
 /obj/item/weapon/gun/energy/sniperrifle
 	name = "sniper rifle"
+	catalog_name = "Снайперская винтовка"
 	desc = "Снайперская винтовка W2500-E, разработанная компанией W&J, изготовлена из легких материалов и оснащена прицелом системы SMART."
 	icon = 'icons/obj/gun.dmi'
 	icon_state = "w2500e"
@@ -412,6 +414,7 @@
 
 /obj/item/weapon/gun/energy/pyrometer/engineering
 	name = "machinery pyrometer"
+	catalog_name = "Пирометр для оборудования"
 	desc = "Инструмент, используемый для быстрого измерения температуры без опасения получения вреда при непосредственном физическом контакте с пользователем. Поставляется со встроенным многоцветным лазерным указателем. Обнаруживает перегрев оборудования."
 	icon_state = "pyrometer_engineering"
 	item_state = "pyrometer_engineering"
@@ -419,6 +422,7 @@
 	ammo_type = list(/obj/item/ammo_casing/energy/pyrometer/engineering)
 
 /obj/item/weapon/gun/energy/pyrometer/engineering/robotics
+	catalog_name = "Пирометр для роботов"
 	icon_state = "pyrometer_robotics"
 	item_state = "pyrometer_robotics"
 
@@ -435,6 +439,7 @@
 
 /obj/item/weapon/gun/energy/pyrometer/medical
 	name = "NC thermometer"
+	catalog_name = "Бесконтактный термометр"
 	desc = "Инструмент, используемый для быстрого измерения температуры без опасения получения вреда при непосредственном физическом контакте с пользователем. Поставляется со встроенной многоцветной лазерной указкой. Используется для определения температуры скелета в шкафу."
 	icon_state = "pyrometer_medical"
 	item_state = "pyrometer_medical"

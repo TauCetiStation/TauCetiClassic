@@ -3,7 +3,7 @@
 #define TYPE_BUNDLE 3
 
 var/global/list/obj/machinery/faxmachine/allfaxes = list()
-var/global/list/alldepartments = list("Central Command")
+var/global/list/alldepartments = list("Центком")
 
 /obj/machinery/faxmachine
 	name = "fax machine"
@@ -27,8 +27,8 @@ var/global/list/alldepartments = list("Central Command")
 	var/obj/item/weapon/tofax = null // what we're sending
 	var/sendcooldown = 0 // to avoid spamming fax messages
 
-	var/department = "Unknown" // our department
-	var/dptdest = "Central Command" // the department we're sending to
+	var/department = "Неизвестный отдел" // our department
+	var/dptdest = "Центком" // the department we're sending to
 	required_skills = list(/datum/skill/command = SKILL_LEVEL_TRAINED)
 
 /obj/machinery/faxmachine/atom_init()
@@ -52,10 +52,10 @@ var/global/list/alldepartments = list("Central Command")
 
 /obj/machinery/faxmachine/tgui_data(mob/user)
 	var/list/data = list(
-		"scan" = scan?.get_id_label_ru(),
+		"scan" = scan?.name,
 		"authenticated" = authenticated,
 		"sendCooldown" = sendcooldown,
-		"paperName" = tofax?.get_document_label_ru(),
+		"paperName" = tofax?.name,
 		"paper" = tofax,
 		"destination" = dptdest
 	)
@@ -92,7 +92,7 @@ var/global/list/alldepartments = list("Central Command")
 				return
 
 			if(tofax)
-				if(dptdest == "Central Command")
+				if(dptdest == "Центком")
 					sendcooldown = 1800
 					centcomm_fax(usr, tofax, src)
 				else
@@ -154,7 +154,7 @@ var/global/list/alldepartments = list("Central Command")
 		if(!tofax)
 			user.drop_from_inventory(O, src)
 			tofax = O
-			to_chat(user, "<span class='notice'>Вы помещаете в факс вложение «[O.get_document_label_ru()]».</span>")
+			to_chat(user, "<span class='notice'>Вы помещаете в факс вложение «[O.name]».</span>")
 			flick("faxsend", src)
 			SStgui.update_uis(src)
 		else
@@ -173,19 +173,6 @@ var/global/list/alldepartments = list("Central Command")
 				H.sec_hud_set_ID()
 	else if(iswrenching(O))
 		default_unfasten_wrench(user, O)
-
-/// Keep handwritten document titles and photo captions.
-/obj/item/proc/get_document_label_ru()
-	if(name != initial(name))
-		return name
-	switch(name)
-		if("paper")
-			return "лист бумаги"
-		if("photo")
-			return "фотография"
-		if("paper bundle")
-			return "пачка документов"
-	return CASE(src, NOMINATIVE_CASE)
 
 /obj/item/proc/get_fax_info()
 	return null
@@ -258,7 +245,7 @@ var/global/list/alldepartments = list("Central Command")
 /proc/centcomm_fax(mob/sender, obj/item/weapon/P, obj/machinery/faxmachine/fax)
 	var/item_info = P.get_fax_info()
 
-	var/msg = text("<span class='notice'><b>[] [] [] [] [] [] []</b> Получено по защищённому каналу — «[P.get_document_label_ru()]». []</span>",
+	var/msg = text("<span class='notice'><b>[] [] [] [] [] [] []</b> Получено по защищённому каналу — «[P.name]». []</span>",
 	"<font color='orange'>ФАКС В ЦЕНТКОМ: </font>[key_name(sender, 1)]",
 	"(<a href='byond://?_src_=holder;adminplayeropts=\ref[sender]'>PP</a>)",
 	"(<a href='byond://?_src_=vars;Vars=\ref[sender]'>VV</a>)",
@@ -271,7 +258,7 @@ var/global/list/alldepartments = list("Central Command")
 	for(var/client/C as anything in admins)
 		to_chat(C, msg)
 
-	send_fax(sender, P, "Central Command")
+	send_fax(sender, P, "Центком")
 
 	SSStatistics.add_communication_log(type = "fax-station", author = sender.name, content = item_info)
 

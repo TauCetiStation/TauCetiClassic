@@ -1,5 +1,6 @@
 /obj/item/device/flash
 	name = "flash"
+	catalog_name = "Флешер"
 	desc = "Used for blinding and being an asshole."
 	icon_state = "flash"
 	item_state = "flash"

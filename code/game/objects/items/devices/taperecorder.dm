@@ -1,5 +1,6 @@
 /obj/item/device/taperecorder
 	name = "universal recorder"
+	catalog_name = "Универсальный диктофон"
 	desc = "A device that can record up to an hour of dialogue and play it back. It automatically translates the content in playback."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "taperecorderidle"

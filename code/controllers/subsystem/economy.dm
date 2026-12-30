@@ -160,7 +160,7 @@ SUBSYSTEM_DEF(economy)
 		if(insurance_price == 0)
 			continue
 		insurance_sum += insurance_price
-		charge_to_account(MA.account_number, "Medical", "[insurance_type] Insurance payment", "NT Insurance", -insurance_price)
+		charge_to_account(MA.account_number, "Medical", "Страховой взнос по тарифу «[insurance_type]»", "Страхование NanoTrasen", -insurance_price)
 
 	if(insurance_sum > 0)
 		var/med_account_number = global.department_accounts["Medical"].account_number

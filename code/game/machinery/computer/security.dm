@@ -31,7 +31,7 @@
 		usr.drop_from_inventory(O, src)
 		O.loc = src
 		scan = O
-		to_chat(user, "Вы вставляете карту «[scan.get_id_label_ru()]».")
+		to_chat(user, "Вы вставляете карту «[scan.name]».")
 	else
 		..()
 
@@ -44,7 +44,7 @@
 	if (temp)
 		dat = "<TT>[temp]</TT><BR><BR><A href='byond://?src=\ref[src];choice=Clear Screen'>Очистить экран</A>"
 	else
-		dat = "ID-карта: <A href='byond://?src=\ref[src];choice=Confirm Identity'>[scan ? "[scan.get_id_label_ru()]" : "----------"]</A><HR>"
+		dat = "ID-карта: <A href='byond://?src=\ref[src];choice=Confirm Identity'>[scan ? "[scan.name]" : "----------"]</A><HR>"
 		if (authenticated)
 			switch(screen)
 				if(1.0)
@@ -75,24 +75,24 @@
 									crimstat = E.fields["criminal"]
 							var/background
 							switch(crimstat)
-								if("*Arrest*")
+								if("*Арестовать*")
 									background = "'bgbad'"
-								if("Incarcerated")
+								if("Под стражей")
 									background = "'bgorange'"
-								if("Paroled")
+								if("Условно освобождён")
 									background = "'bgorange'"
-								if("Released")
+								if("Освобождён")
 									background = "'bgblue'"
-								if("None")
+								if("Нет отметок")
 									background = "'bggood'"
 								if("")
 									background = "''"
 									crimstat = "Нет досье"
 							dat += "<tr class=[background]><td><A href='byond://?src=\ref[src];choice=Browse Record;d_rec=\ref[R]'>[R.fields["name"]]</a></td>"
 							dat += "<td>[R.fields["id"]]</td>"
-							dat += "<td>[job_title_ru(R.fields["rank"])]</td>"
-							dat += "<td>[record_text_ru(R.fields["fingerprint"])]</td>"
-							dat += "<td>[criminal_status_ru(crimstat)]</td></tr>"
+							dat += "<td>[SSjob.name_occupations[R.fields["rank"]]?.title_ru || R.fields["rank"]]</td>"
+							dat += "<td>[R.fields["fingerprint"]]</td>"
+							dat += "<td>[crimstat]</td></tr>"
 						dat += "</table><hr width='75%' />"
 					dat += "<A href='byond://?src=\ref[src];choice=Record Maintenance'>Управление записями</A><br><br>"
 					dat += "<A href='byond://?src=\ref[src];choice=Log Out'>Выйти</A>"
@@ -113,18 +113,18 @@
 						dat += "<style>img.nearest { -ms-interpolation-mode:nearest-neighbor }</style><table><tr><td>	\
 							Имя: <A href='byond://?src=\ref[src];choice=Edit Field;field=name'>[active1.fields["name"]]</A><BR> \
 							ID: [active1.fields["id"]]<BR>\n	\
-							Пол: <A href='byond://?src=\ref[src];choice=Edit Field;field=sex'>[record_status_ru(active1.fields["sex"])]</A><BR>\n	\
-							Возраст: <A href='byond://?src=\ref[src];choice=Edit Field;field=age'>[record_text_ru(active1.fields["age"])]</A><BR>\n	\
-							Родная система: [record_text_ru(active1.fields["home_system"])]<BR>\n	\
-							Гражданство: [record_text_ru(active1.fields["citizenship"])]<BR>\n	\
-							Фракция: [record_text_ru(active1.fields["faction"])]<BR>\n	\
-							Религия: [record_text_ru(active1.fields["religion"])]<BR>\n	\
-							Должность: <A href='byond://?src=\ref[src];choice=Edit Field;field=rank'>[job_title_ru(active1.fields["rank"])]</A><BR>\n	\
-							Хеш отпечатка: <A href='byond://?src=\ref[src];choice=Edit Field;field=fingerprint'>[record_text_ru(active1.fields["fingerprint"])]</A><BR>\n	\
-							Номер счёта для страховки: [record_text_ru(active1.fields["insurance_account_number"])]<BR>\n \
-							Страховка: [record_text_ru(insurance_label_ru(active1.fields["insurance_type"]))]<BR>\n \
-							Физическое состояние: [record_status_ru(active1.fields["p_stat"])]<BR>\n	\
-							Психическое состояние: [record_status_ru(active1.fields["m_stat"])]<BR></td>	\
+							Пол: <A href='byond://?src=\ref[src];choice=Edit Field;field=sex'>[lowertext(active1.fields["sex"]) == MALE ? "Мужской" : (lowertext(active1.fields["sex"]) == FEMALE ? "Женский" : "Не указан")]</A><BR>\n	\
+							Возраст: <A href='byond://?src=\ref[src];choice=Edit Field;field=age'>[active1.fields["age"]]</A><BR>\n	\
+							Родная система: [active1.fields["home_system"]]<BR>\n	\
+							Гражданство: [active1.fields["citizenship"]]<BR>\n	\
+							Фракция: [active1.fields["faction"]]<BR>\n	\
+							Религия: [active1.fields["religion"]]<BR>\n	\
+							Должность: <A href='byond://?src=\ref[src];choice=Edit Field;field=rank'>[SSjob.name_occupations[active1.fields["rank"]]?.title_ru || active1.fields["rank"]]</A><BR>\n	\
+							Хеш отпечатка: <A href='byond://?src=\ref[src];choice=Edit Field;field=fingerprint'>[active1.fields["fingerprint"]]</A><BR>\n	\
+							Номер счёта для страховки: [active1.fields["insurance_account_number"]]<BR>\n \
+							Страховка: [active1.fields["insurance_type"]]<BR>\n \
+							Физическое состояние: [active1.fields["p_stat"]]<BR>\n	\
+							Психическое состояние: [active1.fields["m_stat"]]<BR></td>	\
 							<td align = center valign = top>Фото:<br><img src=front.png height=80 width=80 border=4 class=nearest>	\
 							<img src=side.png height=80 width=80 border=4 class=nearest><BR>\n	\
 							Загрузить новое фото: <A href='byond://?src=\ref[src];choice=Edit Field;field=photo_f'>анфас</A> <A href='byond://?src=\ref[src];choice=Edit Field;field=photo_s'>в профиль</A></td></tr></table>"
@@ -133,12 +133,12 @@
 					if ((istype(active2, /datum/data/record) && data_core.security.Find(active2)))
 						dat += text(
 							"<BR>\n<CENTER><B>Сведения СБ</B></CENTER><BR>\nУголовный статус: <A href='byond://?src=\ref[src];choice=Edit Field;field=criminal'>[]</A><BR>\n<BR>\nМелкие правонарушения: <A href='byond://?src=\ref[src];choice=Edit Field;field=mi_crim'>[]</A><BR>\nПодробности: <A href='byond://?src=\ref[src];choice=Edit Field;field=mi_crim_d'>[]</A><BR>\n<BR>\nТяжкие преступления: <A href='byond://?src=\ref[src];choice=Edit Field;field=ma_crim'>[]</A><BR>\nПодробности: <A href='byond://?src=\ref[src];choice=Edit Field;field=ma_crim_d'>[]</A><BR>\n<BR>\nВажные примечания:<BR>\n\t<A href='byond://?src=\ref[src];choice=Edit Field;field=notes'>[]</A><BR>\n<BR>\n<CENTER><B>Журнал и комментарии</B></CENTER><HR>",
-							criminal_status_ru(active2.fields["criminal"]),
-							record_text_ru(active2.fields["mi_crim"]),
-							record_text_ru(active2.fields["mi_crim_d"]),
-							record_text_ru(active2.fields["ma_crim"]),
-							record_text_ru(active2.fields["ma_crim_d"]),
-							record_text_ru(decode(active2.fields["notes"]))
+							active2.fields["criminal"],
+							active2.fields["mi_crim"],
+							active2.fields["mi_crim_d"],
+							active2.fields["ma_crim"],
+							active2.fields["ma_crim_d"],
+							decode(active2.fields["notes"])
 						)
 						var/counter = 1
 						while(active2.fields["com_[counter]"])
@@ -177,24 +177,24 @@
 								crimstat = E.fields["criminal"]
 							var/background
 							switch(crimstat)
-								if("*Arrest*")
+								if("*Арестовать*")
 									background = "'background-color:#DC143C;'"
-								if("Incarcerated")
+								if("Под стражей")
 									background = "'background-color:#CD853F;'"
-								if("Paroled")
+								if("Условно освобождён")
 									background = "'background-color:#CD853F;'"
-								if("Released")
+								if("Освобождён")
 									background = "'background-color:#3BB9FF;'"
-								if("None")
+								if("Нет отметок")
 									background = "'background-color:#00FF7F;'"
 								if("")
 									background = "'background-color:#FFFFFF;'"
 									crimstat = "Нет досье"
 							dat += "<tr style=[background]><td><A href='byond://?src=\ref[src];choice=Browse Record;d_rec=\ref[R]'>[R.fields["name"]]</a></td>"
 							dat += "<td>[R.fields["id"]]</td>"
-							dat += "<td>[job_title_ru(R.fields["rank"])]</td>"
-							dat += "<td>[record_text_ru(R.fields["fingerprint"])]</td>"
-							dat += "<td>[criminal_status_ru(crimstat)]</td></tr>"
+							dat += "<td>[SSjob.name_occupations[R.fields["rank"]]?.title_ru || R.fields["rank"]]</td>"
+							dat += "<td>[R.fields["fingerprint"]]</td>"
+							dat += "<td>[crimstat]</td></tr>"
 						dat += "</table><hr width='75%' />"
 						dat += "<br><A href='byond://?src=\ref[src];choice=Return'>К списку записей</a>"
 		else
@@ -305,7 +305,7 @@ What a mess.*/
 				return //Lets not let them search too greedily.
 			for(var/datum/data/record/R in data_core.general)
 				var/job_title = R.fields["rank"]
-				var/temptext = lowertext("[R.fields["name"]] [R.fields["id"]] [R.fields["fingerprint"]] [job_title] [job_title_ru(job_title)]")
+				var/temptext = lowertext("[R.fields["name"]] [R.fields["id"]] [R.fields["fingerprint"]] [job_title] [SSjob.name_occupations[job_title]?.title_ru || job_title]")
 				for(var/i = 1, i<=components.len, i++)
 					if(findtext(temptext,components[i]))
 						var/list/prelist[2]
@@ -353,11 +353,11 @@ What a mess.*/
 					"Имя: [] ID: []<BR>\nПол: []<BR>\nВозраст: []<BR>\nХеш отпечатка: []<BR>\nФизическое состояние: []<BR>\nПсихическое состояние: []<BR>",
 					record1.fields["name"],
 					record1.fields["id"],
-					record_status_ru(record1.fields["sex"]),
-					record_text_ru(record1.fields["age"]),
-					record_text_ru(record1.fields["fingerprint"]),
-					record_status_ru(record1.fields["p_stat"]),
-					record_status_ru(record1.fields["m_stat"])
+					lowertext(record1.fields["sex"]) == MALE ? "Мужской" : (lowertext(record1.fields["sex"]) == FEMALE ? "Женский" : "Не указан"),
+					record1.fields["age"],
+					record1.fields["fingerprint"],
+					record1.fields["p_stat"],
+					record1.fields["m_stat"]
 				)
 				docname = "Досье СБ ([record1.fields["name"]])"
 			else
@@ -366,12 +366,12 @@ What a mess.*/
 			if (record2)
 				info += text(
 					"<BR>\n<CENTER><B>Сведения СБ</B></CENTER><BR>\nУголовный статус: []<BR>\n<BR>\nМелкие правонарушения: []<BR>\nПодробности: []<BR>\n<BR>\nТяжкие преступления: []<BR>\nПодробности: []<BR>\n<BR>\nВажные примечания:<BR>\n\t[]<BR>\n<BR>\n<CENTER><B>Журнал и комментарии</B></CENTER><BR>",
-					criminal_status_ru(record2.fields["criminal"]),
-					record_text_ru(record2.fields["mi_crim"]),
-					record_text_ru(record2.fields["mi_crim_d"]),
-					record_text_ru(record2.fields["ma_crim"]),
-					record_text_ru(record2.fields["ma_crim_d"]),
-					record_text_ru(decode(record2.fields["notes"]))
+					record2.fields["criminal"],
+					record2.fields["mi_crim"],
+					record2.fields["mi_crim_d"],
+					record2.fields["ma_crim"],
+					record2.fields["ma_crim_d"],
+					decode(record2.fields["notes"])
 				)
 				var/counter = 1
 				while(record2.fields["com_[counter]"])
@@ -527,7 +527,7 @@ What a mess.*/
 						temp = "<h5>Должность:</h5>"
 						temp += "<ul>"
 						for(var/rank in SSjob.GetHumanJobs())
-							temp += "<li><a href='byond://?src=\ref[src];choice=Change Rank;rank=[rank]'>[job_title_ru(rank)]</a></li>"
+							temp += "<li><a href='byond://?src=\ref[src];choice=Change Rank;rank=[rank]'>[SSjob.name_occupations[rank]?.title_ru || rank]</a></li>"
 						temp += "</ul>"
 					else
 						tgui_alert(usr, "Ваша должность не позволяет менять это поле.")
@@ -620,11 +620,11 @@ What a mess.*/
 				if(3)
 					R.fields["age"] = rand(5, 85)
 				if(4)
-					R.fields["criminal"] = pick("None", "*Arrest*", "Incarcerated", "Paroled", "Released")
+					R.fields["criminal"] = pick("Нет отметок", "*Арестовать*", "Под стражей", "Условно освобождён", "Освобождён")
 				if(5)
-					R.fields["p_stat"] = pick("*SSD*", "Active", "Physically Unfit", "Disabled")
+					R.fields["p_stat"] = pick("*ССД*", "Активен", "Не годен к работе", "Нетрудоспособен")
 				if(6)
-					R.fields["m_stat"] = pick("*Insane*", "*Unstable*", "*Watch*", "Stable")
+					R.fields["m_stat"] = pick("*Невменяем*", "*Нестабилен*", "*Под наблюдением*", "Стабилен")
 			continue
 
 		else if(prob(1))

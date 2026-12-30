@@ -409,11 +409,11 @@ What a mess.*/
 				if(3)
 					R.fields["age"] = rand(5, 85)
 				if(4)
-					R.fields["criminal"] = pick("None", "*Arrest*", "Incarcerated", "Paroled", "Released")
+					R.fields["criminal"] = pick("Нет отметок", "*Арестовать*", "Под стражей", "Условно освобождён", "Освобождён")
 				if(5)
-					R.fields["p_stat"] = pick("*SSD*", "Active", "Physically Unfit", "Disabled")
+					R.fields["p_stat"] = pick("*ССД*", "Активен", "Не годен к работе", "Нетрудоспособен")
 				if(6)
-					R.fields["m_stat"] = pick("*Insane*", "*Unstable*", "*Watch*", "Stable")
+					R.fields["m_stat"] = pick("*Невменяем*", "*Нестабилен*", "*Под наблюдением*", "Стабилен")
 			continue
 
 		else if(prob(1))

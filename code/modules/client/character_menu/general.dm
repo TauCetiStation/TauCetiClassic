@@ -47,7 +47,7 @@
 			. += "Body: <a href='byond://?_src_=prefs;preference=all;task=random'>&reg;</a>"
 			. += "<br>Species: <a href='byond://?src=\ref[user];preference=species;task=input'>[species]</a>"
 			. += "<br>Secondary Language: <a href='byond://?src=\ref[user];preference=language;task=input'>[language]</a>"
-			. += "<br>Insurance: <a href='byond://?src=\ref[user];preference=insurance;task=input'>[insurance]</a>"
+			. += "<br>Страховка: <a href='byond://?src=\ref[user];preference=insurance;task=input'>[insurance]</a>"
 			if(specie_obj.flags[HAS_SKIN_TONE])
 				var/datum/skin_tone/tone = global.skin_tones_by_name[s_tone]
 				. += "<br>Skin Tone: <a href='byond://?_src_=prefs;preference=s_tone;task=input'>[CASE(tone, NOMINATIVE_CASE)]</a>"
@@ -334,7 +334,7 @@
 
 
 				if("insurance")
-					insurance = input("Please select an insurance level", "Character Generation", insurance) in SSeconomy.insurance_prices
+					insurance = input("Выберите страховой тариф.", "Создание персонажа", insurance) in SSeconomy.insurance_prices
 
 				if("hair")
 					if(!specie_obj.flags[HAS_HAIR_COLOR])

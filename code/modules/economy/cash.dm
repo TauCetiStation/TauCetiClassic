@@ -198,15 +198,6 @@
 /obj/item/weapon/ewallet/try_wrap_up(wrap_type, wrap_icon_state = "deliveryenvelope")
 	. = ..()
 
-/// The stock transfer form still expects the exact department code.
-/proc/stock_label_ru(department)
-	switch(department)
-		if("Cargo")
-			return "Снабжение (Cargo)"
-		if("Medical")
-			return "Медицина (Medical)"
-	return department
-
 /proc/get_stocks_string(list/stocks)
 	. = ""
 	var/first = TRUE
@@ -215,4 +206,4 @@
 			first = FALSE
 		else
 			. += ", "
-		. += "[stock_label_ru(department)]: [stocks[department]]/[SSeconomy.total_department_stocks[department]]"
+		. += "[department == "Cargo" ? "Снабжение (Cargo)" : (department == "Medical" ? "Медицина (Medical)" : department)]: [stocks[department]]/[SSeconomy.total_department_stocks[department]]"

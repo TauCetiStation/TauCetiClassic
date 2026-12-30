@@ -863,10 +863,10 @@
 					for (var/datum/data/record/R in data_core.general)
 						if (R.fields["id"] == E.fields["id"])
 
-							var/setmedical = input(usr, "Укажите новый медицинский статус для этого человека.", "Medical HUD", R.fields["p_stat"]) in list("*SSD*", "*Deceased*", "Physically Unfit", "Active", "Disabled", "Cancel")
+							var/setmedical = input(usr, "Укажите новый медицинский статус для этого человека.", "Медицинский визор", R.fields["p_stat"]) in list("*ССД*", "*Погиб*", "Не годен к работе", "Активен", "Нетрудоспособен", "Отмена")
 
 							if(hasHUD(usr,"medical"))
-								if(setmedical != "Cancel")
+								if(setmedical != "Отмена")
 									R.fields["p_stat"] = setmedical
 									modified = 1
 									PDA_Manifest.Cut()

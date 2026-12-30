@@ -1,5 +1,6 @@
 /obj/item/weapon/gun/projectile/shotgun
 	name = "shotgun"
+	catalog_name = "Дробовик"
 	desc = "Useful for sweeping alleys."
 	icon_state = "shotgun"
 	item_state = "shotgun"
@@ -59,6 +60,7 @@
 
 /obj/item/weapon/gun/projectile/shotgun/combat
 	name = "combat shotgun"
+	catalog_name = "Боевой дробовик"
 	icon_state = "cshotgun"
 	item_state = "cshotgun"
 	origin_tech = "combat=5;materials=2"

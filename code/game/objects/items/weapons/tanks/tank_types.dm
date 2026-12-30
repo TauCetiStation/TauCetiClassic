@@ -12,6 +12,7 @@
  */
 /obj/item/weapon/tank/oxygen
 	name = "oxygen tank"
+	catalog_name = "Баллон с кислородом"
 	cases = list("баллон с кислородом", "баллона с кислородом", "баллону с кислородом","баллон с кислородом", "баллоном с кислородом", "баллоне с кислородом")
 	desc = "Баллон с кислородом, ничего необычного."
 	hitsound = list('sound/items/misc/balloon_big-hit.ogg')
@@ -36,6 +37,7 @@
  */
 /obj/item/weapon/tank/anesthetic
 	name = "anesthetic tank"
+	catalog_name = "Баллон с анестетиком"
 	cases = list("баллон с анестетиком", "баллона с анестетиком", "баллону с анестетиком","баллон с анестетиком", "баллоном с анестетиком", "баллоне с анестетиком")
 	desc = "Баллон с кислородно-закисноазотной смесью."
 	hitsound = list('sound/items/misc/balloon_big-hit.ogg')
@@ -66,6 +68,7 @@
  */
 /obj/item/weapon/tank/air
 	name = "air tank"
+	catalog_name = "Баллон с воздухом"
 	desc = "Mixed anyone?"
 	hitsound = list('sound/items/misc/balloon_big-hit.ogg')
 	icon_state = "oxygen"
@@ -79,6 +82,7 @@
  */
 /obj/item/weapon/tank/phoron
 	name = "phoron tank"
+	catalog_name = "Баллон с фороном"
 	cases = list("баллон с фороном", "баллона с фороном", "баллону с фороном", "баллон с фороном", "баллоном с фороном", "баллоне с фороном")
 	desc = "Содержит форон. Не вдыхать! Огнеопасно!"
 	hitsound = list('sound/items/misc/balloon_small-hit.ogg')
@@ -110,6 +114,7 @@
  */
 /obj/item/weapon/tank/emergency_oxygen
 	name = "emergency oxygen tank"
+	catalog_name = "Экстренный баллон с кислородом"
 	cases = list("экстренный баллон с кислородом", "экстренного баллона с кислородом", "экстренному баллону с кислородом", "экстренный баллон с кислородом", "экстренным баллоном с кислородом", "экстренном баллоне с кислородом")
 	desc = "Используется в экстренных ситуациях. Запас кислорода крайне мал, так что берегите его до самого крайнего случая."
 	hitsound = list('sound/items/misc/balloon_small-hit.ogg')

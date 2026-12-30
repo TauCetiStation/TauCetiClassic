@@ -11129,6 +11129,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Medical";
+	c_tag_ru = "Медблок спецназа";
 	dir = 8;
 	network = list("ERT")
 	},
@@ -11727,6 +11728,7 @@
 "aAY" = (
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Drop Pod Garage";
+	c_tag_ru = "Спецназ, ангар десантных капсул";
 	network = list("ERT")
 	},
 /turf/unsimulated/floor{
@@ -12038,6 +12040,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Engineering";
+	c_tag_ru = "Спецназ, инженерный отдел";
 	dir = 4;
 	network = list("ERT")
 	},
@@ -12168,6 +12171,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Shuttle Dock";
+	c_tag_ru = "Док шаттла спецназа";
 	dir = 4;
 	network = list("ERT")
 	},
@@ -12328,6 +12332,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Conference Hall North";
+	c_tag_ru = "Конференц-зал спецназа, север";
 	network = list("ERT")
 	},
 /obj/effect/decal/turf_decal/alpha/gray{
@@ -12388,6 +12393,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Spec. Ops.";
+	c_tag_ru = "Спецназ";
 	network = list("ERT")
 	},
 /obj/effect/decal/turf_decal/alpha/gray{
@@ -12401,6 +12407,7 @@
 /obj/structure/stool/bed/chair/metal/black,
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Hall";
+	c_tag_ru = "Зал спецназа";
 	network = list("ERT")
 	},
 /turf/unsimulated/floor{
@@ -12895,6 +12902,7 @@
 /obj/item/weapon/gun/projectile/automatic/pistol/glock/spec,
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Commander";
+	c_tag_ru = "Командир спецназа";
 	dir = 4;
 	network = list("ERT")
 	},
@@ -13296,6 +13304,7 @@
 "aEF" = (
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Cryogenic Storage";
+	c_tag_ru = "Криохранилище спецназа";
 	dir = 8;
 	network = list("ERT")
 	},
@@ -13399,7 +13408,7 @@
 "aEP" = (
 /obj/structure/table/reinforced,
 /obj/machinery/faxmachine{
-	department = "Central Command";
+	department = "Центком";
 	dptdest = "Captain's Office"
 	},
 /turf/unsimulated/floor,
@@ -13582,6 +13591,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Mecha";
+	c_tag_ru = "Ангар мехов спецназа";
 	dir = 4;
 	network = list("ERT")
 	},
@@ -14078,6 +14088,7 @@
 /obj/item/weapon/gun/projectile/automatic/saber,
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Armory North";
+	c_tag_ru = "Оружейная спецназа, север";
 	network = list("ERT")
 	},
 /obj/effect/decal/turf_decal/alpha/gray{
@@ -16076,7 +16087,7 @@
 	pixel_y = -32
 	},
 /obj/machinery/faxmachine{
-	department = "Central Command";
+	department = "Центком";
 	dptdest = "Captain's Office"
 	},
 /turf/unsimulated/floor{
@@ -16366,6 +16377,7 @@
 "aMg" = (
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Conference Hall South";
+	c_tag_ru = "Конференц-зал спецназа, юг";
 	dir = 1;
 	network = list("ERT")
 	},
@@ -16447,6 +16459,7 @@
 /obj/item/weapon/storage/box/smokegrenades,
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Armory South";
+	c_tag_ru = "Оружейная спецназа, юг";
 	dir = 1;
 	network = list("ERT")
 	},
@@ -18037,7 +18050,7 @@
 	dir = 10
 	},
 /obj/machinery/faxmachine{
-	department = "Central Command";
+	department = "Центком";
 	dptdest = "Captain's Office"
 	},
 /turf/unsimulated/floor/carpet,
@@ -18147,6 +18160,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Court";
+	c_tag_ru = "Суд";
 	invisibility = 1;
 	network = list("thunder");
 	pixel_x = 10
@@ -18627,6 +18641,7 @@
 "aSz" = (
 /obj/machinery/camera{
 	c_tag = "Jury Room";
+	c_tag_ru = "Комната присяжных";
 	network = list("thunder");
 	pixel_x = 10
 	},
@@ -19330,7 +19345,7 @@
 	dir = 10
 	},
 /obj/machinery/faxmachine{
-	department = "Central Command";
+	department = "Центком";
 	dptdest = "Captain's Office"
 	},
 /turf/unsimulated/floor{
@@ -20166,6 +20181,7 @@
 "aYt" = (
 /obj/machinery/camera{
 	c_tag = "Red Team";
+	c_tag_ru = "Красная команда";
 	network = list("thunder");
 	pixel_x = 11;
 	pixel_y = -9
@@ -20187,6 +20203,7 @@
 "aYv" = (
 /obj/machinery/camera{
 	c_tag = "Green Team";
+	c_tag_ru = "Зелёная команда";
 	network = list("thunder");
 	pixel_x = 12;
 	pixel_y = -10
@@ -20244,6 +20261,7 @@
 "aYF" = (
 /obj/machinery/camera{
 	c_tag = "Arena";
+	c_tag_ru = "Арена";
 	network = list("thunder");
 	pixel_x = 10
 	},
@@ -21672,6 +21690,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Mecha Modules";
+	c_tag_ru = "Спецназ, модули мехов";
 	dir = 4;
 	network = list("ERT")
 	},
@@ -21990,6 +22009,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Custodial Closet";
+	c_tag_ru = "Спецназ, коморка уборщика";
 	dir = 8;
 	network = list("ERT")
 	},
@@ -22089,6 +22109,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Creed's Office";
+	c_tag_ru = "Спецназ, кабинет Крида";
 	dir = 1;
 	network = list("ERT")
 	},
@@ -23014,7 +23035,7 @@
 "cEb" = (
 /obj/structure/table/woodentable,
 /obj/machinery/faxmachine{
-	department = "Velocity";
+	department = "Велосити";
 	dptdest = "Captain's Office";
 	req_access = list(101);
 	req_one_access = list()
@@ -24865,6 +24886,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Spec. Ops. Shuttle";
+	c_tag_ru = "Шаттл спецназа";
 	network = list("ERT")
 	},
 /turf/simulated/shuttle/floor/vox{
@@ -29589,6 +29611,7 @@
 "nJb" = (
 /obj/machinery/camera{
 	c_tag = "Beach";
+	c_tag_ru = "Пляж";
 	invisibility = 101;
 	network = list("beach");
 	pixel_x = 10

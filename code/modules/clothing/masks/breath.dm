@@ -26,6 +26,7 @@
 /obj/item/clothing/mask/breath
 	desc = "A close-fitting mask that can be connected to an air supply."
 	name = "breath mask"
+	catalog_name = "Дыхательная маска"
 	icon_state = "breath"
 	item_state = "b_mask"
 	flags = MASKCOVERSMOUTH | MASKINTERNALS
@@ -167,6 +168,7 @@
 /obj/item/clothing/mask/breath/medical
 	desc = "A close-fitting sterile mask that can be connected to an air supply."
 	name = "medical mask"
+	catalog_name = "Медицинская маска"
 	icon_state = "medical"
 	item_state = "m_mask"
 	permeability_coefficient = 0.01

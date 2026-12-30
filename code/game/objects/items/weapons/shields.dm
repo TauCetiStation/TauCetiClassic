@@ -142,6 +142,7 @@
 /obj/item/weapon/shield/riot
 	hitsound = list('sound/weapons/metal_shield_hit.ogg')
 	name = "riot shield"
+	catalog_name = "Противоударный щит"
 	desc = "A shield adept at blocking blunt objects from connecting with the torso of the shield wielder."
 	icon = 'icons/obj/weapons.dmi'
 	icon_state = "riot"
@@ -316,6 +317,7 @@
 
 /obj/item/weapon/shield/buckler
 	name = "buckler"
+	catalog_name = "Баклер"
 	desc = "A standard home-made shield, that can protect you from multiple shots. May break."
 	icon = 'icons/obj/weapons.dmi'
 	icon_state = "buckler"

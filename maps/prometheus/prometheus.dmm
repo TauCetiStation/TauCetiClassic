@@ -154,6 +154,7 @@
 "aak" = (
 /obj/machinery/camera{
 	c_tag = "Main Computer Room";
+	c_tag_ru = "Главный компьютерный зал";
 	network = list("Tcomsat")
 	},
 /obj/machinery/power/apc/largecell{
@@ -665,6 +666,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering Atmospherics Access";
+	c_tag_ru = "Инженерный отдел, вход в атмосферный отдел";
 	dir = 1;
 	network = list("SS13","Engineering")
 	},
@@ -1093,6 +1095,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Cargo Bay West";
+	c_tag_ru = "Склад ОС, запад";
 	dir = 4
 	},
 /obj/machinery/light/small{
@@ -1137,6 +1140,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering Supermatter";
+	c_tag_ru = "Инженерный отдел, суперматерия";
 	dir = 6;
 	network = list("SS13","Engineering")
 	},
@@ -1232,6 +1236,7 @@
 /obj/structure/closet/radiation,
 /obj/machinery/camera{
 	c_tag = "Engineering passage";
+	c_tag_ru = "Проход в инженерный отдел";
 	network = list("SS13","Engineering")
 	},
 /obj/item/clothing/glasses/meson,
@@ -1389,6 +1394,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Central Hallway";
+	c_tag_ru = "Центральный коридор";
 	dir = 1
 	},
 /turf/simulated/floor{
@@ -1827,6 +1833,7 @@
 "acN" = (
 /obj/machinery/camera{
 	c_tag = "Engineering Atmospherics Distribution Loop";
+	c_tag_ru = "Инженерный отдел, контур газораспределения";
 	network = list("SS13","Engineering")
 	},
 /turf/simulated/floor{
@@ -1885,7 +1892,8 @@
 	dir = 1
 	},
 /obj/machinery/camera{
-	c_tag = "Arrival Dock's West"
+	c_tag = "Arrival Dock's West";
+	c_tag_ru = "Док прибытия, запад"
 	},
 /turf/simulated/floor{
 	dir = 1;
@@ -2245,6 +2253,7 @@
 "adI" = (
 /obj/machinery/camera{
 	c_tag = "Mining Shuttle";
+	c_tag_ru = "Шахтёрский шаттл";
 	dir = 6
 	},
 /obj/structure/closet/emcloset,
@@ -2566,6 +2575,7 @@
 "aeg" = (
 /obj/machinery/camera{
 	c_tag = "Blueshield Shuttle";
+	c_tag_ru = "Шаттл СЩ";
 	dir = 10
 	},
 /obj/structure/cable,
@@ -2748,6 +2758,7 @@
 /obj/machinery/pipedispenser,
 /obj/machinery/camera{
 	c_tag = "Engineering Atmospherics North";
+	c_tag_ru = "Инженерный отдел, атмосфера, север";
 	network = list("SS13","Engineering")
 	},
 /obj/effect/decal/turf_decal/alpha/gray{
@@ -2795,6 +2806,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Bridge West";
+	c_tag_ru = "Мостик, запад";
 	dir = 1
 	},
 /turf/simulated/floor{
@@ -2903,6 +2915,7 @@
 /obj/machinery/portable_atmospherics/canister/phoron,
 /obj/machinery/camera{
 	c_tag = "Engineering Atmospherics Storage";
+	c_tag_ru = "Инженерный отдел, склад газов";
 	dir = 8;
 	network = list("SS13","Engineering")
 	},
@@ -3058,6 +3071,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig HoS Office";
+	c_tag_ru = "Бриг, кабинет ГСБ";
 	network = list("SS13","Security")
 	},
 /obj/effect/decal/turf_decal/alpha/gray{
@@ -3248,7 +3262,8 @@
 	pixel_y = 2
 	},
 /obj/machinery/camera{
-	c_tag = "Kitchen North"
+	c_tag = "Kitchen North";
+	c_tag_ru = "Кухня, север"
 	},
 /turf/simulated/floor{
 	icon_state = "whitehall"
@@ -3679,6 +3694,7 @@
 "apk" = (
 /obj/machinery/camera{
 	c_tag = "RnD Containment Cell 7";
+	c_tag_ru = "ОИР, камера содержания 7";
 	dir = 8;
 	network = list("SS13","Research")
 	},
@@ -4026,6 +4042,7 @@
 /obj/item/device/radio/headset/headset_med,
 /obj/machinery/camera{
 	c_tag = "Medbay Chemistry";
+	c_tag_ru = "Медблок, химия";
 	dir = 5;
 	network = list("SS13","Medical")
 	},
@@ -5347,6 +5364,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Virology South";
+	c_tag_ru = "Медблок, вирусология, юг";
 	network = list("SS13","Medical")
 	},
 /turf/simulated/floor/carpet/green,
@@ -5661,6 +5679,7 @@
 /obj/machinery/door/firedoor,
 /obj/machinery/camera{
 	c_tag = "Medbay West";
+	c_tag_ru = "Медблок, запад";
 	dir = 5;
 	network = list("SS13","Medical")
 	},
@@ -6355,7 +6374,8 @@
 	dir = 1
 	},
 /obj/machinery/camera{
-	c_tag = "Bar East"
+	c_tag = "Bar East";
+	c_tag_ru = "Бар, восток"
 	},
 /turf/simulated/floor{
 	icon_state = "vaultfull"
@@ -6712,6 +6732,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Storage";
+	c_tag_ru = "Склад медблока";
 	dir = 5;
 	network = list("SS13","Medical")
 	},
@@ -7169,6 +7190,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig North";
+	c_tag_ru = "Бриг, север";
 	network = list("SS13","Security")
 	},
 /turf/simulated/floor{
@@ -7418,6 +7440,7 @@
 "blj" = (
 /obj/machinery/camera{
 	c_tag = "RnD Containment Cell 6";
+	c_tag_ru = "ОИР, камера содержания 6";
 	dir = 4;
 	network = list("SS13","Research")
 	},
@@ -8159,6 +8182,7 @@
 /obj/structure/lattice,
 /obj/machinery/camera{
 	c_tag = "MiniSat North";
+	c_tag_ru = "Мини-спутник, север";
 	dir = 1;
 	network = list("MiniSat")
 	},
@@ -8293,6 +8317,7 @@
 /obj/structure/cable,
 /obj/machinery/camera{
 	c_tag = "Engineering Break Room West";
+	c_tag_ru = "Комната отдыха инженерного отдела, запад";
 	dir = 5;
 	network = list("SS13","Engineering")
 	},
@@ -8881,6 +8906,7 @@
 /obj/structure/closet/radiation,
 /obj/machinery/camera{
 	c_tag = "Engineering Hall";
+	c_tag_ru = "Инженерный отдел, зал";
 	dir = 8;
 	network = list("SS13","Engineering")
 	},
@@ -9426,6 +9452,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Bar West";
+	c_tag_ru = "Бар, запад";
 	dir = 4
 	},
 /turf/simulated/floor{
@@ -9688,6 +9715,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig Interrogation Observation";
+	c_tag_ru = "Бриг, наблюдение за допросом";
 	network = list("SS13","Security")
 	},
 /turf/simulated/floor{
@@ -10090,6 +10118,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Forensic's Office";
+	c_tag_ru = "Кабинет криминалистики";
 	network = list("SS13","Security")
 	},
 /obj/machinery/computer/secure_data,
@@ -10329,6 +10358,7 @@
 /obj/machinery/autolathe,
 /obj/machinery/camera{
 	c_tag = "RnD Lab";
+	c_tag_ru = "Лаборатория ОИР";
 	dir = 4;
 	network = list("SS13","Research")
 	},
@@ -10881,6 +10911,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "MiniSat Exterior West";
+	c_tag_ru = "Мини-спутник, снаружи, запад";
 	dir = 8;
 	network = list("MiniSat")
 	},
@@ -11096,7 +11127,8 @@
 /area/station/maintenance/chapel)
 "cjj" = (
 /obj/machinery/camera{
-	c_tag = "Theater"
+	c_tag = "Theater";
+	c_tag_ru = "Театр"
 	},
 /obj/structure/closet/theatrecloset,
 /turf/simulated/floor/wood,
@@ -11141,6 +11173,7 @@
 "clc" = (
 /obj/machinery/camera{
 	c_tag = "Arrival Hallway North";
+	c_tag_ru = "Коридор прибытия, север";
 	pixel_x = 20
 	},
 /obj/structure/sign/map/prometheus{
@@ -11209,6 +11242,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Arrival Medical Checkpoint";
+	c_tag_ru = "Медблок, медпункт прибытия";
 	dir = 6;
 	network = list("SS13","Medical")
 	},
@@ -11297,6 +11331,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig Lobby Observation";
+	c_tag_ru = "Бриг, наблюдение за приёмной";
 	dir = 8;
 	network = list("SS13","Security")
 	},
@@ -11432,6 +11467,7 @@
 /obj/machinery/space_heater,
 /obj/machinery/camera{
 	c_tag = "Engineering Atmospherics South West";
+	c_tag_ru = "Инженерный отдел, атмосфера, юго-запад";
 	dir = 10;
 	network = list("SS13","Engineering")
 	},
@@ -11484,7 +11520,8 @@
 "coy" = (
 /obj/machinery/hydroponics/constructable,
 /obj/machinery/camera{
-	c_tag = "Hydroponics"
+	c_tag = "Hydroponics";
+	c_tag_ru = "Гидропоника"
 	},
 /turf/simulated/floor{
 	icon_state = "vaultfull"
@@ -12295,6 +12332,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD North";
+	c_tag_ru = "Отдел исследований и разработки, север";
 	dir = 8;
 	network = list("SS13","Research")
 	},
@@ -12638,6 +12676,7 @@
 "cEh" = (
 /obj/machinery/camera{
 	c_tag = "RnD Lobby";
+	c_tag_ru = "Приёмная ОИР";
 	dir = 6;
 	network = list("SS13","Research")
 	},
@@ -12828,6 +12867,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Cargo Bay Storage South";
+	c_tag_ru = "Склад ОС, кладовая, юг";
 	dir = 1
 	},
 /turf/simulated/floor{
@@ -13035,6 +13075,7 @@
 /obj/item/clothing/gloves/latex,
 /obj/machinery/camera{
 	c_tag = "RnD Xenobiology North";
+	c_tag_ru = "ОИР, ксенобиология, север";
 	dir = 8;
 	network = list("SS13","Research")
 	},
@@ -13171,6 +13212,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "MiniSat East North";
+	c_tag_ru = "Мини-спутник, восток, север";
 	dir = 4;
 	network = list("MiniSat")
 	},
@@ -14646,6 +14688,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering Drone Fabrication";
+	c_tag_ru = "Инженерный отдел, дронная";
 	network = list("SS13","Engineering")
 	},
 /obj/effect/decal/turf_decal/alpha/gray{
@@ -14810,6 +14853,7 @@
 "dgz" = (
 /obj/machinery/camera{
 	c_tag = "Brig Interrogation";
+	c_tag_ru = "Бриг, допросная";
 	dir = 6;
 	network = list("SS13","Security","Interrogation")
 	},
@@ -15069,6 +15113,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Bridge Gateway Control";
+	c_tag_ru = "Мостик, управление вратами";
 	dir = 8
 	},
 /turf/simulated/floor{
@@ -15371,6 +15416,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering Atmospherics Monitoring";
+	c_tag_ru = "Инженерный отдел, контроль атмосферы";
 	dir = 4;
 	network = list("SS13","Engineering")
 	},
@@ -16094,6 +16140,7 @@
 	},
 /obj/machinery/camera/motion{
 	c_tag = "Brig Armory North";
+	c_tag_ru = "Бриг, оружейная, север";
 	dir = 1;
 	network = list("SS13","Security")
 	},
@@ -16156,6 +16203,7 @@
 /obj/machinery/light/small,
 /obj/machinery/camera{
 	c_tag = "Bar Backroom";
+	c_tag_ru = "Подсобка бара";
 	dir = 1
 	},
 /obj/effect/decal/turf_decal/set_damaged,
@@ -17048,7 +17096,8 @@
 "dHF" = (
 /obj/machinery/cryopod,
 /obj/machinery/camera{
-	c_tag = "Cryogenic Storage"
+	c_tag = "Cryogenic Storage";
+	c_tag_ru = "Криохранилище"
 	},
 /obj/effect/decal/turf_decal/alpha/gray{
 	icon_state = "bot"
@@ -17216,6 +17265,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Brainstorm Center North";
+	c_tag_ru = "ОИР, центр мозгового штурма, центр, север";
 	dir = 10;
 	network = list("SS13","Research")
 	},
@@ -18498,6 +18548,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Bridge Teleporter";
+	c_tag_ru = "Мостик, телепорт";
 	dir = 1
 	},
 /turf/simulated/floor{
@@ -18824,6 +18875,7 @@
 /obj/structure/lattice,
 /obj/machinery/camera{
 	c_tag = "MiniSat East";
+	c_tag_ru = "Мини-спутник, восток";
 	dir = 4;
 	network = list("MiniSat")
 	},
@@ -18967,6 +19019,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Arrival Dock's South";
+	c_tag_ru = "Док прибытия, юг";
 	dir = 8
 	},
 /turf/simulated/floor{
@@ -19250,6 +19303,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Unisex Restrooms";
+	c_tag_ru = "Общие санузлы";
 	dir = 4
 	},
 /turf/simulated/floor{
@@ -19429,6 +19483,7 @@
 /obj/structure/morgue,
 /obj/machinery/camera{
 	c_tag = "Medbay Morgue";
+	c_tag_ru = "Медблок, морг";
 	dir = 4;
 	network = list("SS13","Medical")
 	},
@@ -19556,6 +19611,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Reseption North";
+	c_tag_ru = "Медблок, регистратура, север";
 	network = list("SS13","Medical")
 	},
 /turf/simulated/floor{
@@ -20151,6 +20207,7 @@
 /obj/structure/lattice,
 /obj/machinery/camera{
 	c_tag = "MiniSat South";
+	c_tag_ru = "Мини-спутник, юг";
 	network = list("MiniSat")
 	},
 /turf/environment/space,
@@ -20546,6 +20603,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Toxins Lab East";
+	c_tag_ru = "ОИР, лаборатория токсинов, восток";
 	dir = 1;
 	network = list("SS13","Research")
 	},
@@ -20632,6 +20690,7 @@
 "exh" = (
 /obj/machinery/camera{
 	c_tag = "RnD Containment Cell 1";
+	c_tag_ru = "ОИР, камера содержания 1";
 	dir = 4;
 	network = list("SS13","Research")
 	},
@@ -20893,6 +20952,7 @@
 "eBa" = (
 /obj/machinery/camera{
 	c_tag = "RnD Toxins Launch Room";
+	c_tag_ru = "ОИР, комната запуска бомб";
 	dir = 8;
 	network = list("SS13","Research")
 	},
@@ -21498,6 +21558,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig Warden Office";
+	c_tag_ru = "Бриг, кабинет смотрителя";
 	network = list("SS13","Security")
 	},
 /turf/simulated/floor{
@@ -22082,6 +22143,7 @@
 /obj/machinery/light/small,
 /obj/machinery/camera{
 	c_tag = "Bridge Gateway Entrance";
+	c_tag_ru = "Мостик, вход к вратам";
 	dir = 1
 	},
 /obj/effect/decal/turf_decal/alpha/gray{
@@ -22432,6 +22494,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Containment Room 2";
+	c_tag_ru = "ОИР, помещение для содержания 2";
 	dir = 8;
 	network = list("SS13","Research")
 	},
@@ -22458,6 +22521,7 @@
 "eUt" = (
 /obj/machinery/camera{
 	c_tag = "RnD Misc Test Chamber";
+	c_tag_ru = "ОИР, испытательная камера";
 	dir = 1;
 	network = list("SS13","Research")
 	},
@@ -23641,6 +23705,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig Equipment";
+	c_tag_ru = "Бриг, снаряжение";
 	dir = 6;
 	network = list("SS13","Security")
 	},
@@ -24078,6 +24143,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/camera{
 	c_tag = "Chapel Office";
+	c_tag_ru = "Офис священника";
 	dir = 4
 	},
 /obj/structure/disposalpipe/segment,
@@ -24366,6 +24432,7 @@
 	},
 /obj/machinery/camera/motion{
 	c_tag = "Bridge AI Upload Chamber";
+	c_tag_ru = "Мостик, загрузка законов ИИ";
 	network = list("SS13","RD","AIUpload")
 	},
 /obj/machinery/ai_laws_server,
@@ -24867,6 +24934,7 @@
 /obj/machinery/light/small,
 /obj/machinery/camera/motion{
 	c_tag = "Engineering Secure Tech Storage";
+	c_tag_ru = "Инженерный отдел, защищённый склад техники";
 	dir = 1;
 	network = list("SS13","Engineering")
 	},
@@ -25168,6 +25236,7 @@
 "fyW" = (
 /obj/machinery/camera{
 	c_tag = "RnD Miscellaneous";
+	c_tag_ru = "ОИР, прочие исследования";
 	dir = 6
 	},
 /obj/structure/table/reinforced,
@@ -25471,6 +25540,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Containment Room 1";
+	c_tag_ru = "ОИР, помещение для содержания 1";
 	dir = 4;
 	network = list("SS13","Research")
 	},
@@ -26060,7 +26130,8 @@
 	pixel_y = 22
 	},
 /obj/machinery/camera{
-	c_tag = "Escape Hall North"
+	c_tag = "Escape Hall North";
+	c_tag_ru = "Зал отбытия, север"
 	},
 /turf/simulated/floor{
 	icon_state = "vaultfull"
@@ -26582,6 +26653,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Genetics Research";
+	c_tag_ru = "Медблок, генетическая лаборатория";
 	dir = 6;
 	network = list("SS13","Research")
 	},
@@ -27475,6 +27547,7 @@
 "gac" = (
 /obj/machinery/camera{
 	c_tag = "RnD Mech Bay";
+	c_tag_ru = "ОИР, склад мехов";
 	dir = 4;
 	network = list("SS13","Research")
 	},
@@ -27573,6 +27646,7 @@
 "gcs" = (
 /obj/machinery/camera{
 	c_tag = "RnD Containment Cell 2";
+	c_tag_ru = "ОИР, камера содержания 2";
 	network = list("SS13","Research")
 	},
 /mob/living/carbon/monkey,
@@ -27961,6 +28035,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Tribunal South East";
+	c_tag_ru = "Трибунал, юго-восток";
 	dir = 8
 	},
 /turf/simulated/floor{
@@ -28443,6 +28518,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Break";
+	c_tag_ru = "ОИР, зона отдыха";
 	dir = 4;
 	network = list("SS13","Research")
 	},
@@ -28474,6 +28550,7 @@
 "glR" = (
 /obj/machinery/camera{
 	c_tag = "Brig Firing Range";
+	c_tag_ru = "Бриг, стрельбище";
 	dir = 9;
 	network = list("SS13","Security")
 	},
@@ -28787,6 +28864,7 @@
 /obj/machinery/space_heater,
 /obj/machinery/camera{
 	c_tag = "Engineering North";
+	c_tag_ru = "Инженерный отдел, север";
 	network = list("SS13","Engineering")
 	},
 /obj/structure/extinguisher_cabinet{
@@ -29303,6 +29381,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Brainstorm Center North";
+	c_tag_ru = "ОИР, центр мозгового штурма, центр, север";
 	dir = 0;
 	network = list("SS13","Research")
 	},
@@ -30114,6 +30193,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Barbershop";
+	c_tag_ru = "Барбершоп";
 	dir = 8
 	},
 /obj/structure/stool/bed/chair/metal/white{
@@ -31139,7 +31219,8 @@
 	pixel_y = 32
 	},
 /obj/machinery/camera{
-	c_tag = "Bridge Internal Affairs"
+	c_tag = "Bridge Internal Affairs";
+	c_tag_ru = "Мостик, кабинет АВД"
 	},
 /turf/simulated/floor{
 	icon_state = "dark"
@@ -31847,6 +31928,7 @@
 "hab" = (
 /obj/machinery/camera{
 	c_tag = "RnD Containment Cell 5";
+	c_tag_ru = "ОИР, камера содержания 5";
 	dir = 1;
 	network = list("SS13","Research")
 	},
@@ -32546,6 +32628,7 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on,
 /obj/machinery/camera{
 	c_tag = "Bridge East";
+	c_tag_ru = "Мостик, восток";
 	dir = 6
 	},
 /turf/simulated/floor{
@@ -32855,6 +32938,7 @@
 "hkr" = (
 /obj/machinery/camera{
 	c_tag = "Brig East";
+	c_tag_ru = "Бриг, восток";
 	dir = 1;
 	network = list("SS13","Security")
 	},
@@ -32989,6 +33073,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Holodeck Control";
+	c_tag_ru = "Пульт голодека";
 	dir = 10
 	},
 /turf/simulated/floor{
@@ -33089,6 +33174,7 @@
 	},
 /obj/machinery/camera/motion{
 	c_tag = "MiniSat Antechamber";
+	c_tag_ru = "Мини-спутник, предбанник";
 	network = list("MiniSat")
 	},
 /obj/item/device/radio/intercom{
@@ -33853,6 +33939,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Surgery Observation";
+	c_tag_ru = "Медблок, наблюдение за операциями";
 	network = list("SS13","Medical")
 	},
 /obj/machinery/power/apc{
@@ -34158,6 +34245,7 @@
 /obj/machinery/porta_turret/station_default,
 /obj/machinery/camera{
 	c_tag = "MiniSat Entrance";
+	c_tag_ru = "Мини-спутник, вход";
 	dir = 8;
 	network = list("MiniSat")
 	},
@@ -34183,6 +34271,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Library South";
+	c_tag_ru = "Библиотека, юг";
 	dir = 4
 	},
 /turf/simulated/floor/wood,
@@ -34845,6 +34934,7 @@
 /obj/structure/closet/secure_closet/brig,
 /obj/machinery/camera{
 	c_tag = "Brig South";
+	c_tag_ru = "Бриг, юг";
 	dir = 1;
 	network = list("SS13","Security")
 	},
@@ -34860,6 +34950,7 @@
 /obj/decal/boxingrope,
 /obj/machinery/camera{
 	c_tag = "Gym West";
+	c_tag_ru = "Спортзал, запад";
 	dir = 4
 	},
 /turf/simulated/floor{
@@ -35012,6 +35103,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig Prison East";
+	c_tag_ru = "Бриг, тюрьма, восток";
 	dir = 8;
 	network = list("SS13","Prison")
 	},
@@ -35657,6 +35749,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering Tech Storage";
+	c_tag_ru = "Инженерный отдел, склад техники";
 	network = list("SS13","Engineering")
 	},
 /turf/simulated/floor/plating,
@@ -35686,6 +35779,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Bridge Gateway";
+	c_tag_ru = "Мостик, врата";
 	dir = 8
 	},
 /turf/simulated/floor{
@@ -36000,6 +36094,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering South";
+	c_tag_ru = "Инженерный отдел, юг";
 	dir = 1;
 	network = list("SS13","Engineering")
 	},
@@ -36585,6 +36680,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Cargo Lobby West";
+	c_tag_ru = "Приёмная отдела снабжения, запад";
 	dir = 4
 	},
 /obj/structure/sign/map/prometheus{
@@ -36727,6 +36823,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Custodial Closet";
+	c_tag_ru = "Коморка уборщика";
 	dir = 8
 	},
 /turf/simulated/floor{
@@ -36913,6 +37010,7 @@
 /obj/machinery/light/small,
 /obj/machinery/camera{
 	c_tag = "Medbay Virology North";
+	c_tag_ru = "Медблок, вирусология, север";
 	dir = 1;
 	network = list("SS13","Medical")
 	},
@@ -36931,7 +37029,8 @@
 	pixel_y = 28
 	},
 /obj/machinery/camera{
-	c_tag = "Bridge North"
+	c_tag = "Bridge North";
+	c_tag_ru = "Мостик, север"
 	},
 /obj/structure/cable{
 	d2 = 2;
@@ -37058,6 +37157,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Bridge Vault";
+	c_tag_ru = "Мостик, хранилище";
 	dir = 4
 	},
 /obj/effect/decal/turf_decal/alpha/gray{
@@ -37452,6 +37552,7 @@
 /obj/structure/stool/bed/chair/metal/red,
 /obj/machinery/camera{
 	c_tag = "Brig Escape Security Room";
+	c_tag_ru = "Бриг у отбытия, пост СБ";
 	network = list("SS13","Security")
 	},
 /turf/simulated/floor{
@@ -37707,7 +37808,8 @@
 	},
 /obj/item/device/camera,
 /obj/machinery/camera{
-	c_tag = "Bridge Captain's Quarters"
+	c_tag = "Bridge Captain's Quarters";
+	c_tag_ru = "Мостик, каюта капитана"
 	},
 /turf/simulated/floor/carpet/blue,
 /area/station/bridge/captain_quarters)
@@ -37873,6 +37975,7 @@
 /obj/machinery/door/firedoor,
 /obj/machinery/camera{
 	c_tag = "Arrival Dock's Enter";
+	c_tag_ru = "Вход в док прибытия";
 	dir = 8
 	},
 /turf/simulated/floor{
@@ -38158,6 +38261,7 @@
 	},
 /obj/machinery/camera/motion{
 	c_tag = "AI Chamber East";
+	c_tag_ru = "Ядро ИИ, восток";
 	dir = 8;
 	network = list("RD","MiniSat")
 	},
@@ -38385,6 +38489,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig Security Office West";
+	c_tag_ru = "Бриг, офис СБ, запад";
 	dir = 4;
 	network = list("SS13","Security")
 	},
@@ -38601,6 +38706,7 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on,
 /obj/machinery/camera{
 	c_tag = "Brig Prison Bedroom";
+	c_tag_ru = "Бриг, спальня заключённых";
 	network = list("SS13","Prison")
 	},
 /turf/simulated/floor{
@@ -38733,6 +38839,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay East";
+	c_tag_ru = "Медблок, восток";
 	network = list("SS13","Medical")
 	},
 /obj/structure/reagent_dispensers/cleaner{
@@ -39038,6 +39145,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Cargo Bay East";
+	c_tag_ru = "Склад ОС, восток";
 	dir = 8
 	},
 /turf/simulated/floor{
@@ -39449,6 +39557,7 @@
 "iTz" = (
 /obj/machinery/camera{
 	c_tag = "RnD Xenoarchaeologist Office";
+	c_tag_ru = "ОИР, кабинет ксеноархеолога";
 	dir = 1;
 	network = list("Research","SS13")
 	},
@@ -39550,6 +39659,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Miscellaneous Hydro";
+	c_tag_ru = "ОИР, экспериментальная гидропоника";
 	dir = 8
 	},
 /turf/simulated/floor{
@@ -40182,7 +40292,8 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/camera{
-	c_tag = "Dormitory"
+	c_tag = "Dormitory";
+	c_tag_ru = "Дормиторий"
 	},
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -40531,6 +40642,7 @@
 /obj/item/clothing/mask/breath/gas/coloured,
 /obj/machinery/camera{
 	c_tag = "Medbay Virology Access";
+	c_tag_ru = "Медблок, вход в вирусологию";
 	dir = 1;
 	network = list("SS13","Medical")
 	},
@@ -41894,6 +42006,7 @@
 "jAr" = (
 /obj/machinery/camera{
 	c_tag = "Holodeck West";
+	c_tag_ru = "Голодек, запад";
 	dir = 4
 	},
 /turf/simulated/floor/engine{
@@ -42538,6 +42651,7 @@
 /obj/machinery/light/small,
 /obj/machinery/camera{
 	c_tag = "Detective's Office";
+	c_tag_ru = "Кабинет детектива";
 	dir = 1;
 	network = list("SS13","Security")
 	},
@@ -44928,7 +45042,8 @@
 	req_access = list(22)
 	},
 /obj/machinery/camera{
-	c_tag = "Chapel Mass Driver"
+	c_tag = "Chapel Mass Driver";
+	c_tag_ru = "Электромагнитная катапульта церкви"
 	},
 /turf/simulated/floor{
 	dir = 4;
@@ -45076,6 +45191,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Tribunal South West";
+	c_tag_ru = "Трибунал, юго-запад";
 	dir = 4
 	},
 /turf/simulated/floor{
@@ -47233,6 +47349,7 @@
 "kVJ" = (
 /obj/machinery/camera{
 	c_tag = "Holodeck East";
+	c_tag_ru = "Голодек, восток";
 	dir = 8
 	},
 /turf/simulated/floor/engine{
@@ -47822,6 +47939,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Server Room";
+	c_tag_ru = "Серверная ОИР";
 	dir = 4;
 	network = list("SS13","Research")
 	},
@@ -48146,6 +48264,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "MiniSat Teleporter";
+	c_tag_ru = "Телепорт мини-спутника";
 	dir = 4;
 	network = list("MiniSat")
 	},
@@ -48314,6 +48433,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Playroom";
+	c_tag_ru = "Игровая комната";
 	dir = 1
 	},
 /turf/simulated/floor{
@@ -48593,6 +48713,7 @@
 /obj/machinery/portable_atmospherics/canister/anesthetic,
 /obj/machinery/camera{
 	c_tag = "Medbay Surgery Operating";
+	c_tag_ru = "Медблок, операционная";
 	dir = 1;
 	network = list("SS13","Medical")
 	},
@@ -49234,6 +49355,7 @@
 	},
 /obj/machinery/camera/motion{
 	c_tag = "Bridge EVA East";
+	c_tag_ru = "Мостик, хранилище ВКД, восток";
 	dir = 8
 	},
 /turf/simulated/floor{
@@ -49367,6 +49489,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/camera{
 	c_tag = "Medbay South";
+	c_tag_ru = "Медблок, юг";
 	dir = 8;
 	network = list("SS13","Medical")
 	},
@@ -49737,6 +49860,7 @@
 /obj/structure/lattice,
 /obj/machinery/camera{
 	c_tag = "MiniSat East South";
+	c_tag_ru = "Мини-спутник, восток, юг";
 	dir = 6;
 	network = list("MiniSat")
 	},
@@ -50062,6 +50186,7 @@
 /obj/structure/lattice,
 /obj/machinery/camera{
 	c_tag = "MiniSat West South";
+	c_tag_ru = "Мини-спутник, запад, юг";
 	network = list("MiniSat")
 	},
 /turf/environment/space,
@@ -50071,7 +50196,8 @@
 	pixel_y = 22
 	},
 /obj/machinery/camera{
-	c_tag = "Garden North West"
+	c_tag = "Garden North West";
+	c_tag_ru = "Сад, северо-запад"
 	},
 /turf/simulated/floor{
 	dir = 8;
@@ -50323,6 +50449,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Xenobiology South";
+	c_tag_ru = "ОИР, ксенобиология, юг";
 	dir = 4;
 	network = list("SS13","Research")
 	},
@@ -50362,6 +50489,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering Atmospherics North West";
+	c_tag_ru = "Инженерный отдел, атмосфера, северо-запад";
 	dir = 4;
 	network = list("SS13","Engineering")
 	},
@@ -50644,7 +50772,8 @@
 	dir = 4
 	},
 /obj/machinery/camera{
-	c_tag = "Escape Hallway West"
+	c_tag = "Escape Hallway West";
+	c_tag_ru = "Коридор отбытия, запад"
 	},
 /turf/simulated/floor{
 	dir = 5;
@@ -51204,6 +51333,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering Storage";
+	c_tag_ru = "Склад инженерного отдела";
 	dir = 8;
 	network = list("SS13","Engineering")
 	},
@@ -51302,6 +51432,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "MiniSat Interior";
+	c_tag_ru = "Мини-спутник, внутри";
 	dir = 8;
 	network = list("MiniSat")
 	},
@@ -51430,6 +51561,7 @@
 /obj/machinery/light/small,
 /obj/machinery/camera{
 	c_tag = "Cargo Office";
+	c_tag_ru = "Офис отдела снабжения";
 	dir = 10
 	},
 /obj/structure/disposalpipe/trunk{
@@ -51719,6 +51851,7 @@
 "lYc" = (
 /obj/machinery/camera/motion{
 	c_tag = "AI Chamber North";
+	c_tag_ru = "Ядро ИИ, север";
 	network = list("RD","MiniSat")
 	},
 /turf/simulated/floor/whitegreed,
@@ -51753,6 +51886,7 @@
 "lYz" = (
 /obj/machinery/camera{
 	c_tag = "RnD Containment Cell 4";
+	c_tag_ru = "ОИР, камера содержания 4";
 	dir = 8;
 	network = list("SS13","Research")
 	},
@@ -51911,6 +52045,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Escape Hall South";
+	c_tag_ru = "Зал отбытия, юг";
 	dir = 1
 	},
 /turf/simulated/floor{
@@ -52606,6 +52741,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Cargo Recycler Office";
+	c_tag_ru = "Офис переработчиков";
 	dir = 0
 	},
 /obj/machinery/power/apc{
@@ -53181,6 +53317,7 @@
 "mqa" = (
 /obj/machinery/camera{
 	c_tag = "RnD Robotics South";
+	c_tag_ru = "ОИР, робототехника, юг";
 	dir = 1;
 	network = list("SS13","Research")
 	},
@@ -53396,6 +53533,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering West";
+	c_tag_ru = "Инженерный отдел, запад";
 	dir = 8;
 	network = list("SS13","Engineering")
 	},
@@ -54357,6 +54495,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig Evidence Storage";
+	c_tag_ru = "Бриг, хранилище улик";
 	network = list("SS13","Security")
 	},
 /obj/effect/decal/turf_decal/alpha/gray{
@@ -54437,6 +54576,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig West";
+	c_tag_ru = "Бриг, запад";
 	dir = 1;
 	network = list("SS13","Security")
 	},
@@ -54460,6 +54600,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Theater Backroom";
+	c_tag_ru = "Театр, подсобка";
 	dir = 1
 	},
 /obj/effect/decal/turf_decal/set_damaged,
@@ -54641,6 +54782,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Cargo Mail";
+	c_tag_ru = "Почта ОС";
 	dir = 6
 	},
 /obj/effect/decal/turf_decal{
@@ -54726,6 +54868,7 @@
 "mHf" = (
 /obj/machinery/camera{
 	c_tag = "RnD Containment Cell 3";
+	c_tag_ru = "ОИР, камера содержания 3";
 	dir = 8;
 	network = list("SS13","Research")
 	},
@@ -55417,7 +55560,8 @@
 	icon_state = "0-8"
 	},
 /obj/machinery/camera{
-	c_tag = "Private Office"
+	c_tag = "Private Office";
+	c_tag_ru = "Личный кабинет"
 	},
 /obj/effect/decal/turf_decal/set_damaged,
 /turf/simulated/floor/wood,
@@ -56551,6 +56695,7 @@
 /obj/machinery/door/firedoor,
 /obj/machinery/camera{
 	c_tag = "Brig Maintenance";
+	c_tag_ru = "Техтоннель брига";
 	dir = 4;
 	network = list("SS13","Security")
 	},
@@ -56738,6 +56883,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Central Compartment East";
+	c_tag_ru = "Центральный отсек, восток";
 	dir = 8;
 	network = list("Tcomsat")
 	},
@@ -57150,6 +57296,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering East";
+	c_tag_ru = "Инженерный отдел, восток";
 	dir = 4;
 	network = list("SS13","Engineering")
 	},
@@ -57507,6 +57654,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering Chief Engineer's Office";
+	c_tag_ru = "Инженерный отдел, кабинет старшего инженера";
 	network = list("SS13","Engineering")
 	},
 /obj/item/weapon/storage/lockbox/anti_singulo{
@@ -57603,6 +57751,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Center";
+	c_tag_ru = "Медблок, центр";
 	network = list("SS13","Medical")
 	},
 /obj/structure/disposalpipe/segment{
@@ -57695,6 +57844,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Cloning";
+	c_tag_ru = "Медблок, клонирование";
 	network = list("SS13","Medical")
 	},
 /obj/machinery/light/small{
@@ -58214,6 +58364,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Central Compartment West";
+	c_tag_ru = "Центральный отсек, запад";
 	dir = 4;
 	network = list("Tcomsat")
 	},
@@ -58235,6 +58386,7 @@
 "nDa" = (
 /obj/machinery/camera{
 	c_tag = "RnD Telescience Test Room";
+	c_tag_ru = "ОИР, испытания теленауки";
 	dir = 8;
 	network = list("SS13","Research");
 	pixel_y = -22
@@ -58481,6 +58633,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig South East";
+	c_tag_ru = "Бриг, юго-восток";
 	network = list("SS13","Security")
 	},
 /turf/simulated/floor{
@@ -59129,6 +59282,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Xenobiology Access";
+	c_tag_ru = "ОИР, вход в ксенобиологию";
 	dir = 5;
 	network = list("SS13","Research")
 	},
@@ -60388,6 +60542,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Psychiatric Office";
+	c_tag_ru = "Медблок, кабинет психиатра";
 	dir = 8;
 	network = list("SS13","Medical");
 	pixel_y = -22
@@ -60771,6 +60926,7 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /obj/machinery/camera{
 	c_tag = "Brig  Washroom";
+	c_tag_ru = "Бриг, санузел";
 	dir = 10;
 	network = list("SS13","Security")
 	},
@@ -60786,6 +60942,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Gym East";
+	c_tag_ru = "Спортзал, восток";
 	dir = 8
 	},
 /obj/structure/dumbbells_rack,
@@ -61326,6 +61483,7 @@
 	},
 /obj/machinery/camera/motion{
 	c_tag = "AI Chamber South";
+	c_tag_ru = "Ядро ИИ, юг";
 	dir = 1;
 	network = list("RD","MiniSat")
 	},
@@ -61432,6 +61590,7 @@
 /obj/machinery/door/firedoor,
 /obj/machinery/camera{
 	c_tag = "Arrival Dock's North";
+	c_tag_ru = "Док прибытия, север";
 	dir = 8
 	},
 /turf/simulated/floor{
@@ -61500,6 +61659,7 @@
 /obj/structure/stool/bed/chair/metal/red,
 /obj/machinery/camera{
 	c_tag = "Brig Interrogation Lobby";
+	c_tag_ru = "Бриг, приёмная допросной";
 	dir = 6;
 	network = list("SS13","Security","Interrogation")
 	},
@@ -62072,6 +62232,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Treatment Center";
+	c_tag_ru = "Медблок, процедурная, центр";
 	dir = 8;
 	network = list("SS13","Medical")
 	},
@@ -62108,6 +62269,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig Prison Observation";
+	c_tag_ru = "Бриг, наблюдение за тюрьмой";
 	dir = 8;
 	network = list("SS13","Security")
 	},
@@ -62476,6 +62638,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig Security Office East";
+	c_tag_ru = "Бриг, офис СБ, восток";
 	dir = 8;
 	network = list("SS13","Security")
 	},
@@ -63070,7 +63233,8 @@
 	pixel_y = 22
 	},
 /obj/machinery/camera{
-	c_tag = "Cargo Bay Storage North"
+	c_tag = "Cargo Bay Storage North";
+	c_tag_ru = "Склад ОС, кладовая, север"
 	},
 /obj/random_shop_item,
 /obj/random_shop_item,
@@ -63346,6 +63510,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Break Room";
+	c_tag_ru = "Комната отдыха медблока";
 	dir = 4;
 	network = list("SS13","Medical")
 	},
@@ -64892,6 +65057,7 @@
 /obj/machinery/computer/skills,
 /obj/machinery/camera{
 	c_tag = "Bridge Head of Personnel's Office";
+	c_tag_ru = "Мостик, кабинет главы персонала";
 	dir = 4
 	},
 /turf/simulated/floor{
@@ -64969,7 +65135,7 @@
 "por" = (
 /obj/structure/table/reinforced,
 /obj/machinery/faxmachine{
-	department = "Internal Affairs"
+	department = "Внутренние дела"
 	},
 /obj/machinery/newscaster{
 	pixel_x = -28
@@ -65293,6 +65459,7 @@
 	},
 /obj/machinery/camera/motion{
 	c_tag = "Brig Armory South";
+	c_tag_ru = "Бриг, оружейная, юг";
 	network = list("SS13","Security")
 	},
 /obj/effect/decal/turf_decal/alpha/gray{
@@ -65594,6 +65761,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Kitchen South";
+	c_tag_ru = "Кухня, юг";
 	dir = 1
 	},
 /turf/simulated/floor{
@@ -66805,6 +66973,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig Prison West";
+	c_tag_ru = "Бриг, тюрьма, запад";
 	dir = 4;
 	network = list("SS13","Prison")
 	},
@@ -66852,6 +67021,7 @@
 /obj/machinery/portable_atmospherics/canister/oxygen,
 /obj/machinery/camera{
 	c_tag = "Engineering Secure Storage";
+	c_tag_ru = "Инженерный отдел, защищённый склад";
 	network = list("SS13","Engineering")
 	},
 /turf/simulated/floor/plating,
@@ -67159,6 +67329,7 @@
 /obj/machinery/porta_turret/station_default,
 /obj/machinery/camera/motion{
 	c_tag = "MiniSat Maintenance";
+	c_tag_ru = "Техтоннель мини-спутника";
 	dir = 4;
 	network = list("MiniSat")
 	},
@@ -67230,6 +67401,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Hydroponics Pasture";
+	c_tag_ru = "Гидропоника, пастбище";
 	dir = 1
 	},
 /obj/structure/chicken_feeder,
@@ -67430,7 +67602,8 @@
 	dir = 1
 	},
 /obj/machinery/camera{
-	c_tag = "Garden East"
+	c_tag = "Garden East";
+	c_tag_ru = "Сад, восток"
 	},
 /turf/simulated/floor{
 	dir = 4;
@@ -67614,6 +67787,7 @@
 /obj/structure/cable,
 /obj/machinery/camera/motion{
 	c_tag = "Brig Execution Chamber";
+	c_tag_ru = "Бриг, комната казни";
 	dir = 1;
 	network = list("SS13","Security")
 	},
@@ -68453,6 +68627,7 @@
 "qhJ" = (
 /obj/machinery/camera/motion{
 	c_tag = "AI Chamber South";
+	c_tag_ru = "Ядро ИИ, юг";
 	network = list("RD","MiniSat")
 	},
 /obj/machinery/light/small{
@@ -69230,7 +69405,8 @@
 	pixel_y = 22
 	},
 /obj/machinery/camera{
-	c_tag = "Kitchen Cold Room"
+	c_tag = "Kitchen Cold Room";
+	c_tag_ru = "Кухня, холодильная камера"
 	},
 /turf/simulated/floor{
 	icon_state = "showroomfloor"
@@ -69376,6 +69552,7 @@
 /obj/structure/closet/l3closet/scientist,
 /obj/machinery/camera{
 	c_tag = "RnD Access";
+	c_tag_ru = "Вход в ОИР";
 	dir = 5;
 	network = list("SS13","Research")
 	},
@@ -70095,6 +70272,7 @@
 /obj/item/weapon/flora/random,
 /obj/machinery/camera{
 	c_tag = "Medbay Escape Medical Checkpoint";
+	c_tag_ru = "Медблок, медпункт отбытия";
 	dir = 10;
 	network = list("SS13","Medical")
 	},
@@ -70560,6 +70738,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Chapel Hall East";
+	c_tag_ru = "Церковь, зал, восток";
 	dir = 9
 	},
 /turf/simulated/floor/carpet,
@@ -71678,6 +71857,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Cargo Mining office";
+	c_tag_ru = "ОС, офис шахтёров";
 	dir = 4
 	},
 /turf/simulated/floor{
@@ -71757,6 +71937,7 @@
 /obj/machinery/telecomms/server/presets/command,
 /obj/machinery/camera{
 	c_tag = "Central Compartment South";
+	c_tag_ru = "Центральный отсек, юг";
 	dir = 1;
 	network = list("Tcomsat")
 	},
@@ -72486,6 +72667,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig SMES";
+	c_tag_ru = "Бриг, СПИН";
 	network = list("SS13","Security")
 	},
 /obj/effect/decal/turf_decal/alpha/gray{
@@ -73297,6 +73479,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering MiniSat Access";
+	c_tag_ru = "Инженерный отдел, выход к мини-спутнику";
 	dir = 4;
 	network = list("SS13","Engineering")
 	},
@@ -74755,6 +74938,7 @@
 /obj/machinery/power/smes,
 /obj/machinery/camera{
 	c_tag = "Engineering SMES";
+	c_tag_ru = "СПИН инженерного отдела";
 	dir = 4;
 	network = list("SS13","Engineering")
 	},
@@ -74932,6 +75116,7 @@
 /obj/structure/closet/athletic_mixed,
 /obj/machinery/camera{
 	c_tag = "Sauna";
+	c_tag_ru = "Сауна";
 	dir = 8
 	},
 /obj/machinery/light/small{
@@ -75238,6 +75423,7 @@
 "rSW" = (
 /obj/machinery/camera{
 	c_tag = "RnD Telescience Control Room";
+	c_tag_ru = "ОИР, управление теленаукой";
 	dir = 10;
 	network = list("SS13","Research")
 	},
@@ -75452,6 +75638,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig North West";
+	c_tag_ru = "Бриг, северо-запад";
 	network = list("SS13","Security")
 	},
 /turf/simulated/floor{
@@ -75592,6 +75779,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig Lobby West";
+	c_tag_ru = "Бриг, приёмная, запад";
 	dir = 4;
 	network = list("SS13","Security")
 	},
@@ -76264,6 +76452,7 @@
 /obj/machinery/vending/coffee,
 /obj/machinery/camera{
 	c_tag = "Cafe";
+	c_tag_ru = "Кафе";
 	dir = 4
 	},
 /turf/simulated/floor/wood,
@@ -76532,6 +76721,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Bridge Cyborg Station";
+	c_tag_ru = "Мостик, зарядная станция киборгов";
 	dir = 1
 	},
 /turf/simulated/floor{
@@ -77598,6 +77788,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Cargo Lobby East";
+	c_tag_ru = "Приёмная отдела снабжения, восток";
 	dir = 8
 	},
 /turf/simulated/floor{
@@ -77609,6 +77800,7 @@
 /obj/machinery/door/firedoor,
 /obj/machinery/camera{
 	c_tag = "RnD South";
+	c_tag_ru = "Отдел исследований и разработки, юг";
 	dir = 4;
 	network = list("SS13","Research")
 	},
@@ -77818,6 +78010,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering Atmospherics South East";
+	c_tag_ru = "Инженерный отдел, атмосфера, юго-восток";
 	dir = 8;
 	network = list("SS13","Engineering")
 	},
@@ -79168,6 +79361,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Locker Room";
+	c_tag_ru = "Раздевалка";
 	dir = 1
 	},
 /obj/effect/decal/turf_decal/alpha/gray{
@@ -79341,6 +79535,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Library North";
+	c_tag_ru = "Библиотека, север";
 	dir = 10
 	},
 /turf/simulated/floor/wood,
@@ -79543,6 +79738,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering Atmospherics South";
+	c_tag_ru = "Инженерный отдел, атмосфера, юг";
 	dir = 10;
 	network = list("SS13","Engineering")
 	},
@@ -80575,7 +80771,8 @@
 "tiU" = (
 /obj/structure/stool/bed/chair/metal/red,
 /obj/machinery/camera{
-	c_tag = "Tribunal North"
+	c_tag = "Tribunal North";
+	c_tag_ru = "Трибунал, север"
 	},
 /turf/simulated/floor/wood,
 /area/station/security/vacantoffice{
@@ -81723,7 +81920,8 @@
 	},
 /obj/item/weapon/flora/random,
 /obj/machinery/camera{
-	c_tag = "Bridge Messaging Server"
+	c_tag = "Bridge Messaging Server";
+	c_tag_ru = "Мостик, сервер сообщений"
 	},
 /turf/simulated/floor{
 	dir = 1;
@@ -82475,6 +82673,7 @@
 	},
 /obj/machinery/camera/motion{
 	c_tag = "AI Chamber West";
+	c_tag_ru = "Ядро ИИ, запад";
 	dir = 4;
 	network = list("RD","MiniSat")
 	},
@@ -82837,6 +83036,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Garden South";
+	c_tag_ru = "Сад, юг";
 	dir = 1
 	},
 /obj/structure/sign/directions/evac{
@@ -83153,6 +83353,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Chapel Altar";
+	c_tag_ru = "Церковь, алтарь";
 	dir = 1
 	},
 /obj/item/device/camera{
@@ -83485,6 +83686,7 @@
 /obj/machinery/vending/robotics,
 /obj/machinery/camera{
 	c_tag = "RnD Robotics";
+	c_tag_ru = "ОИР, робототехника";
 	network = list("SS13","Research");
 	pixel_x = 22
 	},
@@ -83614,6 +83816,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Brig Escape Security Checkpoint";
+	c_tag_ru = "Бриг у отбытия, КПП";
 	dir = 1;
 	network = list("SS13","Security")
 	},
@@ -84147,6 +84350,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Toxins Lab West";
+	c_tag_ru = "ОИР, лаборатория токсинов, запад";
 	dir = 4;
 	network = list("SS13","Research")
 	},
@@ -84383,7 +84587,8 @@
 /obj/item/weapon/stock_parts/cell/high,
 /obj/random/tools/tool,
 /obj/machinery/camera{
-	c_tag = "Primary Tool Storage"
+	c_tag = "Primary Tool Storage";
+	c_tag_ru = "Основной склад инструментов"
 	},
 /turf/simulated/floor{
 	icon_state = "vaultfull"
@@ -86587,6 +86792,7 @@
 "uKR" = (
 /obj/machinery/camera{
 	c_tag = "Toxins Test Chamber";
+	c_tag_ru = "Испытательная камера токсинов";
 	dir = 4;
 	network = list("Toxins Test Area")
 	},
@@ -87410,7 +87616,8 @@
 	pixel_y = 32
 	},
 /obj/machinery/camera{
-	c_tag = "Bridge Captain's Office"
+	c_tag = "Bridge Captain's Office";
+	c_tag_ru = "Мостик, кабинет капитана"
 	},
 /obj/structure/disposalpipe/trunk{
 	dir = 8
@@ -87648,6 +87855,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD RD Office";
+	c_tag_ru = "ОИР, кабинет научрука";
 	network = list("SS13","Research")
 	},
 /turf/simulated/floor{
@@ -88405,6 +88613,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering Lobby";
+	c_tag_ru = "Приёмная инженерного отдела";
 	network = list("SS13","Engineering")
 	},
 /obj/machinery/power/apc{
@@ -88702,6 +88911,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Quartermaster's Office";
+	c_tag_ru = "Кабинет завхоза";
 	dir = 6
 	},
 /obj/machinery/atm{
@@ -89254,6 +89464,7 @@
 /obj/structure/lattice,
 /obj/machinery/camera{
 	c_tag = "MiniSat West";
+	c_tag_ru = "Мини-спутник, запад";
 	dir = 8;
 	network = list("MiniSat")
 	},
@@ -89289,6 +89500,7 @@
 /obj/structure/rack,
 /obj/machinery/camera{
 	c_tag = "Bridge EVA West";
+	c_tag_ru = "Мостик, хранилище ВКД, запад";
 	dir = 4
 	},
 /turf/simulated/floor{
@@ -90554,7 +90766,7 @@
 "vIV" = (
 /obj/structure/table/woodentable,
 /obj/machinery/faxmachine{
-	department = "Bridge"
+	department = "Мостик"
 	},
 /turf/simulated/floor{
 	dir = 9;
@@ -91511,6 +91723,7 @@
 "vWl" = (
 /obj/machinery/camera{
 	c_tag = "Chapel Crematorium";
+	c_tag_ru = "Церковь, крематорий";
 	dir = 1
 	},
 /turf/simulated/floor{
@@ -91588,6 +91801,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Mining Shuttle";
+	c_tag_ru = "ОИР, шахтёрский шаттл";
 	dir = 10
 	},
 /obj/structure/cable{
@@ -92119,6 +92333,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "MiniSat West North";
+	c_tag_ru = "Мини-спутник, запад, север";
 	dir = 8;
 	network = list("MiniSat")
 	},
@@ -92214,6 +92429,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/camera{
 	c_tag = "Brig  Procedural";
+	c_tag_ru = "Бриг, процедурная";
 	dir = 9;
 	network = list("SS13","Security")
 	},
@@ -92298,6 +92514,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering Break Room East";
+	c_tag_ru = "Комната отдыха инженерного отдела, восток";
 	dir = 8;
 	network = list("SS13","Engineering")
 	},
@@ -92516,6 +92733,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Cargo Dump";
+	c_tag_ru = "Свалка ОС";
 	dir = 8
 	},
 /obj/effect/decal/turf_decal/alpha/yellow{
@@ -92689,6 +92907,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Escape Hallway East";
+	c_tag_ru = "Коридор отбытия, восток";
 	dir = 1
 	},
 /turf/simulated/floor{
@@ -92960,6 +93179,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Chief Medical Office";
+	c_tag_ru = "Медблок, кабинет главврача";
 	dir = 8;
 	network = list("SS13","Medical")
 	},
@@ -93315,6 +93535,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "MiniSat Exterior East";
+	c_tag_ru = "Мини-спутник, снаружи, восток";
 	dir = 4;
 	network = list("MiniSat")
 	},
@@ -94953,7 +95174,7 @@
 "wMS" = (
 /obj/structure/table/woodentable,
 /obj/machinery/faxmachine{
-	department = "Captain's Office"
+	department = "Капитанская рубка"
 	},
 /turf/simulated/floor/wood,
 /area/station/bridge/captain_quarters)
@@ -95235,6 +95456,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Cryogenics";
+	c_tag_ru = "Медблок, криогенные камеры";
 	dir = 8;
 	network = list("SS13","Medical")
 	},
@@ -95594,6 +95816,7 @@
 /obj/machinery/computer/arcade,
 /obj/machinery/camera{
 	c_tag = "Brig Lobby East";
+	c_tag_ru = "Бриг, приёмная, восток";
 	dir = 8;
 	network = list("SS13","Security")
 	},
@@ -97293,6 +97516,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Medbay Reseption South";
+	c_tag_ru = "Медблок, регистратура, юг";
 	dir = 1;
 	network = list("SS13","Medical")
 	},
@@ -98108,6 +98332,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Bridge South";
+	c_tag_ru = "Мостик, юг";
 	dir = 1
 	},
 /turf/simulated/floor{
@@ -98948,6 +99173,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Chapel Hall West";
+	c_tag_ru = "Церковь, зал, запад";
 	dir = 5
 	},
 /turf/simulated/floor/carpet,
@@ -99038,6 +99264,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Engineering Atmospherics North East";
+	c_tag_ru = "Инженерный отдел, атмосфера, северо-восток";
 	dir = 8;
 	network = list("SS13","Engineering")
 	},
@@ -99472,6 +99699,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Arrival Dock's Center";
+	c_tag_ru = "Док прибытия, центр";
 	dir = 4
 	},
 /turf/simulated/floor{
@@ -99811,6 +100039,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "RnD Toxins Storage";
+	c_tag_ru = "Склад газов ОИР";
 	dir = 1;
 	network = list("SS13","Research")
 	},
@@ -100782,6 +101011,7 @@
 /obj/machinery/computer/arcade,
 /obj/machinery/camera{
 	c_tag = "Arrival Hallway South";
+	c_tag_ru = "Коридор прибытия, юг";
 	dir = 8
 	},
 /turf/simulated/floor{

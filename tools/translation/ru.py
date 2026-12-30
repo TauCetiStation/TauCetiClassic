@@ -204,10 +204,24 @@ def show(task):
         print(task['note'], task['checks'], sep='\n')
 
 
+def disputed():
+    """Show each pending translation once, retaining the context of every occurrence."""
+    variants = defaultdict(list)
+    for row in read(TERMS, COLUMNS):
+        if row['alternative'].strip():
+            key = row['en'], row['ru'], row['alternative']
+            variants[key].append(row)
+    print('Вариантов на согласование —', len(variants))
+    for (en, ru, alt), rows in variants.items():
+        print(f'{en} — «{ru}» или «{alt}»')
+        for row in rows:
+            print(f'  {row["context"]} ({row["source"]}) — {row["note"]}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
-    for action in ('check', 'next', 'status', 'sync'):
+    for action in ('check', 'next', 'status', 'sync', 'disputed'):
         sub.add_parser(action)
     sub.add_parser('show').add_argument('id')
     sub.add_parser('collect').add_argument('id')
@@ -221,6 +235,9 @@ def main():
     files = set(inventory())
     validate(tasks, files, args.action == 'sync')
     terms = validate_terms(files)
+    if args.action == 'disputed':
+        disputed()
+        return
     if args.action in ('show', 'record', 'collect'):
         task = next((t for t in tasks if t['id'] == args.id), None)
         require(task, f'Нет задачи {args.id}')

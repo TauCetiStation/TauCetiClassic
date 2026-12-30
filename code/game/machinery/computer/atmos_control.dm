@@ -39,7 +39,7 @@
 					color = "average"
 				if (2)
 					color = "bad"
-			dat += "<a class='[color]' href='byond://?src=\ref[src]&alarm=\ref[alarm]'>[alarm.atmos_control_label()]</a><br/>"
+			dat += "<a class='[color]' href='byond://?src=\ref[src]&alarm=\ref[alarm]'>[alarm.name]</a><br/>"
 
 	var/datum/browser/popup = new(user, "atmoscontrol", C_CASE(src, NOMINATIVE_CASE))
 	popup.set_content(dat)
@@ -55,20 +55,6 @@
 	emagged = TRUE
 	overridden = TRUE
 	return TRUE
-
-/obj/machinery/alarm/proc/atmos_control_label()
-	if(alarm_area && name == "[alarm_area.name] Air Alarm")
-		return "[C_CASE(alarm_area, NOMINATIVE_CASE)] — датчик атмосферы"
-	return name
-
-// Match the default network names assigned in alarm.dm. Leave custom names alone.
-/obj/machinery/alarm/proc/atmos_device_label(device_name, default_type, label)
-	var/prefix = "[alarm_area.name] [default_type] #"
-	if(findtextEx(device_name, prefix) == 1)
-		var/device_number = copytext(device_name, length(prefix) + 1)
-		if("[text2num(device_number)]" == device_number)
-			return "[C_CASE(alarm_area, NOMINATIVE_CASE)] — [label] №[device_number]"
-	return device_name
 
 /obj/machinery/alarm/proc/return_status()
 	var/turf/location = get_turf(src)
@@ -152,7 +138,7 @@
 /obj/machinery/computer/atmoscontrol/proc/specific()
 	if(!current)
 		return ""
-	var/dat = "<h3>[current.atmos_control_label()]</h3><hr>"
+	var/dat = "<h3>[current.name]</h3><hr>"
 	dat += current.return_status()
 	if(current.remote_control || overridden)
 		dat += "<hr>[return_controls()]"
@@ -187,9 +173,9 @@
 					var/env = href_list["env"]
 					var/threshold = text2num(href_list["var"])
 					var/list/selected = current.TLV[env]
-					var/static/list/thresholds = list("нижний аварийный порог", "нижний порог предупреждения", "верхний порог предупреждения", "верхний аварийный порог")
-					var/static/list/parameters = list("temperature" = "Температура", "pressure" = "Давление", "oxygen" = "Кислород", "carbon dioxide" = "Углекислый газ", "phoron" = "Форон", "other" = "Прочие газы")
-					var/newval = input("[parameters[env] || env]. Укажите [thresholds[threshold]].", "Пороги срабатывания", selected[threshold]) as num|null
+					var/bound = threshold <= 2 ? "нижний" : "верхний"
+					var/level = threshold == 1 || threshold == 4 ? "аварийный порог" : "порог предупреждения"
+					var/newval = input("Укажите [bound] [level]. Для отключения введите отрицательное число.", "Пороги срабатывания", selected[threshold]) as num|null
 
 					if (isnull(newval) || !..() || (current.locked && issilicon(usr)))
 						return FALSE
@@ -316,7 +302,7 @@
 			var/sensor_data = ""
 			if(current.alarm_area.air_vent_names.len)
 				for(var/id_tag in current.alarm_area.air_vent_names)
-					var/long_name = current.atmos_device_label(current.alarm_area.air_vent_names[id_tag], "Vent Pump", "вентиляционный насос")
+					var/long_name = current.alarm_area.air_vent_names[id_tag]
 					var/list/data = current.alarm_area.air_vent_info[id_tag]
 					var/state = ""
 					if(!data)
@@ -359,7 +345,7 @@
 			var/sensor_data = ""
 			if(current.alarm_area.air_scrub_names.len)
 				for(var/id_tag in current.alarm_area.air_scrub_names)
-					var/long_name = current.atmos_device_label(current.alarm_area.air_scrub_names[id_tag], "Air Scrubber", "воздухоочиститель")
+					var/long_name = current.alarm_area.air_scrub_names[id_tag]
 					var/list/data = current.alarm_area.air_scrub_info[id_tag]
 					var/state = ""
 					if(!data)

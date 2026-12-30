@@ -1,4 +1,6 @@
 /atom/movable
+	/// Text for cargo previews, which only have a type path before the order arrives.
+	var/catalog_name
 	layer = OBJ_LAYER
 	appearance_flags = TILE_BOUND|PIXEL_SCALE
 

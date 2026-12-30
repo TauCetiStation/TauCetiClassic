@@ -4,7 +4,7 @@
 	..()
 	MAP_JOB_CHECK
 	skillsets = list(
-		"Test Subject" = /datum/skillset/falcon/test_subject,
+		"Подопытный" = /datum/skillset/falcon/test_subject,
 		"Mecha Operator" = /datum/skillset/falcon/test_subject/mecha
 		)
 

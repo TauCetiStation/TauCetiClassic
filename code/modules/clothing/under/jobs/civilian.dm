@@ -152,6 +152,7 @@
 
 /obj/item/clothing/under/lawyer/bluesuit
 	name = "blue suit"
+	catalog_name = "Синий костюм"
 	desc = "A classy suit and tie."
 	icon_state = "bluesuit"
 	item_state = "bluesuit"
@@ -159,6 +160,7 @@
 
 /obj/item/clothing/under/lawyer/purpsuit
 	name = "purple suit"
+	catalog_name = "Фиолетовый костюм"
 	icon_state = "lawyer_purp"
 	item_state = "lawyer_purp"
 	flags = ONESIZEFITSALL|HEAR_TALK
@@ -187,6 +189,7 @@
 /obj/item/clothing/under/rank/miner
 	desc = "It's a snappy jumpsuit with a sturdy set of overalls. It is very dirty."
 	name = "shaft miner's jumpsuit"
+	catalog_name = "Комбинезон шахтёра"
 	icon_state = "miner"
 	item_state = "miner"
 	item_state_world = "miner_w"

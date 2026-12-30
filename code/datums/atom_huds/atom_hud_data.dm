@@ -164,7 +164,13 @@
 
 	holder = hud_list[INSURANCE_HUD]
 	var/insurance_type = get_insurance_type(src)
-	holder.icon_state = "hud_insurance_[insurance_type]"
+	switch(insurance_type)
+		if(INSURANCE_STANDARD)
+			holder.icon_state = "hud_insurance_Standard"
+		if(INSURANCE_PREMIUM)
+			holder.icon_state = "hud_insurance_Premium"
+		else
+			holder.icon_state = "hud_insurance_None"
 	holder.pixel_y = species.hud_offset_y
 	holder.pixel_x = species.hud_offset_x
 
@@ -177,6 +183,55 @@
 	var/obj/item/weapon/card/id/I = wear_id?.GetID()
 	if(I)
 		var/hud_icon = "hud[ckey(I.sec_hud_icon || I.assignment || I.rank)]"
+		// Alternative assignments are not ckeys. Keep the existing states in hud.dmi.
+		if(!I.sec_hud_icon)
+			switch(I.assignment)
+				if("Инженер-биомеханик")
+					hud_icon = "hudbiomechanicalengineer"
+				if("Повар")
+					hud_icon = "hudcook"
+				if("Консультант")
+					hud_icon = "hudcounselor"
+				if("Электрик")
+					hud_icon = "hudelectrician"
+				if("Техник двигателя")
+					hud_icon = "hudenginetechnician"
+				if("Специалист по гидропонике")
+					hud_icon = "hudhydroponicist"
+				if("Журналист")
+					hud_icon = "hudjournalist"
+				if("Юрист")
+					hud_icon = "hudlawyer"
+				if("Техник по обслуживанию")
+					hud_icon = "hudmaintenancetechnician"
+				if("Инженер-мехатроник")
+					hud_icon = "hudmechatronicengineer"
+				if("Микробиолог")
+					hud_icon = "hudmicrobiologist"
+				if("Медсестра")
+					hud_icon = "hudnurse"
+				if("Исследователь паранормальных явлений")
+					hud_icon = "hudparanormalinvestigator"
+				if("Патологоанатом")
+					hud_icon = "hudpathologist"
+				if("Фармацевт")
+					hud_icon = "hudpharmacist"
+				if("Исследователь форона")
+					hud_icon = "hudphoronresearcher"
+				if("Частный детектив")
+					hud_icon = "hudprivateeye"
+				if("Психолог")
+					hud_icon = "hudpsychologist"
+				if("Стилист")
+					hud_icon = "hudstylist"
+				if("Хирург")
+					hud_icon = "hudsurgeon"
+				if("Подопытный")
+					hud_icon = "hudtestsubject"
+				if("Офицер полиции нравов")
+					hud_icon = "hudviceofficer"
+				if("Официант")
+					hud_icon = "hudwaiter"
 		if(icon_exists(holder.icon, hud_icon))
 			holder.icon_state = hud_icon
 	holder.pixel_y = species.hud_offset_y - 8
@@ -217,16 +272,16 @@
 		var/datum/data/record/R = find_security_record("name", perpname)
 		if(R)
 			switch(R.fields["criminal"])
-				if("*Arrest*")
+				if("*Арестовать*")
 					holder.icon_state = "hudwanted"
 					return
-				if("Incarcerated")
+				if("Под стражей")
 					holder.icon_state = "hudincarcerated"
 					return
-				if("Paroled")
+				if("Условно освобождён")
 					holder.icon_state = "hudparolled"
 					return
-				if("Released")
+				if("Освобождён")
 					holder.icon_state = "hudreleased"
 					return
 	holder.icon_state = null

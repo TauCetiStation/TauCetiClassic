@@ -1,5 +1,6 @@
 /obj/machinery/iv_drip
 	name = "IV drip"
+	catalog_name = "Капельница"
 	icon = 'icons/obj/iv_drip.dmi'
 	icon_state = "iv_drip"
 	anchored = FALSE

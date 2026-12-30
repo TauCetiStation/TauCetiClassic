@@ -132,6 +132,7 @@
 /obj/item/weapon/cautery,
 /obj/machinery/camera{
 	c_tag = "Surgery Operating 2";
+	c_tag_ru = "Операционная 2";
 	network = list("SS13","Medical");
 	pixel_x = 22
 	},

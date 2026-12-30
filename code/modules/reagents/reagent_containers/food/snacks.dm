@@ -615,6 +615,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/tofu
 	name = "Tofu"
+	catalog_name = "Тофу"
 	icon_state = "tofu"
 	desc = "We all love tofu."
 	filling_color = "#fffee0"
@@ -894,6 +895,7 @@
 
 /obj/item/weapon/reagent_containers/food/snacks/pie
 	name = "Banana Cream Pie"
+	catalog_name = "Банановый пирог с кремом"
 	desc = "Just like back home, on clown planet! HONK!"
 	icon_state = "pie"
 	trash = /obj/item/trash/plate
@@ -2595,20 +2597,32 @@
 /obj/item/pizzabox/try_wrap_up(wrap_type, wrap_icon_state = null)
 	. = ..(wrap_type, wrap_icon_state = "deliverypizza[length(boxes)]")
 
+/obj/item/pizzabox/margherita
+	catalog_name = "Пицца «Маргарита»"
+
 /obj/item/pizzabox/margherita/atom_init()
 	. = ..()
 	pizza = new /obj/item/weapon/reagent_containers/food/snacks/sliceable/pizza/margherita(src)
 	boxtag = "Margherita Deluxe"
+
+/obj/item/pizzabox/vegetable
+	catalog_name = "Овощная пицца"
 
 /obj/item/pizzabox/vegetable/atom_init()
 	. = ..()
 	pizza = new /obj/item/weapon/reagent_containers/food/snacks/sliceable/pizza/vegetable(src)
 	boxtag = "Gourmet Vegatable"
 
+/obj/item/pizzabox/mushroom
+	catalog_name = "Грибная пицца"
+
 /obj/item/pizzabox/mushroom/atom_init()
 	. = ..()
 	pizza = new /obj/item/weapon/reagent_containers/food/snacks/sliceable/pizza/mushroom(src)
 	boxtag = "Mushroom Special"
+
+/obj/item/pizzabox/meat
+	catalog_name = "Мясная пицца"
 
 /obj/item/pizzabox/meat/atom_init()
 	. = ..()

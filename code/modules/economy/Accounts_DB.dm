@@ -39,7 +39,7 @@
 		<center><h1><b>[report_name]</b></h1></center>
 		<center><small><i>Бухгалтерский отчёт. [station_name_ru()]</i></small></center>
 		<hr>
-		<u>Отчёт подготовил сотрудник:</u> [held_card.registered_name], [job_title_ru(held_card.assignment)]<br>
+		<u>Отчёт подготовил сотрудник:</u> [held_card.registered_name], [SSjob.name_occupations[held_card.assignment]?.title_ru || held_card.assignment]<br>
 	"}
 
 /obj/machinery/account_database/atom_init()
@@ -62,7 +62,7 @@
 	var/data[0]
 	data["src"] = "\ref[src]"
 	data["id_inserted"] = !!held_card
-	data["id_card"] = held_card ? text("[held_card.registered_name], [job_title_ru(held_card.assignment)]") : "-----"
+	data["id_card"] = held_card ? text("[held_card.registered_name], [SSjob.name_occupations[held_card.assignment]?.title_ru || held_card.assignment]") : "-----"
 	data["access_level"] = get_access_level()
 	data["machine_id"] = machine_id
 	data["creating_new_account"] = creating_new_account

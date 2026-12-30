@@ -56,6 +56,7 @@
 /***********-Mining-***********/
 /obj/item/clothing/suit/space/globose/mining
 	name = "mining space suit"
+	catalog_name = "Скафандр шахтёра"
 	desc = "Mining space suit that protects against low pressure environments. Has reinforced plating."
 	icon_state = "glob_mining"
 	breach_threshold = 18
@@ -65,12 +66,14 @@
 
 /obj/item/clothing/head/helmet/space/globose/mining
 	name = "mining space helmet"
+	catalog_name = "Шлем скафандра шахтёра"
 	desc = "Mining space helmet that protects against low pressure environments. Has reinforced plating."
 	icon_state = "glob_mining"
 	armor = list(melee = 50, bullet = 5, laser = 10,energy = 5, bomb = 55, bio = 100, rad = 20)
 
 /obj/item/clothing/suit/space/globose/recycler
 	name = "recycler space suit"
+	catalog_name = "Скафандр переработчика"
 	desc = "Recycler space suit that protects against low pressure environments."
 	icon_state = "recycler_space"
 	armor = list(melee = 40, bullet = 5, laser = 10,energy = 5, bomb = 55, bio = 100, rad = 40)
@@ -78,6 +81,7 @@
 
 /obj/item/clothing/head/helmet/space/globose/recycler
 	name = "recycler space helmet"
+	catalog_name = "Шлем скафандра переработчика"
 	desc = "Recycler space helmet that protects against low pressure environments. Has reinforced plating."
 	icon_state = "glob_recycler"
 	armor = list(melee = 40, bullet = 5, laser = 10,energy = 5, bomb = 55, bio = 100, rad = 20)

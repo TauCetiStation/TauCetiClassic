@@ -55,7 +55,7 @@
 
 // STYLIST OUTFIT
 /datum/outfit/job/stylist
-	name = OUTFIT_JOB_NAME("Stylist")
+	name = OUTFIT_JOB_NAME("Стилист")
 
 	uniform = /obj/item/clothing/under/lawyer/purpsuit
 	shoes = /obj/item/clothing/shoes/laceup

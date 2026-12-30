@@ -12,6 +12,7 @@
 /obj/item/weapon/pen
 	desc = "It's a normal black ink pen."
 	name = "pen"
+	catalog_name = "Ручка"
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "pen"
 	item_state = "pen"
@@ -41,7 +42,7 @@
 
 /obj/item/weapon/pen/ghost/attack_self(mob/living/carbon/human/user)
 	..()
-	if(user.getBrainLoss() >= 60 || (user.mind && (user.mind.holy_role || user.mind.role_alt_title == "Paranormal Investigator")))
+	if(user.getBrainLoss() >= 60 || (user.mind && (user.mind.holy_role || user.mind.role_alt_title == "Исследователь паранормальных явлений")))
 		if(!entity)
 			to_chat(user, "<span class='notice'>You feel the [src] quiver, as another entity attempts to possess it.</span>")
 			var/list/choices = list()
@@ -69,7 +70,7 @@
 
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
-		if(H.getBrainLoss() >= 60 || user.mind.holy_role || user.mind.role_alt_title == "Paranormal Investigator")
+		if(H.getBrainLoss() >= 60 || user.mind.holy_role || user.mind.role_alt_title == "Исследователь паранормальных явлений")
 			if(entity && istype(I, /obj/item/weapon/nullrod))
 				entity = ""
 				to_chat(user, "<span class='warning'>[capitalize(src.name)] quivers and shakes, as it's entity leaves!</span>")
@@ -93,11 +94,13 @@
 	return entity ? entity : (user && user.real_name) ? user.real_name : "Anonymous"
 
 /obj/item/weapon/pen/blue
+	catalog_name = "Синяя ручка"
 	desc = "It's a normal blue ink pen."
 	icon_state = "pen_blue"
 	colour = "blue"
 
 /obj/item/weapon/pen/red
+	catalog_name = "Красная ручка"
 	desc = "It's a normal red ink pen."
 	icon_state = "pen_red"
 	colour = "red"

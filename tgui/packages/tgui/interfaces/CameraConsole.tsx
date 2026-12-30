@@ -12,18 +12,6 @@ import {
   NanoMapStaticPayload,
 } from '../components/NanoMap';
 
-const mapLabels = {
-  zoom: 'Масштаб',
-  resetView: 'Сбросить вид',
-  levelName: (name: string | undefined, zLevel: number) =>
-    name
-      ?.replace(/^Station\b/, 'Станция')
-      .replace(/^Asteroid\b/, 'Астероид')
-      .replace(/^CentCom\b/, 'Центком')
-      .replace(/^Junkyard\b/, 'Свалка')
-      .replace(/^Empty Area\b/, 'Пустой сектор') ?? `Уровень ${zLevel}`,
-};
-
 const pauseEvent = (e: MouseEvent) => {
   if (e.stopPropagation) {
     e.stopPropagation();
@@ -231,7 +219,6 @@ export const CameraMinimapContent = (
   return (
     <Box height="100%" overflow="hidden">
       <NanoMap
-        labels={mapLabels}
         zLevel={zLevel}
         setZLevel={setZLevel}
         nanomapPayload={nanomapPayload}

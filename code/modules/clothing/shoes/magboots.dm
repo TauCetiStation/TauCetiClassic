@@ -1,6 +1,7 @@
 /obj/item/clothing/shoes/magboots
 	desc = "Magnetic boots, often used during extravehicular activity to ensure the user remains safely attached to the vehicle."
 	name = "magboots"
+	catalog_name = "Магнитные ботинки"
 	icon_state = "magboots0"
 	item_state = "magboots"
 	item_state_world = "magboots0_w"

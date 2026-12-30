@@ -48,6 +48,7 @@
 
 /obj/item/weapon/cane
 	name = "cane"
+	catalog_name = "Трость"
 	desc = "A cane used by a true gentlemen. Or a clown."
 	icon = 'icons/obj/weapons.dmi'
 	icon_state = "cane"
@@ -111,6 +112,7 @@
 
 /obj/item/weapon/mangal_parts
 	name = "mangal parts"
+	catalog_name = "Комплект деталей мангала"
 	desc = "Складной мангал."
 	icon = 'icons/obj/items.dmi'
 	icon_state = "mangal_parts"
@@ -294,6 +296,7 @@
 
 /obj/item/weapon/staff
 	name = "wizards staff"
+	catalog_name = "Посох волшебника"
 	desc = "Apparently a staff used by the wizard."
 	icon = 'icons/obj/wizard.dmi'
 	icon_state = "staff"
@@ -494,6 +497,7 @@
 
 /obj/item/weapon/hatchet
 	name = "hatchet"
+	catalog_name = "Топорик"
 	desc = "A very sharp axe blade upon a short fibremetal handle. It has a long history of chopping things, but now it is used for chopping wood."
 	icon = 'icons/obj/weapons.dmi'
 	icon_state = "hatchet"
@@ -529,6 +533,7 @@
 /obj/item/weapon/scythe
 	icon_state = "scythe0"
 	name = "scythe"
+	catalog_name = "Коса"
 	desc = "A sharp and curved blade on a long fibremetal handle, this tool makes it easy to reap what you sow."
 	force = 13.0
 	throwforce = 5.0

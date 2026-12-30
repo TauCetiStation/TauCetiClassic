@@ -173,16 +173,6 @@ log transactions
 		return ..()
 	to_chat(user, "<span class='red'>[bicon(src)] Обнаружен синтетик. Согласно положению NanoTrasen №1005 синтетикам не начисляется зарплата.</span>")
 
-/proc/insurance_label_ru(insurance_type)
-	switch(insurance_type)
-		if(INSURANCE_NONE)
-			return "Без страховки"
-		if(INSURANCE_STANDARD)
-			return "Стандартная"
-		if(INSURANCE_PREMIUM)
-			return "Премиальная"
-	return insurance_type
-
 /obj/machinery/atm/ui_interact(mob/user)
 	if(isobserver(user))
 		to_chat(user, "В режиме наблюдателя интерфейс банкомата недоступен.")
@@ -197,7 +187,7 @@ log transactions
 		dat += "Карта: <span style='color: red;'>ЗАБЛОКИРОВАНО</span><br><br><span style='color: red;'>Обнаружена попытка несанкционированного доступа. Банкомат заблокирован. Обратитесь в техподдержку NanoTrasen.</span>"
 	else
 		var/obj/item/weapon/card/id/card = held_card
-		dat += "Карта: <a href='byond://?src=\ref[src];choice=insert_card'>[istype(card) ? card.get_id_label_ru() : (held_card ? held_card.name : "Вставить карту")]</a><br><br>"
+		dat += "Карта: <a href='byond://?src=\ref[src];choice=insert_card'>[istype(card) ? card.name : (held_card ? held_card.name : "Вставить карту")]</a><br><br>"
 
 		if(ticks_left_locked_down > 0)
 			dat += "<span class='alert'>Слишком много попыток ввода ПИН-кода. Банкомат временно заблокирован.</span>"
@@ -265,8 +255,8 @@ log transactions
 							dat += "<b>Баланс счёта:</b> $[authenticated_account.money]<br>"
 							dat += "<b>Номер медкарты:</b> [R.fields["id"]]<br>"
 							dat += "<b>Владелец медкарты:</b> [R.fields["name"]]<br>"
-							dat += "<b>Текущая страховка:</b> [insurance_label_ru(R.fields["insurance_type"])] — $[SSeconomy.insurance_prices[R.fields["insurance_type"]]]<br>"
-							dat += "<b>Предпочтительная страховка:</b> [insurance_label_ru(authenticated_account.owner_preferred_insurance_type)] — $[SSeconomy.insurance_prices[authenticated_account.owner_preferred_insurance_type]]<br>"
+							dat += "<b>Текущая страховка:</b> [R.fields["insurance_type"]] — $[SSeconomy.insurance_prices[R.fields["insurance_type"]]]<br>"
+							dat += "<b>Предпочтительная страховка:</b> [authenticated_account.owner_preferred_insurance_type] — $[SSeconomy.insurance_prices[authenticated_account.owner_preferred_insurance_type]]<br>"
 
 							dat += "<b>Лимит страхового взноса:</b> $[authenticated_account.owner_max_insurance_payment]"
 							dat += "<form name='change_max_insurance_payment' action='?src=\ref[src]' method='get'>"
@@ -279,15 +269,15 @@ log transactions
 							var/time_addition = round((SSeconomy.endtime - world.timeofday) / 600) * 10
 
 							for(var/insurance_type in SSeconomy.insurance_quality_decreasing)
-								dat += "<b>Тариф:</b> [insurance_label_ru(insurance_type)] — $[SSeconomy.insurance_prices[insurance_type]]<br>"
+								dat += "<b>Тариф:</b> [insurance_type] — $[SSeconomy.insurance_prices[insurance_type]]<br>"
 								var/insurance_price = SSeconomy.insurance_prices[insurance_type]
 								var/insurance_price_with_time_addition // An additional $10 for every remaining minute before payday
 								if(insurance_price != 0)
 									insurance_price_with_time_addition = insurance_price + time_addition
 								else
 									insurance_price_with_time_addition = 0
-								dat += "<A href='byond://?src=\ref[src];choice=change_insurance_immediately;insurance_type=[insurance_type];price_shown_to_client=[insurance_price]'>Сменить сейчас ($[insurance_price_with_time_addition])</a> "
-								dat += "<A href='byond://?src=\ref[src];choice=change_preferred_insurance;insurance_type=[insurance_type];price_shown_to_client=[insurance_price]]'>Выбрать по умолчанию</a><br><br>"
+								dat += "<A href='byond://?src=\ref[src];choice=change_insurance_immediately;insurance_type=[url_encode(insurance_type)];price_shown_to_client=[insurance_price]'>Сменить сейчас ($[insurance_price_with_time_addition])</a> "
+								dat += "<A href='byond://?src=\ref[src];choice=change_preferred_insurance;insurance_type=[url_encode(insurance_type)];price_shown_to_client=[insurance_price]]'>Выбрать по умолчанию</a><br><br>"
 						else
 							dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=0'>Назад</a><br><br>"
 							dat += "Счёт не привязан к вашей медкарте. Проверьте данные и попробуйте ещё раз.<br>"
@@ -309,7 +299,7 @@ log transactions
 								var/dividend_payout = round(1000.0 * SSeconomy.department_dividends[department] * ownership_percentage, 0.1)
 								if(dividend_payout < 0.1)
 									dividend_payout = 0.0
-								dat += "* <b>[stock_label_ru(department)]:</b> [authenticated_account.stocks[department]]/[SSeconomy.total_department_stocks[department]]. Ставка дивидендов: [round(SSeconomy.department_dividends[department] * 100)]%. Дивиденды за 15 минут на каждые 1000 $: [dividend_payout]$.<br>"
+								dat += "* <b>[department == "Cargo" ? "Снабжение (Cargo)" : (department == "Medical" ? "Медицина (Medical)" : department)]:</b> [authenticated_account.stocks[department]]/[SSeconomy.total_department_stocks[department]]. Ставка дивидендов: [round(SSeconomy.department_dividends[department] * 100)]%. Дивиденды за 15 минут на каждые 1000 $: [dividend_payout]$.<br>"
 							dat += "<form name='withdrawal_stocks' action='?src=\ref[src]' method='get'>"
 							dat += "<input type='hidden' name='src' value='\ref[src]'>"
 							dat += "<input type='hidden' name='choice' value='withdrawal_stocks'>"
@@ -558,9 +548,9 @@ log transactions
 				authenticated_account.owner_preferred_insurance_type = insurance_type
 				authenticated_account.owner_max_insurance_payment = max(insurance_price_with_addition, authenticated_account.owner_max_insurance_payment)
 				if(insurance_price_with_addition > 0)
-					charge_to_account(authenticated_account.account_number, "Medical", "Страховой взнос по тарифу «[insurance_label_ru(insurance_type)]»", "Страхование NanoTrasen", -insurance_price_with_addition)
+					charge_to_account(authenticated_account.account_number, "Medical", "Страховой взнос по тарифу «[insurance_type]»", "Страхование NanoTrasen", -insurance_price_with_addition)
 					var/med_account_number = global.department_accounts["Medical"].account_number
-					charge_to_account(med_account_number, med_account_number,"Страховой взнос по тарифу «[insurance_label_ru(insurance_type)]»", "Страхование NanoTrasen", insurance_price_with_addition)
+					charge_to_account(med_account_number, med_account_number,"Страховой взнос по тарифу «[insurance_type]»", "Страхование NanoTrasen", insurance_price_with_addition)
 
 			if("change_preferred_insurance")
 				if(!authenticated_account)

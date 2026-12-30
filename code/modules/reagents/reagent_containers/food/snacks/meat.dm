@@ -1,5 +1,6 @@
 /obj/item/weapon/reagent_containers/food/snacks/meat
 	name = "meat"
+	catalog_name = "Мясо"
 	desc = "A slab of meat."
 	icon_state = "meat"
 	max_integrity = 180

@@ -231,9 +231,11 @@ Nah
 
 // adding a pipe dispensers that spawn unhooked from the ground
 /obj/machinery/pipedispenser/orderable
+	catalog_name = "Раздатчик труб"
 	anchored = FALSE
 	unwrenched = 1
 
 /obj/machinery/pipedispenser/disposal/orderable
+	catalog_name = "Раздатчик труб мусоропровода"
 	anchored = FALSE
 	unwrenched = 1

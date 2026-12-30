@@ -1,6 +1,7 @@
 //Corgi
 /mob/living/simple_animal/corgi
 	name = "corgi"
+	catalog_name = "Корги"
 	real_name = "corgi"
 	desc = "Это корги."
 	icon_state = "corgi"

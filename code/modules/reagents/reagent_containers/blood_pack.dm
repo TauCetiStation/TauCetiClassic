@@ -37,30 +37,37 @@
 
 /obj/item/weapon/reagent_containers/blood/APlus
 	name = "bloodpack A(II) Rh+"
+	catalog_name = "Пакет крови A (II) Rh+"
 	blood_type = BLOOD_A_PLUS
 
 /obj/item/weapon/reagent_containers/blood/AMinus
 	name = "bloodpack A(II) Rh-"
+	catalog_name = "Пакет крови A (II) Rh−"
 	blood_type = BLOOD_A_MINUS
 
 /obj/item/weapon/reagent_containers/blood/BPlus
 	name = "bloodpack B(III) Rh+"
+	catalog_name = "Пакет крови B (III) Rh+"
 	blood_type = BLOOD_B_PLUS
 
 /obj/item/weapon/reagent_containers/blood/BMinus
 	name = "bloodpack B(III) Rh-"
+	catalog_name = "Пакет крови B (III) Rh−"
 	blood_type = BLOOD_B_MINUS
 
 /obj/item/weapon/reagent_containers/blood/OPlus
 	name = "bloodpack O(I) Rh+"
+	catalog_name = "Пакет крови O (I) Rh+"
 	blood_type = BLOOD_O_PLUS
 
 /obj/item/weapon/reagent_containers/blood/OMinus
 	name = "bloodpack O(I) Rh-"
+	catalog_name = "Пакет крови O (I) Rh−"
 	blood_type = BLOOD_O_MINUS
 
 /obj/item/weapon/reagent_containers/blood/empty
 	name = "empty bloodpack"
+	catalog_name = "Пустой пакет для крови"
 	desc = "Seems pretty useless... Maybe if there were a way to fill it?"
 	icon_state = "empty"
 	item_state_world = "empty_w"

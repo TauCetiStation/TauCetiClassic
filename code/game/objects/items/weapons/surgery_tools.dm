@@ -89,6 +89,7 @@
  */
 /obj/item/weapon/scalpel
 	name = "scalpel"
+	catalog_name = "Скальпель"
 	desc = "Cut, cut, and once more cut."
 	icon = 'icons/obj/surgery.dmi'
 	icon_state = "scalpel"

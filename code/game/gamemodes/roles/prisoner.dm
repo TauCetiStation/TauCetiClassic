@@ -20,7 +20,7 @@
 		antag.skills.add_available_skillset(/datum/skillset/engineer)
 		R.fields["ma_crim"] = "Статья 205, статья 211, статья 216"
 
-	R.fields["criminal"] = "Incarcerated"
+	R.fields["criminal"] = "Под стражей"
 	R.fields["notes"] = "Пожизненное заключение."
 
 	antag.skills.maximize_active_skills()

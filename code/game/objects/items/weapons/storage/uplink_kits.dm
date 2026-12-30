@@ -163,6 +163,7 @@
 
 /obj/item/weapon/storage/box/syndie_kit/chameleon
 	name = "Chameleon Kit"
+	catalog_name = "Набор «Хамелеон»"
 	desc = "Comes with all the clothes you need to impersonate most people.  Acting lessons sold seperately."
 
 /obj/item/weapon/storage/box/syndie_kit/chameleon/atom_init()
@@ -284,6 +285,7 @@
 
 /obj/item/weapon/storage/box/syndie_kit/posters
 	name = "box (P)"
+	catalog_name = "Коробка с плакатами"
 
 /obj/item/weapon/storage/box/syndie_kit/posters/atom_init()
 	. = ..()

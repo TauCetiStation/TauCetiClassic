@@ -121,11 +121,13 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/cargo, cargo_consoles)
 			temp += "<A href='byond://?src=\ref[src];mainmenu=1'>Главное меню</A><HR><BR><BR>"
 			temp += "<b>Выберите категорию</b><BR><BR>"
 			for(var/supply_group_name in all_supply_groups)
-				temp += "<A href='byond://?src=\ref[src];order=[supply_group_name]'>[all_supply_groups[supply_group_name]]</A><BR>"
+				temp += "<A href='byond://?src=\ref[src];order=[url_encode(supply_group_name)]'>[supply_group_name]</A><BR>"
 		else
+			if(!(href_list["order"] in all_supply_groups))
+				return
 			last_viewed_group = href_list["order"]
 			temp = "<b>Баланс отдела снабжения: [global.cargo_account.money]$</b><BR>"
-			temp += "<b>Категория: [all_supply_groups[last_viewed_group]]</b><BR>"
+			temp += "<b>Категория: [last_viewed_group]</b><BR>"
 			temp += "<A href='byond://?src=\ref[src];order=categories'>Все категории</A><HR>"
 			temp += "<div class='blockCargo'>"
 			for(var/supply_name in SSshuttle.supply_packs)
@@ -142,10 +144,10 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/cargo, cargo_consoles)
 				if(ispath(N.crate_type, /obj/structure/closet/critter))
 					var/obj/structure/closet/critter/C = N.crate_type
 					var/mob/animal = initial(C.content_mob)
-					temp += {"<tr><td><span class="cargo32x32 [replace_characters("[animal]", list("[/mob]/" = "", "/" = "-"))]"></span></td><td>[supply_item_name(animal)]</td></tr>"}
+					temp += {"<tr><td><span class="cargo32x32 [replace_characters("[animal]", list("[/mob]/" = "", "/" = "-"))]"></span></td><td>[initial(animal.catalog_name) || initial(animal.name)]</td></tr>"}
 				else
 					var/list/check_content = list()
-					for(var/element in N.contains) //let's show what's in the conteiner
+					for(var/atom/movable/element as anything in N.contains) //let's show what's in the conteiner
 						if(element in check_content)
 							continue
 					//=========count the repetitions=======
@@ -154,7 +156,7 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/cargo, cargo_consoles)
 						for(var/check in N.contains)
 							if(element == check)
 								amount += 1
-						var/final_name = supply_item_name(element)
+						var/final_name = initial(element.catalog_name) || initial(element.name)
 						if(amount > 1)
 							final_name += " × [amount]"
 					//======================================
@@ -200,10 +202,10 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/computer/cargo, cargo_consoles)
 
 		if(requestonly)
 			temp = "Заявка принята. Отдел снабжения рассмотрит её при первой возможности.<BR>"
-			temp += "<BR><A href='byond://?src=\ref[src];order=[last_viewed_group]'>Назад</A> <A href='byond://?src=\ref[src];mainmenu=1'>Главное меню</A>"
+			temp += "<BR><A href='byond://?src=\ref[src];order=[url_encode(last_viewed_group)]'>Назад</A> <A href='byond://?src=\ref[src];mainmenu=1'>Главное меню</A>"
 		else
 			temp = "Заявка оформлена.<BR>"
-			temp += "<BR><A href='byond://?src=\ref[src];order=[last_viewed_group]'>Назад</A> | <A href='byond://?src=\ref[src];mainmenu=1'>Главное меню</A> | <A href='byond://?src=\ref[src];confirmorder=[O.id]'>Одобрить заказ</A>"
+			temp += "<BR><A href='byond://?src=\ref[src];order=[url_encode(last_viewed_group)]'>Назад</A> | <A href='byond://?src=\ref[src];mainmenu=1'>Главное меню</A> | <A href='byond://?src=\ref[src];confirmorder=[O.id]'>Одобрить заказ</A>"
 
 	if(href_list["confirmorder"])
 		//Find the correct supply_order datum

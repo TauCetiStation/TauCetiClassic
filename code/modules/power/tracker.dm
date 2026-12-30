@@ -102,6 +102,7 @@
 /obj/item/weapon/tracker_electronics
 
 	name = "tracker electronics"
+	catalog_name = "Электроника солнечного трекера"
 	icon = 'icons/obj/doors/door_electronics.dmi'
 	icon_state = "tracker_electronics"
 	item_state_world = "tracker_electronics_w"

@@ -91,6 +91,7 @@
 
 /obj/machinery/life_assist/artificial_ventilation
 	name = "artificial ventilation machine"
+	catalog_name = "Аппарат искусственной вентиляции лёгких"
 	icon = 'icons/obj/iv_drip.dmi'
 	icon_state = "av_idle"
 	desc = "This is an Artificial Ventillation machine that supports breathing while lungs is broken."
@@ -150,6 +151,7 @@
 
 /obj/machinery/life_assist/cardiopulmonary_bypass
 	name = "cardiopulmonary bypass machine"
+	catalog_name = "Аппарат искусственного кровообращения"
 	icon = 'icons/obj/iv_drip.dmi'
 	icon_state = "cpb_idle"
 	desc = "This is an Cardiopulmonary Bypass machine that temporarily takes over the function of the heart"

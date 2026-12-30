@@ -75,6 +75,7 @@
 /obj/structure/closet/crate/secure/miningsec,
 /obj/machinery/camera{
 	c_tag = "Mining";
+	c_tag_ru = "Шахтёрский отдел";
 	dir = 8;
 	network = list("MINE")
 	},
@@ -97,6 +98,7 @@
 "al" = (
 /obj/machinery/camera{
 	c_tag = "Production Line External";
+	c_tag_ru = "Сборочная линия, снаружи";
 	dir = 4;
 	network = list("MINE")
 	},
@@ -160,6 +162,7 @@
 /obj/item/weapon/reagent_containers/food/drinks/bottle/beer,
 /obj/machinery/camera{
 	c_tag = "Crew Area";
+	c_tag_ru = "Зона экипажа";
 	dir = 1;
 	network = list("MINE")
 	},
@@ -903,6 +906,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Storage Room";
+	c_tag_ru = "Склад";
 	dir = 6;
 	network = list("MINE")
 	},
@@ -1074,6 +1078,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Research Outpost Shuttle Dock";
+	c_tag_ru = "Док шаттла научной станции";
 	dir = 8;
 	network = list("Research","SS13")
 	},
@@ -1480,6 +1485,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "West Outpost";
+	c_tag_ru = "Западный аванпост";
 	dir = 1;
 	network = list("MINE")
 	},
@@ -1550,6 +1556,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Sleeper Room";
+	c_tag_ru = "Палата со слиперами";
 	dir = 8;
 	network = list("MINE")
 	},
@@ -2296,6 +2303,7 @@
 /obj/structure/closet/crate,
 /obj/machinery/camera{
 	c_tag = "Mining production";
+	c_tag_ru = "Шахтёрское производство";
 	dir = 6;
 	network = list("MINE")
 	},
@@ -2496,6 +2504,7 @@
 "fG" = (
 /obj/machinery/camera{
 	c_tag = "Isolation Room One";
+	c_tag_ru = "Изолятор 1";
 	dir = 8;
 	network = list("Anomaly Isolation")
 	},
@@ -3833,6 +3842,7 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply,
 /obj/machinery/camera{
 	c_tag = "Crew Area Hallway South";
+	c_tag_ru = "Коридор зоны экипажа, юг";
 	dir = 1;
 	network = list("MINE")
 	},
@@ -4118,6 +4128,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Communications Relay";
+	c_tag_ru = "Реле связи";
 	dir = 8;
 	network = list("MINE")
 	},
@@ -4131,6 +4142,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Misc Test Chamber Entrance";
+	c_tag_ru = "Вход в испытательную камеру";
 	dir = 5;
 	network = list("Research","SS13")
 	},
@@ -4319,6 +4331,7 @@
 "lx" = (
 /obj/machinery/camera{
 	c_tag = "Research Outpost Hallway Fore";
+	c_tag_ru = "Научная станция, носовой коридор";
 	dir = 4;
 	network = list("Research","SS13")
 	},
@@ -4381,6 +4394,7 @@
 "lK" = (
 /obj/machinery/camera{
 	c_tag = "Isolation Room Two";
+	c_tag_ru = "Изолятор 2";
 	dir = 8;
 	network = list("Anomaly Isolation")
 	},
@@ -5341,6 +5355,7 @@
 "oN" = (
 /obj/machinery/camera{
 	c_tag = "Research Outpost Hallway Central";
+	c_tag_ru = "Коридор научной станции, центр";
 	dir = 4;
 	network = list("Research","SS13")
 	},
@@ -5617,6 +5632,7 @@
 "pI" = (
 /obj/machinery/camera{
 	c_tag = "Research Outpost Hallway Starboard";
+	c_tag_ru = "Научная станция, правый коридор";
 	network = list("Research","SS13");
 	pixel_x = 24
 	},
@@ -7271,6 +7287,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "EVA";
+	c_tag_ru = "Хранилище ВКД";
 	dir = 4;
 	network = list("MINE")
 	},
@@ -7369,6 +7386,7 @@
 "uD" = (
 /obj/machinery/camera{
 	c_tag = "Research Outpost Lobby";
+	c_tag_ru = "Приёмная научной станции";
 	network = list("Research","SS13")
 	},
 /obj/machinery/light/smart{
@@ -8373,6 +8391,7 @@
 "xB" = (
 /obj/machinery/camera{
 	c_tag = "Isolation Room Three";
+	c_tag_ru = "Изолятор 3";
 	dir = 8;
 	network = list("Anomaly Isolation")
 	},
@@ -9490,6 +9509,7 @@
 "Bu" = (
 /obj/machinery/camera{
 	c_tag = "Shuttle Dock";
+	c_tag_ru = "Док шаттла";
 	dir = 1;
 	network = list("MINE")
 	},
@@ -9718,6 +9738,7 @@
 "CA" = (
 /obj/machinery/camera{
 	c_tag = "Research Outpost Hallway Engineering";
+	c_tag_ru = "Научная станция, инженерный коридор";
 	dir = 4;
 	network = list("Research","SS13")
 	},
@@ -10281,6 +10302,7 @@
 "Fo" = (
 /obj/machinery/camera{
 	c_tag = "Research Outpost Anomalous Materials Lab";
+	c_tag_ru = "Научная станция, лаборатория аномальных материалов";
 	dir = 8;
 	network = list("Research","SS13")
 	},
@@ -10402,6 +10424,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/camera{
 	c_tag = "Crew Area Hallway North";
+	c_tag_ru = "Коридор зоны экипажа, север";
 	dir = 4;
 	network = list("MINE")
 	},
@@ -10701,6 +10724,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Research Outpost Mass Spectrometry";
+	c_tag_ru = "Научная станция, масс-спектрометрия";
 	dir = 8;
 	network = list("Research","SS13")
 	},
@@ -11510,6 +11534,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Crew Area Hallway East";
+	c_tag_ru = "Коридор зоны экипажа, восток";
 	network = list("MINE")
 	},
 /turf/simulated/floor{
@@ -11685,6 +11710,7 @@
 	},
 /obj/machinery/camera{
 	c_tag = "Research Outpost Expedition Prep";
+	c_tag_ru = "Научная станция, подготовка экспедиции";
 	dir = 8;
 	network = list("Research","SS13")
 	},
@@ -13334,6 +13360,7 @@
 "Ss" = (
 /obj/machinery/camera{
 	c_tag = "Misc Test Chamber";
+	c_tag_ru = "Испытательная камера";
 	dir = 8;
 	network = list("Anomaly Isolation")
 	},
@@ -13703,6 +13730,7 @@
 /obj/structure/table,
 /obj/machinery/camera{
 	c_tag = "Research Outpost Sample Preparation";
+	c_tag_ru = "Научная станция, подготовка образцов";
 	dir = 1;
 	network = list("Research","SS13")
 	},

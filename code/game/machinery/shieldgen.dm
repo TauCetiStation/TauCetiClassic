@@ -211,6 +211,7 @@
 
 /obj/machinery/power/shieldwallgen
 	name = "Shield Generator"
+	catalog_name = "Генератор силовой стены"
 	desc = "A shield generator."
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "Shield_Gen"

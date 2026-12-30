@@ -22,13 +22,20 @@
 /obj/machinery/computer/station_alert/ui_interact(mob/user)
 	if(!do_skill_checks(user))
 		return
-	var/static/list/category_labels = list("Fire" = "Пожары", "Atmosphere" = "Атмосфера", "Power" = "Электропитание")
 	var/dat = ""
 	dat += {"
 		Звук [muted ? "выключен" : "включён"].
 		<A href='byond://?src=\ref[src];command=mute'>[muted ? "Включить звук" : "Выключить звук"]</A><BR><BR>"}
 	for (var/cat in src.alarms)
-		dat += "<B>[category_labels[cat] || cat]</B><BR>\n"
+		switch(cat)
+			if("Fire")
+				dat += "<B>Пожары</B><BR>\n"
+			if("Atmosphere")
+				dat += "<B>Атмосфера</B><BR>\n"
+			if("Power")
+				dat += "<B>Электропитание</B><BR>\n"
+			else
+				dat += "<B>[cat]</B><BR>\n"
 		var/list/L = src.alarms[cat]
 		if (L.len)
 			for (var/alarm in L)

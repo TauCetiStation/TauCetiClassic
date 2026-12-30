@@ -80,6 +80,7 @@
 */
 /obj/item/weapon/mining_scanner/improved
 	name = "Improved ore detector"
+	catalog_name = "Улучшенный детектор руды"
 	desc = "A complex device used to locate ore deep underground."
 
 	range = 3

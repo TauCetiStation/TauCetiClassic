@@ -7,6 +7,7 @@
 
 /obj/machinery/mining/drill
 	name = "mining drill head"
+	catalog_name = "Буровая головка"
 	desc = "An enormous drill."
 	icon_state = "mining_drill"
 	interact_open = TRUE

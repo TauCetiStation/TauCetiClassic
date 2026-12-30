@@ -132,6 +132,7 @@
 
 /obj/item/weapon/stamp/approve
 	name = "APPROVED rubber stamp"
+	catalog_name = "Печать «Одобрено»"
 	dye_color = DYE_GREENCOAT
 	stamp_message = "APPROVED"
 	stamp_color = "#61a53f"
@@ -142,6 +143,7 @@
 
 /obj/item/weapon/stamp/denied
 	name = "DENIED rubber stamp"
+	catalog_name = "Печать «Отказано»"
 	dye_color = DYE_REDCOAT
 	stamp_message = "DENIED"
 	stamp_color = "#bd1039"

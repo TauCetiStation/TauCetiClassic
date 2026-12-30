@@ -1,5 +1,6 @@
 /obj/item/device/geoscanner
 	name = "Geological Analyzer"
+	catalog_name = "Геологический анализатор"
 	icon = 'icons/obj/mining/geoscanner.dmi'
 	icon_state = "geoscanner"
 	item_state = "analyzer"
@@ -41,6 +42,7 @@
 //	user << "[M.mineral], [M.toughness], [M.ore_amount]"
 /obj/item/clothing/glasses/hud/mining
 	name = "Geological Optical Scanner"
+	catalog_name = "Оптический геологический сканер"
 	desc = "A heads-up display that scans the rocks in view and provides some data about their composition."
 	icon_custom = 'icons/obj/mining/geoscanner.dmi'
 	icon = 'icons/obj/mining/geoscanner.dmi'

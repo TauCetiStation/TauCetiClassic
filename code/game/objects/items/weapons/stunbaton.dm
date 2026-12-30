@@ -1,5 +1,6 @@
 /obj/item/weapon/melee/baton
 	name = "stun baton"
+	catalog_name = "Электрошоковая дубинка"
 	desc = "A stun baton for incapacitating people with."
 	icon_state = "stunbaton"
 	item_state = "baton"

@@ -200,6 +200,7 @@
 //hair dyes!
 /obj/item/weapon/reagent_containers/spray/hair_color_spray
 	name = "hair color spray"
+	catalog_name = "Спрей для окрашивания волос"
 	desc = "Changes hair colour! Don't forget to read the label!"
 	icon = 'icons/obj/items.dmi'
 	icon_state = "hairspraywhite"
@@ -406,6 +407,7 @@
 ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/cleaner, cleaners_list)
 /obj/item/weapon/reagent_containers/spray/cleaner
 	name = "space cleaner"
+	catalog_name = "Чистящее средство"
 	desc = "BLAM!-brand non-foaming space cleaner!"
 	item_state_world = "cleaner_world"
 	item_state_inventory = "cleaner"
@@ -527,6 +529,7 @@ ADD_TO_GLOBAL_LIST(/obj/item/weapon/reagent_containers/spray/cleaner, cleaners_l
 // Plant-B-Gone
 /obj/item/weapon/reagent_containers/spray/plantbgone // -- Skie
 	name = "Plant-B-Gone"
+	catalog_name = "Гербицид Plant-B-Gone"
 	desc = "Kills those pesky weeds!"
 	icon = 'icons/obj/hydroponics/equipment.dmi'
 	icon_state = "plantbgone"

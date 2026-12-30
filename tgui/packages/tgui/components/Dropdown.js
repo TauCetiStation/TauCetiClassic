@@ -46,7 +46,7 @@ export class Dropdown extends Component {
   }
 
   buildMenu() {
-    const { options = [], formatOption } = this.props;
+    const { options = [] } = this.props;
     const ops = options.map((option) => (
       <Box
         key={option}
@@ -54,10 +54,10 @@ export class Dropdown extends Component {
         onClick={() => {
           this.setSelected(option);
         }}>
-        {formatOption ? formatOption(option) : option}
+        {option}
       </Box>
     ));
-    return ops.length ? ops : 'Нет вариантов';
+    return ops.length ? ops : 'No Options Found';
   }
 
   render() {
@@ -75,7 +75,6 @@ export class Dropdown extends Component {
       selected,
       disabled,
       displayText,
-      formatOption,
       ...boxProps
     } = props;
     const { className, ...rest } = boxProps;
@@ -128,10 +127,7 @@ export class Dropdown extends Component {
             <Icon name={icon} rotation={iconRotation} spin={iconSpin} mr={1} />
           )}
           <span className="Dropdown__selected-text">
-            {displayText ||
-              (formatOption
-                ? formatOption(this.state.selected)
-                : this.state.selected)}
+            {displayText ? displayText : this.state.selected}
           </span>
           {!!nochevron || (
             <span className="Dropdown__arrow-button">

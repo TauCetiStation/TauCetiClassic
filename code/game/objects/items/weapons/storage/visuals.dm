@@ -125,6 +125,7 @@
 
 
 /obj/item/weapon/storage/visuals/surgery/full
+	catalog_name = "Хирургический набор"
 
 /obj/item/weapon/storage/visuals/surgery/full/atom_init()
 	. = ..()

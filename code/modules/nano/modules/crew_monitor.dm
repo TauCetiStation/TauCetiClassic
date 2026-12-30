@@ -49,7 +49,7 @@
 		crewmemberData["rank"] = H.get_authentification_rank(if_no_id="Unknown", if_no_job="No Job")
 		var/assignment = H.get_assignment(if_no_id=null, if_no_job="No Job")
 		crewmemberData["assignment"] = assignment || "Unknown"
-		crewmemberData["assignmentLabel"] = !assignment ? "Нет ID" : (assignment == "No Job" ? "Без должности" : job_title_ru(assignment))
+		crewmemberData["assignmentLabel"] = !assignment ? "Нет ID" : (assignment == "No Job" ? "Без должности" : (SSjob.name_occupations[assignment]?.title_ru || assignment))
 		crewmemberData["ref"] = "\ref[H]"
 
 		if(tracking_sensor >= SUIT_SENSOR_BINARY)

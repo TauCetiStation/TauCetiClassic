@@ -22,6 +22,7 @@
 
 /obj/item/clothing/suit/lasertag/bluetag
 	name = "blue laser tag armour"
+	catalog_name = "Синий жилет для лазертага"
 	desc = "Blue Pride, Station Wide."
 	icon_state = "bluetag"
 	item_state = "bluetag"
@@ -30,6 +31,7 @@
 
 /obj/item/clothing/suit/lasertag/redtag
 	name = "red laser tag armour"
+	catalog_name = "Красный жилет для лазертага"
 	desc = "Reputed to go faster."
 	icon_state = "redtag"
 	item_state = "redtag"
@@ -41,6 +43,7 @@
  */
 /obj/item/clothing/suit/pirate
 	name = "pirate coat"
+	catalog_name = "Пиратский камзол"
 	desc = "Yarr."
 	icon_state = "pirate"
 	item_state = "pirate"
@@ -91,6 +94,7 @@
 
 /obj/item/clothing/suit/judgerobe
 	name = "judge's robe"
+	catalog_name = "Судейская мантия"
 	desc = "This robe commands authority."
 	icon_state = "judge"
 	item_state = "judge"
@@ -100,6 +104,7 @@
 
 /obj/item/clothing/suit/apron/overalls
 	name = "coveralls"
+	catalog_name = "Рабочий комбинезон"
 	desc = "A set of denim overalls."
 	icon_state = "overalls"
 	item_state = "overalls"
@@ -118,6 +123,7 @@
 
 /obj/item/clothing/suit/hastur
 	name = "Hastur's Robes"
+	catalog_name = "Одеяние Хастура"
 	desc = "Robes not meant to be worn by man."
 	icon_state = "hastur"
 	item_state = "hastur"
@@ -127,6 +133,7 @@
 
 /obj/item/clothing/suit/imperium_monk
 	name = "imperium monk"
+	catalog_name = "Одеяние монаха Империума"
 	desc = "Have YOU killed a xenos today?"
 	icon_state = "imperium_monk"
 	item_state = "imperium_monk"
@@ -156,6 +163,7 @@
 
 /obj/item/clothing/suit/holidaypriest
 	name = "holiday priest"
+	catalog_name = "Праздничное облачение священника"
 	desc = "This is a nice holiday my son."
 	icon_state = "holidaypriest"
 	item_state = "holidaypriest"
@@ -212,6 +220,7 @@
 
 /obj/item/clothing/suit/ianshirt
 	name = "worn shirt"
+	catalog_name = "Поношенная рубашка"
 	desc = "A worn out, curiously comfortable t-shirt with a picture of Ian. You wouldn't go so far as to say it feels like being hugged when you wear it but it's pretty close. Good for sleeping in."
 	icon_state = "ianshirt"
 	item_state = "ianshirt"

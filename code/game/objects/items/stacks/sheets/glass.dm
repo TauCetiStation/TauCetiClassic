@@ -38,6 +38,7 @@ var/global/list/datum/stack_recipe/glass_reinforced_phoron_recipes = list (
  */
 /obj/item/stack/sheet/glass
 	name = "glass"
+	catalog_name = "Лист стекла"
 	desc = "HOLY SHEET! That is a lot of glass."
 	singular_name = "glass sheet"
 	icon_state = "sheet-glass"

@@ -1298,7 +1298,7 @@ var/global/list/obj/machinery/newscaster/allCasters = list() //Global list that 
 		if(C)
 			scanned_user ="[C.registered_name] ([C.assignment])"
 			user_account = get_account(C.associated_account_number)
-			have_license = (C.assignment == "Journalist")
+			have_license = (C.assignment == "Журналист")
 			is_guest = istype(C, /obj/item/weapon/card/id/guest)
 	else
 		var/mob/living/silicon/ai_user = user

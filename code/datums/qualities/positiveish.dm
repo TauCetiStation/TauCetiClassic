@@ -418,7 +418,7 @@
 	desc = "У меня есть знакомый, у которого есть знакомый, который дал вам набор лучшего адвоката."
 	requirement = "Адвокат."
 
-	jobs_required = list("Lawyer")
+	jobs_required = list("Юрист")
 
 /datum/quality/positiveish/bettercallsaul/add_effect(mob/living/carbon/human/H, latespawn)
 	to_chat(H, "<span class='notice'>Ты прихватил с собой ручку и штамп, способные подделывать подпись и печать.</span>")

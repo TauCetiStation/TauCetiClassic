@@ -93,7 +93,7 @@
 /obj/machinery/computer/guestpass/tgui_data(mob/user)
 	var/list/data = list()
 	data["showlogs"] = mode
-	data["scan_name"] = scan ? scan.get_id_label_ru() : FALSE
+	data["scan_name"] = scan ? scan.name : FALSE
 	data["issue_log"] = internal_log ? internal_log : list()
 	data["giv_name"] = giv_name
 	data["reason"] = reason
@@ -177,7 +177,7 @@
 			if(next_print > world.time)
 				return
 			var/number = add_zero("[rand(0, 9999)]", 4)
-			var/entry = "\[[worldtime2text()]] Пропуск №[number]. Сотрудник — [scan.registered_name][scan.assignment ? " ([job_title_ru(scan.assignment)])" : ""]. Получатель — [giv_name]. Основание — [reason]. Права доступа: "
+			var/entry = "\[[worldtime2text()]] Пропуск №[number]. Сотрудник — [scan.registered_name][scan.assignment ? " ([SSjob.name_occupations[scan.assignment]?.title_ru || scan.assignment])" : ""]. Получатель — [giv_name]. Основание — [reason]. Права доступа: "
 			for(var/i in 1 to length(accesses))
 				var/A = accesses[i]
 				if(A)

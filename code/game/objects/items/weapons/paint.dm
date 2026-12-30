@@ -43,32 +43,40 @@ var/global/list/cached_icons = list()
 		P.data["b_color"] = hex2num(copytext(mixedcolor, 6, 8))
 
 /obj/item/weapon/reagent_containers/glass/paint/red
+	catalog_name = "Красная краска"
 	icon_state = "paint_red"
 	paint_type = "red"
 
 /obj/item/weapon/reagent_containers/glass/paint/green
+	catalog_name = "Зелёная краска"
 	icon_state = "paint_green"
 	paint_type = "green"
 
 /obj/item/weapon/reagent_containers/glass/paint/blue
+	catalog_name = "Синяя краска"
 	icon_state = "paint_blue"
 	paint_type = "blue"
 
 /obj/item/weapon/reagent_containers/glass/paint/yellow
+	catalog_name = "Жёлтая краска"
 	icon_state = "paint_yellow"
 	paint_type = "yellow"
 
 /obj/item/weapon/reagent_containers/glass/paint/violet
+	catalog_name = "Фиолетовая краска"
 	icon_state = "paint_violet"
 	paint_type = "violet"
 
 /obj/item/weapon/reagent_containers/glass/paint/black
+	catalog_name = "Чёрная краска"
 	icon_state = "paint_black"
 	paint_type = "black"
 
 /obj/item/weapon/reagent_containers/glass/paint/white
+	catalog_name = "Белая краска"
 	icon_state = "paint_white"
 	paint_type = "white"
 
 /obj/item/weapon/reagent_containers/glass/paint/remover
+	catalog_name = "Средство для снятия краски"
 	paint_type = "remover"

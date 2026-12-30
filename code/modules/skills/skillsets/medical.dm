@@ -20,7 +20,7 @@
 	)
 
 /datum/skillset/doctor/surgeon
-	name = "Surgeon"
+	name = "Хирург"
 	initial_skills = list(
 		/datum/skill/surgery = SKILL_LEVEL_MASTER,
 		/datum/skill/medical = SKILL_LEVEL_PRO,
@@ -29,7 +29,7 @@
 	)
 
 /datum/skillset/doctor/nurse
-	name = "Nurse"
+	name = "Медсестра"
 	initial_skills = list(
 		/datum/skill/surgery = SKILL_LEVEL_TRAINED,
 		/datum/skill/medical = SKILL_LEVEL_MASTER,

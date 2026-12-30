@@ -74,6 +74,7 @@
 
 /obj/item/clothing/accessory/tie/waistcoat
 	name = "waistcoat"
+	catalog_name = "Жилет"
 	desc = "For some classy, murderous fun."
 	icon_state = "waistcoat"
 	slot_flags = SLOT_FLAGS_TIE

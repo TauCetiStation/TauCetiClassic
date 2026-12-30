@@ -1,5 +1,6 @@
 /obj/item/weapon/stock_parts/cell
 	name = "power cell"
+	catalog_name = "Батарея"
 	desc = "A rechargable electrochemical power cell."
 	hitsound = list('sound/items/tools/device_big-hit.ogg')
 	icon = 'icons/obj/power.dmi'
@@ -70,6 +71,7 @@
 
 /obj/item/weapon/stock_parts/cell/high
 	name = "high-capacity power cell"
+	catalog_name = "Батарея повышенной ёмкости"
 	origin_tech = "powerstorage=2"
 	icon_state = "hcell"
 	maxcharge = 10000

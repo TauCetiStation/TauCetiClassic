@@ -204,42 +204,54 @@
 	return ..()
 
 /obj/item/weapon/disk/smartlight_programm/soft
+	catalog_name = "Диск освещения «Мягкий свет»"
 	light_mode = /datum/light_mode/soft
 
 /obj/item/weapon/disk/smartlight_programm/hard
+	catalog_name = "Диск освещения «Жёсткий свет»"
 	light_mode = /datum/light_mode/hard
 
 /obj/item/weapon/disk/smartlight_programm/k4000
+	catalog_name = "Диск освещения 4000 К"
 	light_mode = /datum/light_mode/k4000
 
 /obj/item/weapon/disk/smartlight_programm/k4500
+	catalog_name = "Диск освещения 4500 К"
 	light_mode = /datum/light_mode/k4500
 
 /obj/item/weapon/disk/smartlight_programm/k5000
+	catalog_name = "Диск освещения 5000 К"
 	light_mode = /datum/light_mode/k5000
 
 /obj/item/weapon/disk/smartlight_programm/k5500
+	catalog_name = "Диск освещения 5500 К"
 	light_mode = /datum/light_mode/k5500
 
 /obj/item/weapon/disk/smartlight_programm/shadows_soft
+	catalog_name = "Диск освещения «Мягкие тени»"
 	light_mode = /datum/light_mode/shadows_soft
 
 /obj/item/weapon/disk/smartlight_programm/shadows_hard
+	catalog_name = "Диск освещения «Резкие тени»"
 	light_mode = /datum/light_mode/shadows_hard
 
 /obj/item/weapon/disk/smartlight_programm/code_red
 	light_mode = /datum/light_mode/code_red
 
 /obj/item/weapon/disk/smartlight_programm/blue_night
+	catalog_name = "Диск освещения «Синяя ночь»"
 	light_mode = /datum/light_mode/blue_night
 
 /obj/item/weapon/disk/smartlight_programm/soft_blue
+	catalog_name = "Диск освещения «Мягкий синий»"
 	light_mode = /datum/light_mode/soft_blue
 
 /obj/item/weapon/disk/smartlight_programm/neon
+	catalog_name = "Диск освещения «Неон»"
 	light_mode = /datum/light_mode/neon
 
 /obj/item/weapon/disk/smartlight_programm/neon_dark
+	catalog_name = "Диск освещения «Тёмный неон»"
 	light_mode = /datum/light_mode/neon_dark
 
 /* Language disks and box */

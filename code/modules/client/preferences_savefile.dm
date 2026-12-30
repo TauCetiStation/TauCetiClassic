@@ -915,6 +915,59 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	neutral_quirks = SANITIZE_LIST(neutral_quirks)
 
 	if(!player_alt_titles) player_alt_titles = new()
+	// Existing characters may have saved an old alternate title as their outfit key.
+	for(var/role in player_alt_titles)
+		switch(player_alt_titles[role])
+			if("Android")
+				player_alt_titles[role] = "Андроид"
+			if("Biomechanical Engineer")
+				player_alt_titles[role] = "Инженер-биомеханик"
+			if("Cook")
+				player_alt_titles[role] = "Повар"
+			if("Counselor")
+				player_alt_titles[role] = "Консультант"
+			if("Electrician")
+				player_alt_titles[role] = "Электрик"
+			if("Engine Technician")
+				player_alt_titles[role] = "Техник двигателя"
+			if("Hydroponicist")
+				player_alt_titles[role] = "Специалист по гидропонике"
+			if("Journalist")
+				player_alt_titles[role] = "Журналист"
+			if("Lawyer")
+				player_alt_titles[role] = "Юрист"
+			if("Maintenance Technician")
+				player_alt_titles[role] = "Техник по обслуживанию"
+			if("Mechatronic Engineer")
+				player_alt_titles[role] = "Инженер-мехатроник"
+			if("Microbiologist")
+				player_alt_titles[role] = "Микробиолог"
+			if("Nurse")
+				player_alt_titles[role] = "Медсестра"
+			if("Paranormal Investigator")
+				player_alt_titles[role] = "Исследователь паранормальных явлений"
+			if("Pathologist")
+				player_alt_titles[role] = "Патологоанатом"
+			if("Pharmacist")
+				player_alt_titles[role] = "Фармацевт"
+			if("Phoron Researcher")
+				player_alt_titles[role] = "Исследователь форона"
+			if("Private Eye")
+				player_alt_titles[role] = "Частный детектив"
+			if("Psychologist")
+				player_alt_titles[role] = "Психолог"
+			if("Robot")
+				player_alt_titles[role] = "Робот"
+			if("Stylist")
+				player_alt_titles[role] = "Стилист"
+			if("Surgeon")
+				player_alt_titles[role] = "Хирург"
+			if("Test Subject")
+				player_alt_titles[role] = "Подопытный"
+			if("Vice Officer")
+				player_alt_titles[role] = "Офицер полиции нравов"
+			if("Waiter")
+				player_alt_titles[role] = "Официант"
 	if(!organ_data) src.organ_data = list()
 	if(!ipc_head) src.ipc_head = "Default"
 	if(!be_role) src.be_role = list()
@@ -922,7 +975,14 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	if(!home_system) home_system = "None"
 	if(!citizenship) citizenship = "None"
-	if(!insurance)   insurance = INSURANCE_STANDARD
+	// Accept insurance IDs written by older character saves.
+	switch(insurance)
+		if("None")
+			insurance = INSURANCE_NONE
+		if("Premium")
+			insurance = INSURANCE_PREMIUM
+		if("Standard", null, "")
+			insurance = INSURANCE_STANDARD
 	if(!faction)     faction =     "None"
 	if(!religion)    religion =    "None"
 	if(!vox_rank)    vox_rank =    "Larva"

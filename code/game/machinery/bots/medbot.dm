@@ -4,7 +4,7 @@
 
 
 /obj/machinery/bot/medbot
-	name = "Medibot"
+	name = "Медбот"
 	desc = "Маленький робо-доктор. Он выглядит озадаченно."
 	icon = 'icons/obj/aibots.dmi'
 	icon_state = "medibot0"
@@ -38,7 +38,7 @@
 	var/shut_up = 0 //self explanatory :)
 
 /obj/machinery/bot/medbot/mysterious
-	name = "Mysterious Medibot"
+	name = "Загадочный медбот"
 	desc = "Медибот-загадка международного уровня."
 	skin = "bezerk"
 	treatment_oxy = "dexalinp"
@@ -52,7 +52,7 @@
 	icon = 'icons/obj/aibots.dmi'
 	icon_state = "firstaid_arm"
 	var/build_step = 0
-	var/created_name = "Medibot" //To preserve the name if it's a unique medbot I guess
+	var/created_name = "Медбот" //To preserve the name if it's a unique medbot I guess
 	var/skin = null //Same as medbot, set to tox or ointment for the respective kits.
 	w_class = SIZE_SMALL
 
@@ -564,7 +564,7 @@
 
 /obj/item/weapon/firstaid_arm_assembly/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/weapon/pen))
-		var/t = sanitize_safe(input(user, "Enter new robot name", name, input_default(created_name)), MAX_NAME_LEN)
+		var/t = sanitize_safe(input(user, "Введите новое имя робота.", name, input_default(created_name)), MAX_NAME_LEN)
 		if(!t)
 			return
 		if(!user.Adjacent(src))
@@ -587,7 +587,7 @@
 			if(isprox(I))
 				qdel(I)
 				build_step++
-				to_chat(user, "<span class='notice'>You complete the Medibot! Beep boop.</span>")
+				to_chat(user, "<span class='notice'>Медбот собран! Бип-буп.</span>")
 				var/turf/T = get_turf(src)
 				var/obj/machinery/bot/medbot/S = new /obj/machinery/bot/medbot(T)
 				S.skin = skin

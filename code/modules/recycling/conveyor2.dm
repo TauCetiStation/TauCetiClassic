@@ -304,6 +304,7 @@
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "conveyor0"
 	name = "conveyor belt assembly"
+	catalog_name = "Секция конвейера"
 	desc = "A conveyor belt assembly."
 	w_class = SIZE_NORMAL
 	m_amt = 1200
@@ -333,6 +334,7 @@
 
 /obj/item/conveyor_switch_construct
 	name = "conveyor switch assembly"
+	catalog_name = "Переключатель конвейера"
 	desc = "A conveyor control switch assembly."
 	icon = 'icons/obj/recycling.dmi'
 	icon_state = "switch-off"
@@ -362,4 +364,5 @@
 
 /obj/item/weapon/paper/conveyor
 	name = "paper- 'Nano-it-up U-build series, #9: Build your very own conveyor belt, in SPACE'"
+	catalog_name = "Инструкция по сборке конвейера"
 	info = "<h1>Congratulations!</h1><p>You are now the proud owner of the best conveyor set available for space mail order! We at Nano-it-up know you love to prepare your own structures without wasting time, so we have devised a special streamlined assembly procedure that puts all other mail-order products to shame!</p><p>Firstly, you need to link the conveyor switch assembly to each of the conveyor belt assemblies. After doing so, you simply need to install the belt assemblies onto the floor, et voila, belt built. Our special Nano-it-up smart switch will detected any linked assemblies as far as the eye can see! This convenience, you can only have it when you Nano-it-up. Stay nano!</p>"

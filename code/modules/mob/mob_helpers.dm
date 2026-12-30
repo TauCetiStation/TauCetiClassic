@@ -490,7 +490,7 @@ var/global/list/intents = list(INTENT_HELP, INTENT_PUSH, INTENT_GRAB, INTENT_HAR
 		if(check_records && !R)
 			threatcount += 4
 
-		if(check_arrest && R && (R.fields["criminal"] == "*Arrest*"))
+		if(check_arrest && R && (R.fields["criminal"] == "*Арестовать*"))
 			threatcount += 4
 
 	return threatcount

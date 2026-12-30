@@ -5,6 +5,7 @@
 
 /datum/job/blueshield
 	title = JOB_BLUESHIELD
+	title_ru = "Офицер «Синего щита»"
 	departments = list(DEP_SPECIAL)
 	order = CREW_INTEND_EMPLOYEE(1)
 	total_positions = 1
@@ -30,6 +31,7 @@
 
 /datum/job/lawyer
 	title = JOB_LAWYER
+	title_ru = "Агент внутренних дел"
 	departments = list(DEP_SPECIAL)
 	order = CREW_INTEND_EMPLOYEE(2)
 	title = "Internal Affairs Agent"

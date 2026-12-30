@@ -209,6 +209,7 @@
 
 /obj/item/ammo_casing/caseless/rocket/anti_singulo
 	name = "AS rocket shell"
+	catalog_name = "Ракета для уничтожения сингулярности"
 	desc = "Ракета особого типа, предназначенная для разрушения гравитационных сингулярностей с помощью манипуляций с блюспейс пространством."
 	icon_state = "rocket-as"
 	projectile_type = /obj/item/projectile/anti_singulo

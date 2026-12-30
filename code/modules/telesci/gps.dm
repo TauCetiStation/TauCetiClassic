@@ -23,8 +23,6 @@ var/global/list/GPS_list = list()
 	var/tracking = FALSE
 	/// The tag that is visible to other GPSes.
 	var/gpstag = "COM0"
-	/// Preserve the untagged forms when the player changes the label more than once.
-	var/list/base_cases
 	/// Whether to only list signals that are on the same Z-level.
 	var/same_z = FALSE
 	/// Whether the GPS should only show up to GPSes on the same Z-level.
@@ -37,18 +35,8 @@ var/global/list/GPS_list = list()
 /obj/item/device/gps/atom_init()
 	. = ..()
 	GPS_list.Add(src)
-	base_cases = cases
-	update_gps_label()
+	name = "[C_CASE(src, NOMINATIVE_CASE)] ([gpstag])"
 	update_icon()
-
-/obj/item/device/gps/proc/update_gps_label()
-	name = "global positioning system ([gpstag])"
-	cases = base_cases.Copy()
-	for(var/i in 1 to length(cases))
-		cases[i] += " ([gps_label()])"
-
-/obj/item/device/gps/proc/gps_label()
-	return gpstag == "Eerie Signal" ? "Зловещий сигнал" : gpstag
 
 /obj/item/device/gps/Destroy()
 	GPS_list.Remove(src)
@@ -77,9 +65,9 @@ var/global/list/GPS_list = list()
 	tracking = !tracking
 	update_icon()
 	if(tracking)
-		to_chat(user, "[C_CASE(src, NOMINATIVE_CASE)] включён. Другие навигаторы видят его сигнал.")
+		to_chat(user, "[name] включён. Другие навигаторы видят его сигнал.")
 	else
-		to_chat(user, "[C_CASE(src, NOMINATIVE_CASE)] выключен. Другие навигаторы больше не видят его сигнал.")
+		to_chat(user, "[name] выключен. Другие навигаторы больше не видят его сигнал.")
 	SStgui.update_uis(src)
 
 /obj/item/device/gps/tgui_data(mob/user)
@@ -116,7 +104,7 @@ var/global/list/GPS_list = list()
 		if((G.local || same_z) && (GT.z != T.z))
 			continue
 
-		var/list/signal = list("tag" = G.gps_label(), "area" = null, "position" = null)
+		var/list/signal = list("tag" = G.gpstag, "area" = null, "position" = null)
 		if(!G.emped)
 			var/area/signal_area = get_area(G)
 			signal["area"] = signal_area ? C_CASE(signal_area, NOMINATIVE_CASE) : null
@@ -148,7 +136,7 @@ var/global/list/GPS_list = list()
 			if(!length(newtag) || gpstag == newtag)
 				return
 			gpstag = newtag
-			update_gps_label()
+			name = "[C_CASE(src, NOMINATIVE_CASE)] ([gpstag])"
 		if("toggle")
 			AltClick(usr)
 			return FALSE
@@ -190,7 +178,7 @@ var/global/list/GPS_list = list()
 	icon_state = null
 	flags = ABSTRACT
 	local = TRUE
-	gpstag = "Eerie Signal"
+	gpstag = "Зловещий сигнал"
 	desc = "Если вы видите этот предмет, сообщите разработчикам."
 	invisibility = INVISIBILITY_MAXIMUM
 

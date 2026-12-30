@@ -149,6 +149,7 @@
 //Janitor tank
 /obj/item/weapon/reagent_containers/watertank_backpack/janitor
 	name = "backpack water tank"
+	catalog_name = "Ранцевый бак для воды"
 	desc = "A janitorial watertank backpack with nozzle to clean dirt and graffiti."
 	icon_state = "waterbackpackjani"
 	item_state = "waterbackpackjani"

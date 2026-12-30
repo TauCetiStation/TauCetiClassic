@@ -1,5 +1,6 @@
 /obj/item/clothing/head/helmet
 	name = "helmet"
+	catalog_name = "Шлем"
 	desc = "Standard Security gear. Protects the head from impacts."
 	icon_state = "helmet"
 	flags = HEADCOVERSEYES
@@ -94,6 +95,7 @@
 
 /obj/item/clothing/head/helmet/riot
 	name = "riot helmet"
+	catalog_name = "Противоударный шлем"
 	desc = "It's a helmet specifically designed to protect against close range attacks."
 	icon_state = "riot"
 	item_state = "helmet"
@@ -131,6 +133,7 @@
 
 /obj/item/clothing/head/helmet/bulletproof
 	name = "bulletproof helmet"
+	catalog_name = "Пуленепробиваемый шлем"
 	desc = "A bulletproof security helmet that excels in protecting the wearer against traditional projectile weaponry and explosives to a minor extent."
 	icon_state = "bulletproof"
 	armor = list(melee = 10, bullet = 80, laser = 20,energy = 20, bomb = 35, bio = 0, rad = 0)
@@ -138,6 +141,7 @@
 
 /obj/item/clothing/head/helmet/laserproof
 	name = "ablative helmet"
+	catalog_name = "Абляционный шлем"
 	desc = "A ablative security helmet that excels in protecting the wearer against energy and laser projectiles."
 	icon_state = "laserproof"
 	armor = list(melee = 10, bullet = 10, laser = 65,energy = 75, bomb = 0, bio = 0, rad = 0)
