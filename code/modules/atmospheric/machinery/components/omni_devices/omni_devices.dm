@@ -3,6 +3,8 @@
 //--------------------------------------------
 /obj/machinery/atmospherics/components/omni
 	name = "omni device"
+	cases = list("универсальное устройство", "универсального устройства", "универсальному устройству", "универсальное устройство", "универсальным устройством", "универсальном устройстве")
+	gender = NEUTER
 	icon = 'icons/atmos/omni_devices.dmi'
 	icon_state = "base"
 	use_power = IDLE_POWER_USE
@@ -35,12 +37,16 @@
 		switch(d)
 			if(NORTH)
 				new_port.mode = tag_north
+				new_port.port_name = "Север"
 			if(SOUTH)
 				new_port.mode = tag_south
+				new_port.port_name = "Юг"
 			if(EAST)
 				new_port.mode = tag_east
+				new_port.port_name = "Восток"
 			if(WEST)
 				new_port.mode = tag_west
+				new_port.port_name = "Запад"
 		if(new_port.mode > 0)
 			initialize_directions |= d
 		ports += new_port
@@ -89,16 +95,16 @@
 	var/datum/gas_mixture/env_air = loc.return_air()
 
 	if ((int_pressure - env_air.return_pressure()) > 2 * ONE_ATMOSPHERE)
-		to_chat(user, "<span class='warning'>You cannot unwrench \the [src], it is too exerted due to internal pressure.</span>")
+		to_chat(user, "<span class='warning'>Слишком высокое внутреннее давление. Нельзя отсоединить [CASE(src, ACCUSATIVE_CASE)].</span>")
 		add_fingerprint(user)
 		return TRUE
 	if(user.is_busy()) return
-	to_chat(user, "<span class='notice'>You begin to unfasten \the [src]...</span>")
+	to_chat(user, "<span class='notice'>Вы начинаете отсоединять [CASE(src, ACCUSATIVE_CASE)]...</span>")
 	if(W.use_tool(src, user, 40, volume = 50, quality = QUALITY_WRENCHING))
 		user.visible_message(
-			"<span class='notice'>\The [user] unfastens \the [src].</span>",
-			"<span class='notice'>You have unfastened \the [src].</span>",
-			"You hear a ratchet.")
+			"<span class='notice'>[user] отсоединяет [CASE(src, ACCUSATIVE_CASE)].</span>",
+			"<span class='notice'>Вы отсоединяете [CASE(src, ACCUSATIVE_CASE)].</span>",
+			"Вы слышите щелчки трещотки.")
 		new /obj/item/pipe(loc, null, null, src)
 		qdel(src)
 

@@ -20,6 +20,7 @@
 /datum/omni_port
 	var/obj/machinery/atmospherics/components/omni/master
 	var/dir
+	var/port_name
 	var/update = 1
 	var/mode = 0
 	var/concentration = 0

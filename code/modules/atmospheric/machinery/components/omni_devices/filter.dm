@@ -3,6 +3,8 @@
 //--------------------------------------------
 /obj/machinery/atmospherics/components/omni/filter
 	name = "omni gas filter"
+	cases = list("универсальный газовый фильтр", "универсального газового фильтра", "универсальному газовому фильтру", "универсальный газовый фильтр", "универсальным газовым фильтром", "универсальном газовом фильтре")
+	gender = MALE
 	icon_state = "map_filter"
 
 	var/list/gas_filters = new()
@@ -101,7 +103,7 @@
 	ui = nanomanager.try_update_ui(user, src, ui_key, ui, data)
 
 	if (!ui)
-		ui = new(user, src, ui_key, "omni_filter.tmpl", "Omni Filter Control", 330, 330)
+		ui = new(user, src, ui_key, "omni_filter.tmpl", C_CASE(src, NOMINATIVE_CASE), 330, 330)
 		ui.set_initial_data(data)
 
 		ui.open()
@@ -128,10 +130,19 @@
 			if(ATM_OUTPUT)
 				output = 1
 				filter = 0
-			if(ATM_O2 to ATM_N2O)
-				f_type = mode_send_switch(P.mode)
+			if(ATM_O2)
+				f_type = "Кислород"
+			if(ATM_N2)
+				f_type = "Азот"
+			if(ATM_CO2)
+				f_type = "Углекислый газ"
+			if(ATM_P)
+				f_type = "Форон"
+			if(ATM_N2O)
+				f_type = "Закись азота"
 
 		portData[++portData.len] = list("dir" = dir_name(P.dir, capitalize = 1), \
+										"port_name" = P.port_name, \
 										"input" = input, \
 										"output" = output, \
 										"filter" = filter, \
@@ -144,21 +155,6 @@
 		data["last_flow_rate"] = round(last_flow_rate * 10)
 
 	return data
-
-/obj/machinery/atmospherics/components/omni/filter/proc/mode_send_switch(mode = ATM_NONE)
-	switch(mode)
-		if(ATM_O2)
-			return "Oxygen"
-		if(ATM_N2)
-			return "Nitrogen"
-		if(ATM_CO2)
-			return "Carbon Dioxide"
-		if(ATM_P)
-			return "Phoron" //*cough* Plasma *cough*
-		if(ATM_N2O)
-			return "Nitrous Oxide"
-		else
-			return null
 
 /obj/machinery/atmospherics/components/omni/filter/Topic(href, href_list)
 	if(!..())
@@ -179,12 +175,12 @@
 	if(configuring && !use_power)
 		switch(href_list["command"])
 			if("set_flow_rate")
-				var/new_flow_rate = input(usr,"Enter new flow rate limit (0-[max_flow_rate]L/s)", "Flow Rate Control", set_flow_rate) as num
+				var/new_flow_rate = input(usr,"Укажите предельный расход газа от 0 до [max_flow_rate] л/с.", "Настройка расхода", set_flow_rate) as num
 				set_flow_rate = between(0, new_flow_rate, max_flow_rate)
 			if("switch_mode")
 				switch_mode(dir_flag(href_list["dir"]), mode_return_switch(href_list["mode"]))
 			if("switch_filter")
-				var/new_filter = input(usr,"Select filter mode:","Change filter",href_list["mode"]) in list("None", "Oxygen", "Nitrogen", "Carbon Dioxide", "Phoron", "Nitrous Oxide")
+				var/new_filter = input(usr,"Какой газ отфильтровать?","Настройка фильтра",href_list["mode"]) in list("Нет", "Кислород", "Азот", "Углекислый газ", "Форон", "Закись азота")
 				switch_filter(dir_flag(href_list["dir"]), mode_return_switch(new_filter))
 
 	update_icon()
@@ -193,21 +189,21 @@
 
 /obj/machinery/atmospherics/components/omni/filter/proc/mode_return_switch(mode)
 	switch(mode)
-		if("Oxygen")
+		if("Кислород")
 			return ATM_O2
-		if("Nitrogen")
+		if("Азот")
 			return ATM_N2
-		if("Carbon Dioxide")
+		if("Углекислый газ")
 			return ATM_CO2
-		if("Phoron")
+		if("Форон")
 			return ATM_P
-		if("Nitrous Oxide")
+		if("Закись азота")
 			return ATM_N2O
 		if("in")
 			return ATM_INPUT
 		if("out")
 			return ATM_OUTPUT
-		if("None")
+		if("Нет")
 			return ATM_NONE
 		else
 			return null
