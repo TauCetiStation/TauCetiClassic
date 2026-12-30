@@ -1,5 +1,7 @@
 /obj/machinery/computer/fusion_core_control
 	name = "R-UST Mk. 8 core control"
+	cases = list("консоль управления реактором R-UST Mk. 8", "консоли управления реактором R-UST Mk. 8", "консоли управления реактором R-UST Mk. 8", "консоль управления реактором R-UST Mk. 8", "консолью управления реактором R-UST Mk. 8", "консоли управления реактором R-UST Mk. 8")
+	gender = FEMALE
 	icon = 'icons/obj/machines/power/fusion.dmi'
 	icon_state = "core_control"
 	light_color = COLOR_ORANGE
@@ -11,7 +13,7 @@
 
 /obj/machinery/computer/fusion_core_control/attackby(obj/item/thing, mob/user)
 	if(ispulsing(thing))
-		var/new_ident = sanitize_safe(input("Enter a new ident tag.", "Core Control", input_default(id_tag)) as null|text, MAX_LNAME_LEN)
+		var/new_ident = sanitize_safe(input("Введите новую метку устройства.", "Управление реактором", input_default(id_tag)) as null|text, MAX_LNAME_LEN)
 		if(new_ident && user.Adjacent(src))
 			id_tag = new_ident
 			cur_viewed_device = null
@@ -56,7 +58,7 @@
 
 			for(var/reagent in cur_viewed_device.owned_field.reactants)
 				reagents[++reagents.len] = list(
-					"name" = reagent,
+					"name" = gas_data.name[reagent] ? gas_data.name[reagent] : reagent,
 					"amount" = cur_viewed_device.owned_field.reactants[reagent]
 					)
 
@@ -101,7 +103,7 @@
 
 	ui = nanomanager.try_update_ui(user, src, ui_key, ui, data)
 	if (!ui)
-		ui = new(user, src, ui_key, "fusion_control.tmpl", name, 540, 550)
+		ui = new(user, src, ui_key, "fusion_control.tmpl", C_CASE(src, NOMINATIVE_CASE), 540, 550)
 		ui.set_initial_data(data)
 		ui.open()
 		ui.set_auto_update(1)
@@ -132,7 +134,7 @@
 	else if(href_list["str"])
 		var/val = text2num(href_list["str"])
 		if(!val) //Value is 0, which is manual entering.
-			cur_viewed_device.set_strength(input("Enter the new field power density (W.m^-3)", "Fusion Control", cur_viewed_device.field_strength) as num)
+			cur_viewed_device.set_strength(input("Задайте плотность мощности поля (Вт/м³).", "Управление реактором", cur_viewed_device.field_strength) as num)
 		else
 			cur_viewed_device.set_strength(cur_viewed_device.field_strength + val)
 		updateUsrDialog()
