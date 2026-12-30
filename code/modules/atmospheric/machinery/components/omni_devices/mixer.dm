@@ -3,6 +3,8 @@
 //--------------------------------------------
 /obj/machinery/atmospherics/components/omni/mixer
 	name = "omni gas mixer"
+	cases = list("универсальный газовый смеситель", "универсального газового смесителя", "универсальному газовому смесителю", "универсальный газовый смеситель", "универсальным газовым смесителем", "универсальном газовом смесителе")
+	gender = MALE
 	icon_state = "map_mixer"
 
 	use_power = IDLE_POWER_USE
@@ -140,7 +142,7 @@
 	ui = nanomanager.try_update_ui(user, src, ui_key, ui, data)
 
 	if (!ui)
-		ui = new(user, src, ui_key, "omni_mixer.tmpl", "Omni Mixer Control", 360, 330)
+		ui = new(user, src, ui_key, "omni_mixer.tmpl", C_CASE(src, NOMINATIVE_CASE), 360, 330)
 		ui.set_initial_data(data)
 
 		ui.open()
@@ -165,6 +167,7 @@
 				output = 1
 
 		portData[++portData.len] = list("dir" = dir_name(P.dir, capitalize = 1), \
+										"port_name" = P.port_name, \
 										"concentration" = P.concentration, \
 										"input" = input, \
 										"output" = output, \
@@ -197,7 +200,7 @@
 	if(configuring && !use_power)
 		switch(href_list["command"])
 			if("set_flow_rate")
-				var/new_flow_rate = input(usr,"Enter new flow rate limit (0-[max_flow_rate]L/s)","Flow Rate Control",set_flow_rate) as num
+				var/new_flow_rate = input(usr,"Укажите предельный расход газа от 0 до [max_flow_rate] л/с.","Настройка расхода",set_flow_rate) as num
 				set_flow_rate = between(0, new_flow_rate, max_flow_rate)
 			if("switch_mode")
 				switch_mode(dir_flag(href_list["dir"]), href_list["mode"])
@@ -272,7 +275,7 @@
 	if(non_locked < 1)
 		return
 
-	var/new_con = (input(usr,"Enter a new concentration (0-[round(remain_con * 100, 0.5)])%", "Concentration control", min(remain_con, old_con) * 100) as num) / 100
+	var/new_con = (input(usr,"Укажите долю газа в смеси от 0 до [round(remain_con * 100, 0.5)] %.", "Состав смеси", min(remain_con, old_con) * 100) as num) / 100
 
 	//cap it between 0 and the max remaining concentration
 	new_con = between(0, new_con, remain_con)

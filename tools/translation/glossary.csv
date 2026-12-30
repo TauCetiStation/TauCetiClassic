@@ -734,6 +734,7 @@ Communications Relay,коммуникационное отделанное ре�
 compost,компост,Объект,/obj/item/nutrient/compost,code/game/objects/structures/composter.dm,компоста,компосту,компост,компостом,компосте,,
 composter,компостер,Объект,/obj/structure/composter,code/game/objects/structures/composter.dm,компостера,компостеру,компостер,компостером,компостере,,
 compressed matter cardridge,картридж сжатой материи,Экспорт,/datum/export/rcd_ammo,code/modules/cargo/exports/tools.dm,,,,,,,
+Concentration,Доля,Газовый смеситель,concentration,nano/templates/omni_mixer.tmpl,,,,,,,Доля газа на входе в процентах.
 Condiment supply crate,Приправы,Поставка,/datum/supply_pack/condiments,code/modules/cargo/packs.dm,,,,,,,
 Conference Room,Зал собраний глав,Камера,c_tag,maps/boxstation/boxstation.dmm,,,,,,,
 Construction Area,строительная площадка,Объект,/area/station/construction,code/game/area/station_areas.dm,строительной площадки,строительной площадке,строительная площадка,строительной площадке,строительной площадке,,
@@ -1438,6 +1439,7 @@ liver,печень,Объект,/obj/item/organ/internal/liver,code/modules/surg
 lizard hide,шкура ящерицы,Экспорт,/datum/export/stack/skin/lizard,code/modules/cargo/exports/sheets.dm,,,,,,,
 Local Sector,Этот сектор,GPS,,tgui/packages/tgui/interfaces/GPS.js,,,,,,,
 Location,Координаты,Датчики экипажа,,tgui/packages/tgui/interfaces/CrewMonitor.tsx,,,,,,,
+Lock,Фикс.,Газовый смеситель,con_lock,nano/templates/omni_mixer.tmpl,,,,,,,Фиксация доли газа при перераспределении смеси.
 Lock Console,Заблокировать консоль,Импланты,lock,code/game/machinery/computer/prisoner.dm,,,,,,,
 lockbox of Loyalty implants,Защищённый футляр с имплантами лояльности,Предмет,/obj/item/weapon/storage/lockbox/loyalty,code/game/objects/items/weapons/storage/lockbox.dm,,,,,,,
 lockbox of Mind Shields implants,Защищённый футляр с имплантами защиты разума,Предмет,/obj/item/weapon/storage/lockbox/mind_shields,code/game/objects/items/weapons/storage/lockbox.dm,,,,,,,
@@ -1769,6 +1771,7 @@ Officer Shuttle,шаттл офицеров,Объект,/area/shuttle/officer,c
 olive,оливковый,Объект,/datum/skin_tone/olive,code/modules/mob/living/carbon/human/skin_tone.dm,оливкового,оливковому,оливковый,оливковым,оливковом,,
 omni device,универсальное устройство,Объект,/obj/machinery/atmospherics/components/omni,code/modules/atmospheric/machinery/components/omni_devices/omni_devices.dm,универсального устройства,универсальному устройству,универсальное устройство,универсальным устройством,универсальном устройстве,,
 omni gas filter,универсальный газовый фильтр,Объект,/obj/machinery/atmospherics/components/omni/filter,code/modules/atmospheric/machinery/components/omni_devices/filter.dm,универсального газового фильтра,универсальному газовому фильтру,универсальный газовый фильтр,универсальным газовым фильтром,универсальном газовом фильтре,,
+omni gas mixer,универсальный газовый смеситель,Объект,/obj/machinery/atmospherics/components/omni/mixer,code/modules/atmospheric/machinery/components/omni_devices/mixer.dm,универсального газового смесителя,универсальному газовому смесителю,универсальный газовый смеситель,универсальным газовым смесителем,универсальном газовом смесителе,,
 Online shop,«ГрузТорг»,Термин,,code/__DEFINES/misc.dm,,,,,,,
 Operating Computer,монитор операционного стола,Объект,/obj/machinery/computer/operating,code/game/machinery/computer/Operating.dm,монитора операционного стола,монитору операционного стола,монитор операционного стола,монитором операционного стола,мониторе операционного стола,,
 Operating Storage,склад операционных,Объект,/area/station/medical/surgerystorage,code/game/area/gamma_areas.dm,склада операционных,складу операционных,склад операционных,складом операционных,складе операционных,,
