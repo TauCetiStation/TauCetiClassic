@@ -369,7 +369,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/civilian/cold_room
 	name = "Cold Room"
-	cases = list("холодильная камера", "холодильной камеры", "холодильной камере", "холодильную камеру", "холодильной камерой","холодильной камере")
+	cases = list("холодильная камера", "холодильной камеры", "холодильной камере", "холодильную камеру", "холодильной камерой", "холодильной камере")
 	icon_state = "coldroom"
 	sound_environment = SOUND_AREA_LARGE_METALLIC
 
