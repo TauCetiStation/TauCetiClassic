@@ -57535,7 +57535,10 @@
 "cbT" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor,
+/turf/simulated/floor{
+	dir = 1;
+	icon_state = "greencorner"
+	},
 /area/station/civilian/garden)
 "cbV" = (
 /obj/machinery/door/airlock/atmos{
@@ -77294,7 +77297,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor{
-	dir = 1;
+	dir = 8;
 	icon_state = "greencorner"
 	},
 /area/station/civilian/garden)
@@ -78270,7 +78273,10 @@
 "kbx" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor,
+/turf/simulated/floor{
+	dir = 8;
+	icon_state = "green"
+	},
 /area/station/civilian/garden)
 "kcb" = (
 /obj/structure/window/thin/reinforced{
@@ -84986,8 +84992,8 @@
 	dir = 8
 	},
 /turf/simulated/floor{
-	dir = 8;
-	icon_state = "green"
+	dir = 1;
+	icon_state = "greencorner"
 	},
 /area/station/civilian/garden)
 "qDA" = (
@@ -89667,7 +89673,10 @@
 /obj/machinery/hologram/holopad,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor,
+/turf/simulated/floor{
+	dir = 8;
+	icon_state = "green"
+	},
 /area/station/civilian/garden)
 "wcU" = (
 /obj/structure/cable{
