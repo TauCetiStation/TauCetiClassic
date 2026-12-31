@@ -6640,6 +6640,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"js-yaml@npm:^4.3.3":
+  version: 4.3.3
+  resolution: "js-yaml@npm:4.3.3"
+  dependencies:
+    argparse: "npm:^2.0.1"
+  bin:
+    js-yaml: bin/js-yaml.js
+  checksum: 10/9ca248ec6f9ca5045a0bf5700945c317cc51c29d0a50fafa87ea2090603ca7203c08a7dfa625d78253d84aec3b5b6702ad1d3eea80a2442a75826c8405f2d150
+  languageName: node
+  linkType: hard
+
 "jsbn@npm:~0.1.0":
   version: 0.1.1
   resolution: "jsbn@npm:0.1.1"
@@ -9079,7 +9090,7 @@ __metadata:
     highlight.js: "npm:^11.10.0"
     inferno: "npm:^8.2.3"
     inferno-vnode-flags: "npm:^8.2.3"
-    js-yaml: "npm:^4.1.0"
+    js-yaml: "npm:^4.3.3"
     prop-types: "npm:^15.8.1"
     tgui-dev-server: "workspace:*"
     tgui-polyfill: "workspace:*"
