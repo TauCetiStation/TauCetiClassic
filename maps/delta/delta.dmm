@@ -19216,7 +19216,7 @@
 	},
 /area/station/engineering/chiefs_office)
 "bgI" = (
-/obj/machinery/shieldwallgen,
+/obj/machinery/power/shieldwallgen,
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
 "bgO" = (
@@ -27529,7 +27529,7 @@
 	},
 /area/station/hallway/primary/central)
 "cZC" = (
-/obj/machinery/shieldwallgen,
+/obj/machinery/power/shieldwallgen,
 /turf/simulated/floor{
 	icon_state = "graychoco"
 	},
@@ -42191,7 +42191,7 @@
 "gEa" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/shieldwallgen,
+/obj/machinery/power/shieldwallgen,
 /turf/simulated/floor{
 	icon_state = "graychoco"
 	},
@@ -43537,7 +43537,7 @@
 	},
 /area/station/engineering/atmos/atmos_office)
 "gUX" = (
-/obj/machinery/shieldwallgen,
+/obj/machinery/power/shieldwallgen,
 /obj/effect/decal/turf_decal/alpha/yellow{
 	icon_state = "delivery"
 	},
@@ -47234,6 +47234,7 @@
 	name = "Station Intercom (General)";
 	pixel_y = 22
 	},
+/obj/structure/composter,
 /turf/simulated/floor/grass,
 /area/station/civilian/kitchen)
 "hMC" = (
@@ -51465,7 +51466,7 @@
 	},
 /area/station/tcommsat/chamber)
 "iNc" = (
-/obj/structure/flora/junglebush/large,
+/obj/structure/composter,
 /turf/simulated/floor/grass,
 /area/station/civilian/kitchen)
 "iNg" = (
@@ -64065,7 +64066,7 @@
 /area/station/maintenance/atmos)
 "lKX" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/shieldwallgen,
+/obj/machinery/power/shieldwallgen,
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
 "lLc" = (
@@ -86901,7 +86902,7 @@
 "rqc" = (
 /obj/effect/decal/cleanable/cobweb,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/shieldwallgen,
+/obj/machinery/power/shieldwallgen,
 /turf/simulated/floor/plating,
 /area/station/storage/emergency2)
 "rqe" = (
@@ -90334,7 +90335,7 @@
 	},
 /area/station/cargo/storage)
 "seV" = (
-/obj/machinery/shieldwallgen,
+/obj/machinery/power/shieldwallgen,
 /obj/structure/cable{
 	d2 = 4;
 	icon_state = "0-4"
@@ -98912,7 +98913,7 @@
 /turf/simulated/floor,
 /area/station/maintenance/engineering)
 "unh" = (
-/obj/machinery/shieldwallgen,
+/obj/machinery/power/shieldwallgen,
 /obj/structure/cable{
 	d2 = 4;
 	icon_state = "0-4"
@@ -110567,6 +110568,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
+/obj/structure/flora/ausbushes/sunnybush{
+	pixel_x = -12;
+	pixel_y = 16
+	},
 /turf/simulated/floor/grass,
 /area/station/civilian/kitchen)
 "xoQ" = (
@@ -113315,7 +113320,7 @@
 /turf/simulated/floor/engine/carbon_dioxide,
 /area/station/engineering/atmos)
 "xUW" = (
-/obj/machinery/shieldwallgen,
+/obj/machinery/power/shieldwallgen,
 /obj/machinery/light/smart{
 	dir = 4
 	},
@@ -113370,11 +113375,7 @@
 /obj/machinery/alarm{
 	pixel_y = -32
 	},
-/obj/structure/flora/ausbushes/sunnybush{
-	pixel_x = -12;
-	pixel_y = 16
-	},
-/obj/structure/flora/ausbushes/leafybush,
+/obj/structure/flora/junglebush/large,
 /turf/simulated/floor/grass,
 /area/station/civilian/kitchen)
 "xVp" = (

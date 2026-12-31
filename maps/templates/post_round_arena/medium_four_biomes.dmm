@@ -1386,7 +1386,7 @@
 	},
 /area/custom/arena)
 "Zg" = (
-/obj/item/snowball{
+/obj/item/weapon/reagent_containers/food/snacks/snowball{
 	throwforce = 20
 	},
 /turf/unsimulated/floor/snow,

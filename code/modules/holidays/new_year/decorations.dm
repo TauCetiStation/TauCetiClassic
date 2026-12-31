@@ -86,44 +86,111 @@
 	update_garland()
 
 // Tinsels
-/obj/item/decoration/tinsel
-	name = "tinsel"
-	desc = "What's this? What's this? There's color everywhere!"
-	icon = 'icons/holidays/new_year/tinsel.dmi'
-	icon_state = "1"
-	var/variations = 20
-	var/random = TRUE
+/obj/item/taperoll/tinsel
+	name = "new year tinsel"
+	cases = list("моток новогодней гирлянды", "мотка новогодней гирлянды", "мотку новогодней гирлянды", "моток новогодней гирлянды", "мотком новогодней гирлянды", "мотке новогодней гирлянды")
+	desc = "Смотри! Смотри! Кругом белым-бело. Гляди, как ясно и светло!"
+	icon = 'icons/holidays/new_year/decorations.dmi'
+	icon_state = "tinsel_start"
+	tape_type = /obj/effect/ebeam/tinsel
+	icon_base = "tinsel"
 
-/obj/item/decoration/tinsel/atom_init()
-	. = ..()
-	if(random)
-		icon_state = "[rand(1, variations)]"
-
-/obj/item/decoration/tinsel/attack_self(mob/user)
-	. = ..()
-	if(user.is_busy())
+/obj/item/taperoll/tinsel/create_beam(mob/user, turf/From, turf/To)
+	var/datum/beam/beam = From.Beam(To, tape_type::icon_state, tape_type::icon, time=INFINITY, maxdistance=10, beam_type=tape_type, loose_factor = 0.7, dense_beam = FALSE)
+	if(!beam)
 		return
-	set_dir(turn(dir,-90))
 
-/obj/item/decoration/tinsel/socks
-	icon_state = "1"
-	random = FALSE
+	var/obj/effect/ebeam/tape/tape = pick(beam.elements)
+	if(tape)
+		user.visible_message("<span class='notice'>[user] натягивает [CASE(tape, ACCUSATIVE_CASE)].</span>")
 
-/obj/item/decoration/tinsel/snowmen
-	icon_state = "2"
-	random = FALSE
+	qdel(src)
 
-/obj/item/decoration/tinsel/pines
-	icon_state = "3"
-	random = FALSE
+/obj/effect/ebeam/tinsel
+	name = "new year tinsel"
+	icon_state = "tinsel"
+	cases = list("новогодняя гирлянда", "новогодней гирлянды", "новогодней гирлянде", "новогоднюю гирлянду", "новогодней гирляндой", "новогодней гирлянде")
+	mouse_opacity = MOUSE_OPACITY_ICON
+	layer = TALL_STRUCTURE
 
-/obj/item/decoration/tinsel/stars
-	icon_state = "4"
-	random = FALSE
+	var/taperoll = /obj/item/taperoll/tinsel
 
-/obj/item/decoration/tinsel/balls
-	icon_state = "5"
-	random = FALSE
+	decoration_icon = 'icons/holidays/new_year/tinsel.dmi'
+
+/obj/effect/ebeam/tinsel/attack_hand(mob/user)
+	. = ..()
+	user.visible_message("<span class='notice'>[user] сматывает [CASE(src, ACCUSATIVE_CASE)]!</span>")
+	user.SetNextMove(CLICK_CD_INTERACT)
+
+	var/obj/item/I = new taperoll(get_turf(src))
+	user.put_in_hands(I)
+	owner.End()
+
+
+/obj/item/taperoll/tinsel/fluffy
+	name = "new year fluffy tinsel"
+	cases = list("моток мишуры", "мотка мишуры", "мотку мишуры", "моток мишуры", "мотком мишуры", "мотке мишуры")
+	desc = "С новым годом! С новым счастьем"
+	icon = 'icons/holidays/new_year/decorations.dmi'
+	icon_state = "tinsel_green_start"
+	tape_type = /obj/effect/ebeam/tinsel/fluffy
+
+	icon_base = "tinsel_green"
+
+/obj/effect/ebeam/tinsel/fluffy
+	name = "new year fluffy tinsel"
+	icon = 'icons/holidays/new_year/decorations.dmi'
+	icon_state = "tinsel_green"
+	cases = list("мишура", "мишуры", "мишуре", "мишуру", "мишурой", "мишуре")
+
+	taperoll = /obj/item/taperoll/tinsel/fluffy
+	decoration_icon = null
+
+/obj/item/taperoll/tinsel/fluffy/red
+	tape_type = /obj/effect/ebeam/tinsel/fluffy/red
+	icon_state = "tinsel_red_start"
+	icon_base = "tinsel_red"
+
+/obj/effect/ebeam/tinsel/fluffy/red
+	icon_state = "tinsel_red"
+	taperoll = /obj/item/taperoll/tinsel/fluffy/red
+
+/obj/item/taperoll/tinsel/fluffy/blue
+	tape_type = /obj/effect/ebeam/tinsel/fluffy/blue
+	icon_state = "tinsel_blue_start"
+	icon_base = "tinsel_blue"
+
+/obj/effect/ebeam/tinsel/fluffy/blue
+	icon_state = "tinsel_blue"
+	taperoll = /obj/item/taperoll/tinsel/fluffy/blue
+
+/obj/item/taperoll/tinsel/fluffy/yellow
+	tape_type = /obj/effect/ebeam/tinsel/fluffy/yellow
+	icon_state = "tinsel_yellow_start"
+	icon_base = "tinsel_yellow"
+
+/obj/effect/ebeam/tinsel/fluffy/yellow
+	icon_state = "tinsel_yellow"
+	taperoll = /obj/item/taperoll/tinsel/fluffy/yellow
+
+
+/obj/effect/spawner/tape/tinsel
+	name = "new year tinsel spawner"
+	icon = 'icons/holidays/new_year/decorations.dmi'
+	icon_state = "tinselspawn"
+
+	tape_type = /obj/effect/ebeam/tinsel
+	dense_tape = FALSE
+
+/obj/effect/spawner/tape/tinsel/fluffy
+	name = "new year fluffy tinsel spawner"
+	icon_state = "fluffytinselspawn"
+
+	tape_type = /obj/effect/ebeam/tinsel/fluffy
+
+/obj/effect/spawner/tape/tinsel/fluffy/spawn_tape(turf/L, turf/T)
+	var/obj/effect/ebeam/tinsel_type = pick(typesof(/obj/effect/ebeam/tinsel/fluffy))
+	L.Beam(T, tinsel_type::icon_state, tinsel_type::icon, time=INFINITY, maxdistance=10, beam_type=tinsel_type, loose_factor = 0.7, dense_beam = dense_tape)
 
 // Snowflakes
 /obj/item/decoration/snowflake
@@ -312,7 +379,7 @@
 		return ..()
 	visible_message("<span class='warning'>[src] is destroyed!</span>")
 	for(var/i in 1 to 6)
-		new /obj/item/snowball(loc)
+		new /obj/item/weapon/reagent_containers/food/snacks/snowball(loc)
 	if(icon_state == "snowman_hat")
 		new /obj/item/clothing/head/that(loc)
 	..()
@@ -335,6 +402,85 @@
 	name = "chistmas wreath"
 	desc = "Merry Christmas!"
 	icon_state = "wreath"
+
+/obj/item/weapon/cracker
+	name = "cracker"
+	cases = list("хлопушка", "хлопушки", "хлопушке", "хлопушку", "хлопушкой", "хлопушке")
+	desc = "Трубка с пружинкой на дне, наполненная конфетти."
+
+	icon = 'icons/holidays/new_year/decorations.dmi'
+	icon_state = "cracker_0"
+	item_state_world= "cracker_0_world"
+
+	w_class = SIZE_TINY
+
+	var/used = FALSE
+
+/obj/item/weapon/cracker/afterattack(atom/target, mob/user, proximity, params)
+	if(used)
+		return
+
+	var/turf/L = get_turf(src)
+	var/shot_angle = Get_Angle(L,get_turf(target))
+	var/travel_x = round(sin(shot_angle) * 96)
+	var/travel_y = round(cos(shot_angle) * 96) + 16
+
+	var/obj/effect/abstract/particle_holder/Holder = new /obj/effect/abstract/particle_holder(L, /particles/cracker, PARTICLE_FADEOUT|PARTICLE_FLICK)
+	Holder.modify_particles_value("velocity", generator("vector", list(travel_x, travel_y), list(travel_x, travel_y), UNIFORM_RAND) + generator("circle", 16, 16, UNIFORM_RAND))
+
+	playsound(src, 'sound/effects/snap.ogg', VOL_EFFECTS_MASTER)
+
+	used = TRUE
+
+	update_icon()
+
+/obj/item/weapon/cracker/update_world_icon()
+	update_icon()
+
+/obj/item/weapon/cracker/update_icon()
+	if(item_state_world && (flags_2 & IN_INVENTORY || flags_2 & IN_STORAGE)) // big inventory icon, if we have it
+		icon_state = "cracker_[used]"
+	else // default or small icon
+		icon_state = "cracker_[used]_world"
+
+/obj/item/weapon/sparkler
+	name = "sparkler"
+	cases = list("бенгальский огонь", "бенгальского огня", "бенгальскому огню", "бенгальский огонь", "бенгальский огнём", "бенгальском огне")
+	desc = "Новый-новый-новый-новый год. Все мечты исполнит."
+
+	icon = 'icons/holidays/new_year/decorations.dmi'
+	icon_state = "sparkler_0"
+
+	w_class = SIZE_TINY
+
+	var/used = FALSE
+	var/obj/effect/abstract/particle_holder/Holder_1
+	var/obj/effect/abstract/particle_holder/Holder_2
+
+/obj/item/weapon/sparkler/Destroy()
+	QDEL_NULL(Holder_1)
+	QDEL_NULL(Holder_2)
+	return ..()
+
+/obj/item/weapon/sparkler/attack_self(mob/user)
+	if(used)
+		return
+
+	Holder_1 = new /obj/effect/abstract/particle_holder(src, /particles/sparkler_inner, PARTICLE_FADEOUT|PARTICLE_NO_TRANSFORM|PARTICLE_ATTACH_MOB|PARTICLE_LIGHT)
+	Holder_2 = new /obj/effect/abstract/particle_holder(src, /particles/sparkler_outer, PARTICLE_FADEOUT|PARTICLE_NO_TRANSFORM|PARTICLE_ATTACH_MOB|PARTICLE_LIGHT)
+	addtimer(CALLBACK(src, PROC_REF(stop_sparkler)), 30 SECONDS)
+
+	playsound(src, 'sound/items/matchstick_light.ogg', VOL_EFFECTS_MASTER)
+
+	used = TRUE
+
+/obj/item/weapon/sparkler/proc/stop_sparkler()
+	icon_state = "sparkler_1"
+	Holder_1.delete_particle()
+	Holder_1 = null
+
+	Holder_2.delete_particle()
+	Holder_2 = null
 
 #undef FLICKER_CD_MAX
 #undef FLICKER_CD_MIN

@@ -341,3 +341,8 @@
 		return
 	is_invis_anim = FALSE
 	invisibility = old_invisibility
+
+/atom/movable/proc/do_throw_animation(animation_tag = "throw_animation")
+	var/old_pixel_y = pixel_y
+	animate(src, pixel_y = pixel_y + 12, time = 2, easing = SINE_EASING|EASE_OUT, tag = animation_tag, flags = ANIMATION_PARALLEL)
+	animate(pixel_y = old_pixel_y, time = 2, easing = SINE_EASING|EASE_IN)

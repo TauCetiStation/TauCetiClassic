@@ -97,9 +97,27 @@
 		flags &= ~(DAM_SHARP | DAM_EDGE | DAM_LASER)
 
 	if(!P.nodamage)
-		apply_damage(damage, P.damage_type, def_zone, (absorb * P.armor_multiplier), flags, P)
+		var/applied_damage = apply_damage(damage, P.damage_type, def_zone, (absorb * P.armor_multiplier), flags, P)
 		if(length(P.proj_act_sound))
 			playsound(src, pick(P.proj_act_sound), VOL_EFFECTS_MASTER, null, FALSE, null, -5)
+
+		if(applied_damage && (P.damage_type == BRUTE))
+			var/hit_dir = get_dir(P, src)
+
+			var/travel_x = round(sin(dir2angle(hit_dir)) * (24 + impact_force * 4))
+			var/travel_y = round(cos(dir2angle(hit_dir)) * (24 + impact_force * 4))
+
+			var/dispersion_y = round(sin(dir2angle(hit_dir)) * 4)
+			var/dispersion_x = round(sin(dir2angle(hit_dir)) * 4)
+
+			var/datum/dirt_cover/blood_datum = get_blood_datum()
+
+			var/obj/effect/abstract/particle_holder/Holder = new(src, /particles/blood_hit, PARTICLE_FADEOUT|PARTICLE_FLICK|PARTICLE_NO_TRANSFORM)
+			Holder.modify_particles_value("count", damage)
+			Holder.modify_particles_value("color", "[blood_datum::color]")
+			Holder.modify_particles_value("velocity", generator("vector", list(travel_x + dispersion_x, travel_y + dispersion_y), list(travel_x - dispersion_x, travel_y - dispersion_y), "NORMAL_RAND"))
+
+
 	P.on_hit(src, def_zone, absorb)
 
 	return absorb
@@ -155,7 +173,7 @@
 				"<span class='danger'>You stagger under the impact!</span>")
 
 			var/atom/throw_target = get_edge_target_turf(src, get_dir(O.throw_source, src))
-			throw_at(throw_target, 5, 1, throwingdatum.thrower, FALSE, null, null, CALLBACK(src, PROC_REF(pin_to_turf), W))
+			throw_at(throw_target, 5, 1, throwingdatum.thrower, FALSE, null, null, null, CALLBACK(src, PROC_REF(pin_to_turf), W))
 
 
 /mob/living/proc/resolve_thrown_attack(obj/O, throw_damage, dtype, zone, armor)

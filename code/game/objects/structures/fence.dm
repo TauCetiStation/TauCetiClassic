@@ -94,7 +94,7 @@
 	if(!screwed)
 		var/throw_dir = get_turf(climber) == get_turf(src) ? dir : get_dir(get_turf(climber), get_turf(src))
 		deconstruct(FALSE)
-		climber.throw_at(get_step(climber, throw_dir), 2, 2)
+		climber.throw_at(get_step(climber, throw_dir), 2, 2, parabola = FALSE)
 		return
 
 	return ..()
@@ -139,6 +139,7 @@
 
 	max_integrity = 5
 	resistance_flags = CAN_BE_HIT
+	hit_particle_type = /particles/tool/digging/wood
 
 	fence_full = FALSE
 	fence_cover_chance = 20
