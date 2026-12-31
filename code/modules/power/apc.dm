@@ -824,7 +824,7 @@
 		"malfCanHack" = get_malf_status(user),
 		"nightshiftLights" = nightshift_lights,
 		"smartlightMode" = SSsmartlight.forced_admin_mode ? "unknown" : light_mode.name,
-		"areaname" = area ? CASE(area, NOMINATIVE_CASE) : null,
+		"areaname" = area ? C_CASE(area, NOMINATIVE_CASE) : null,
 
 		"powerChannels" = list(
 			list(
