@@ -27,7 +27,63 @@
 	if(ispath(showpiece))
 		showpiece = new showpiece(src)
 	update_icon()
-	//alarm_manager = new(src)
+
+	if(mapload && !contents.len)
+		var/area/A = get_area(get_turf(src))
+		if(!istype(A, /area/station/civilian/library))
+			return
+
+		SScontinuity.register(src, key = "[type]", version = 1, map_specific = TRUE)
+
+/obj/structure/displaycase/continuity_scheme()
+	return new /datum/validated_set(list(
+			"showpiece_grid" = new /datum/validator/canvas_grid/showpiece(),
+			"showpiece_name" = new /datum/validator/text(
+				max_length = MAX_LNAME_LEN
+			)
+	))
+
+/obj/structure/displaycase/continuity_save(datum/validated_set/data)
+	if(open || broken)
+		return data
+
+	if(!showpiece || ispath(showpiece))
+		return data
+
+	if(istype(showpiece, /obj/item/showpiece))
+		var/obj/item/showpiece/sp = showpiece
+		data.set_raw_value("showpiece_grid", sp.grid)
+		data.set_raw_value("showpiece_name", sanitize(sp.name, MAX_LNAME_LEN))
+		return data
+
+	var/list/new_grid[32][32]
+
+	for(var/px in 1 to 32)
+		for(var/py in 1 to 32)
+			var/icon/item_icon = icon(icon = showpiece.icon, icon_state = showpiece.icon_state, dir = showpiece.dir)
+			var/pixel = item_icon.GetPixel(x = px, y = 33 - py)
+			if(isnull(pixel))
+				pixel = "#ffffff00"
+			if(length(pixel) < 9)
+				pixel += "ff"
+			new_grid[px][py] = pixel
+
+	data.set_raw_value("showpiece_grid", new_grid)
+	data.set_raw_value("showpiece_name", sanitize(showpiece.name, MAX_LNAME_LEN))
+
+	return data
+
+/obj/structure/displaycase/continuity_load(datum/validated_set/data)
+	var/list/showpiece_grid = data.get_value("showpiece_grid")
+
+	if(!showpiece_grid || !showpiece_grid.len)
+		return
+
+	var/obj/item/showpiece/sp = new(src)
+	showpiece = sp
+	sp.set_showpiece(showpiece_grid, data.get_value("showpiece_name"))
+
+	update_icon()
 
 /obj/structure/displaycase/handle_atom_del(atom/A)
 	if(A == electronics)
@@ -134,14 +190,13 @@
 	. = list()
 	if(showpiece)
 		var/mutable_appearance/showpiece_overlay = mutable_appearance(showpiece.icon, showpiece.icon_state)
-		showpiece_overlay.copy_overlays(showpiece)
-		showpiece_overlay.transform *= 0.6
+		showpiece_overlay.layer = layer + 0.01
 		. += showpiece_overlay
 	if(broken)
-		. += "[initial(icon_state)]_broken"
+		. += image("[initial(icon_state)]_broken", layer = layer + 0.02)
 		return
 	if(!open)
-		. += "[initial(icon_state)]_closed"
+		. += image("[initial(icon_state)]_closed", layer = layer + 0.02)
 		return
 
 /obj/structure/displaycase/attackby(obj/item/W, mob/living/user, params)
@@ -308,3 +363,45 @@
 
 /obj/structure/displaycase/noalert
 	alert = FALSE
+
+/obj/item/showpiece
+	name = "showpiece"
+	cases = list("экспонат", "экспоната", "экспонату", "экспонат", "экспонатом", "экспонате")
+	desc = "Музейный экспонат. Никто не знает, сколько он пролежал под стеклом."
+	icon = 'icons/effects/32x32.dmi'
+
+	var/list/grid = list()
+
+/obj/item/showpiece/proc/set_showpiece(grid, name)
+	if(name)
+		src.name = name
+
+	if(grid)
+		src.grid = grid
+		generate_proper_icon()
+
+/obj/item/showpiece/proc/get_data_string()
+	var/list/data = list()
+	for(var/y in 1 to 32)
+		for(var/x in 1 to 32)
+			data += grid[x][y]
+	return data.Join("")
+
+/obj/item/showpiece/proc/generate_proper_icon()
+	var/data = get_data_string()
+	var/png_filename = "cache/paintings/showpiece[md5(lowertext(data))].png"
+
+	var/static/regex/r = regex(@"^(?!.*#[0-9a-fA-F]{8}$).*$", "g")
+	ASSERT(!r.Find(data))
+
+	var/txt_filename = "cache/paintings/showpiece[md5(lowertext(data))].txt"
+	text2file(data, file(txt_filename))
+
+	world.ext_python("create_png.py", "'[png_filename]' '32' '32' '[txt_filename]' 'RGBA'")
+	var/icon/new_icon = new(png_filename)
+	if(new_icon)
+		icon = new_icon
+	else
+		qdel(src)
+	fdel(png_filename)
+	fdel(txt_filename)

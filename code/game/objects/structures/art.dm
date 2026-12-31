@@ -79,6 +79,15 @@
 	. = ..()
 	reset_grid()
 
+/obj/item/canvas/proc/set_painting(grid, name)
+	if(name)
+		painting_name = name
+
+	if(grid)
+		src.grid = grid
+		finalized = TRUE
+		generate_proper_overlay()
+
 /obj/item/canvas/proc/reset_grid()
 	grid = new/list(width, height)
 	for(var/x in 1 to width)
@@ -263,9 +272,13 @@
 	// checks that the data string does not contain anything besides the hex colors
 	ASSERT(!r.Find(data))
 
-	world.ext_python("create_png.py", "'[png_filename]' '[width]' '[height]' '[data]'")
+	var/txt_filename = "cache/paintings/painting[md5(lowertext(data))].txt"
+	text2file(data, file(txt_filename))
+
+	world.ext_python("create_png.py", "'[png_filename]' '[width]' '[height]' '[txt_filename]' 'RGB'")
 	generated_icon = new(png_filename)
-	fdel(png_filename) // don't need this anymore
+	//fdel(png_filename) // don't need this anymore
+	//fdel(txt_filename)
 	icon_generated = TRUE
 	update_overlays()
 

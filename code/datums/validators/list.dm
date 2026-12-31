@@ -106,3 +106,22 @@
 				return FALSE
 
 	return TRUE
+
+/datum/validator/canvas_grid/showpiece/validate(list/my_grid)
+	if(!islist(my_grid) || !length(my_grid))
+		return FALSE
+
+	if(!islist(my_grid[1]) || !length(my_grid[1]))
+		return FALSE
+
+	// update if you need short form
+	var/static/regex/rgb_hex = regex(@"^#[0-9a-fA-F]{8}$")
+
+	for(var/column, null_assoc in my_grid)
+		if(!islist(column) || length(column) != 32 || !isnull(null_assoc))
+			return FALSE
+		for(var/cell, null_assoc2 in column)
+			if(!istext(cell) || !rgb_hex.Find(cell) || !isnull(null_assoc2))
+				return FALSE
+
+	return TRUE
