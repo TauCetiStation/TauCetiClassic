@@ -12,7 +12,7 @@ import { InterfaceLockNoticeBox } from './common/InterfaceLockNoticeBox';
 
 export const Apc = (props, context) => {
   return (
-    <Window width={500} height={445}>
+    <Window width={500} height={460}>
       <Window.Content scrollable>
         <ApcContent />
       </Window.Content>
@@ -57,6 +57,7 @@ const ApcContent = (props, context) => {
     nightshiftLights,
     smartlightMode,
     powerChannels,
+    areaname,
   } = data;
   const isLocked = locked && !siliconUser;
   const externalPowerStatus =
@@ -110,7 +111,7 @@ const ApcContent = (props, context) => {
             )) || <Box color="bad">Извлечён</Box>}
           </LabeledList.Item>
           <LabeledList.Item
-            label="Режим зарядки"
+            label="Статус зарядки"
             color={chargingStatus.color}
             buttons={
               <Button
@@ -197,6 +198,9 @@ const ApcContent = (props, context) => {
           )
         }>
         <LabeledList>
+          <LabeledList.Item textAlign="right" label="Помещение">
+            {areaname ? areaname : 'нет'}
+          </LabeledList.Item>
           <LabeledList.Item
             label="Крышка"
             buttons={
@@ -219,7 +223,7 @@ const ApcContent = (props, context) => {
             }
           />
           <LabeledList.Item
-            label="Текущий режим освещения"
+            label="Режим освещения"
             buttons={
               <Button
                 icon="lightbulb-o"
