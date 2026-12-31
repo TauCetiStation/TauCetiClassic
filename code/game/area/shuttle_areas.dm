@@ -24,11 +24,11 @@
 //Velocity Officer Shuttle
 /area/shuttle/officer
 	name = "Officer Shuttle"
-	cases = list("шаттл офицеров", "шаттла офицеров", "шаттлу офицеров", "шаттл офицеров", "шаттлом офицеров", "шаттле офицеров")
+	cases = list("шаттл офицеров НТС Велосити", "шаттла офицеров НТС Велосити", "шаттлу офицеров НТС Велосити", "шаттл офицеров НТС Велосити", "шаттлом офицеров НТС Велосити", "шаттле офицеров НТС Велосити")
 
 /area/shuttle/officer/velocity
 	name = "NTS Velocity"
-	cases = list("НТС Велосити", "НТС Велосити", "НТС Велосити", "НТС Велосити", "НТС Велосити", "НТС Велосити")
+	cases = list("док НТС Велосити", "дока НТС Велосити", "доку НТС Велосити", "док НТС Велосити", "доком НТС Велосити", "доке НТС Велосити")
 	icon_state = "shuttle2"
 
 /area/shuttle/officer/transit
@@ -36,7 +36,7 @@
 
 /area/shuttle/officer/station
 	name = "NSS Exodus"
-	cases = list("КСН Исход", "КСН Исхода", "КСН Исходу", "КСН Исход", "КСН Исходом", "КСН Исходе")
+	cases = list("док КСН Исход", "дока КСН Исход", "доку КСН Исход", "док КСН Исход", "доком КСН Исход", "доке КСН Исход")
 	icon_state = "shuttle"
 	looped_ambience = 'sound/ambience/loop_space.ogg'
 
@@ -45,16 +45,17 @@
 	cases = list("ЦентКом", "ЦентКома", "ЦентКому", "ЦентКом", "ЦентКомом", "ЦентКоме")
 	icon_state = "shuttle"
 
+/area/shuttle/supply
+	cases = list("грузовой шаттл", "грузового шаттла", "грузовому шаттлу", "грузовой шаттл", "грузовым шаттлом", "грузовом шаттле")
+	looped_ambience = 'sound/ambience/loop_space.ogg'
+
 //Station Supply Shuttle
 /area/shuttle/supply/station
 	name = "supply shuttle"
-	cases = list("грузовой шаттл", "грузового шаттла", "грузовому шаттлу", "грузовой шаттл", "грузовым шаттлом", "грузовом шаттле")
 	icon_state = "shuttle3"
-	looped_ambience = 'sound/ambience/loop_space.ogg'
 
 /area/shuttle/supply/velocity
 	name = "supply shuttle"
-	cases = list("грузовой шаттл", "грузового шаттла", "грузовому шаттлу", "грузовой шаттл", "грузовым шаттлом", "грузовом шаттле")
 	icon_state = "shuttle3"
 
 //Arrival Velocity Shuttle
@@ -64,7 +65,7 @@
 
 /area/shuttle/arrival/velocity
 	name = "NTS Velocity"
-	cases = list("НТС Велосити", "НТС Велосити", "НТС Велосити", "НТС Велосити", "НТС Велосити", "НТС Велосити")
+	cases = list("док НТС Велосити", "дока НТС Велосити", "доку НТС Велосити", "док НТС Велосити", "доком НТС Велосити", "доке НТС Велосити")
 	icon_state = "shuttle2"
 	looped_ambience = 'sound/ambience/loop_velocity.ogg'
 
@@ -81,7 +82,7 @@
 
 /area/shuttle/arrival/station
 	name = "NSS Exodus"
-	cases = list("КСН Исход", "КСН Исхода", "КСН Исходу", "КСН Исход", "КСН Исходом", "КСН Исходе")
+	cases = list("док КСН Исход", "дока КСН Исход", "доку КСН Исход", "док КСН Исход", "доком КСН Исход", "доке КСН Исход")
 	icon_state = "shuttle"
 	looped_ambience = 'sound/ambience/loop_space.ogg'
 
@@ -196,8 +197,8 @@
 
 //Mining-Research Shuttle
 /area/shuttle/mining
-	name = "Mining-Research Shuttle"
-	cases = list("шахтёрский-исследовательский шаттл", "шахтёрского-исследовательского шаттла", "шахтёрскому-исследовательскому шаттлу", "шахтёрский-исследовательский шаттл", "шахтёрским-исследовательским шаттлом", "шахтёрском-исследовательском шаттле")
+	name = "Mining Shuttle"
+	cases = list("шахтёрский шаттл", "шахтёрского шаттла", "шахтёрскому шаттлу", "шахтёрский шаттл", "шахтёрским шаттлом", "шахтёрском шаттле")
 
 /area/shuttle/mining/station
 	icon_state = "shuttle2"
@@ -216,16 +217,17 @@
 	looped_ambience = 'sound/ambience/loop_space.ogg'
 
 //Centcom Transport Shuttle
+/area/shuttle/transport1
+	cases = list("транспортный шаттл", "транспортного шаттла", "транспортному шаттлу", "транспортный шаттл", "транспортным шаттлом", "транспортном шаттле")
+	looped_ambience = 'sound/ambience/loop_space.ogg'
+
 /area/shuttle/transport1/centcom
 	icon_state = "shuttle"
 	name = "Transport Shuttle Centcom"
-	cases = list("транспортный шаттл", "транспортного шаттла", "транспортному шаттлу", "транспортный шаттл", "транспортным шаттлом", "транспортном шаттле")
 
 /area/shuttle/transport1/station
 	icon_state = "shuttle"
 	name = "Transport Shuttle"
-	cases = list("транспортный шаттл", "транспортного шаттла", "транспортному шаттлу", "транспортный шаттл", "транспортным шаттлом", "транспортном шаттле")
-	looped_ambience = 'sound/ambience/loop_space.ogg'
 
 //Alien pod
 /area/shuttle/alien/base
@@ -239,52 +241,53 @@
 	requires_power = 1
 
 //Special Ops Shuttle
-/area/shuttle/specops/centcom
+/area/shuttle/specops
 	name = "Special Ops Shuttle"
-	cases = list("шаттл специального назначения", "шаттла специального назначения", "шаттлу специального назначения", "шаттл специального назначения", "шаттлом специального назначения", "шаттле специального назначения")
+	cases = list("полицейский шаттл", "полицейского шаттла", "полицейскому шаттлу", "полицейский шаттл", "полицейским шаттлом", "полицейском шаттле")
+	looped_ambience = 'sound/ambience/loop_space.ogg'
+
+/area/shuttle/specops/centcom
 	icon_state = "shuttlered"
 
 /area/shuttle/specops/station
-	name = "Special Ops Shuttle"
-	cases = list("шаттл специального назначения", "шаттла специального назначения", "шаттлу специального назначения", "шаттл специального назначения", "шаттлом специального назначения", "шаттле специального назначения")
 	icon_state = "shuttlered2"
-	looped_ambience = 'sound/ambience/loop_space.ogg'
 
 //Syndicate Elite Shuttle
-/area/shuttle/syndicate_elite/mothership
+/area/shuttle/syndicate_elite
 	name = "Syndicate Elite Shuttle"
 	cases = list("элитный шаттл Синдиката", "элитного шаттла Синдиката", "элитному шаттлу Синдиката", "элитный шаттл Синдиката", "элитным шаттлом Синдиката", "элитном шаттле Синдиката")
+	looped_ambience = 'sound/ambience/loop_space.ogg'
+
+/area/shuttle/syndicate_elite/mothership
 	icon_state = "shuttlered"
 
 /area/shuttle/syndicate_elite/station
-	name = "Syndicate Elite Shuttle"
-	cases = list("элитный шаттл Синдиката", "элитного шаттла Синдиката", "элитному шаттлу Синдиката", "элитный шаттл Синдиката", "элитным шаттлом Синдиката", "элитном шаттле Синдиката")
 	icon_state = "shuttlered2"
-	looped_ambience = 'sound/ambience/loop_space.ogg'
 
 //Space Traders Shuttle
 /area/shuttle/trader
 	name = "Trader Shuttle"
 	cases = list("торговый шаттл", "торгового шаттла", "торговому шаттлу", "торговый шаттл", "торговым шаттлом", "торговом шаттле")
 	icon_state = "shuttlered"
+	ambience = 'sound/ambience/space_traders.ogg'
 
 /area/shuttle/trader/station
 	name = "Trader Shuttle Station"
-	ambience = 'sound/ambience/space_traders.ogg'
 
 /area/shuttle/trader/space
 	name = "Trader Shuttle Space"
 	icon_state = "shuttlered2"
 
 //Vox shuttle
+/area/shuttle/vox
+	cases = list("шаттл Скипджек", "шаттла Скипджек", "шаттлу Скипджек", "шаттл Скипджек", "шаттлом Скипджек", "шаттле Скипджек")
+
 /area/shuttle/vox/arkship
 	name = "Vox Skipjack"
-	cases = list("шаттл Скипджек", "шаттла Скипджек", "шаттлу Скипджек", "шаттл Скипджек", "шаттлом Скипджек", "шаттле Скипджек")
 	icon_state = "yellow"
 
 /area/shuttle/vox/arkship_hold
 	name = "Vox Skipjack Hold"
-	cases = list("шаттл Skipjack", "шаттла Skipjack", "шаттлу Skipjack", "шаттл Skipjack", "шаттлом Skipjack", "шаттле Skipjack")
 	icon_state = "yellow"
 
 /area/shuttle/vox/transit

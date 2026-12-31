@@ -331,10 +331,6 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 	icon_state = "toilet"
 	sound_environment = SOUND_AREA_SMALL_METALLIC
 
-/area/station/civilian/dormitories/security
-	name = "Security Wing Dormitories"
-	cases = list("охранное крыло жилого отсека", "охранного крыла жилого отсека", "охранному крылу жилого отсека", "охранное крыло жилого отсека", "охранным крылом жилого отсека", "охранном крыле жилого отсека")
-
 /area/station/civilian/dormitories/male
 	name = "Male Dorm"
 
@@ -343,15 +339,9 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/civilian/locker
 	name = "Locker Room"
-	cases = list("раздевалка", "раздевалки", "раздевалке", "раздевалку", "раздевалкой", "раздевалке")
+	cases = list("гардеробная", "гардеробной", "гардеробной", "гардеробную", "гардеробной", "гардеробной")
 	icon_state = "locker"
 	sound_environment = SOUND_AREA_STATION_HALLWAY
-
-/area/station/civilian/locker/locker_toilet
-	name = "Locker Toilets"
-	cases = list("раздевалка туалетов", "раздевалки туалетов", "раздевалке туалетов", "раздевалку туалетов", "раздевалкой туалетов", "раздевалке туалетов")
-	icon_state = "toilet"
-	sound_environment = SOUND_AREA_SMALL_METALLIC
 
 /area/station/civilian/fitness
 	name = "Fitness Room"
@@ -727,7 +717,7 @@ ADD_TO_GLOBAL_LIST(/area/station, the_station_areas)
 
 /area/station/security/vacantoffice
 	name = "Coworking"
-	cases  = list("коворкинг", "коворкинга", "коворкингу", "коворкинг","коворкингом", "коворкинге")
+	cases  = list("частный офис", "частного офиса", "частному офису", "частный офис","частным офисом", "частном офисе")
 	icon_state = "security"
 	ambience = list('sound/ambience/vacant_1.ogg')
 

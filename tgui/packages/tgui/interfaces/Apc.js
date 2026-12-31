@@ -57,6 +57,7 @@ const ApcContent = (props, context) => {
     nightshiftLights,
     smartlightMode,
     powerChannels,
+    areaname,
   } = data;
   const isLocked = locked && !siliconUser;
   const externalPowerStatus =
@@ -197,6 +198,9 @@ const ApcContent = (props, context) => {
           )
         }>
         <LabeledList>
+          <LabeledList.Item label="Помещение">
+            {areaname ? areaname : "нет"}
+          </LabeledList.Item>
           <LabeledList.Item
             label="Крышка"
             buttons={

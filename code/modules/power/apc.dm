@@ -168,10 +168,6 @@
 		opened = APC_COVER_OPENED
 		operating = 0
 		name = "[area.name] APC"
-		for(var/i in 1 to length(cases))
-			cases[i] = cases[i] + " [CASE(area, GENITIVE_CASE)]"
-		// for(var/i in cases)
-			// cases[cases.Find(case)] = case + " [CASE(area, GENITIVE_CASE)]"
 		stat |= MAINT
 		update_icon()
 		addtimer(CALLBACK(src, PROC_REF(update)), 5)
@@ -222,13 +218,10 @@
 	if(isarea(A) && src.areastring == null)
 		src.area = A
 		name = "[area.name] APC"
-		for(var/i in 1 to length(cases))
-			cases[i] = cases[i] + " [CASE(area, GENITIVE_CASE)]"
 	else
 		src.area = get_area_by_name(areastring)
 		name = "[area.name] APC"
-		for(var/i in 1 to length(cases))
-			cases[i] = cases[i] + " [CASE(area, GENITIVE_CASE)]"
+
 	area.apc = src
 	update_icon()
 
@@ -818,6 +811,7 @@
 		"malfCanHack" = get_malf_status(user),
 		"nightshiftLights" = nightshift_lights,
 		"smartlightMode" = SSsmartlight.forced_admin_mode ? "unknown" : light_mode.name,
+		"areaname" = area ? CASE(area, NOMINATIVE_CASE) : null,
 
 		"powerChannels" = list(
 			list(
