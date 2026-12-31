@@ -15,6 +15,7 @@ TERMS = HERE / 'glossary.csv'
 FIELDS = ('id', 'area', 'files', 'state', 'digest', 'checks', 'note')
 COLUMNS = ('en', 'ru', 'context', 'key', 'source', 'gen', 'dat', 'acc', 'ins', 'prep',
            'alternative', 'note')
+TERM_KEY = ('context', 'key', 'source', 'en')
 STATES = ('todo', 'partial', 'blocked', 'done')
 # Order of new work. Existing IDs never depend on the current sort order.
 AREAS = {
@@ -154,7 +155,7 @@ def validate_terms(files):
         where = f'glossary.csv:{n}'
         require(all(row[k].strip() for k in ('en', 'ru', 'context')), f'{where}: пустой термин')
         require(row['source'] in files, f'{where}: проверьте источник {row["source"]}')
-        key = tuple(row[k] for k in ('context', 'key', 'source', 'en'))
+        key = tuple(row[k] for k in TERM_KEY)
         require(key not in seen, f'{where}: повтор {key}')
         seen.add(key)
         forms = sum(bool(row[k].strip()) for k in COLUMNS[5:10])

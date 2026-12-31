@@ -1,73 +1,31 @@
-# Глоссарий снабжения и видеонаблюдения
+# Как проверить перевод Tau Ceti Classic
+
+[Открыть глоссарий в Google Таблицах](https://docs.google.com/spreadsheets/d/15Ed9bLU-AeYFkBU5vYn2e36W8sPdTXExbBf-vhcNLcA/edit#gid=2093558202) · [Последняя партия](https://docs.google.com/spreadsheets/d/15Ed9bLU-AeYFkBU5vYn2e36W8sPdTXExbBf-vhcNLcA/edit#gid=2093558202&fvid=577688647) · [Как проверять](https://docs.google.com/spreadsheets/d/15Ed9bLU-AeYFkBU5vYn2e36W8sPdTXExbBf-vhcNLcA/edit#gid=1907308458)
+
+1. Сравните оригинал в A и перевод в B. Уточните контекст в C. Ссылка в G открывает исходник на момент выгрузки.
+2. В жёлтой колонке **D** можно предложить готовую замену. Если поле пустое, проверяем вариант из B. Перед заменой предложения снимите обе отметки. Разногласия обсудите в [ПР №15136](https://github.com/TauCetiStation/TauCetiClassic/pull/15136).
+3. **Гусев** отмечает согласие в **E**, **Аззи** в **F**. Отметки доступны всем редакторам, личность голосующего не проверяется. Статус в H меняется автоматически. Две галочки означают «Одобрено» для замены или «Оставить» для текущего варианта.
+
+## Подборки для ревью
+
+| Что посмотреть | Как пользоваться |
+|---|---|
+| [Ждём Гусева](https://docs.google.com/spreadsheets/d/15Ed9bLU-AeYFkBU5vYn2e36W8sPdTXExbBf-vhcNLcA/edit#gid=2093558202&fvid=784515349) · [Ждём Аззи](https://docs.google.com/spreadsheets/d/15Ed9bLU-AeYFkBU5vYn2e36W8sPdTXExbBf-vhcNLcA/edit#gid=2093558202&fvid=95408931) | Один уже согласен, осталось второе мнение |
+| [На проверку](https://docs.google.com/spreadsheets/d/15Ed9bLU-AeYFkBU5vYn2e36W8sPdTXExbBf-vhcNLcA/edit#gid=2093558202&fvid=772426915) · [Проверить снова](https://docs.google.com/spreadsheets/d/15Ed9bLU-AeYFkBU5vYn2e36W8sPdTXExbBf-vhcNLcA/edit#gid=2093558202&fvid=1740645284) | Строки из изменений ПРа и повторная проверка после правок |
+| [Спорные](https://docs.google.com/spreadsheets/d/15Ed9bLU-AeYFkBU5vYn2e36W8sPdTXExbBf-vhcNLcA/edit#gid=2093558202&fvid=1121472335) · [Расхождения](https://docs.google.com/spreadsheets/d/15Ed9bLU-AeYFkBU5vYn2e36W8sPdTXExbBf-vhcNLcA/edit#gid=2093558202&fvid=902569312) | В J есть другой вариант или один оригинал переведён по-разному. Учитывайте назначение объекта |
+| [Старый перевод](https://docs.google.com/spreadsheets/d/15Ed9bLU-AeYFkBU5vYn2e36W8sPdTXExbBf-vhcNLcA/edit#gid=2093558202&fvid=178710611) · [Сверить источник](https://docs.google.com/spreadsheets/d/15Ed9bLU-AeYFkBU5vYn2e36W8sPdTXExbBf-vhcNLcA/edit#gid=2093558202&fvid=1995716983) | Названия из исходного билда и случаи, где происхождение требует ручной проверки |
+| [Предложения](https://docs.google.com/spreadsheets/d/15Ed9bLU-AeYFkBU5vYn2e36W8sPdTXExbBf-vhcNLcA/edit#gid=2093558202&fvid=1491243824) · [Одобрено](https://docs.google.com/spreadsheets/d/15Ed9bLU-AeYFkBU5vYn2e36W8sPdTXExbBf-vhcNLcA/edit#gid=2093558202&fvid=1315945960) | Предложенные замены и варианты с двумя отметками |
+| [Обсуждения](https://docs.google.com/spreadsheets/d/15Ed9bLU-AeYFkBU5vYn2e36W8sPdTXExbBf-vhcNLcA/edit#gid=1360877651) | Ссылки на вопросы ревьюеров к CSV и [первой версии памятки](https://github.com/KIBORG04/TauBORG/blob/7cf80c987f7dbb8721a5aea5d6f6bc478ff1ff41/.github/wiki/GLOSSARY_RU.md) |
+
+Подборки показывают одни и те же строки. Используйте режимы фильтрации, чтобы не менять порядок для других участников. Падежи, примечания и служебные поля скрыты в N–W. Основной словарь хранится в [glossary.csv](../../tools/translation/glossary.csv). [Как перенести решения в код и обновить таблицу](../../tools/translation/README.md#ревью-в-google-таблицах).
+
+## Снабжение и камеры
 
 В консоли член экипажа подаёт **заявку**. Сотрудник отдела снабжения одобряет её, и в списке появляется **заказ**. При подаче консоль печатает бланк заявки. Вместе с грузом приходит **накладная**, по которой сверяют содержимое ящика.
 
-## Термины из билда
-
-В таблицах приведены формы из игровых строк. У одного английского названия могут быть разные переводы в зависимости от типа объекта.
-
-| Оригинал | Перевод | Где используется |
-|---|---|---|
-| Quartermasters | отдел снабжения, ОС | [Отдел и его помещения](../../code/game/area/station_areas.dm#L756) |
-| Cargo Bay | склад ОС | [Склад снабжения](../../code/game/area/station_areas.dm#L772) |
-| Cargo Lobby | приёмная отдела снабжения | [Приёмная на «Дельте»](../../code/game/area/delta_areas.dm#L52) |
-| Cargo Maintenance | техтоннель отдела снабжения | [Технические помещения](../../code/game/area/station_areas.dm#L108) |
-| Quartermaster's Office | кабинет завхоза | [Кабинет руководителя ОС](../../code/game/area/station_areas.dm#L778) |
-| Mail Office | почта | [Зона почты](../../code/game/area/station_areas.dm#L766) |
-| Mining office | офис шахтёров | [Шахтёры в ОС](../../code/game/area/station_areas.dm#L799) |
-| Supply shuttle | грузовой шаттл | [На станции и в доке](../../code/game/area/shuttle_areas.dm#L51) |
-| Arrival Shuttle | трансферный шаттл | [Прибытие](../../code/game/area/shuttle_areas.dm#L63) |
-| CentCom, CentComm | Центком | [Сообщения консоли связи](../../code/game/machinery/computer/communications.dm#L472) |
-| Online shop | «ГрузТорг» | [Имя магазина](../../code/__DEFINES/misc.dm#L318) |
-| Export tax | налог на экспорт | [Проводки при продаже](../../code/controllers/subsystem/shuttles.dm#L440) |
-| Shipping manifest | накладная | [Бланки поставок](../../code/modules/paperwork/predefined_forms.dm#L220) |
-| Mindshield implant | имплант защиты разума | [Импланты](../../code/game/objects/items/weapons/implants/mindshield.dm#L66) |
-| Loyalty implant | имплант лояльности | [Импланты](../../code/game/objects/items/weapons/implants/mindshield.dm#L83) |
-| Volitional neuroinhibitor | волевой нейроингибитор | [Импланты](../../code/game/objects/items/weapons/implants/misc.dm#L252) |
-
-### Помещения на мониторе
-
-| Оригинал | Перевод | Источник |
-|---|---|---|
-| Security camera monitor | монитор камер видеонаблюдения | [Монитор на шаттле](../../code/modules/locations/shuttles/computer.dm#L9) |
-| AI Chamber | ядро ИИ | [Помещение ИИ](../../code/game/area/station_areas.dm#L950) |
-| Armory | оружейная | [Оружейная](../../code/game/area/station_areas.dm#L692) |
-| Atmospherics | атмосферный отдел | [Инженерные помещения](../../code/game/area/station_areas.dm#L55) |
-| Bridge | мостик | [Командный отсек](../../code/game/area/station_areas.dm#L260) |
-| Brig | бриг | [Служба безопасности](../../code/game/area/station_areas.dm#L656) |
-| Captain's Office | капитанская рубка | [Капитан](../../code/game/area/station_areas.dm#L270) |
-| Chief Engineer's Office | кабинет старшего инженера | [Инженерный отдел](../../code/game/area/station_areas.dm#L49) |
-| Cyborg Station | зарядная станция киборгов | [Телекоммуникации](../../code/game/area/station_areas.dm#L991) |
-| Engine Room | машинное отделение | [Двигатель](../../code/game/area/station_areas.dm#L33) |
-| EVA Storage | хранилище ВКД | [Оборудование для выхода в космос](../../code/game/area/station_areas.dm#L891) |
-| Medbay | медблок | [Медицина](../../code/game/area/station_areas.dm#L536) |
-| Mech Bay | склад мехов | [Робототехника](../../code/game/area/station_areas.dm#L873) |
-| Security Checkpoint | КПП службы безопасности | [Служба безопасности](../../code/game/area/station_areas.dm#L725) |
-| Security Office | офис службы безопасности | [Служба безопасности](../../code/game/area/station_areas.dm#L645) |
-| Warden's Office | кабинет смотрителя | [Смотритель](../../code/game/area/station_areas.dm#L687) |
-
-## Формулировки в консолях
-
-| Оригинал | Текст интерфейса | Контекст |
-|---|---|---|
-| Supply console | консоль шаттла снабжения | Заказы и вызов шаттла |
-| QM Supply console | консоль снабжения завхоза | Вариант со свободным доступом |
-| Supply request console | консоль заявок на снабжение | Терминал для экипажа |
-| Request items | Подать заявку | До одобрения деньги остаются на счёте |
-| Order items | Заказать груз | Переход к категориям |
-| Approve / Authorize Order | Одобрить / Одобрить заказ | Списание стоимости заказа |
-| Requested by | Заявитель | В списке одобренных заказов тот же человек обозначен как заказчик |
-| Requisition form | бланк заявки | Печатается при подаче |
-| Referrer revenue | выплата за рекомендацию | Доля стоимости доставки при покупке по реферальной ссылке |
-| Supply dock | док снабжения | Точка погрузки вне станции |
-| Send away | Отправить шаттл в док | Отправка со станции |
-| Send to station | Вызвать шаттл на станцию | Возврат с грузом |
-| Body camera | нагрудная камера | Камера сотрудника СБ |
-| Head mounted camera | нашлемная камера | Камера в шлеме |
-| Search for a camera | Поиск камеры | По русской подписи или исходной метке |
-| Jump To Camera | Перейти к камере | Выбор в усовершенствованной консоли |
-| End Camera View | Завершить просмотр | Выход из режима наблюдения |
-| Zoom / Reset View | Масштаб / Сбросить вид | Управление мини-картой |
+- В [консоли снабжения](../../code/modules/cargo/console.dm) экипаж выбирает «Подать заявку», снабжение — «Заказать груз». В списке пишите «Одобрить», на странице заказа — «Одобрить заказ». Пока заявка рассматривается, игрок — заявитель, после одобрения — заказчик.
+- Указывайте пункт назначения шаттла. На станции кнопка называется «Отправить шаттл в док», в доке — «Вызвать шаттл на станцию».
+- Различайте [нагрудные и нашлемные камеры](../../code/game/machinery/computer/camera.dm). Для [мини-карты](../../tgui/packages/tgui/components/NanoMap.tsx) используйте «Масштаб» и «Сбросить вид».
 
 ## Как дополнять перевод
 
