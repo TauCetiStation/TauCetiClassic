@@ -199,7 +199,7 @@ const ApcContent = (props, context) => {
         }>
         <LabeledList>
           <LabeledList.Item label="Помещение">
-            {areaname ? areaname : "нет"}
+            {areaname ? areaname : 'нет'}
           </LabeledList.Item>
           <LabeledList.Item
             label="Крышка"

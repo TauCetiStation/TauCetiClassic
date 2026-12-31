@@ -206,7 +206,7 @@
 	dir = 6;
 	icon_state = "darkred"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aaw" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
@@ -220,7 +220,7 @@
 	icon_state = "2-8"
 	},
 /turf/simulated/floor,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aax" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -263,7 +263,7 @@
 /turf/simulated/floor{
 	icon_state = "bar"
 	},
-/area/station/security/main)
+/area/station/security/seclunch)
 "aaA" = (
 /obj/machinery/washing_machine,
 /obj/machinery/camera{
@@ -272,10 +272,20 @@
 	network = list("SS13","Security")
 	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on,
+/obj/machinery/power/apc{
+	custom_smartlight_preset = "Dark Brig";
+	dir = 8;
+	name = "Brig dark left APC";
+	pixel_x = -27
+	},
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
 /turf/simulated/floor{
 	icon_state = "bar"
 	},
-/area/station/security/main)
+/area/station/security/seclunch)
 "aaB" = (
 /obj/structure/window/thin/reinforced,
 /obj/machinery/door/poddoor{
@@ -306,7 +316,7 @@
 /turf/simulated/floor{
 	icon_state = "bar"
 	},
-/area/station/security/main)
+/area/station/security/seclunch)
 "aaD" = (
 /obj/machinery/light/smart{
 	dir = 8
@@ -460,10 +470,15 @@
 	dir = 10
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
 /turf/simulated/floor{
 	icon_state = "bar"
 	},
-/area/station/security/main)
+/area/station/security/seclunch)
 "aaP" = (
 /obj/structure/sink{
 	dir = 8;
@@ -475,16 +490,21 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
 /turf/simulated/floor{
 	icon_state = "bar"
 	},
-/area/station/security/main)
+/area/station/security/seclunch)
 "aaQ" = (
 /obj/machinery/light/smart,
 /turf/simulated/floor{
 	icon_state = "bar"
 	},
-/area/station/security/main)
+/area/station/security/seclunch)
 "aaR" = (
 /obj/structure/table,
 /obj/item/weapon/reagent_containers/spray/cleaner{
@@ -576,10 +596,15 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
 /turf/simulated/floor{
 	icon_state = "bar"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "abc" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on{
 	dir = 1
@@ -606,7 +631,7 @@
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "abf" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on{
 	dir = 8
@@ -627,21 +652,21 @@
 	icon_state = "1-2"
 	},
 /turf/simulated/floor,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "abh" = (
 /obj/effect/decal/turf_decal{
 	dir = 10;
 	icon_state = "warn"
 	},
 /turf/simulated/floor,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "abi" = (
 /obj/structure/table,
 /obj/item/weapon/storage/secure/briefcase,
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "abj" = (
 /obj/machinery/power/tracker,
 /obj/structure/cable{
@@ -659,7 +684,7 @@
 	dir = 4;
 	icon_state = "red"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "abl" = (
 /turf/simulated/wall/r_wall,
 /area/station/security/armoury)
@@ -709,7 +734,7 @@
 	icon_state = "warn"
 	},
 /turf/simulated/floor,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "abr" = (
 /obj/item/device/radio/intercom{
 	broadcasting = 1;
@@ -755,7 +780,7 @@
 /obj/structure/table,
 /obj/machinery/recharger,
 /turf/simulated/floor,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "abv" = (
 /obj/structure/table,
 /obj/item/weapon/paper,
@@ -770,7 +795,7 @@
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "abw" = (
 /obj/structure/cable{
 	d1 = 4;
@@ -778,7 +803,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "abx" = (
 /obj/structure/stool/bed/chair/comfy/black{
 	dir = 8
@@ -790,11 +815,16 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
 /turf/simulated/floor{
 	dir = 4;
 	icon_state = "darkred"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aby" = (
 /obj/machinery/light/small/emergency,
 /obj/structure/rack,
@@ -1004,7 +1034,7 @@
 	pixel_y = 2
 	},
 /turf/simulated/floor,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "abP" = (
 /obj/machinery/deployable/barrier,
 /obj/machinery/camera{
@@ -1034,7 +1064,7 @@
 	dir = 4;
 	icon_state = "red"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "abR" = (
 /obj/structure/window/thin/reinforced{
 	dir = 1
@@ -1127,7 +1157,7 @@
 	dir = 4;
 	icon_state = "red"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "abV" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply,
@@ -1140,7 +1170,7 @@
 	dir = 8;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "abW" = (
 /obj/structure/rack,
 /obj/structure/window/thin/reinforced{
@@ -1200,7 +1230,7 @@
 	dir = 8
 	},
 /turf/simulated/floor,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aca" = (
 /obj/machinery/firealarm{
 	dir = 1;
@@ -1242,7 +1272,7 @@
 	dir = 4;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "acd" = (
 /obj/structure/table,
 /obj/item/device/taperecorder{
@@ -1252,7 +1282,7 @@
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "ace" = (
 /obj/machinery/door/firedoor,
 /obj/structure/window/fulltile/reinforced{
@@ -1282,7 +1312,7 @@
 	dir = 8;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "acg" = (
 /obj/effect/decal/turf_decal{
 	dir = 10;
@@ -1312,7 +1342,7 @@
 	dir = 8;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aci" = (
 /obj/structure/closet/secure_closet/brig{
 	name = "Solitary Confinement Locker"
@@ -1388,7 +1418,7 @@
 	dir = 4;
 	icon_state = "red"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "acq" = (
 /obj/machinery/door/firedoor,
 /obj/structure/cable{
@@ -1405,7 +1435,7 @@
 	icon_state = "gr_window"
 	},
 /turf/simulated/floor/plating,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "acr" = (
 /obj/structure/disposalpipe/segment,
 /obj/machinery/door/firedoor,
@@ -1421,7 +1451,7 @@
 	req_access = list(1)
 	},
 /turf/simulated/floor/plating,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "acs" = (
 /obj/machinery/light/smart{
 	dir = 8
@@ -1602,7 +1632,7 @@
 	dir = 4;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "acI" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/simulated/floor,
@@ -1635,20 +1665,10 @@
 	dir = 8;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "acM" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/simulated/floor{
-	dir = 1;
-	icon_state = "redcorner"
-	},
-/area/station/security/main)
+/turf/simulated/wall/r_wall,
+/area/station/security/secconfhall)
 "acN" = (
 /obj/machinery/atmospherics/pipe/simple/visible/red,
 /obj/effect/decal/cleanable/dirt,
@@ -1945,7 +1965,7 @@
 	icon_state = "gr_window"
 	},
 /turf/simulated/floor/plating,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "adm" = (
 /obj/item/clothing/suit/ianshirt,
 /obj/item/clothing/glasses/gglasses,
@@ -2030,6 +2050,11 @@
 	icon_state = "bot"
 	},
 /obj/structure/fence/metal,
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
 /turf/simulated/floor,
 /area/station/security/main)
 "adv" = (
@@ -2079,7 +2104,7 @@
 	dir = 4;
 	icon_state = "red"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "adA" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on,
 /turf/simulated/floor/engine{
@@ -2111,14 +2136,14 @@
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "adC" = (
 /obj/item/weapon/flora/random,
 /turf/simulated/floor{
 	dir = 10;
 	icon_state = "red"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "adD" = (
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor,
@@ -2148,7 +2173,7 @@
 	dir = 8;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "adF" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -2165,7 +2190,7 @@
 	dir = 8;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "adG" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -2185,7 +2210,7 @@
 	dir = 8;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "adH" = (
 /turf/simulated/wall,
 /area/station/security/interrogation)
@@ -2198,7 +2223,7 @@
 	dir = 8;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "adJ" = (
 /turf/simulated/wall/r_wall,
 /area/station/security/brig)
@@ -2248,7 +2273,7 @@
 	icon_state = "delivery"
 	},
 /turf/simulated/floor,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "adM" = (
 /turf/simulated/wall,
 /area/station/security/brig)
@@ -2313,7 +2338,7 @@
 	icon_state = "2-8"
 	},
 /turf/simulated/floor,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "adR" = (
 /obj/machinery/firealarm{
 	dir = 1;
@@ -2348,7 +2373,7 @@
 	icon_state = "4-8"
 	},
 /turf/simulated/floor,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "adU" = (
 /obj/structure/stool,
 /obj/machinery/light/small{
@@ -3042,6 +3067,16 @@
 	icon_state = "bot"
 	},
 /obj/structure/fence/metal,
+/obj/machinery/power/apc{
+	custom_smartlight_preset = "Dark Brig";
+	dir = 8;
+	name = "Brig dark left APC";
+	pixel_x = -27
+	},
+/obj/structure/cable{
+	d2 = 4;
+	icon_state = "0-4"
+	},
 /turf/simulated/floor,
 /area/station/security/main)
 "afb" = (
@@ -3628,7 +3663,7 @@
 	dir = 9;
 	icon_state = "redfull"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "afX" = (
 /obj/machinery/door/poddoor{
 	density = 0;
@@ -3648,7 +3683,7 @@
 	},
 /obj/machinery/door/firedoor,
 /turf/simulated/floor/plating,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "afY" = (
 /obj/structure/closet/emcloset,
 /turf/simulated/floor/grid_floor,
@@ -4117,9 +4152,7 @@
 	d2 = 2;
 	icon_state = "0-2"
 	},
-/obj/structure/sign/warning/securearea{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/securearea,
 /obj/structure/window/fulltile{
 	grilled = 1;
 	icon_state = "gr_window"
@@ -7271,7 +7304,7 @@
 	dir = 8;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "alT" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -7727,7 +7760,7 @@
 /obj/item/clothing/suit/justice,
 /obj/item/clothing/gloves/black,
 /turf/simulated/floor/plating,
-/area/station/security/range)
+/area/station/security/execution)
 "amC" = (
 /obj/structure/computerframe,
 /obj/effect/decal/turf_decal{
@@ -8835,7 +8868,7 @@
 	dir = 9;
 	icon_state = "red"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aoj" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -17097,7 +17130,7 @@
 	},
 /obj/effect/decal/turf_decal/set_damaged,
 /turf/simulated/floor/plating,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aDs" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
@@ -17475,7 +17508,7 @@
 	dir = 9;
 	icon_state = "red"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aEk" = (
 /obj/machinery/hologram/holopad,
 /obj/item/device/radio/beacon,
@@ -17504,11 +17537,16 @@
 "aEo" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
 /turf/simulated/floor{
 	dir = 1;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aEp" = (
 /obj/machinery/alarm{
 	pixel_y = 28
@@ -17523,7 +17561,7 @@
 	dir = 1;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aEq" = (
 /obj/item/seeds/glowshroom,
 /obj/item/seeds/cornseed,
@@ -17617,7 +17655,7 @@
 	dir = 1;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aEz" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
@@ -18097,7 +18135,7 @@
 	dir = 5;
 	icon_state = "red"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aFs" = (
 /obj/machinery/door/airlock/glass{
 	name = "Dormitory"
@@ -18260,7 +18298,7 @@
 /area/station/hallway/secondary/entry)
 "aFG" = (
 /turf/simulated/wall,
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aFH" = (
 /obj/machinery/hydroponics/constructable,
 /obj/machinery/firealarm{
@@ -18353,7 +18391,7 @@
 	dir = 1;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aFQ" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply,
 /obj/effect/landmark/start/assistant/waiter,
@@ -18386,7 +18424,7 @@
 	dir = 1;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aFU" = (
 /obj/machinery/gateway,
 /obj/effect/decal/turf_decal/alpha/gray{
@@ -20063,7 +20101,7 @@
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aJg" = (
 /obj/structure/cable{
 	d1 = 2;
@@ -20215,7 +20253,7 @@
 	dir = 1;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aJu" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
@@ -20683,10 +20721,15 @@
 	dir = 4
 	},
 /obj/structure/disposalpipe/segment,
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
 /turf/simulated/floor{
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aKi" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -20813,10 +20856,15 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
 /turf/simulated/floor{
 	icon_state = "red"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aKz" = (
 /obj/structure/window/fulltile/reinforced{
 	grilled = 1;
@@ -20929,7 +20977,7 @@
 	dir = 8;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aKM" = (
 /obj/machinery/atmospherics/components/unary/portables_connector{
 	dir = 4
@@ -21129,11 +21177,16 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
 /turf/simulated/floor{
 	dir = 8;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aLd" = (
 /obj/effect/decal/turf_decal{
 	dir = 1;
@@ -21333,7 +21386,7 @@
 	dir = 4;
 	icon_state = "red"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aLr" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 1
@@ -21516,8 +21569,13 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
 /turf/simulated/floor,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aLI" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -22657,7 +22715,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aNU" = (
 /turf/simulated/wall/r_wall,
 /area/station/hallway/primary/central)
@@ -23323,7 +23381,7 @@
 	dir = 4
 	},
 /turf/simulated/floor,
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aPg" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 8
@@ -23648,7 +23706,7 @@
 	dir = 1;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aPK" = (
 /obj/structure/stool/bed/chair/office/light{
 	dir = 8
@@ -24067,7 +24125,7 @@
 	dir = 8;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aQy" = (
 /obj/machinery/atmospherics/pipe/simple/visible{
 	dir = 10
@@ -24173,7 +24231,7 @@
 /turf/simulated/floor{
 	icon_state = "dark"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aQH" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -24238,7 +24296,7 @@
 	dir = 6
 	},
 /turf/simulated/floor,
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aQN" = (
 /obj/structure/stool,
 /obj/decal/boxingrope{
@@ -24271,7 +24329,7 @@
 	dir = 4;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aQQ" = (
 /obj/machinery/door/airlock/maintenance{
 	dir = 4;
@@ -24293,7 +24351,7 @@
 	dir = 4
 	},
 /turf/simulated/floor/plating,
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aQR" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
@@ -24427,7 +24485,7 @@
 /turf/simulated/floor{
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aRg" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -24920,7 +24978,7 @@
 	dir = 8;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aRY" = (
 /obj/item/device/radio/intercom{
 	name = "Station Intercom (General)";
@@ -24936,7 +24994,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor,
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aSa" = (
 /obj/machinery/camera{
 	c_tag = "Cargo Bay Warehouse"
@@ -25832,7 +25890,7 @@
 	dir = 8;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aTF" = (
 /obj/structure/table/glass,
 /obj/machinery/camera{
@@ -25859,7 +25917,7 @@
 	dir = 4;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aTH" = (
 /obj/structure/table,
 /obj/machinery/chem_dispenser/soda{
@@ -26525,7 +26583,7 @@
 	dir = 8;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aUQ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/cable{
@@ -27610,7 +27668,7 @@
 	dir = 10;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aWA" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
@@ -27621,7 +27679,7 @@
 /turf/simulated/floor{
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aWB" = (
 /obj/structure/rack,
 /obj/machinery/requests_console/private_office{
@@ -27648,7 +27706,7 @@
 	dir = 6;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "aWD" = (
 /obj/structure/table/woodentable/fancy,
 /obj/item/trash/candle,
@@ -27665,7 +27723,7 @@
 	dir = 4;
 	icon_state = "red"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "aWF" = (
 /obj/structure/table,
 /obj/item/weapon/wrench,
@@ -40400,7 +40458,7 @@
 	dir = 9;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "btn" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on,
 /turf/simulated/floor{
@@ -40435,7 +40493,7 @@
 	dir = 5;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "btr" = (
 /turf/simulated/floor,
 /area/station/rnd/robotics)
@@ -40591,7 +40649,7 @@
 	dir = 8;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "btH" = (
 /obj/structure/closet/emcloset,
 /turf/simulated/floor{
@@ -40607,7 +40665,7 @@
 	pixel_x = -28
 	},
 /turf/simulated/floor,
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "btJ" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -40700,7 +40758,7 @@
 	dir = 4;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "btQ" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
@@ -40880,7 +40938,7 @@
 	dir = 8
 	},
 /turf/simulated/floor,
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "buh" = (
 /obj/machinery/hologram/holopad,
 /turf/simulated/floor{
@@ -40916,7 +40974,7 @@
 	dir = 4;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "bul" = (
 /obj/machinery/suit_storage_unit/medical/paramedic{
 	filled = 1
@@ -41080,7 +41138,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor,
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "buz" = (
 /obj/effect/decal/turf_decal{
 	dir = 1;
@@ -41230,7 +41288,7 @@
 	dir = 4;
 	icon_state = "red"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "buP" = (
 /obj/structure/closet/emcloset,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on,
@@ -45997,7 +46055,7 @@
 	dir = 8;
 	icon_state = "redcorner"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "bDc" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
@@ -53323,7 +53381,7 @@
 /turf/simulated/floor{
 	icon_state = "freezerfloor2"
 	},
-/area/station/security/main)
+/area/station/security/seclunch)
 "bQc" = (
 /obj/effect/landmark/start/medical_doctor,
 /turf/simulated/floor{
@@ -64721,7 +64779,7 @@
 	icon_state = "bot"
 	},
 /turf/simulated/floor,
-/area/station/security/main)
+/area/station/security/secconfhall)
 "cwC" = (
 /turf/simulated/floor,
 /area/station/medical/reception)
@@ -69310,11 +69368,16 @@
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
 /turf/simulated/floor{
 	dir = 5;
 	icon_state = "darkred"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "cLf" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -72849,7 +72912,7 @@
 /turf/simulated/floor{
 	icon_state = "freezerfloor2"
 	},
-/area/station/security/main)
+/area/station/security/seclunch)
 "fJJ" = (
 /obj/machinery/light/small,
 /obj/structure/stool/bed/chair/metal/yellow{
@@ -72867,7 +72930,7 @@
 /turf/simulated/floor{
 	icon_state = "freezerfloor2"
 	},
-/area/station/security/main)
+/area/station/security/seclunch)
 "fLb" = (
 /obj/machinery/computer/camera_advanced/xenobio,
 /obj/effect/decal/turf_decal{
@@ -74153,7 +74216,7 @@
 	dir = 4;
 	icon_state = "red"
 	},
-/area/station/security/main)
+/area/station/security/secconfhall)
 "gWa" = (
 /turf/simulated/shuttle/floor/cargo{
 	icon_state = "1,4"
@@ -76165,6 +76228,12 @@
 	},
 /turf/simulated/floor/engine,
 /area/station/rnd/xenobiology)
+"iPa" = (
+/turf/simulated/floor{
+	dir = 1;
+	icon_state = "red"
+	},
+/area/station/security/secconfhall)
 "iPb" = (
 /obj/structure/sign/warning/securearea{
 	desc = "A warning sign which reads 'HIGH VOLTAGE'";
@@ -76432,6 +76501,22 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/maintenance/cargo)
+"iZh" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/disposalpipe/segment,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/simulated/floor,
+/area/station/security/main)
 "jab" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -77040,6 +77125,12 @@
 "jDn" = (
 /turf/simulated/floor/grid_floor,
 /area/station/maintenance/dormitory)
+"jDz" = (
+/turf/simulated/floor{
+	dir = 1;
+	icon_state = "redcorner"
+	},
+/area/station/security/secconfhall)
 "jEb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -77105,7 +77196,7 @@
 	dir = 9;
 	icon_state = "redfull"
 	},
-/area/station/security/checkpoint)
+/area/station/security/checkpoint/escape)
 "jIb" = (
 /obj/structure/stool/bed/chair/comfy/green{
 	dir = 8
@@ -77176,6 +77267,9 @@
 /obj/effect/decal/cleanable/blood/oil,
 /turf/simulated/floor/plating,
 /area/station/maintenance/medbay)
+"jLk" = (
+/turf/simulated/wall/r_wall,
+/area/station/security/seclunch)
 "jLK" = (
 /obj/effect/decal/turf_decal/set_damaged,
 /obj/effect/decal/cleanable/blood/oil,
@@ -80927,6 +81021,9 @@
 	},
 /turf/simulated/floor/plating/airless,
 /area/station/engineering/singularity)
+"nsy" = (
+/turf/simulated/wall,
+/area/station/security/seclunch)
 "nsX" = (
 /turf/simulated/floor{
 	dir = 4;
@@ -82687,6 +82784,9 @@
 	},
 /turf/simulated/floor,
 /area/station/engineering/break_room)
+"pnU" = (
+/turf/simulated/wall,
+/area/station/security/secconfhall)
 "pqb" = (
 /obj/machinery/camera{
 	c_tag = "Chief Medical Office";
@@ -84107,6 +84207,9 @@
 	},
 /turf/simulated/floor/plating,
 /area/station/storage/emergency2)
+"qPH" = (
+/turf/simulated/floor,
+/area/station/security/secconfhall)
 "qPK" = (
 /obj/structure/cable/yellow{
 	d1 = 1;
@@ -85064,6 +85167,12 @@
 	icon_state = "dark"
 	},
 /area/station/civilian/hydroponics)
+"rFz" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
+	dir = 8
+	},
+/turf/simulated/floor,
+/area/station/security/secconfhall)
 "rHb" = (
 /obj/structure/cable{
 	d1 = 1;
@@ -86519,6 +86628,18 @@
 	icon_state = "freezerfloor"
 	},
 /area/station/medical/virology)
+"sVt" = (
+/obj/machinery/door/firedoor,
+/obj/structure/cable{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/obj/structure/window/fulltile{
+	grilled = 1;
+	icon_state = "gr_window"
+	},
+/turf/simulated/floor/plating,
+/area/station/security/secconfhall)
 "sVF" = (
 /obj/effect/landmark/start/recycler,
 /obj/structure/disposalpipe/segment{
@@ -118320,7 +118441,7 @@ aaa
 aaa
 aaa
 aaa
-aaj
+aaZ
 amB
 aaZ
 abL
@@ -118577,8 +118698,8 @@ aaa
 aaa
 aaa
 aaa
-aaj
-aaj
+aaZ
+aaZ
 aaZ
 aaZ
 abl
@@ -119629,9 +119750,9 @@ ajw
 alI
 urq
 adJ
-adJ
-adJ
-adJ
+ayr
+ayr
+ayr
 aqI
 arE
 arE
@@ -121670,7 +121791,7 @@ abe
 abq
 abh
 adB
-aaV
+pnU
 adi
 ack
 cdJ
@@ -121927,7 +122048,7 @@ aKL
 abV
 acL
 adC
-adO
+sVt
 ads
 aeY
 afD
@@ -122173,13 +122294,13 @@ aaa
 cAd
 cAd
 cAd
-rnU
-aaV
-aaV
-aaV
-aaV
+jLk
+nsy
+nsy
+pnU
+pnU
 aJt
-acl
+qPH
 cwB
 aaw
 abg
@@ -122430,16 +122551,16 @@ aaa
 cAd
 aaa
 aaa
-rnU
+jLk
 aaA
 aaP
-aaV
+pnU
 aEj
-apa
+jDz
 aRf
 abO
 acc
-acl
+qPH
 adF
 acq
 ads
@@ -122687,7 +122808,7 @@ aaa
 cAd
 aaa
 qDo
-rnU
+jLk
 aaz
 aaO
 abb
@@ -122696,14 +122817,14 @@ aLH
 aRf
 abu
 acc
-acl
+qPH
 adE
 adQ
 adt
 cdD
 cdI
 aeu
-cdD
+iZh
 ahA
 ahV
 aiT
@@ -122944,10 +123065,10 @@ aaa
 cAd
 aaa
 aah
-rnU
+jLk
 aaC
 aaQ
-aaV
+pnU
 aFP
 aKh
 abk
@@ -123201,16 +123322,16 @@ aaa
 cAd
 aaa
 aah
-rnU
+jLk
 bQb
 bQb
-aaV
+pnU
 aEp
 aKy
 abi
 abv
 acd
-agc
+iPa
 adG
 adl
 aeF
@@ -123458,18 +123579,18 @@ aaa
 cAd
 aaa
 aah
-rnU
+jLk
 fJb
 fKb
-aaV
+pnU
 aFT
 aLc
 cLb
 abx
 aav
-acM
+aEo
 ach
-rnU
+acM
 rnU
 agg
 agg
@@ -123715,16 +123836,16 @@ aaa
 cAd
 aah
 mUK
-rnU
-rnU
-rnU
-rnU
+jLk
+jLk
+jLk
+acM
 aEy
-acl
-aSb
+qPH
+rFz
 abw
 abZ
-acl
+qPH
 adI
 acr
 adq
@@ -124232,15 +124353,15 @@ aah
 aah
 cAd
 aaa
-rnU
-rnU
-rnU
-rnU
-rnU
-rnU
-rnU
-rnU
-rnU
+acM
+acM
+acM
+acM
+acM
+acM
+acM
+acM
+acM
 adj
 agg
 aem
