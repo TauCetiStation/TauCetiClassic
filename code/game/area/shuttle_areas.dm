@@ -243,7 +243,7 @@
 //Special Ops Shuttle
 /area/shuttle/specops
 	name = "Special Ops Shuttle"
-	cases = list("полицейский шаттл", "полицейского шаттла", "полицейскому шаттлу", "полицейский шаттл", "полицейским шаттлом", "полицейском шаттле")
+	cases = list("десантный шаттл", "десантного шаттла", "десантному шаттлу", "десантный шаттл", "десантным шаттлом", "десантном шаттле")
 	looped_ambience = 'sound/ambience/loop_space.ogg'
 
 /area/shuttle/specops/centcom
