@@ -46,6 +46,7 @@
 // -----------------------------
 /obj/item/weapon/storage/bag/trash
 	name = "trash bag"
+	catalog_name = "Мешок для мусора"
 	desc = "It's the heavy-duty black polymer kind. Time to take out the trash!"
 	icon = 'icons/obj/janitor.dmi'
 	icon_state = "trashbag"
@@ -135,6 +136,7 @@
 
 
 /obj/item/weapon/storage/bag/plasticbag/coal
+	catalog_name = "Мешок угля"
 	startswith = list(/obj/item/weapon/ore/coal = 7)
 
 // -----------------------------
@@ -143,6 +145,7 @@
 
 /obj/item/weapon/storage/bag/ore
 	name = "Mining Satchel"
+	catalog_name = "Сумка для руды"
 	desc = "This little bugger can be used to store and transport ores."
 	icon = 'icons/obj/mining.dmi'
 	icon_state = "satchel"

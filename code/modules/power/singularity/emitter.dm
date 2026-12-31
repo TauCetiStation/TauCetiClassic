@@ -1,5 +1,6 @@
 /obj/machinery/power/emitter
 	name = "Emitter"
+	catalog_name = "Излучатель"
 	desc = "It is a heavy duty industrial laser."
 	icon = 'icons/obj/singularity.dmi'
 	icon_state = "emitter-off"

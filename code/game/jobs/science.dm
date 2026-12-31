@@ -6,6 +6,7 @@
 
 /datum/job/rd
 	title = JOB_RD
+	title_ru = "Директор исследований"
 	departments = list(DEP_SCIENCE, DEP_COMMAND)
 	order = CREW_INTEND_HEADS(5)
 	total_positions = 1
@@ -36,6 +37,7 @@
 
 /datum/job/scientist
 	title = JOB_SCIENTIST
+	title_ru = "Учёный"
 	departments = list(DEP_SCIENCE)
 	order = CREW_INTEND_EMPLOYEE(1)
 	total_positions = 3
@@ -44,17 +46,18 @@
 	selection_color = "#ffeeff"
 	idtype = /obj/item/weapon/card/id/sci
 	access = list(access_tox, access_tox_storage, access_research, access_xenoarch)
-	alt_titles = list("Phoron Researcher")
+	alt_titles = list("Исследователь форона")
 	salary = 180
 	minimal_player_ingame_minutes = 1560
 	outfit = /datum/outfit/job/scientist
 	skillsets = list(
 		"Scientist" = /datum/skillset/scientist,
-		"Phoron Researcher" = /datum/skillset/scientist/phoron
+		"Исследователь форона" = /datum/skillset/scientist/phoron
 		)
 
 /datum/job/xenoarchaeologist
 	title = JOB_XENOARCHAEOLOGIST
+	title_ru = "Ксеноархеолог"
 	departments = list(DEP_SCIENCE)
 	order = CREW_INTEND_EMPLOYEE(2)
 	total_positions = 3
@@ -76,6 +79,7 @@
 
 /datum/job/xenobiologist
 	title = JOB_XENOBIOLOGIST
+	title_ru = "Ксенобиолог"
 	departments = list(DEP_SCIENCE)
 	order = CREW_INTEND_EMPLOYEE(3)
 	total_positions = 2
@@ -91,6 +95,7 @@
 
 /datum/job/roboticist
 	title = JOB_ROBOTICIST
+	title_ru = "Робототехник"
 	departments = list(DEP_SCIENCE)
 	order = CREW_INTEND_EMPLOYEE(4)
 	total_positions = 2
@@ -100,17 +105,18 @@
 	idtype = /obj/item/weapon/card/id/sci
 	access = list(access_robotics, access_morgue, access_research) //As a job that handles so many corpses, it makes sense for them to have morgue access.
 	salary = 180
-	alt_titles = list("Biomechanical Engineer","Mechatronic Engineer")
+	alt_titles = list("Инженер-биомеханик","Инженер-мехатроник")
 	minimal_player_ingame_minutes = 1560
 	outfit = /datum/outfit/job/roboticist
 	skillsets = list(
 		"Roboticist" = /datum/skillset/roboticist,
-		"Biomechanical Engineer" = /datum/skillset/roboticist/bio,
-		"Mechatronic Engineer" = /datum/skillset/roboticist/mecha
+		"Инженер-биомеханик" = /datum/skillset/roboticist/bio,
+		"Инженер-мехатроник" = /datum/skillset/roboticist/mecha
 	)
 
 /datum/job/research_assistant
 	title = JOB_RESEARCH_ASSISTANT
+	title_ru = "Научный ассистент"
 	departments = list(DEP_SCIENCE)
 	order = CREW_INTEND_ASSIST(1)
 	total_positions = 3

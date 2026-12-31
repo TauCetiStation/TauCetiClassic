@@ -365,7 +365,7 @@
 		chiptune_player.playing = FALSE
 		return
 
-	ad_item_name = lot.name
+	ad_item_name = lot.display_name
 
 	var/atom/package = locate(lot.lot_item_ref)
 	var/atom/lot_item = package.contents[1]

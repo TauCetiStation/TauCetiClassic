@@ -38,6 +38,7 @@
 
 /obj/item/weapon/storage/firstaid/small_firstaid_kit/combat
 	name = "Combat first-aid small kit"
+	catalog_name = "Малая боевая аптечка"
 	icon_state = "first_aid_kit_com"
 	desc = "A small kit of auto injectors with drugs placed in his pocket. It`s combat version"
 	max_w_class = SIZE_TINY
@@ -80,6 +81,7 @@
 
 /obj/item/weapon/storage/firstaid/small_firstaid_kit/space
 	name = "Space first-aid small kit"
+	catalog_name = "Малая космическая аптечка"
 	icon_state = "first_aid_kit_sp"
 	desc = "A small kit of auto injectors with drugs placed in his pocket. It`s space version"
 	max_w_class = SIZE_TINY
@@ -101,6 +103,7 @@
 
 /obj/item/weapon/storage/firstaid/small_firstaid_kit/civilian
 	name = "Civilan first-aid small kit"
+	catalog_name = "Малая гражданская аптечка"
 	icon_state = "first_aid_kit_civilan"
 	desc = "A small cheap kit with medical items."
 	max_w_class = SIZE_TINY

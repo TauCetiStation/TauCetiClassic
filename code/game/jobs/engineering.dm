@@ -6,6 +6,7 @@
 
 /datum/job/chief_engineer
 	title = JOB_CHIEF_ENGINEER
+	title_ru = "Старший инженер"
 	departments = list(DEP_ENGINEERING, DEP_COMMAND)
 	order = CREW_INTEND_HEADS(4)
 	total_positions = 1
@@ -35,6 +36,7 @@
 
 /datum/job/engineer
 	title = JOB_ENGINEER
+	title_ru = "Станционный инженер"
 	departments = list(DEP_ENGINEERING)
 	order = CREW_INTEND_EMPLOYEE(1)
 	total_positions = 5
@@ -43,7 +45,7 @@
 	selection_color = "#fff5cc"
 	idtype = /obj/item/weapon/card/id/eng
 	access = list(access_engine, access_engine_equip, access_tech_storage, access_maint_tunnels, access_external_airlocks, access_construction, access_engineering_lobby)
-	alt_titles = list("Maintenance Technician","Engine Technician","Electrician")
+	alt_titles = list("Техник по обслуживанию","Техник двигателя","Электрик")
 	outfit = /datum/outfit/job/engineer
 	skillsets = list("Station Engineer" = /datum/skillset/engineer)
 	salary = 160
@@ -52,6 +54,7 @@
 
 /datum/job/atmos
 	title = JOB_ATMOS
+	title_ru = "Атмосферный техник"
 	departments = list(DEP_ENGINEERING)
 	order = CREW_INTEND_EMPLOYEE(2)
 	total_positions = 3
@@ -68,6 +71,7 @@
 
 /datum/job/technical_assistant
 	title = JOB_TECHNICAL_ASSISTANT
+	title_ru = "Технический ассистент"
 	departments = list(DEP_ENGINEERING)
 	order = CREW_INTEND_ASSIST(1)
 	total_positions = 3

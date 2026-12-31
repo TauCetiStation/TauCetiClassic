@@ -25,7 +25,7 @@
 		if(!prob(order_chance * 100))
 			continue
 
-		if(order_onlineshop_item("CentComm", global.centcomm_account.account_number, SL, "Отправьте с помощью карго шаттла."))
+		if(order_onlineshop_item("Центком", global.centcomm_account.account_number, SL, "Отправьте грузовым шаттлом."))
 			var/list/L = SL.to_list()
 			L["tax"] = SSeconomy.tax_cargo_export
 			LAZYSET(wanted_shop_lots, "[SL.number]", L)

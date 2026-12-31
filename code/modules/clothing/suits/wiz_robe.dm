@@ -67,6 +67,7 @@
 
 /obj/item/clothing/head/wizard/fake
 	name = "wizard hat"
+	catalog_name = "Шляпа волшебника"
 	desc = "It has WIZZARD written across it in sequins. Comes with a cool beard."
 	icon_state = "wizard-fake"
 	body_parts_covered = HEAD|FACE
@@ -295,6 +296,7 @@
 
 /obj/item/clothing/suit/wizrobe/fake
 	name = "wizard robe"
+	catalog_name = "Мантия волшебника"
 	desc = "A rather dull, blue robe meant to mimick real wizard robes."
 	icon_state = "wizard-fake"
 	item_state = "wizrobe"

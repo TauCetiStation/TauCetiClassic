@@ -1,5 +1,6 @@
 /obj/item/weapon/paper_bin
 	name = "paper bin"
+	catalog_name = "Лоток для бумаги"
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "paper_bin_5"
 	item_state = "sheet-metal"
@@ -119,6 +120,7 @@
 
 /obj/item/weapon/paper_refill
 	name = "paper refill pack"
+	catalog_name = "Пачка бумаги"
 	desc = "Бумага только с завода Нового Гибсона!"
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "paper_pack"

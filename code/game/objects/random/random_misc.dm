@@ -136,6 +136,7 @@
 
 /obj/random/misc/cigarettes
 	name = "Random Cigarette Packs"
+	catalog_name = "Случайные пачки сигарет"
 	desc = "This is a random cigarette pack."
 	icon = 'icons/obj/cigarettes.dmi'
 	icon_state = "cigpacket"

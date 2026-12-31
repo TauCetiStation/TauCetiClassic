@@ -51,7 +51,7 @@ export const Fax = (props, context) => {
       <Window.Content>
         <Stack width="100%" textAlign="base">
           <Stack.Item grow bold={1}>
-            Confirm identity:
+            Подтвердите личность:
           </Stack.Item>
           <Stack.Item>
             <Button
@@ -61,21 +61,21 @@ export const Fax = (props, context) => {
               color={!scan ? 'default' : authenticated ? 'green' : 'red'}
               tooltip={
                 !scan
-                  ? 'Insert the ID-card'
+                  ? 'Вставьте ID-карту'
                   : authenticated
-                    ? 'Access granted'
-                    : 'Access denied'
+                    ? 'Доступ разрешён'
+                    : 'Доступ запрещён'
               }
             />
           </Stack.Item>
         </Stack>
         <Stack mt={1} width="100%" textAlign="base">
           <Stack.Item grow bold={1}>
-            Sending to:
+            Получатель:
           </Stack.Item>
           <Stack.Item>
             <Dropdown
-              minWidth={12}
+              minWidth={19}
               textAlign="base"
               selected={destination}
               options={allDepartments}
@@ -85,14 +85,14 @@ export const Fax = (props, context) => {
         </Stack>
         <Stack>
           <Stack.Item width="100%" textAlign="base" mt={1} bold={1}>
-            Currently sending:
+            Вложение:
           </Stack.Item>
           <Stack.Item>
             <Button
               mt={1}
               icon={paperIcon}
-              content={paper ? paperName : 'Nothing'}
-              tooltip={!paper ? 'Add attachment' : 'Remove attachment'}
+              content={paper ? paperName : 'Нет вложения'}
+              tooltip={!paper ? 'Добавить вложение' : 'Извлечь вложение'}
               onClick={() => act('paperinteraction')}
             />
           </Stack.Item>
@@ -101,7 +101,7 @@ export const Fax = (props, context) => {
           <Divider />
           <Button
             icon="fa-solid fa-paper-plane"
-            content={'Send message'}
+            content={'Отправить сообщение'}
             onClick={() => act('send')}
             disabled={sendCooldown || !paper || !authenticated}
           />

@@ -473,6 +473,7 @@
 
 /obj/item/weapon/reagent_containers/glass/bucket
 	name = "bucket"
+	catalog_name = "Ведро"
 	cases = list("ведро", "ведра", "ведру", "ведро", "ведром", "ведре")
 	desc = "Это ведро."
 	gender = NEUTER

@@ -1,6 +1,7 @@
 /obj/item/clothing/gloves/insulated
 	desc = "These gloves will protect the wearer from electric shock."
 	name = "insulated gloves"
+	catalog_name = "Диэлектрические перчатки"
 	icon_state = "insulated"
 	item_state = "ygloves"
 	siemens_coefficient = 0
@@ -22,6 +23,7 @@
 /obj/item/clothing/gloves/black
 	desc = "These gloves are fire-resistant."
 	name = "black gloves"
+	catalog_name = "Чёрные перчатки"
 	icon_state = "black"
 	item_state = "bgloves"
 

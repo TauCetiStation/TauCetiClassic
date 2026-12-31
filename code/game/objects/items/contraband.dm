@@ -3,6 +3,7 @@
 //Illicit drugs~
 /obj/item/weapon/storage/pill_bottle/happy
 	name = "Happy pills"
+	catalog_name = "Таблетки «Счастье»"
 	desc = "Highly illegal drug. When you want to see the rainbow."
 
 /obj/item/weapon/storage/pill_bottle/happy/atom_init()
@@ -12,6 +13,7 @@
 
 /obj/item/weapon/storage/pill_bottle/zoom
 	name = "Zoom pills"
+	catalog_name = "Таблетки «Зум»"
 	desc = "Highly illegal drug. Trade brain for speed."
 
 /obj/item/weapon/storage/pill_bottle/zoom/atom_init()

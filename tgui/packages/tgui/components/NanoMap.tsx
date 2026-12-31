@@ -96,7 +96,7 @@ type NanoMapZoomerProps = {
 export const NanoMapZoomer = (props: NanoMapZoomerProps, context: any) => {
   const buildDropdown = (): InfernoNode => {
     const levelName = (zLevel: number): string =>
-      props.nanomapPayload[zLevel]?.name ?? `UNKNOWN ${props.zLevel}`;
+      props.nanomapPayload[zLevel]?.name ?? `Уровень ${zLevel}`;
 
     const map: string[] = props.availableZLevels.reduce(
       (map: string[], zLevel: number) => {
@@ -130,7 +130,7 @@ export const NanoMapZoomer = (props: NanoMapZoomerProps, context: any) => {
       <Stack align="baseline">
         <Stack.Item grow>
           <LabeledList>
-            <LabeledList.Item label="Zoom">
+            <LabeledList.Item label="Масштаб">
               <Stack>
                 <Stack.Item grow>
                   <Slider
@@ -147,7 +147,7 @@ export const NanoMapZoomer = (props: NanoMapZoomerProps, context: any) => {
                   <Button
                     float="right"
                     icon="sync"
-                    tooltip="Reset View"
+                    tooltip="Сбросить вид"
                     onClick={(_: MouseEvent) => props.onReset()}
                   />
                 </Stack.Item>

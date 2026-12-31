@@ -33,6 +33,7 @@
 //Box
 /obj/item/weapon/storage/box
 	name = "box"
+	catalog_name = "Коробка"
 	desc = "It's just an ordinary box. Nothing special."
 	icon_state = "box"
 	item_state = "syringe_kit"
@@ -62,6 +63,7 @@
 //Latex gloves
 /obj/item/weapon/storage/box/gloves
 	name = "box of latex gloves"
+	catalog_name = "Коробка латексных перчаток"
 	desc = "Contains latex and nitrile gloves. Must-have of a doctor."
 	icon_state = "latex_box"
 
@@ -75,6 +77,7 @@
 //Masks
 /obj/item/weapon/storage/box/masks
 	name = "box of sterile masks"
+	catalog_name = "Коробка стерильных масок"
 	desc = "This box contains masks of sterility."
 	icon_state = "sterile_mask_box"
 
@@ -86,6 +89,7 @@
 //Syringes
 /obj/item/weapon/storage/box/syringes
 	name = "box of syringes"
+	catalog_name = "Коробка шприцев"
 	desc = "A box full of syringes."
 	icon_state = "syringe_box"
 
@@ -131,6 +135,7 @@
 //Flashbangs
 /obj/item/weapon/storage/box/flashbangs
 	name = "box of flashbangs (WARNING)"
+	catalog_name = "Коробка светошумовых гранат"
 	desc = "<span class='bold'>WARNING: These devices are extremely dangerous and can cause blindness or deafness in repeated use.</span>"
 	icon_state = "flashbang_box"
 
@@ -169,6 +174,7 @@
 //Rubber 40x46mm
 /obj/item/weapon/storage/box/r4046/rubber
 	name = "box of 40x46mm rubber grenades (WARNING)"
+	catalog_name = "Коробка травматических гранат 40×46 мм"
 	desc = "<span class='bold'>WARNING: These devices are extremely dangerous and can cause injury.</span>"
 	icon_state = "4046_box(r)"
 
@@ -202,6 +208,7 @@
 //Explosion 40x46mm
 /obj/item/weapon/storage/box/r4046/explosion
 	name = "box of 40x46mm explosive grenades (WARNING)"
+	catalog_name = "Коробка разрывных гранат 40×46 мм"
 	desc = "<span class='bold'>WARNING: These devices are extremely dangerous and can cause injury.</span>"
 	icon_state = "4046_box(exp)"
 
@@ -213,6 +220,7 @@
 //EMPs
 /obj/item/weapon/storage/box/emps
 	name = "box of emp grenades"
+	catalog_name = "Коробка ЭМИ-гранат"
 	desc = "A box with 5 emp grenades."
 	icon_state = "flashbang_box"
 
@@ -251,6 +259,7 @@
 //Stimpack
 /obj/item/weapon/storage/box/autoinjector/stimpack
 	name = "stimpack value kit"
+	catalog_name = "Комплект стимуляторов"
 	desc = "A box with several stimpack autoinjectors for the economical miner."
 	icon_state = "box"
 
@@ -273,6 +282,7 @@
 //Drinking glasses
 /obj/item/weapon/storage/box/drinkingglasses
 	name = "box of drinking glasses"
+	catalog_name = "Коробка стаканов"
 	desc = "It has a picture of drinking glasses on it."
 	icon_state = "drinking_glass_box"
 
@@ -328,6 +338,7 @@
 //Monkey cube
 /obj/item/weapon/storage/box/monkeycubes
 	name = "monkey cube box"
+	catalog_name = "Коробка кубиков с обезьянами"
 	desc = "Drymate brand monkey cubes. Just add water!"
 	icon = 'icons/obj/food.dmi'
 	icon_state = "monkeycubebox"
@@ -342,6 +353,7 @@
 //Farwa cube
 /obj/item/weapon/storage/box/monkeycubes/farwacubes
 	name = "farwa cube box"
+	catalog_name = "Коробка кубиков с фарвами"
 	desc = "Drymate brand farwa cubes, shipped from Ahdomai. Just add water!"
 
 /obj/item/weapon/storage/box/monkeycubes/farwacubes/atom_init()
@@ -352,6 +364,7 @@
 //Stok cube
 /obj/item/weapon/storage/box/monkeycubes/stokcubes
 	name = "stok cube box"
+	catalog_name = "Коробка кубиков со стоками"
 	desc = "Drymate brand stok cubes, shipped from Moghes. Just add water!"
 
 /obj/item/weapon/storage/box/monkeycubes/stokcubes/atom_init()
@@ -362,6 +375,7 @@
 //Neaera cube
 /obj/item/weapon/storage/box/monkeycubes/neaeracubes
 	name = "neaera cube box"
+	catalog_name = "Коробка кубиков с ниайрами"
 	desc = "Drymate brand neaera cubes, shipped from Jargon 4. Just add water!"
 
 /obj/item/weapon/storage/box/monkeycubes/neaeracubes/atom_init()
@@ -501,6 +515,7 @@
 //Autoinjectors
 /obj/item/weapon/storage/box/autoinjectors
 	name = "box of injectors"
+	catalog_name = "Коробка автоинъекторов"
 	desc = "Contains autoinjectors."
 	icon_state = "syringe_box"
 
@@ -539,6 +554,7 @@
 //Mixed replacement lights
 /obj/item/weapon/storage/box/lights/mixed
 	name = "box of replacement lights"
+	catalog_name = "Коробка запасных ламп"
 	icon_state = "lightmixed_box"
 
 /obj/item/weapon/storage/box/lights/mixed/atom_init()
@@ -553,6 +569,7 @@
 //Body bags
 /obj/item/weapon/storage/box/bodybags
 	name = "body bags"
+	catalog_name = "Мешки для тел"
 	desc = "This box contains body bags."
 	icon_state = "bodybags_box"
 
@@ -577,6 +594,7 @@
 //Evidence bag
 /obj/item/weapon/storage/box/evidence
 	name = "evidence bag box"
+	catalog_name = "Коробка пакетов для улик"
 	desc = "A box claiming to contain evidence bags."
 	icon_state = "evidence_box"
 
@@ -667,6 +685,7 @@
 //Hair sprays
 /obj/item/weapon/storage/box/hairdyes
 	name = "hair spray dye box"
+	catalog_name = "Коробка красок для волос"
 	desc = "A box full of hair spray dyes."
 
 /obj/item/weapon/storage/box/hairdyes/atom_init()
@@ -741,6 +760,7 @@
 
 /obj/item/weapon/storage/box/mines/shock
 	name = "box of shock mines"
+	catalog_name = "Коробка электрошоковых мин"
 
 /obj/item/weapon/storage/box/mines/shock/atom_init()
 	. = ..()
@@ -766,6 +786,7 @@
 
 /obj/item/weapon/storage/box/swabs
 	name = "Swab kit box"
+	catalog_name = "Набор для взятия мазков"
 	desc = "Sterile equipment inside. Do not allow contamination."
 	icon_state = "dnabox"
 

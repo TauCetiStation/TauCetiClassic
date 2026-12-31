@@ -26,7 +26,7 @@
 
 /datum/xgm_gas
 	var/id = ""
-	var/name = "Unnamed Gas"
+	var/name = "Неизвестный газ"
 	var/specific_heat = 20	// J/(mol*K)
 	var/molar_mass = 0.032	// kg/mol
 

@@ -49,6 +49,7 @@
 
 /obj/item/weapon/storage/toolbox/emergency
 	name = "emergency toolbox"
+	catalog_name = "Аварийный ящик с инструментами"
 	icon_state = "red"
 	item_state = "toolbox_red"
 
@@ -79,6 +80,7 @@
 
 /obj/item/weapon/storage/toolbox/electrical
 	name = "electrical toolbox"
+	catalog_name = "Ящик электрика"
 	icon_state = "yellow"
 	item_state = "toolbox_yellow"
 
@@ -97,6 +99,7 @@
 
 /obj/item/weapon/storage/toolbox/syndicate
 	name = "suspicious looking toolbox"
+	catalog_name = "Подозрительный ящик с инструментами"
 	icon_state = "syndicate"
 	item_state = "toolbox_syndi"
 	origin_tech = "combat=1;syndicate=1"

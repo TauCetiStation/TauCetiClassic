@@ -55,12 +55,14 @@
 
 /obj/item/clothing/accessory/storage/black_vest
 	name = "black webbing vest"
+	catalog_name = "Чёрный разгрузочный жилет"
 	desc = "Robust black synthcotton vest with lots of pockets to hold whatever you need, but cannot hold in hands."
 	icon_state = "vest_black"
 	slots = 5
 
 /obj/item/clothing/accessory/storage/brown_vest
 	name = "brown webbing vest"
+	catalog_name = "Коричневый разгрузочный жилет"
 	desc = "Worn brownish synthcotton vest with lots of pockets to unload your hands."
 	icon_state = "vest_brown"
 	slots = 5

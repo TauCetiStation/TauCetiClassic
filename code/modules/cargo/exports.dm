@@ -61,7 +61,7 @@ Credit dupes that require a lot of manual work shouldn't be removed, unless they
 		return sold_str
 
 /datum/export
-	var/unit_name = ""				// Unit name. Only used in "Received [total_amount] [name]s [message]." message
+	var/unit_name = "" // Name of one exported unit in the cargo report.
 	var/message = ""
 	var/cost = 100					// Cost of item, in cargo credits. Must not alow for infinite price dupes, see above.
 	var/contraband = FALSE			// Export must be unlocked with multitool.
@@ -123,22 +123,8 @@ Credit dupes that require a lot of manual work shouldn't be removed, unless they
 /datum/export/proc/total_printout(contr = 0, emag = 0)
 	if(!total_cost && !total_amount)
 		return ""
-	var/msg = "[total_cost] credits: Received [total_amount] "
-	if(total_cost > 0)
-		msg = "+" + msg
-
-	if(unit_name)
-		msg += unit_name
-		if(total_amount > 1)
-			msg += "s"
-		if(message)
-			msg += " "
-
-	if(message)
-		msg += message
-
-	msg += "."
-	return msg
+	var/label = message ? "[unit_name] [message]" : unit_name
+	return "[total_cost > 0 ? "+" : ""][total_cost]$ — [label] × [total_amount]."
 
 // The current export cycle is over now. Reset all the export temporary vars.
 /datum/export/proc/export_end()

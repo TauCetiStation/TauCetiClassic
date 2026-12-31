@@ -20,6 +20,7 @@
 
 /obj/item/weapon/gun/energy/laser/big //the bigger version of lasrifle with bigger powercell
 	name = "extended-capacity laser rifle"
+	catalog_name = "Лазерная винтовка повышенной ёмкости"
 	desc = "Стандартное оружие, предназначенное для убийства с помощью концентрированных энергетических зарядов. Этот экземпляр имеет батарейку повышенной емкости и обладает большим размером."
 	m_amt = 4000
 	cell_type = /obj/item/weapon/stock_parts/cell/energy_weapon/extended
@@ -136,6 +137,7 @@
 	return FALSE
 
 /obj/item/weapon/gun/energy/laser/selfcharging/lasertag/bluetag
+	catalog_name = "Синий бластер для лазертага"
 	fire_delay = 5
 	icon_state = "bluetag"
 	item_state = "l_tag_blue"
@@ -143,6 +145,7 @@
 	lasertag_color = "blue"
 
 /obj/item/weapon/gun/energy/laser/selfcharging/lasertag/redtag
+	catalog_name = "Красный бластер для лазертага"
 	fire_delay = 5
 	icon_state = "redtag"
 	item_state = "l_tag_red"

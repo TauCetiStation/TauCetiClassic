@@ -235,6 +235,7 @@
 
 /obj/item/weapon/storage/briefcase/inflatable
 	name = "inflatable barrier box"
+	catalog_name = "Набор надувных барьеров"
 	desc = "Contains inflatable walls and doors."
 	icon_state = "inf_box"
 	item_state = "inf_box"

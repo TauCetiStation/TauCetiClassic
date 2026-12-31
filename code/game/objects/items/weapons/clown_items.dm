@@ -204,6 +204,7 @@
 
 /obj/item/weapon/bikehorn
 	name = "bike horn"
+	catalog_name = "Клаксон"
 	desc = "A horn off of a bicycle."
 	icon = 'icons/obj/items.dmi'
 	icon_state = "bike_horn"

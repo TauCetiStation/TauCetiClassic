@@ -12,7 +12,7 @@ import {
 import { Window } from '../layouts';
 
 const vectorText = (vector) =>
-  vector ? '(' + vector.join(', ') + ')' : 'ERROR';
+  vector ? '(' + vector.join(', ') + ')' : 'Нет сигнала';
 
 const rad2deg = (rad) => rad * (180 / Math.PI);
 const distanceToPoint = (from, to) => {
@@ -55,7 +55,10 @@ export const GPS = (properties, context) => {
                   </Flex.Item>
                   {saved && (
                     <Flex.Item mt="0.5rem">
-                      <Position title="Saved Position" position={saved} />
+                      <Position
+                        title="Сохранённые координаты"
+                        position={saved}
+                      />
                     </Flex.Item>
                   )}
                   <Flex.Item mt="0.5rem" grow="1" basis="0">
@@ -81,9 +84,7 @@ const TurnedOff = ({ emp }, context) => {
           <Flex.Item grow="1" align="center" color="label">
             <Icon name={emp ? 'ban' : 'power-off'} mb="0.5rem" size="5" />
             <br />
-            {emp
-              ? 'ERROR: Device temporarily lost signal.'
-              : 'Device is disabled.'}
+            {emp ? 'Сигнал временно потерян.' : 'Навигатор выключен.'}
           </Flex.Item>
         </Flex>
       </Box>
@@ -97,17 +98,17 @@ const Settings = (properties, context) => {
   const [newTag, setNewTag] = useLocalState(context, 'newTag', tag);
   return (
     <Section
-      title="Settings"
+      title="Настройки"
       buttons={
         <Button
           selected={active}
           icon={active ? 'toggle-on' : 'toggle-off'}
-          content={active ? 'On' : 'Off'}
+          content={active ? 'Вкл.' : 'Выкл.'}
           onClick={() => act('toggle')}
         />
       }>
       <LabeledList>
-        <LabeledList.Item label="Tag">
+        <LabeledList.Item label="Метка">
           <Input
             width="5rem"
             value={tag}
@@ -123,11 +124,11 @@ const Settings = (properties, context) => {
             <Icon name="pen" />
           </Button>
         </LabeledList.Item>
-        <LabeledList.Item label="Range">
+        <LabeledList.Item label="Зона поиска">
           <Button
             selected={!same_z}
             icon={same_z ? 'compress' : 'expand'}
-            content={same_z ? 'Local Sector' : 'Global'}
+            content={same_z ? 'Этот сектор' : 'Все секторы'}
             onClick={() => act('same_z')}
           />
         </LabeledList.Item>
@@ -138,7 +139,7 @@ const Settings = (properties, context) => {
 
 const Position = ({ title, area, position }, context) => {
   return (
-    <Section title={title || 'Position'}>
+    <Section title={title || 'Местоположение'}>
       <Box fontSize="1.5rem">
         {area && (
           <>
@@ -156,7 +157,7 @@ const Signals = (properties, context) => {
   const { data } = useBackend(context);
   const { position, signals } = data;
   return (
-    <Section title="Signals" overflow="auto" {...properties}>
+    <Section title="Сигналы" overflow="auto" {...properties}>
       <Table>
         {signals
           .map((signal) => ({
@@ -190,7 +191,7 @@ const Signals = (properties, context) => {
                       rotation={-signal.angle}
                     />
                     &nbsp;
-                    {Math.floor(signal.distance) + 'm'}
+                    {Math.floor(signal.distance) + ' м'}
                   </Box>
                 )}
               </Table.Cell>

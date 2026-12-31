@@ -268,7 +268,7 @@
 	)
 
 	if(!initial_loc.air_vent_names[id_tag])
-		var/new_name = "[initial_loc.name] Vent Pump #[initial_loc.air_vent_names.len+1]"
+		var/new_name = "[C_CASE(initial_loc, NOMINATIVE_CASE)] — вентиляционный насос №[initial_loc.air_vent_names.len+1]"
 		initial_loc.air_vent_names[id_tag] = new_name
 		src.name = new_name
 	initial_loc.air_vent_info[id_tag] = signal.data

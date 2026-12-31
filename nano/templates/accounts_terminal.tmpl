@@ -1,6 +1,6 @@
 <div class="item">
   <div class="itemLabelNarrow">
-    <b>Machine</b>:
+    <b>Терминал</b>:
   </div>
   <div class="itemContent">
     <span class="average">{{:data.machine_id}}</span>
@@ -17,16 +17,16 @@
 
 {{if data.access_level > 0}}
   <div class='item'>
-    <h2>Menu</h2>
+    <h2>Меню</h2>
   </div>
-  {{:helper.link('Home', 'home', {'choice' : 'view_accounts_list'}, !data.creating_new_account && !data.detailed_account_view ? 'disabled' : null, 'fixedLeft')}}
-  {{:helper.link('New Account', 'gear', {'choice' : 'create_account'}, data.creating_new_account ? 'disabled' : null, 'fixedLeft')}}
-  {{:helper.link('Print', 'print', {'choice' : 'print'}, data.creating_new_account ? 'disabled' : null, 'fixedLeft')}}
-  {{:helper.link('Export Tax%: ' + data.cargo_export_tax, 'cart', {'choice' : 'change_export_tax'}, null, 'fixedLeftWide')}}
+  {{:helper.link('К списку', 'home', {'choice' : 'view_accounts_list'}, !data.creating_new_account && !data.detailed_account_view ? 'disabled' : null, 'fixedLeft')}}
+  {{:helper.link('Новый счёт', 'gear', {'choice' : 'create_account'}, data.creating_new_account ? 'disabled' : null, 'fixedLeft')}}
+  {{:helper.link('Печать', 'print', {'choice' : 'print'}, data.creating_new_account ? 'disabled' : null, 'fixedLeft')}}
+  {{:helper.link('Экспорт: ' + data.cargo_export_tax + '%', 'cart', {'choice' : 'change_export_tax'}, null, 'fixedLeftWide')}}
 
   {{if data.creating_new_account}}
     <div class='item'>
-      <h2>Create Account</h2>
+      <h2>Открытие счёта</h2>
     </div>
 
     <form name='create_account' action='?src={{:data.src}}' method='get'>
@@ -34,7 +34,7 @@
       <input type='hidden' name='choice' value='finalise_create_account'>
       <div class='item'>
         <div class='itemLabel'>
-          <b>Account Holder</b>:
+          <b>Владелец счёта</b>:
         </div>
         <div class='itemContent'>
           <input type='text' id='holder_name' name='holder_name'>
@@ -42,25 +42,25 @@
       </div>
       <div class='item'>
         <div class='itemLabel'>
-          <b>Initial Deposit</b>:
+          <b>Начальный взнос</b>:
         </div>
         <div class='itemContent'>
           <input type='text' id='starting_funds' name='starting_funds'>
         </div>
       </div>
       <div class='item'>
-        <input type='submit' value='Create'>
+        <input type='submit' value='Открыть счёт'>
       </div>
     </form>
   {{else}}
     {{if data.detailed_account_view}}
       <div class='item'>
-        <h2>Account Details</h2>
+        <h2>Сведения о счёте</h2>
       </div>
 
       <div class='item'>
         <div class="itemLabel">
-          <span class='average'><b>Account Number</b>:</span>
+          <span class='average'><b>Номер счёта</b>:</span>
         </div>
         <div class="itemContent">
           #{{:data.account_number}}
@@ -69,7 +69,7 @@
 
       <div class='item'>
         <div class="itemLabel">
-          <span class='average'><b>Holder</b>:</span>
+          <span class='average'><b>Владелец</b>:</span>
         </div>
         <div class="itemContent">
           {{:data.owner_name}}
@@ -78,7 +78,7 @@
 
       <div class='item'>
         <div class="itemLabel">
-          <span class='average'><b>Balance</b>:</span>
+          <span class='average'><b>Баланс</b>:</span>
         </div>
         <div class="itemContent">
           ${{:helper.formatNumber(data.money)}}
@@ -87,16 +87,16 @@
 
       <div class='item'>
         <div class="itemLabel">
-          <span class='average'><b>Status</b>:</span>
+          <span class='average'><b>Состояние</b>:</span>
         </div>
         <div class="itemContent">
           <span class='{{:data.suspended ? "bad" : "good"}}'>
-            {{:data.suspended ? "Suspended" : "Active"}}
+            {{:data.suspended ? "Заблокирован" : "Активен"}}
           </span>
         </div>
       </div>
       <div class='item'>
-        {{:helper.link(data.suspended ? "Unsuspend" : "Suspend", 'gear', {'choice' : 'toggle_suspension'})}}
+        {{:helper.link(data.suspended ? "Разблокировать" : "Заблокировать", 'gear', {'choice' : 'toggle_suspension'})}}
       </div>
 
       <div class="statusDisplay" style="overflow: auto;">
@@ -104,11 +104,11 @@
         <table style='width: 100%'>
           <thead>
             <tr>
-              <th><b>Timestamp</b></th>
-              <th><b>Target</b></th>
-              <th><b>Reason</b></th>
-              <th><b>Value</b></th>
-              <th><b>Terminal</b></th>
+              <th><b>Дата и время</b></th>
+              <th><b>Получатель</b></th>
+              <th><b>Назначение</b></th>
+              <th><b>Сумма</b></th>
+              <th><b>Терминал</b></th>
             </th>
           </thead>
           <tbody>
@@ -124,31 +124,31 @@
           </tbody>
         </table>
         {{else}}
-          <span class='alert'>This account has no financial transactions on record for today.</span>
+          <span class='alert'>Сегодня по этому счёту не было операций.</span>
         {{/if}}
       </div>
         <div class='item'>
-          <h2>CentCom Administrator</h2>
+          <h2>Управление Центкома</h2>
         </div>
         <div class='item'>
           <div class='fixedLeft'>
-            Payroll:
+            Весь остаток:
           </div>
-          {{:helper.link('Revoke', 'transferthick-e-w', {'choice' : 'revoke_payroll'}, data.account_number == data.station_account_number ? 'disabled' : null, 'linkDanger')}}
+          {{:helper.link('Перевести на счёт станции', 'transferthick-e-w', {'choice' : 'revoke_payroll'}, data.account_number == data.station_account_number ? 'disabled' : null, 'linkDanger')}}
         </div>
         {{if data.access_level >= 2}}
         <div class='item'>
           <div class='fixedLeft'>
-            Silent Fund Adjustment:
+            Изменить баланс без записи в журнал:
           </div>
-          {{:helper.link('Add', 'plus', {'choice' : 'add_funds'})}}
-          {{:helper.link('Remove', 'minus', {'choice' : 'remove_funds'})}}
+          {{:helper.link('Зачислить', 'plus', {'choice' : 'add_funds'})}}
+          {{:helper.link('Списать', 'minus', {'choice' : 'remove_funds'})}}
         </div>
         {{/if}}
     {{else}}
 
       <div class='item'>
-        <h2>NanoTrasen Accounts</h2>
+        <h2>Счета NanoTrasen</h2>
       </div>
       {{if data.accounts}}
         <table style="width: 100%">
@@ -161,7 +161,7 @@
           {{/for}}
         </table>
       {{else}}
-        <span class='alert'>There are no accounts available.</span>
+        <span class='alert'>Нет доступных счетов.</span>
       {{/if}}
     {{/if}}
   {{/if}}

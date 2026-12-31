@@ -209,7 +209,7 @@
 	requirement = "Подопытный."
 
 /datum/quality/quirkieish/mmi_ipc/satisfies_requirements(mob/living/carbon/human/H, latespawn)
-	return H.mind.role_alt_title == "Test Subject" && H.get_species() != IPC
+	return H.mind.role_alt_title == "Подопытный" && H.get_species() != IPC
 
 /datum/quality/quirkieish/mmi_ipc/add_effect(mob/living/carbon/human/H, latespawn)
 	var/prev_species = H.get_species()
@@ -228,7 +228,7 @@
 	requirement = "Подопытный."
 
 /datum/quality/quirkieish/podman/satisfies_requirements(mob/living/carbon/human/H, latespawn)
-	return H.mind.role_alt_title == "Test Subject"
+	return H.mind.role_alt_title == "Подопытный"
 
 /datum/quality/quirkieish/podman/add_effect(mob/living/carbon/human/H, latespawn)
 	var/msg = "<span class='notice'><B>You awaken slowly, feeling your sap stir into sluggish motion as the warm air caresses your bark.</B></span><BR>"
@@ -245,7 +245,7 @@
 	requirement = "Подопытный."
 
 /datum/quality/quirkieish/doppleganger/satisfies_requirements(mob/living/carbon/human/H, latespawn)
-	return H.mind.role_alt_title == "Test Subject"
+	return H.mind.role_alt_title == "Подопытный"
 
 /datum/quality/quirkieish/doppleganger/add_effect(mob/living/carbon/human/H, latespawn)
 	var/list/pos_players = player_list.Copy()
@@ -309,7 +309,7 @@
 	requirement = "Подопытный, но не злодей."
 
 /datum/quality/quirkieish/loyal_golem/satisfies_requirements(mob/living/carbon/human/H, latespawn)
-	return H.mind.role_alt_title == "Test Subject"
+	return H.mind.role_alt_title == "Подопытный"
 
 /datum/quality/quirkieish/loyal_golem/add_effect(mob/living/carbon/human/H, latespawn)
 	H.f_style = "Shaved"
@@ -332,7 +332,7 @@
 	requirement = "Подопытный."
 
 /datum/quality/quirkieish/slime_person/satisfies_requirements(mob/living/carbon/human/H, latespawn)
-	return H.mind.role_alt_title == "Test Subject"
+	return H.mind.role_alt_title == "Подопытный"
 
 /datum/quality/quirkieish/slime_person/add_effect(mob/living/carbon/human/H, latespawn)
 	ADD_TRAIT(H, ELEMENT_TRAIT_SLIME, INNATE_TRAIT)
@@ -360,7 +360,7 @@
 	requirement = "Подопытный. Включённая опция \"Быть предателем\"."
 
 /datum/quality/quirkieish/prisoner/satisfies_requirements(mob/living/carbon/human/H, latespawn)
-	return H.mind.role_alt_title == "Test Subject"
+	return H.mind.role_alt_title == "Подопытный"
 
 /datum/quality/quirkieish/prisoner/add_effect(mob/living/carbon/human/H, latespawn)
 	if(latespawn == TRUE || jobban_isbanned(H, "Syndicate") || !(ROLE_TRAITOR in H.client.prefs.be_role))

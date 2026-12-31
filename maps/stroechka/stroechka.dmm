@@ -1801,7 +1801,7 @@
 "dk" = (
 /obj/structure/table,
 /obj/machinery/faxmachine{
-	department = "Chief Engineer Office"
+	department = "Кабинет старшего инженера"
 	},
 /obj/item/weapon/storage/secure/safe{
 	pixel_x = -24

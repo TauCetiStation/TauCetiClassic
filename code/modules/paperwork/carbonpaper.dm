@@ -1,5 +1,5 @@
 /obj/item/weapon/paper/carbon
-	name = "paper"
+	name = "лист бумаги"
 	icon_state = "paper_stack"
 	item_state = "paper"
 	var/copied = FALSE

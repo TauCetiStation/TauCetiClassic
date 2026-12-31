@@ -1,6 +1,7 @@
 //Cat
 /mob/living/simple_animal/cat
 	name = "cat"
+	catalog_name = "Кошка"
 	desc = "Одомашненный кот. Имеет тенденцию приручать экипаж."
 	icon_state = "cat"
 	icon_living = "cat"

@@ -11,7 +11,7 @@ SUBSYSTEM_DEF(job)
 	// list of map active jobs
 	var/list/datum/job/active_occupations = list()
 	// dictionary of all jobs, keys are titles
-	var/list/name_occupations = list()
+	var/list/datum/job/name_occupations = list()
 
 	// list of all departments
 	var/list/datum/department/departments = list()

@@ -6,6 +6,7 @@
 
 /datum/job/cmo
 	title = JOB_CMO
+	title_ru = "Главный врач"
 	departments = list(DEP_MEDICAL, DEP_COMMAND)
 	order = CREW_INTEND_HEADS(6)
 	total_positions = 1
@@ -37,6 +38,7 @@
 
 /datum/job/doctor
 	title = JOB_DOCTOR
+	title_ru = "Врач"
 	departments = list(DEP_MEDICAL)
 	order = CREW_INTEND_EMPLOYEE(1)
 	title = "Medical Doctor"
@@ -48,15 +50,15 @@
 	access = list(access_medical, access_morgue, access_surgery, access_maint_tunnels, access_medbay_storage)
 	salary = 160
 	alt_titles = list(
-		"Surgeon" = /datum/outfit/job/surgeon,
-		"Nurse" = /datum/outfit/job/nurse
+		"Хирург" = /datum/outfit/job/surgeon,
+		"Медсестра" = /datum/outfit/job/nurse
 		)
 	minimal_player_ingame_minutes = 960
 	outfit = /datum/outfit/job/doctor
 	skillsets = list(
 		"Medical Doctor" = /datum/skillset/doctor,
-		"Surgeon" = /datum/skillset/doctor/surgeon,
-		"Nurse" = /datum/skillset/doctor/nurse
+		"Хирург" = /datum/skillset/doctor/surgeon,
+		"Медсестра" = /datum/skillset/doctor/nurse
 		)
 	/*
 		HEY YOU!
@@ -70,6 +72,7 @@
 
 /datum/job/paramedic
 	title = JOB_PARAMEDIC
+	title_ru = "Фельдшер"
 	departments = list(DEP_MEDICAL)
 	order = CREW_INTEND_EMPLOYEE(2)
 	total_positions = 2
@@ -95,6 +98,7 @@
 
 /datum/job/chemist
 	title = JOB_CHEMIST
+	title_ru = "Химик"
 	departments = list(DEP_MEDICAL)
 	order = CREW_INTEND_EMPLOYEE(3)
 	total_positions = 2
@@ -104,7 +108,7 @@
 	idtype = /obj/item/weapon/card/id/med
 	access = list(access_medical, access_chemistry, access_medbay_storage)
 	salary = 150
-	alt_titles = list("Pharmacist")
+	alt_titles = list("Фармацевт")
 	minimal_player_ingame_minutes = 960
 	outfit = /datum/outfit/job/chemist
 	skillsets = list("Chemist" = /datum/skillset/chemist)
@@ -113,6 +117,7 @@
 
 /datum/job/geneticist
 	title = JOB_GENETICIST
+	title_ru = "Генетик"
 	departments = list(DEP_MEDICAL, DEP_SCIENCE)
 	order = CREW_INTEND_EMPLOYEE(4)
 	total_positions = 2
@@ -130,6 +135,7 @@
 
 /datum/job/virologist
 	title = JOB_VIROLOGIST
+	title_ru = "Вирусолог"
 	departments = list(DEP_MEDICAL)
 	order = CREW_INTEND_EMPLOYEE(5)
 	total_positions = 1
@@ -138,7 +144,7 @@
 	selection_color = "#ffeef0"
 	idtype = /obj/item/weapon/card/id/med
 	access = list(access_medical, access_virology, access_medbay_storage)
-	alt_titles = list("Pathologist","Microbiologist")
+	alt_titles = list("Патологоанатом","Микробиолог")
 	minimal_player_ingame_minutes = 960
 	salary = 180
 	outfit = /datum/outfit/job/virologist
@@ -155,6 +161,7 @@
 
 /datum/job/psychiatrist
 	title = JOB_PSYCHIATRIST
+	title_ru = "Психиатр"
 	departments = list(DEP_MEDICAL)
 	order = CREW_INTEND_EMPLOYEE(6)
 	total_positions = 1
@@ -163,7 +170,7 @@
 	selection_color = "#ffeef0"
 	idtype = /obj/item/weapon/card/id/med
 	access = list(access_medical, access_psychiatrist, access_medbay_storage)
-	alt_titles = list("Psychologist" = /datum/outfit/job/psychologist)
+	alt_titles = list("Психолог" = /datum/outfit/job/psychologist)
 	salary = 140
 	minimal_player_ingame_minutes = 960
 	outfit = /datum/outfit/job/psychiatrist
@@ -175,6 +182,7 @@
 
 /datum/job/intern
 	title = JOB_INTERN
+	title_ru = "Интерн"
 	departments = list(DEP_MEDICAL)
 	order = CREW_INTEND_ASSIST(1)
 	total_positions = 3

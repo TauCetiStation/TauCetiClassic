@@ -6,6 +6,7 @@
 
 /datum/job/hop
 	title = JOB_HOP
+	title_ru = "Глава персонала"
 	departments = list(DEP_CIVILIAN, DEP_COMMAND)
 	order = CREW_INTEND_HEADS(2)
 	total_positions = 1
@@ -38,6 +39,7 @@
 //Cargo
 /datum/job/qm
 	title = JOB_QM
+	title_ru = "Завхоз"
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(1)
 	total_positions = 1
@@ -67,6 +69,7 @@
 
 /datum/job/cargo_tech
 	title = JOB_CARGO_TECH
+	title_ru = "Грузчик"
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(2)
 	total_positions = 2
@@ -85,6 +88,7 @@
 
 /datum/job/mining
 	title = JOB_MINER
+	title_ru = "Шахтёр"
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(3)
 	total_positions = 3
@@ -103,6 +107,7 @@
 
 /datum/job/recycler
 	title = JOB_RECYCLER
+	title_ru = "Утилизатор"
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(4)
 	total_positions = 2
@@ -128,6 +133,7 @@
 //Food
 /datum/job/bartender
 	title = JOB_BARTENDER
+	title_ru = "Бармен"
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(5)
 	total_positions = 1
@@ -149,6 +155,7 @@
 
 /datum/job/chef
 	title = JOB_CHEF
+	title_ru = "Шеф-повар"
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(6)
 	total_positions = 2
@@ -158,7 +165,7 @@
 	idtype = /obj/item/weapon/card/id/civ
 	access = list(access_kitchen)
 	salary = 40
-	alt_titles = list("Cook")
+	alt_titles = list("Повар")
 	minimal_player_ingame_minutes = 240
 	outfit = /datum/outfit/job/chef
 	skillsets = list("Chef" = /datum/skillset/chef)
@@ -176,6 +183,7 @@
 
 /datum/job/hydro
 	title = JOB_HYDRO
+	title_ru = "Ботаник"
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(7)
 	total_positions = 3
@@ -185,13 +193,14 @@
 	idtype = /obj/item/weapon/card/id/civ
 	access = list(access_hydroponics) // Removed tox and chem access because STOP PISSING OFF THE CHEMIST GUYS // //Removed medical access because WHAT THE FUCK YOU AREN'T A DOCTOR YOU GROW WHEAT //Given Morgue access because they have a viable means of cloning.
 	salary = 60
-	alt_titles = list("Hydroponicist")
+	alt_titles = list("Специалист по гидропонике")
 	minimal_player_ingame_minutes = 120
 	outfit = /datum/outfit/job/hydro
 	skillsets = list("Botanist" = /datum/skillset/botanist)
 
 /datum/job/janitor
 	title = JOB_JANITOR
+	title_ru = "Уборщик"
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(8)
 	total_positions = 1
@@ -208,6 +217,7 @@
 //More or less assistants
 /datum/job/barber
 	title = JOB_BARBER
+	title_ru = "Парикмахер"
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(9)
 	total_positions = 1
@@ -217,13 +227,14 @@
 	idtype = /obj/item/weapon/card/id/civ
 	access = list(access_barber)
 	salary = 40
-	alt_titles = list("Stylist" = /datum/outfit/job/stylist)
+	alt_titles = list("Стилист" = /datum/outfit/job/stylist)
 	minimal_player_ingame_minutes = 120
 	outfit = /datum/outfit/job/barber
 	skillsets = list("Barber" = /datum/skillset/barber)
 
 /datum/job/librarian
 	title = JOB_LIBRARIAN
+	title_ru = "Библиотекарь"
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(10)
 	total_positions = 1
@@ -239,6 +250,7 @@
 
 /datum/job/clown
 	title = JOB_CLOWN
+	title_ru = "Клоун"
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(11)
 	title = "Clown"
@@ -262,6 +274,7 @@
 
 /datum/job/mime
 	title = JOB_MIME
+	title_ru = "Мим"
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(12)
 	total_positions = 1
@@ -285,6 +298,7 @@
 //Due to how large this one is it gets its own file
 /datum/job/chaplain
 	title = JOB_CHAPLAIN
+	title_ru = "Священник"
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_EMPLOYEE(13)
 	total_positions = 1
@@ -294,7 +308,7 @@
 	idtype = /obj/item/weapon/card/id/civ
 	access = list(access_morgue, access_chapel_office, access_crematorium)
 	salary = 40
-	alt_titles = list("Counselor")
+	alt_titles = list("Консультант")
 	minimal_player_ingame_minutes = 480
 	outfit = /datum/outfit/job/chaplain
 	skillsets = list("Chaplain" = /datum/skillset/chaplain)
@@ -306,6 +320,7 @@
 
 /datum/job/assistant
 	title = JOB_ASSISTANT
+	title_ru = "Ассистент"
 	departments = list(DEP_CIVILIAN)
 	order = CREW_INTEND_ASSIST(1)
 	total_positions = -1
@@ -315,25 +330,25 @@
 	access = list()			//See /datum/job/assistant/get_access()
 	salary = 0
 	alt_titles = list(
-		"Test Subject"   = /datum/outfit/job/assistant/test_subject,
-		"Lawyer"         = /datum/outfit/job/assistant/lawyer,
-		"Private Eye"    = /datum/outfit/job/assistant/private_eye,
-		"Journalist"     = /datum/outfit/job/assistant/journalist,
-		"Waiter"         = /datum/outfit/job/assistant/waiter,
-		"Vice Officer"   = /datum/outfit/job/assistant/vice_officer,
-		"Paranormal Investigator" = /datum/outfit/job/assistant/paranormal_investigator
+		"Подопытный"   = /datum/outfit/job/assistant/test_subject,
+		"Юрист"         = /datum/outfit/job/assistant/lawyer,
+		"Частный детектив"    = /datum/outfit/job/assistant/private_eye,
+		"Журналист"     = /datum/outfit/job/assistant/journalist,
+		"Официант"         = /datum/outfit/job/assistant/waiter,
+		"Офицер полиции нравов"   = /datum/outfit/job/assistant/vice_officer,
+		"Исследователь паранормальных явлений" = /datum/outfit/job/assistant/paranormal_investigator
 		)
 	outfit = /datum/outfit/job/assistant
 	skillsets = list(
 		"Assistant"      = /datum/skillset/assistant,
-		"Test Subject"   = /datum/skillset/assistant/test_subject,
-		"Lawyer"         = /datum/skillset/assistant/lawyer,
+		"Подопытный"   = /datum/skillset/assistant/test_subject,
+		"Юрист"         = /datum/skillset/assistant/lawyer,
 		"Mecha Operator" = /datum/skillset/assistant/mecha,
-		"Private Eye"    = /datum/skillset/assistant/detective,
-		"Journalist"     = /datum/skillset/assistant/journalist,
-		"Waiter"         = /datum/skillset/assistant/waiter,
-		"Vice Officer"   = /datum/skillset/assistant/vice_officer,
-		"Paranormal Investigator" = /datum/skillset/assistant/paranormal
+		"Частный детектив"    = /datum/skillset/assistant/detective,
+		"Журналист"     = /datum/skillset/assistant/journalist,
+		"Официант"         = /datum/skillset/assistant/waiter,
+		"Офицер полиции нравов"   = /datum/skillset/assistant/vice_officer,
+		"Исследователь паранормальных явлений" = /datum/skillset/assistant/paranormal
 		)
 
 /datum/job/assistant/get_access()

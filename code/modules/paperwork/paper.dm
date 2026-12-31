@@ -4,7 +4,7 @@
  */
 
 /obj/item/weapon/paper
-	name = "paper"
+	name = "лист бумаги"
 	gender = PLURAL
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "paper"
@@ -114,7 +114,7 @@
 		return
 	var/n_name = sanitize_safe(input(usr, "What would you like to label the paper?", "Paper Labelling", null) as text, MAX_NAME_LEN)
 	if((loc == usr && usr.stat == CONSCIOUS))
-		name = "[(n_name ? text("[n_name]") : "paper")]"
+		name = "[(n_name ? text("[n_name]") : "лист бумаги")]"
 	add_fingerprint(usr)
 
 /obj/item/weapon/paper/verb/crumple()
@@ -511,9 +511,9 @@
 				return
 		var/old_loc = loc
 		var/obj/item/weapon/paper_bundle/B = new(loc)
-		if (name != "paper")
+		if (name != "лист бумаги")
 			B.name = name
-		else if(I.name != "paper" && I.name != "photo")
+		else if(I.name != "лист бумаги" && I.name != "фотография")
 			B.name = I.name
 		user.drop_from_inventory(I)
 		if (ishuman(user))
@@ -537,7 +537,7 @@
 				src.loc = get_turf(h_user)
 				if(h_user.client)	h_user.client.screen -= src
 				h_user.put_in_hands(B)
-		to_chat(user, "<span class='notice'>You clip the [I.name] to [(src.name == "paper") ? "the paper" : name].</span>")
+		to_chat(user, "<span class='notice'>Вы скрепляете «[I.name]» и «[name]».</span>")
 		forceMove(B)
 		I.forceMove(B)
 		B.pages.Add(src)
@@ -625,7 +625,7 @@
 	name = "Окровавленные Записи"
 
 /obj/item/weapon/paper/photograph
-	name = "photo"
+	name = "фотография"
 	icon_state = "photo"
 	var/photo_id = 0.0
 	item_state = "paper"

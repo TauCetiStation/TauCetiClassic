@@ -17,7 +17,9 @@ var/global/list/mechtoys = list(
 
 /obj/structure/plasticflaps //HOW DO YOU CALL THOSE THINGS ANYWAY
 	name = "plastic flaps"
-	desc = "Completely impassable - or are they?"
+	cases = list("пластиковая завеса", "пластиковой завесы", "пластиковой завесе", "пластиковую завесу", "пластиковой завесой", "пластиковой завесе")
+	gender = FEMALE
+	desc = "Тут точно не пройти. Или всё-таки можно?"
 	icon = 'icons/obj/stationobjs.dmi' //Change this.
 	icon_state = "plasticflaps"
 	density = FALSE
@@ -83,4 +85,5 @@ var/global/list/mechtoys = list(
 
 /obj/structure/plasticflaps/mining
 	name = "Airtight plastic flaps"
-	desc = "Heavy duty, airtight, plastic flaps."
+	cases = list("герметичная пластиковая завеса", "герметичной пластиковой завесы", "герметичной пластиковой завесе", "герметичную пластиковую завесу", "герметичной пластиковой завесой", "герметичной пластиковой завесе")
+	desc = "Завеса из прочных пластиковых полос. Не пропускает воздух."

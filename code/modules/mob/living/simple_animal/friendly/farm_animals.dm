@@ -2,6 +2,7 @@
 //goat
 /mob/living/simple_animal/hostile/retaliate/goat
 	name = "goat"
+	catalog_name = "Коза"
 	desc = "Не славятся своим дружелюбием."
 	icon_state = "goat"
 	icon_living = "goat"
@@ -94,6 +95,7 @@
 //cow
 /mob/living/simple_animal/cow
 	name = "cow"
+	catalog_name = "Корова"
 	desc = "Известны своим молоком. Только не валите их на спину."
 	icon_state = "cow"
 	icon_living = "cow"
@@ -152,6 +154,7 @@
 
 /mob/living/simple_animal/chick
 	name = "chick"
+	catalog_name = "Цыплёнок"
 	desc = "Очаровательное создание! Хотя оно поднимает такой шум..."
 	icon_state = "chick"
 	icon_living = "chick"
@@ -283,6 +286,7 @@ var/global/chicken_count = 0
 
 /mob/living/simple_animal/pig
 	name = "pig"
+	catalog_name = "Свинья"
 	desc = "Хрю-хрю."
 	icon_state = "pig"
 	icon_living = "pig"
@@ -314,6 +318,7 @@ var/global/chicken_count = 0
 
 /mob/living/simple_animal/turkey
 	name = "turkey"
+	catalog_name = "Индейка"
 	desc = "Как курица, только индейская. "
 	icon_state = "turkey"
 	icon_living = "turkey"
@@ -332,6 +337,7 @@ var/global/chicken_count = 0
 
 /mob/living/simple_animal/goose
 	name = "goose"
+	catalog_name = "Гусь"
 	desc = "Я гусь, никого не боюсь."
 	icon_state = "goose"
 	icon_living = "goose"
@@ -350,6 +356,7 @@ var/global/chicken_count = 0
 
 /mob/living/simple_animal/seal
 	name = "seal"
+	catalog_name = "Тюлень"
 	desc = "Красивый белый тюлень."
 	icon_state = "seal"
 	icon_living = "seal"
@@ -368,6 +375,7 @@ var/global/chicken_count = 0
 
 /mob/living/simple_animal/walrus
 	name = "walrus"
+	catalog_name = "Морж"
 	desc = "Большой коричневый морж."
 	icon_state = "walrus"
 	icon_living = "walrus"

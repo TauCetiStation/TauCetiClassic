@@ -358,6 +358,7 @@
 	return out
 
 /obj/item/toy/crayon/rainbow
+	catalog_name = "Радужный мелок"
 	icon_state = "crayonrainbow"
 	colour = "#fff000"
 	shadeColour = "#000fff"
@@ -381,6 +382,7 @@
 
 /obj/item/toy/crayon/spraycan
 	name = "spray can"
+	catalog_name = "Баллончик с краской"
 	icon_state = "spraycan_cap"
 	desc = "A metallic container containing tasty paint."
 	var/capped = 1

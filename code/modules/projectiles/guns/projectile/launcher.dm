@@ -36,6 +36,7 @@
 
 /obj/item/weapon/gun/projectile/grenade_launcher/m79
 	name = "m79 grenade launcher"
+	catalog_name = "Гранатомёт M79"
 	desc = "Используются снаряды 40х46."
 	icon = 'icons/obj/gun.dmi'
 	icon_state = "m79"

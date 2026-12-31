@@ -1,5 +1,6 @@
 /obj/item/weapon/folder
 	name = "folder"
+	catalog_name = "Папка"
 	desc = "A folder."
 	icon = 'icons/obj/bureaucracy.dmi'
 	hitsound = list('sound/items/misc/folder-slap.ogg')
@@ -7,10 +8,12 @@
 	w_class = SIZE_TINY
 
 /obj/item/weapon/folder/blue
+	catalog_name = "Синяя папка"
 	desc = "A blue folder."
 	icon_state = "folder_blue"
 
 /obj/item/weapon/folder/red
+	catalog_name = "Красная папка"
 	desc = "A red folder."
 	icon_state = "folder_red"
 

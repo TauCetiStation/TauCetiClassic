@@ -33,6 +33,7 @@ type Data = {
 
 type CameraObject = {
   name: string;
+  label: string;
   x: number;
   y: number;
   z: number;
@@ -68,7 +69,7 @@ export const selectCameras = (
 ): [CameraObject] => {
   const testSearch = createSearch(
     searchText,
-    (camera: CameraObject) => camera.name
+    (camera: CameraObject) => `${camera.label} ${camera.name}`
   );
   return flow([
     // Null camera filter
@@ -77,8 +78,8 @@ export const selectCameras = (
     searchText && filter(testSearch),
     // Optional zlevel filter
     zLevel && filter((camera: CameraObject) => camera.z === zLevel),
-    // Slightly expensive, but way better than sorting in BYOND
-    sortBy((camera) => camera.name),
+    // Keep the list and the navigation arrows in the same display order.
+    sortBy((camera) => camera.label),
   ])(cameras);
 };
 
@@ -105,7 +106,7 @@ export const CameraConsole = (_, context: any) => {
     <Window width={800} height={600}>
       <Window.Content>
         <Stack fill>
-          <Stack.Item>
+          <Stack.Item width="280px">
             <CameraConsoleContent
               isMinimapShown={isMinimapShown}
               setMinimapShown={setMinimapShown}
@@ -116,12 +117,13 @@ export const CameraConsole = (_, context: any) => {
               <Stack.Item>
                 <Stack fill>
                   <Stack.Item grow mx="5px" mt="8px" mb="2px">
-                    <b>Camera: </b>
-                    {(activeCamera && activeCamera.name) || '—'}
+                    <b>Камера: </b>
+                    {activeCamera?.label || '—'}
                   </Stack.Item>
                   <Stack.Item>
                     <Button
                       icon="chevron-left"
+                      tooltip="Предыдущая камера"
                       disabled={!prevCameraName}
                       onClick={() =>
                         act('switch_camera', {
@@ -133,6 +135,7 @@ export const CameraConsole = (_, context: any) => {
                   <Stack.Item>
                     <Button
                       icon="chevron-right"
+                      tooltip="Следующая камера"
                       disabled={!nextCameraName}
                       onClick={() =>
                         act('switch_camera', {
@@ -226,7 +229,7 @@ export const CameraMinimapContent = (
             x={camera.x}
             y={camera.y}
             icon="circle"
-            tooltip={camera.name}
+            tooltip={camera.label}
             color={
               camera?.name === activeCamera?.name
                 ? 'green'
@@ -256,7 +259,7 @@ export const CameraConsoleListContent = (props, context) => {
           autoFocus
           fluid
           mt={1}
-          placeholder="Search for a camera"
+          placeholder="Поиск камеры"
           onInput={(_: Event, value: string) => setSearchText(value)}
         />
       </Stack.Item>
@@ -267,7 +270,11 @@ export const CameraConsoleListContent = (props, context) => {
             // would be absolutely abysmal (50+ ms for each re-render).
             <div
               key={camera.name}
-              title={camera.name}
+              title={
+                camera.label === camera.name
+                  ? camera.name
+                  : `${camera.label} (${camera.name})`
+              }
               className={classes([
                 'Button',
                 'Button--fluid',
@@ -283,7 +290,7 @@ export const CameraConsoleListContent = (props, context) => {
                   name: camera.name,
                 })
               }>
-              {camera.name}
+              {camera.label}
             </div>
           ))}
         </Section>

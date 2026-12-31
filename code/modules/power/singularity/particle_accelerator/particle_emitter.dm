@@ -7,14 +7,17 @@
 	var/last_shot = 0
 
 /obj/structure/particle_accelerator/particle_emitter/center
+	catalog_name = "Центральный излучатель частиц"
 	icon_state = "emitter_center"
 	reference = "emitter_center"
 
 /obj/structure/particle_accelerator/particle_emitter/left
+	catalog_name = "Левый излучатель частиц"
 	icon_state = "emitter_left"
 	reference = "emitter_left"
 
 /obj/structure/particle_accelerator/particle_emitter/right
+	catalog_name = "Правый излучатель частиц"
 	icon_state = "emitter_right"
 	reference = "emitter_right"
 

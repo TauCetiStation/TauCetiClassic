@@ -21,6 +21,7 @@
 
 /obj/item/weapon/storage/firstaid/fire
 	name = "fire first-aid kit"
+	catalog_name = "Аптечка от ожогов"
 	desc = "It's an emergency medical kit for when the toxins lab <i>-spontaneously-</i> burns down."
 	icon_state = "ointment"
 	item_state = "firstaid-ointment"
@@ -40,6 +41,7 @@
 		new /obj/item/weapon/reagent_containers/pill/kelotane(src)// Replaced ointment with these since they actually work --Errorage
 
 /obj/item/weapon/storage/firstaid/regular
+	catalog_name = "Стандартная аптечка"
 	icon_state = "firstaid"
 	item_state_world = "firstaid_w"
 
@@ -57,6 +59,7 @@
 
 /obj/item/weapon/storage/firstaid/toxin
 	name = "toxin first aid"
+	catalog_name = "Аптечка от отравлений"
 	desc = "Used to treat when you have a high amoutn of toxins in your body."
 	icon_state = "antitoxin"
 	item_state = "firstaid-toxin"
@@ -76,6 +79,7 @@
 
 /obj/item/weapon/storage/firstaid/o2
 	name = "oxygen deprivation first aid"
+	catalog_name = "Аптечка при кислородном голодании"
 	desc = "A box full of oxygen goodies."
 	icon_state = "o2"
 	item_state = "firstaid-o2"
@@ -94,6 +98,7 @@
 
 /obj/item/weapon/storage/firstaid/adv
 	name = "advanced first-aid kit"
+	catalog_name = "Расширенная аптечка"
 	desc = "Contains advanced medical treatments."
 	icon_state = "advfirstaid"
 	item_state = "firstaid-advanced"

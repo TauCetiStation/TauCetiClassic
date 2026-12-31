@@ -2,7 +2,8 @@
 /obj/machinery/computer/communications
 	name = "Communications Console"
 	cases = list("консоль коммуникаций", "консоли коммуникаций", "консоли коммуникаций", "консоль коммуникаций", "консолью коммуникаций", "консоли коммуникаций")
-	desc = "Эта консоль обладает важным функционалом по управлению станцией."
+	gender = FEMALE
+	desc = "Позволяет связываться с Центкомом, делать оповещения, менять код тревоги и вызывать эвакуационный шаттл."
 	icon_state = "comm"
 	light_color = "#0099ff"
 	req_access = list(access_heads)
@@ -64,7 +65,7 @@
 
 	SSshuttle.incall(2)
 	log_game("All the AIs, comm consoles and boards are destroyed. Shuttle called.")
-	message_admins("All the AIs, comm consoles and boards are destroyed. Shuttle called.")
+	message_admins("Все ИИ, консоли коммуникаций и их платы уничтожены. Вызван эвакуационный шаттл.")
 	SSshuttle.announce_emer_called.play()
 
 	return ..()
@@ -126,7 +127,7 @@
 			var/mob/M = usr
 			var/obj/item/weapon/card/id/I = M.get_active_hand()
 			if(last_seclevel_change > world.time)
-				to_chat(usr, "<span class='warning'>Красный индикатор загорелся на консоли. Вероятно, вы не можете сменить код тревоги так быстро!</span>")
+				to_chat(usr, "<span class='warning'>На консоли загорелся красный индикатор. Код тревоги можно менять раз в минуту.</span>")
 				return
 			else
 				last_seclevel_change = world.time + 1 MINUTE
@@ -143,7 +144,7 @@
 					if(security_level != old_level)
 						//Only notify the admins if an actual change happened
 						log_game("[key_name(usr)] has changed the security level to [code_name_eng[security_level]].")
-						message_admins("[key_name_admin(usr)] has changed the security level to [code_name_eng[security_level]]. [ADMIN_JMP(usr)]")
+						message_admins("[key_name_admin(usr)] меняет код тревоги на [code_name_ru[security_level]]. [ADMIN_JMP(usr)]")
 						switch(security_level)
 							if(SEC_LEVEL_GREEN)
 								feedback_inc("alert_comms_green",1)
@@ -160,16 +161,16 @@
 		if("announce")
 			if(src.authenticated == 2)
 				if(last_announcement > world.time)
-					to_chat(usr, "<span class='warning'>На консоли мигает красный индикатор. Вероятно, вы не можете делать оповещения так быстро!</span>")
+					to_chat(usr, "<span class='warning'>На консоли мигает красный индикатор. Оповещения можно делать раз в минуту.</span>")
 					return
 				else
 					last_announcement = world.time + 1 MINUTE
-				var/input = sanitize(input(usr, "Передайте оповещение, которое прозвучит на всю станцию.", "Приоритетное оповещение") as null|message, extra = FALSE)
+				var/input = sanitize(input(usr, "Введите текст оповещения для всей станции.", "Приоритетное оповещение") as null|message, extra = FALSE)
 				if(!input || !(usr in view(1,src)))
 					return
 				announcement.play(input) //This should really tell who is, IE HoP, CE, HoS, RD, Captain
 				log_say("[key_name(usr)] has made a captain announcement: [input]")
-				message_admins("[key_name_admin(usr)] has made a captain announcement. [ADMIN_JMP(usr)]")
+				message_admins("[key_name_admin(usr)] передаёт оповещение от имени капитана. [ADMIN_JMP(usr)]")
 
 		if("callshuttle")
 			src.state = STATE_DEFAULT
@@ -230,19 +231,19 @@
 					post_status(href_list["statdisp"])
 
 		if("setmsg1")
-			stat_msg1 = sanitize(input("Линия 1", "Введите текст оповещения", stat_msg1) as text|null, MAX_LNAME_LEN)
+			stat_msg1 = sanitize(input("Строка 1", "Введите текст оповещения", stat_msg1) as text|null, MAX_LNAME_LEN)
 			updateDialog()
 		if("setmsg2")
-			stat_msg2 = sanitize(input("Линия 2", "Введите текст оповещения", stat_msg2) as text|null, MAX_LNAME_LEN)
+			stat_msg2 = sanitize(input("Строка 2", "Введите текст оповещения", stat_msg2) as text|null, MAX_LNAME_LEN)
 			updateDialog()
 
 		// OMG CENTCOMM LETTERHEAD
 		if("MessageCentcomm")
 			if(src.authenticated==2)
 				if(CM.cooldown)
-					to_chat(usr, "<span class='warning'>Рекалибровка систем связи. Пожалуйста, подождите.</span>")
+					to_chat(usr, "<span class='warning'>Идёт калибровка систем связи. Пожалуйста, подождите.</span>")
 					return
-				var/input = sanitize(input(usr, "Передайте оповещение Центкому через квантовую связь. Этот процесс является крайне затратным, потому злоупотребление им приведёт к вашему... увольнению. Передача сообщения не гарантирует ответ. Между сообщениями есть промежуток в 30 секунд, поэтому они должны содержать полную информацию.", "Чтобы отменить, отправьте пустое сообщение.", ""))
+				var/input = sanitize(input(usr, "Передайте оповещение Центкому через квантовую связь. Этот процесс является крайне затратным, потому злоупотребление им приведёт к вашему... увольнению. Передача сообщения не гарантирует ответ. Повторная отправка доступна с задержкой. Укажите все подробности сразу.", "Чтобы отменить, отправьте пустое сообщение.", ""))
 				if(!input || !(usr in view(1,src)))
 					return
 				Centcomm_announce(input, usr)
@@ -257,7 +258,7 @@
 				if(CM.cooldown)
 					to_chat(usr, "<span class='warning'>Обработка информации. Ожидайте.</span>")
 					return
-				var/input = sanitize(input(usr, "Передайте оповещение \[НЕИЗВЕСТНЫМ\] через систему квантовой связи. Эта передача является крайне затратной, потому злоупотребление ею приведёт к... расторжению контракта. Передача сообщения не гарантирует ответ. Между сообщениями есть промежуток в 30 секунд, поэтому они должны содержать полную информацию.", "Чтобы отменить, отправьте пустое сообщение.", ""))
+				var/input = sanitize(input(usr, "Передайте оповещение \[НЕИЗВЕСТНЫМ\] через систему квантовой связи. Эта передача является крайне затратной, потому злоупотребление ею приведёт к... расторжению контракта. Передача сообщения не гарантирует ответ. Повторная отправка доступна с задержкой. Укажите все подробности сразу.", "Чтобы отменить, отправьте пустое сообщение.", ""))
 				if(!input || !(usr in view(1,src)))
 					return
 				Syndicate_announce(input, usr)
@@ -329,13 +330,13 @@
 
 	var/dat = ""
 	if (SSshuttle.online && SSshuttle.location == 0)
-		dat += "<B>Аварийный шаттл</B>\n<BR>\nРасчетное время прибытия [shuttleeta2text()]<BR>"
+		dat += "<B>Эвакуационный шаттл</B>\n<BR>\nДо прибытия шаттла — [shuttleeta2text()]<BR>"
 
 	if (issilicon(user))
 		var/dat2 = interact_ai(user) // give the AI a different interact proc to limit its access
 		if(dat2)
 			dat += dat2
-			var/datum/browser/popup = new(user, "communications", "Коммуникационная консоль", 400, 500)
+			var/datum/browser/popup = new(user, "communications", C_CASE(src, NOMINATIVE_CASE), 400, 500)
 			popup.set_content(dat)
 			popup.open()
 		return
@@ -357,9 +358,9 @@
 					if (SSshuttle.online)
 						dat += "<BR><A href='byond://?src=\ref[src];operation=cancelshuttle'>Отменить вызов шаттла</A>"
 					else
-						dat += "<BR><A href='byond://?src=\ref[src];operation=callshuttle'>Вызвать экстренный шаттл</A>"
+						dat += "<BR><A href='byond://?src=\ref[src];operation=callshuttle'>Вызвать эвакуационный шаттл</A>"
 
-				dat += "<BR><A href='byond://?src=\ref[src];operation=status'>Установить статус дисплея</A>"
+				dat += "<BR><A href='byond://?src=\ref[src];operation=status'>Настроить дисплеи</A>"
 			else
 				dat += "<BR><A href='byond://?src=\ref[src];operation=login'>Авторизоваться</A>"
 			dat += "<BR><A href='byond://?src=\ref[src];operation=messagelist'>Список сообщений</A>"
@@ -375,7 +376,7 @@
 			if (src.currmsg)
 				dat += "<B>[src.messagetitle[src.currmsg]]</B><BR><BR>[src.messagetext[src.currmsg]]"
 				if (src.authenticated)
-					dat += "<BR><BR><A href='byond://?src=\ref[src];operation=delmessage'>Удалить"
+					dat += "<BR><BR><A href='byond://?src=\ref[src];operation=delmessage'>Удалить сообщение</A>"
 			else
 				src.state = STATE_MESSAGELIST
 				attack_hand(user)
@@ -388,16 +389,16 @@
 				attack_hand(user)
 				return
 		if(STATE_STATUSDISPLAY)
-			dat += "Установить текст на дисплеях<BR>"
+			dat += "Настройка дисплеев<BR>"
 			dat += "<A href='byond://?src=\ref[src];operation=setstat;statdisp=blank'>Очистить</A><BR>"
 			dat += "<A href='byond://?src=\ref[src];operation=setstat;statdisp=default'>По умолчанию</A><BR>"
-			dat += "<A href='byond://?src=\ref[src];operation=setstat;statdisp=shuttle'>Расчетное время до прибытия шаттла</A><BR>"
+			dat += "<A href='byond://?src=\ref[src];operation=setstat;statdisp=shuttle'>Таймер шаттла</A><BR>"
 			dat += "<A href='byond://?src=\ref[src];operation=setstat;statdisp=message'>Сообщение</A>"
-			dat += "<ul><li> Линия 1: <A href='byond://?src=\ref[src];operation=setmsg1'>[ stat_msg1 ? stat_msg1 : "(none)"]</A>"
-			dat += "<li> Линия 2: <A href='byond://?src=\ref[src];operation=setmsg2'>[ stat_msg2 ? stat_msg2 : "(none)"]</A></ul><br>"
-			dat += " Alert: <A href='byond://?src=\ref[src];operation=setstat;statdisp=alert;alert=redalert'>Красный код тревоги</A> |"
-			dat += " <A href='byond://?src=\ref[src];operation=setstat;statdisp=alert;alert=lockdown'>Карантин</A> |"
-			dat += " <A href='byond://?src=\ref[src];operation=setstat;statdisp=alert;alert=biohazard'>Биологическая угроза</A><BR><HR>"
+			dat += "<ul><li> Строка 1: <A href='byond://?src=\ref[src];operation=setmsg1'>[ stat_msg1 ? stat_msg1 : "(пусто)"]</A>"
+			dat += "<li> Строка 2: <A href='byond://?src=\ref[src];operation=setmsg2'>[ stat_msg2 ? stat_msg2 : "(пусто)"]</A></ul><br>"
+			dat += " Тревога: <A href='byond://?src=\ref[src];operation=setstat;statdisp=alert;alert=redalert'>Красный код тревоги</A> |"
+			dat += " <A href='byond://?src=\ref[src];operation=setstat;statdisp=alert;alert=lockdown'>Изоляция</A> |"
+			dat += " <A href='byond://?src=\ref[src];operation=setstat;statdisp=alert;alert=biohazard'>Биологическая опасность</A><BR><HR>"
 		if(STATE_ALERT_LEVEL)
 			dat += "Текущий код тревоги: [code_name_ru[security_level]]<BR>"
 			if(security_level == SEC_LEVEL_DELTA)
@@ -407,12 +408,12 @@
 				dat += "<A href='byond://?src=\ref[src];operation=securitylevel;newalertlevel=[SEC_LEVEL_GREEN]'>Зелёный</A>"
 		if(STATE_CONFIRM_LEVEL)
 			dat += "Текущий код тревоги: [code_name_ru[security_level]]<BR>"
-			dat += "Подтвердить смену кода тревоги на: [code_name_ru[tmp_alertlevel]]<BR>"
-			dat += "<A href='byond://?src=\ref[src];operation=swipeidseclevel'>Проведите ID-картой</A> для смены кода.<BR>"
+			dat += "Сменить код тревоги на [code_name_ru[tmp_alertlevel]]?<BR>"
+			dat += "<A href='byond://?src=\ref[src];operation=swipeidseclevel'>Подтвердить ID-картой</A><BR>"
 
 	dat += "<BR>[(src.state != STATE_DEFAULT) ? "<A href='byond://?src=\ref[src];operation=main'>Главное меню</A> | " : ""]"
 
-	var/datum/browser/popup = new(user, "communications", "Коммуникационная консоль", 400, 500)
+	var/datum/browser/popup = new(user, "communications", C_CASE(src, NOMINATIVE_CASE), 400, 500)
 	popup.set_content(dat)
 	popup.open()
 
@@ -422,13 +423,13 @@
 	switch(src.aistate)
 		if(STATE_DEFAULT)
 			if(SSshuttle.location==0 && !SSshuttle.online)
-				dat += "<BR><A href='byond://?src=\ref[src];operation=ai-callshuttle'>Вызвать экстренный шаттл</A>"
+				dat += "<BR><A href='byond://?src=\ref[src];operation=ai-callshuttle'>Вызвать эвакуационный шаттл</A>"
 			dat += "<BR><A href='byond://?src=\ref[src];operation=ai-messagelist'>Список сообщений</A>"
-			dat += "<BR><A href='byond://?src=\ref[src];operation=ai-status'>Установить текст на дисплеях</A>"
+			dat += "<BR><A href='byond://?src=\ref[src];operation=ai-status'>Настроить дисплеи</A>"
 		if(STATE_CALLSHUTTLE)
-			dat += "Вы уверены, что хотите вызвать экстренный шаттл? <A href='byond://?src=\ref[src];operation=ai-callshuttle2'>ДА</A> | <A href='byond://?src=\ref[src];operation=ai-main'>НЕТ</A>"
+			dat += "Вы уверены, что хотите вызвать эвакуационный шаттл? <A href='byond://?src=\ref[src];operation=ai-callshuttle2'>ДА</A> | <A href='byond://?src=\ref[src];operation=ai-main'>НЕТ</A>"
 		if(STATE_MESSAGELIST)
-			dat += "Messages:"
+			dat += "Сообщения:"
 			for(var/i = 1; i<=src.messagetitle.len; i++)
 				dat += "<BR><A href='byond://?src=\ref[src];operation=ai-viewmessage;message-num=[i]'>[src.messagetitle[i]]</A>"
 		if(STATE_VIEWMESSAGE)
@@ -448,14 +449,14 @@
 				return
 
 		if(STATE_STATUSDISPLAY)
-			dat += "Установить текст на дисплеях<BR>"
+			dat += "Настройка дисплеев<BR>"
 			dat += "<A href='byond://?src=\ref[src];operation=setstat;statdisp=blank'>Очистить</A><BR>"
-			dat += "<A href='byond://?src=\ref[src];operation=setstat;statdisp=default'>Прилёт шаттла</A><BR>"
-			dat += "<A href='byond://?src=\ref[src];operation=setstat;statdisp=shuttle'>Время прибытия шаттла</A><BR>"
-			dat += "<A href='byond://?src=\ref[src];operation=setstat;statdisp=message'>Режим передачи сообщений</A>"
-			dat += "<ul><li> Линия 1: <A href='byond://?src=\ref[src];operation=setmsg1'>[ stat_msg1 ? stat_msg1 : "(пусто)"]</A>"
-			dat += "<li> Линия 2: <A href='byond://?src=\ref[src];operation=setmsg2'>[ stat_msg2 ? stat_msg2 : "(пусто)"]</A></ul><br>"
-			dat += "Alert: <A href='byond://?src=\ref[src];operation=setstat;statdisp=alert;alert=default'>Стандартный режим</A> |"
+			dat += "<A href='byond://?src=\ref[src];operation=setstat;statdisp=default'>По умолчанию</A><BR>"
+			dat += "<A href='byond://?src=\ref[src];operation=setstat;statdisp=shuttle'>Таймер шаттла</A><BR>"
+			dat += "<A href='byond://?src=\ref[src];operation=setstat;statdisp=message'>Сообщение</A>"
+			dat += "<ul><li> Строка 1: <A href='byond://?src=\ref[src];operation=setmsg1'>[ stat_msg1 ? stat_msg1 : "(пусто)"]</A>"
+			dat += "<li> Строка 2: <A href='byond://?src=\ref[src];operation=setmsg2'>[ stat_msg2 ? stat_msg2 : "(пусто)"]</A></ul><br>"
+			dat += "Тревога: <A href='byond://?src=\ref[src];operation=setstat;statdisp=alert;alert=default'>Стандартный режим</A> |"
 			dat += " <A href='byond://?src=\ref[src];operation=setstat;statdisp=alert;alert=redalert'>Красный код тревоги</A> |"
 			dat += " <A href='byond://?src=\ref[src];operation=setstat;statdisp=alert;alert=lockdown'>Изоляция</A> |"
 			dat += " <A href='byond://?src=\ref[src];operation=setstat;statdisp=alert;alert=biohazard'>Биологическая опасность</A><BR><HR>"
@@ -474,20 +475,20 @@
 
 	if(world.time < 6000) // Ten minute grace period to let the game get going without lolmetagaming. -- TLE
 		var/time_to_stay = round((6000-world.time)/600)
-		to_chat(user, "Шаттл находится на дозаправке. Пожалуйста, подождите еще [time_to_stay] [pluralize_russian(time_to_stay, "минута", "минуты", "минут")] до повторного вызова.")
+		to_chat(user, "Шаттл на дозаправке. Повторите вызов через [time_to_stay] [PLUR_MINUTES_IN(time_to_stay)].")
 		return
 
 	if(SSshuttle.direction == -1)
-		to_chat(user, "Аварийный шаттл возвращается к отделению Центкома, вызов невозможен.")
+		to_chat(user, "Эвакуационный шаттл возвращается к отделению Центкома, вызов невозможен.")
 		return
 
 	if(SSshuttle.online)
-		to_chat(user, "Аварийный шаттл уже вызван.")
+		to_chat(user, "Эвакуационный шаттл уже вызван.")
 		return
 
 	SSshuttle.incall()
 	log_game("[key_name(user)] has called the shuttle.")
-	message_admins("[key_name_admin(user)] has called the shuttle. [ADMIN_JMP(user)]")
+	message_admins("[key_name_admin(user)] вызывает шаттл. [ADMIN_JMP(user)]")
 	SSshuttle.announce_emer_called.play()
 
 	make_maint_all_access(FALSE)
@@ -519,13 +520,13 @@
 
 		if(world.time < 54000) // 30 minute grace period to let the game get going
 			var/time_to_stay = round((54000-world.time)/600)
-			to_chat(user, "Шаттл находится на дозаправке. Пожалуйста, подождите еще [time_to_stay] [PLUR_MINUTES_IN(time_to_stay)] до повторного вызова.")//may need to change "/600"
+			to_chat(user, "Шаттл на дозаправке. Повторите вызов через [time_to_stay] [PLUR_MINUTES_IN(time_to_stay)].")//may need to change "/600"
 			return
 
 	SSshuttle.shuttlealert(1)
 	SSshuttle.incall()
 	log_game("[key_name(user)] has called the shuttle.")
-	message_admins("[key_name_admin(user)] has called the shuttle. [ADMIN_JMP(user)]")
+	message_admins("[key_name_admin(user)] вызывает шаттл. [ADMIN_JMP(user)]")
 	SSshuttle.announce_crew_called.play()
 
 	return
@@ -536,7 +537,7 @@
 		return
 
 	if (SSshuttle.alert == 1)
-		to_chat(user, "Отказано в доступе: невозможно отозвать шаттл транспортировки экипажа")
+		to_chat(user, "Шаттл для смены экипажа отозвать нельзя.")
 		return
 
 	if(SSshuttle.timeleft() < 300)
@@ -546,7 +547,7 @@
 	if(SSshuttle.direction != -1 && SSshuttle.online) //check that shuttle isn't already heading to centcomm
 		SSshuttle.recall()
 		log_game("[key_name(user)] has recalled the shuttle.")
-		message_admins("[key_name_admin(user)] has recalled the shuttle. [ADMIN_JMP(user)]")
+		message_admins("[key_name_admin(user)] отзывает шаттл. [ADMIN_JMP(user)]")
 
 		if(timer_maint_revoke_id)
 			deltimer(timer_maint_revoke_id)
@@ -581,7 +582,8 @@
 
 /obj/machinery/computer/communications/evac
 	name = "Shuttle communications console"
-	desc = "This can be used for various important functions."
+	cases = list("консоль связи эвакуационного шаттла", "консоли связи эвакуационного шаттла", "консоли связи эвакуационного шаттла", "консоль связи эвакуационного шаттла", "консолью связи эвакуационного шаттла", "консоли связи эвакуационного шаттла")
+	desc = "С этой консоли можно передавать оповещения и управлять дисплеями станции."
 	icon_state = "erokez"
 	state_broken_preset = "erokezb"
 	state_nopower_preset = "erokez0"

@@ -16,6 +16,7 @@
 *******/
 /obj/item/device/camera_film
 	name = "film cartridge"
+	catalog_name = "Кассета с фотоплёнкой"
 	icon = 'icons/obj/items.dmi'
 	desc = "A camera film cartridge. Insert it into a camera to reload it."
 	icon_state = "film"
@@ -27,7 +28,7 @@
 * photo *
 ********/
 /obj/item/weapon/photo
-	name = "photo"
+	name = "фотография"
 	icon = 'icons/obj/items.dmi'
 	icon_state = "photo"
 	item_state = "paper"
@@ -113,7 +114,7 @@
 	if(usr.incapacitated())
 		return
 
-	name = "[(n_name ? text("[n_name]") : "photo")]"
+	name = "[(n_name ? text("[n_name]") : "фотография")]"
 	add_fingerprint(usr)
 	return
 
@@ -224,6 +225,7 @@
 **************/
 /obj/item/weapon/storage/photo_album
 	name = "Photo album"
+	catalog_name = "Фотоальбом"
 	icon = 'icons/obj/items.dmi'
 	icon_state = "album"
 	item_state = "book8"
@@ -248,6 +250,7 @@
 
 /obj/item/weapon/storage/box/box_lenses
 	name = "photo lenses box"
+	catalog_name = "Коробка объективов"
 	desc = "It's just an ordinary box. Nothing special."
 	item_state = "syringe_kit"
 	max_storage_space = DEFAULT_BOX_STORAGE
@@ -266,6 +269,7 @@
 *********/
 /obj/item/device/camera
 	name = "zenit 122"
+	catalog_name = "Фотоаппарат «Зенит-122»"
 	icon = 'icons/obj/items.dmi'
 	desc = "High quality photos, capable of installing filters."
 	icon_state = "camera"

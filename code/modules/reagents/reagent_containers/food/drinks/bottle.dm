@@ -336,6 +336,7 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/patron
 	name = "Wrapp Artiste Patron"
+	catalog_name = "Текила Patron"
 	desc = "Silver laced tequilla, served in space night clubs across the galaxy."
 	icon_state = "patronbottle"
 	list_reagents = list("patron" = 100)
@@ -372,6 +373,7 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/goldschlager
 	name = "College Girl Goldschlager"
+	catalog_name = "Шнапс Goldschlager"
 	desc = "Because they are the only ones who will drink 100 proof cinnamon schnapps."
 	icon_state = "goldschlagerbottle"
 	list_reagents = list("goldschlager" = 100)
@@ -415,6 +417,7 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/pwine
 	name = "Warlock's Velvet"
+	catalog_name = "Вино «Бархат колдуна»"
 	desc = "What a delightful packaging for a surely high quality wine! The vintage must be amazing!"
 	icon_state = "pwinebottle"
 	list_reagents = list("pwine" = 100)
@@ -456,12 +459,14 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/ale
 	name = "Magm-Ale"
+	catalog_name = "Эль Magm-Ale"
 	desc = "A true dorf's drink of choice."
 	icon_state = "alebottle"
 	list_reagents = list("ale" = 100)
 
 /obj/item/weapon/reagent_containers/food/drinks/bottle/beer
 	name = "Space Beer"
+	catalog_name = "Космическое пиво"
 	desc = "Contains only water, malt, hops and antibiotics."
 	icon_state = "beer"
 	list_reagents = list("beer" = 90, "spaceacillin" = 10)

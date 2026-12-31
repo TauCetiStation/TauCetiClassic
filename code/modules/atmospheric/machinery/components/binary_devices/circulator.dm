@@ -3,6 +3,7 @@
 
 /obj/machinery/atmospherics/components/binary/circulator
 	name = "circulator"
+	catalog_name = "Двухпортовый газовый циркулятор"
 	desc = "A gas circulator turbine and heat exchanger."
 	icon = 'icons/obj/machines/power/thermoelectric.dmi'
 	icon_state = "circ-unassembled-0"

@@ -215,6 +215,7 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/milk
 	name = "Space Milk"
+	catalog_name = "Космическое молоко"
 	desc = "It's milk. White and nutritious goodness!"
 	icon_state = "milk"
 	item_state = "carton"
@@ -363,6 +364,7 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/shaker
 	name = "Shaker"
+	catalog_name = "Шейкер"
 	desc = "A metal shaker to mix drinks in."
 	icon_state = "shaker"
 	amount_per_transfer_from_this = 10
@@ -382,6 +384,7 @@
 
 /obj/item/weapon/reagent_containers/food/drinks/flask/barflask
 	name = "flask"
+	catalog_name = "Фляжка"
 	desc = "For those who can't be bothered to hang out at the bar to drink."
 	icon_state = "barflask"
 	volume = 60

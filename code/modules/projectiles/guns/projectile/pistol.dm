@@ -22,6 +22,7 @@
 
 /obj/item/weapon/gun/projectile/automatic/pistol/glock
 	name = "G17"
+	catalog_name = "Пистолет G17"
 	desc = "Полуавтоматический служебный пистолет калибра 9х19 мм. Предназначен для профессионалов."
 	icon_state = "9mm_glock"
 	item_state = "9mm_glock"

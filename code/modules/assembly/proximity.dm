@@ -1,5 +1,6 @@
 /obj/item/device/assembly/prox_sensor
 	name = "proximity sensor"
+	catalog_name = "Датчик приближения"
 	desc = "Used for scanning and alerting when someone enters a certain proximity."
 	icon_state = "prox"
 	m_amt = 800

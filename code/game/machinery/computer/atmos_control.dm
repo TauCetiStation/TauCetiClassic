@@ -1,9 +1,13 @@
 /obj/item/weapon/circuitboard/atmoscontrol
 	name = "Central Atmospherics Computer Circuitboard"
+	cases = list("плата центральной консоли управления атмосферой", "платы центральной консоли управления атмосферой", "плате центральной консоли управления атмосферой", "плату центральной консоли управления атмосферой", "платой центральной консоли управления атмосферой", "плате центральной консоли управления атмосферой")
+	gender = FEMALE
 	build_path = /obj/machinery/computer/atmoscontrol
 
 /obj/machinery/computer/atmoscontrol
 	name = "Central Atmospherics Computer"
+	cases = list("центральная консоль управления атмосферой", "центральной консоли управления атмосферой", "центральной консоли управления атмосферой", "центральную консоль управления атмосферой", "центральной консолью управления атмосферой", "центральной консоли управления атмосферой")
+	gender = FEMALE
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "computer_generic"
 	light_color = "#00b000"
@@ -21,7 +25,7 @@
 	else if(!emagged)
 		overridden = FALSE
 
-	var/dat = "<a href='byond://?src=\ref[src]&reset=1'>Main Menu</a><hr>"
+	var/dat = "<a href='byond://?src=\ref[src]&reset=1'>Главное меню</a><hr>"
 
 	if(current)
 		dat += specific()
@@ -35,18 +39,18 @@
 					color = "average"
 				if (2)
 					color = "bad"
-			dat += "<a class='[color]' href='byond://?src=\ref[src]&alarm=\ref[alarm]'>[alarm]</a><br/>"
+			dat += "<a class='[color]' href='byond://?src=\ref[src]&alarm=\ref[alarm]'>[alarm.name]</a><br/>"
 
-	var/datum/browser/popup = new(user, "atmoscontrol")
+	var/datum/browser/popup = new(user, "atmoscontrol", C_CASE(src, NOMINATIVE_CASE))
 	popup.set_content(dat)
 	popup.open()
 
 /obj/machinery/computer/atmoscontrol/emag_act(mob/user)
 	if(emagged)
 		return FALSE
-	user.visible_message("<span class='red'>\The [user] swipes \a suspicious card through \the [src], causing the screen to flash!</span>",
-			             "<span class='red'>You swipe your card through \the [src], the screen flashing as you gain full control.</span>",
-			             "You hear the swipe of a card through a reader, and an electronic warble.")
+	user.visible_message("<span class='red'>[user] проводит подозрительной картой по считывателю консоли. Экран вспыхивает!</span>",
+			             "<span class='red'>Вы проводите картой по считывателю консоли. Экран вспыхивает, и вы получаете полный доступ.</span>",
+			             "Слышно, как по считывателю проводят картой. Раздаётся электронная трель.")
 
 	emagged = TRUE
 	overridden = TRUE
@@ -56,10 +60,10 @@
 	var/turf/location = get_turf(src)
 	var/datum/gas_mixture/environment = location.return_air()
 	var/total = environment.gas["oxygen"] + environment.gas["carbon_dioxide"] + environment.gas["phoron"] + environment.gas["nitrogen"]
-	var/output = "<b>Air Status:</b><br>"
+	var/output = "<b>Состояние воздуха</b><br>"
 
 	if(total == 0)
-		output += "<span class='red'><b>Warning: Cannot obtain air sample for analysis.</b></span>"
+		output += "<span class='red'><b>Не удалось взять пробу воздуха для анализа.</b></span>"
 		return output
 
 	output += {"
@@ -98,36 +102,36 @@
 	var/temperature_dangerlevel = get_danger_level(environment.temperature, current_settings)
 
 	output += {"
-Pressure: <span class='dl[pressure_dangerlevel]'>[environment_pressure]</span>kPa<br>
-Oxygen: <span class='dl[oxygen_dangerlevel]'>[oxygen_percent]</span>%<br>
-Carbon dioxide: <span class='dl[co2_dangerlevel]'>[co2_percent]</span>%<br>
-Toxins: <span class='dl[phoron_dangerlevel]'>[phoron_percent]</span>%<br>
+Давление: <span class='dl[pressure_dangerlevel]'>[environment_pressure]</span> кПа<br>
+Кислород: <span class='dl[oxygen_dangerlevel]'>[oxygen_percent]</span>%<br>
+Углекислый газ: <span class='dl[co2_dangerlevel]'>[co2_percent]</span>%<br>
+Токсины: <span class='dl[phoron_dangerlevel]'>[phoron_percent]</span>%<br>
 "}
 
 	if (other_dangerlevel == 2)
-		output += "Notice: <span class='dl2'>High Concentration of Unknown Particles Detected</span><br>"
+		output += "Внимание! <span class='dl2'>Высокая концентрация неизвестных частиц.</span><br>"
 	else if (other_dangerlevel == 1)
-		output += "Notice: <span class='dl1'>Low Concentration of Unknown Particles Detected</span><br>"
+		output += "Внимание! <span class='dl1'>Низкая концентрация неизвестных частиц.</span><br>"
 
-	output += "Temperature: <span class='dl[temperature_dangerlevel]'>[environment.temperature]</span>K ([round(environment.temperature - T0C, 0.1)]C)<br>"
+	output += "Температура: <span class='dl[temperature_dangerlevel]'>[environment.temperature]</span> К ([round(environment.temperature - T0C, 0.1)] °C)<br>"
 
 	//'Local Status' should report the LOCAL status, damnit.
-	output += "Local Status: "
+	output += "Показания датчика: "
 	switch(max(pressure_dangerlevel, oxygen_dangerlevel, co2_dangerlevel, phoron_dangerlevel, other_dangerlevel, temperature_dangerlevel))
 		if(2)
-			output += "<span class='dl2'>DANGER: Internals Required</span><br>"
+			output += "<span class='dl2'>ОПАСНО! Включите подачу воздуха из баллона.</span><br>"
 		if(1)
-			output += "<span class='dl1'>Caution</span><br>"
+			output += "<span class='dl1'>Внимание</span><br>"
 		if(0)
-			output += "<span class='dl0'>Optimal</span><br>"
+			output += "<span class='dl0'>В норме</span><br>"
 
-	output += "Area Status: "
+	output += "Состояние помещения: "
 	if(alarm_area.atmosalm)
-		output += "<span class='dl1'>Atmos alert in area</span>"
+		output += "<span class='dl1'>Атмосферная тревога</span>"
 	else if (alarm_area.fire)
-		output += "<span class='dl1'>Fire alarm in area</span>"
+		output += "<span class='dl1'>Пожарная тревога</span>"
 	else
-		output += "No alerts"
+		output += "Тревог нет"
 
 	return output
 
@@ -169,8 +173,9 @@ Toxins: <span class='dl[phoron_dangerlevel]'>[phoron_percent]</span>%<br>
 					var/env = href_list["env"]
 					var/threshold = text2num(href_list["var"])
 					var/list/selected = current.TLV[env]
-					var/list/thresholds = list("lower bound", "low warning", "high warning", "upper bound")
-					var/newval = input("Enter [thresholds[threshold]] for [env]", "Alarm triggers", selected[threshold]) as num|null
+					var/bound = threshold <= 2 ? "нижний" : "верхний"
+					var/level = threshold == 1 || threshold == 4 ? "аварийный порог" : "порог предупреждения"
+					var/newval = input("Укажите [bound] [level]. Для отключения введите отрицательное число.", "Пороги срабатывания", selected[threshold]) as num|null
 
 					if (isnull(newval) || !..() || (current.locked && issilicon(usr)))
 						return FALSE
@@ -276,23 +281,23 @@ Toxins: <span class='dl[phoron_dangerlevel]'>[phoron_percent]</span>%<br>
 	switch(current.screen)
 		if (AALARM_SCREEN_MAIN)
 			if(current.alarm_area.atmosalm)
-				output += {"<a href='byond://?src=\ref[src];alarm=\ref[current];atmos_reset=1'>Reset - Atmospheric Alarm</a><hr>"}
+				output += {"<a href='byond://?src=\ref[src];alarm=\ref[current];atmos_reset=1'>Сбросить атмосферную тревогу</a><hr>"}
 			else
-				output += {"<a href='byond://?src=\ref[src];alarm=\ref[current];atmos_alarm=1'>Activate - Atmospheric Alarm</a><hr>"}
+				output += {"<a href='byond://?src=\ref[src];alarm=\ref[current];atmos_alarm=1'>Объявить атмосферную тревогу</a><hr>"}
 
 			output += {"
-<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_SCRUB]'>Scrubbers Control</a><br>
-<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_VENT]'>Vents Control</a><br>
-<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_MODE]'>Set environmental mode</a><br>
-<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_SENSORS]'>Sensor Control</a><br>
+<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_SCRUB]'>Управление воздухоочистителями</a><br>
+<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_VENT]'>Управление вентиляцией</a><br>
+<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_MODE]'>Выбрать режим работы</a><br>
+<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_SENSORS]'>Настроить датчики</a><br>
 <HR>
 "}
 			if (current.mode == AALARM_MODE_PANIC)
-				output += "<span class='red'><B>PANIC SYPHON ACTIVE</B></span><br><A href='byond://?src=\ref[src];alarm=\ref[current];mode=[AALARM_MODE_SCRUBBING]'>turn syphoning off</A>"
+				output += "<span class='red'><B>ИДЁТ АВАРИЙНАЯ ОТКАЧКА ВОЗДУХА</B></span><br><A href='byond://?src=\ref[src];alarm=\ref[current];mode=[AALARM_MODE_SCRUBBING]'>Остановить откачку</A>"
 			else
-				output += "<A class='red' href='byond://?src=\ref[src];alarm=\ref[current];mode=[AALARM_MODE_PANIC]'><B>ACTIVATE PANIC SYPHON IN AREA</B></A>"
+				output += "<A class='red' href='byond://?src=\ref[src];alarm=\ref[current];mode=[AALARM_MODE_PANIC]'><B>НАЧАТЬ АВАРИЙНУЮ ОТКАЧКУ ВОЗДУХА</B></A>"
 
-			output += "<br><br>Atmospheric Lockdown: <a href='byond://?src=\ref[src];alarm=\ref[current];atmos_unlock=[current.alarm_area.air_doors_activated]'>[current.alarm_area.air_doors_activated ? "<b>ENABLED</b>" : "Disabled"]</a>"
+			output += "<br><br>Герметизация помещения: <a href='byond://?src=\ref[src];alarm=\ref[current];atmos_unlock=[current.alarm_area.air_doors_activated]'>[current.alarm_area.air_doors_activated ? "<b>ВКЛЮЧЕНА</b>" : "Выключена"]</a>"
 		if (AALARM_SCREEN_VENT)
 			var/sensor_data = ""
 			if(current.alarm_area.air_vent_names.len)
@@ -301,20 +306,20 @@ Toxins: <span class='dl[phoron_dangerlevel]'>[phoron_percent]</span>%<br>
 					var/list/data = current.alarm_area.air_vent_info[id_tag]
 					var/state = ""
 					if(!data)
-						state = "<span class='red'> can not be found!</span>"
+						state = "<span class='red'> — устройство не найдено!</span>"
 						data = list("external" = 0) //for "0" instead of empty string
 					else if (data["timestamp"] + AALARM_REPORT_TIMEOUT < world.time)
-						state = "<span class='red'> not responding!</span>"
+						state = "<span class='red'> — нет ответа!</span>"
 					sensor_data += {"
 <B>[long_name]</B>[state]<BR>
-<B>Operating:</B>
-<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=power;val=[!data["power"]]'>[data["power"]?"on":"off"]</A>
+<B>Питание:</B>
+<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=power;val=[!data["power"]]'>[data["power"]?"вкл.":"выкл."]</A>
 <BR>
-<B>Pressure checks:</B>
-<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=checks;val=[data["checks"]^1]' [(data["checks"]&1)?"style='font-weight:bold;'":""]>external</A>
-<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=checks;val=[data["checks"]^2]' [(data["checks"]&2)?"style='font-weight:bold;'":""]>internal</A>
+<B>Контроль давления:</B>
+<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=checks;val=[data["checks"]^1]' [(data["checks"]&1)?"style='font-weight:bold;'":""]>внешнего</A>
+<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=checks;val=[data["checks"]^2]' [(data["checks"]&2)?"style='font-weight:bold;'":""]>внутреннего</A>
 <BR>
-<B>External pressure bound:</B>
+<B>Предел внешнего давления:</B>
 <A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=adjust_external_pressure;val=-1000'>-</A>
 <A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=adjust_external_pressure;val=-100'>-</A>
 <A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=adjust_external_pressure;val=-10'>-</A>
@@ -328,14 +333,14 @@ Toxins: <span class='dl[phoron_dangerlevel]'>[phoron_percent]</span>%<br>
 "}
 					if (data["direction"] == "siphon")
 						sensor_data += {"
-<B>Direction:</B>
-siphoning
+<B>Направление:</B>
+откачка
 <BR>
 "}
 					sensor_data += {"<HR>"}
 			else
-				sensor_data = "No vents connected.<BR>"
-			output = {"<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_MAIN]'>Main menu</a><br>[sensor_data]"}
+				sensor_data = "Нет подключённых вентиляционных насосов.<BR>"
+			output = {"<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_MAIN]'>Главное меню</a><br>[sensor_data]"}
 		if (AALARM_SCREEN_SCRUB)
 			var/sensor_data = ""
 			if(current.alarm_area.air_scrub_names.len)
@@ -344,63 +349,63 @@ siphoning
 					var/list/data = current.alarm_area.air_scrub_info[id_tag]
 					var/state = ""
 					if(!data)
-						state = "<span class='red'> can not be found!</span>"
+						state = "<span class='red'> — устройство не найдено!</span>"
 						data = list("external" = 0) //for "0" instead of empty string
 					else if (data["timestamp"]+AALARM_REPORT_TIMEOUT < world.time)
-						state = "<span class='red'> not responding!</span>"
+						state = "<span class='red'> — нет ответа!</span>"
 
 					sensor_data += {"
 <B>[long_name]</B>[state]<BR>
-<B>Operating:</B>
-<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=power;val=[!data["power"]]'>[data["power"]?"on":"off"]</A><BR>
-<B>Type:</B>
-<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=scrubbing;val=[!data["scrubbing"]]'>[data["scrubbing"]?"scrubbing":"syphoning"]</A><BR>
+<B>Питание:</B>
+<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=power;val=[!data["power"]]'>[data["power"]?"вкл.":"выкл."]</A><BR>
+<B>Режим:</B>
+<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=scrubbing;val=[!data["scrubbing"]]'>[data["scrubbing"]?"очистка":"откачка"]</A><BR>
 "}
 
 					if(data["scrubbing"])
 						sensor_data += {"
-<B>Filtering:</B>
-Carbon Dioxide
-<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=co2_scrub;val=[!data["filter_co2"]]'>[data["filter_co2"]?"on":"off"]</A>;
-Toxins
-<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=tox_scrub;val=[!data["filter_phoron"]]'>[data["filter_phoron"]?"on":"off"]</A>;
-Nitrous Oxide
-<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=n2o_scrub;val=[!data["filter_n2o"]]'>[data["filter_n2o"]?"on":"off"]</A>
+<B>Фильтрация:</B>
+Углекислый газ
+<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=co2_scrub;val=[!data["filter_co2"]]'>[data["filter_co2"]?"вкл.":"выкл."]</A>;
+Токсины
+<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=tox_scrub;val=[!data["filter_phoron"]]'>[data["filter_phoron"]?"вкл.":"выкл."]</A>;
+Закись азота
+<A href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=n2o_scrub;val=[!data["filter_n2o"]]'>[data["filter_n2o"]?"вкл.":"выкл."]</A>
 <BR>
 "}
 					sensor_data += {"
-<B>Panic syphon:</B> [data["panic"]?"<span class='red'><B>PANIC SYPHON ACTIVATED</B></span>":""]
-<A [data["panic"]? null :" class='red'" ] href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=panic_siphon;val=[!data["panic"]]'>[(data["panic"]?"Dea":"A")]ctivate</A><BR>
+<B>Аварийная откачка:</B> [data["panic"]?"<span class='red'><B>ВКЛЮЧЕНА</B></span>":""]
+<A [data["panic"]? null :" class='red'" ] href='byond://?src=\ref[src];alarm=\ref[current];id_tag=[id_tag];command=panic_siphon;val=[!data["panic"]]'>[data["panic"] ? "Выключить" : "Включить"]</A><BR>
 <HR>
 "}
 			else
-				sensor_data = "No scrubbers connected.<BR>"
-			output = {"<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_MAIN]'>Main menu</a><br>[sensor_data]"}
+				sensor_data = "Нет подключённых воздухоочистителей.<BR>"
+			output = {"<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_MAIN]'>Главное меню</a><br>[sensor_data]"}
 
 		if (AALARM_SCREEN_MODE)
 			output += {"
-<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_MAIN]'>Main menu</a><br>
-<b>Air machinery mode for the area:</b><ul>"}
+<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_MAIN]'>Главное меню</a><br>
+<b>Режим вентиляции в помещении</b><ul>"}
 			// Order is important.
 			// AALARM_MODE_SCRUBBING, AALARM_MODE_REPLACEMENT, AALARM_MODE_PANIC, AALARM_MODE_CYCLE, AALARM_MODE_FILL, AALARM_MODE_OFF
-			var/list/modes = list("Filtering - Scrubs out contaminants",\
-					"<span class='blue'>Replace Air - Siphons out air while replacing</span>",\
-					"<span class='red'>Panic - Siphons air out of the room</span>",\
-					"<span class='red'>Cycle - Siphons air before replacing</span>",\
-					"<span class='green'>Fill - Shuts off scrubbers and opens vents</span>",\
-					"<span class='blue'>Off - Shuts off vents and scrubbers</span>")
+			var/list/modes = list("Очистка — удаление примесей",\
+					"<span class='blue'>Замена — одновременная откачка и подача воздуха</span>",\
+					"<span class='red'>Аварийная откачка — удаление всего воздуха из помещения</span>",\
+					"<span class='red'>Цикл — полная откачка воздуха перед подачей свежего</span>",\
+					"<span class='green'>Заполнение — отключение очистителей и подача воздуха</span>",\
+					"<span class='blue'>Отключение вентиляции и очистителей</span>")
 			for(var/m in 1 to modes.len)
 				if (current.mode==m)
-					output += {"<li><A href='byond://?src=\ref[src];alarm=\ref[current];mode=[m]'><b>[modes[m]]</b></A> (selected)</li>"}
+					output += {"<li><A href='byond://?src=\ref[src];alarm=\ref[current];mode=[m]'><b>[modes[m]]</b></A> (выбрано)</li>"}
 				else
 					output += {"<li><A href='byond://?src=\ref[src];alarm=\ref[current];mode=[m]'>[modes[m]]</A></li>"}
 			output += "</ul>"
 
 		if (AALARM_SCREEN_SENSORS)
 			output += {"
-<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_MAIN]'>Main menu</a><br>
-<b>Alarm thresholds:</b><br>
-Partial pressure for gases
+<a href='byond://?src=\ref[src];alarm=\ref[current];screen=[AALARM_SCREEN_MAIN]'>Главное меню</a><br>
+<b>Пороги срабатывания датчиков</b><br>
+Для газов указано парциальное давление.
 <style>/* some CSS woodoo here. Does not work perfect in ie6 but who cares? */
 table td { border-left: 1px solid black; border-top: 1px solid black;}
 table tr:first-child th { border-left: 1px solid black;}
@@ -411,32 +416,32 @@ table tr:first-child th:first-child { border: none;}
 .dl2 { color: red; font-weght: bold;}
 </style>
 <table cellspacing=0>
-<TR><th></th><th class=dl2>min2</th><th class=dl1>min1</th><th class=dl1>max1</th><th class=dl2>max2</th></TR>
+<TR><th></th><th class=dl2>мин. 2</th><th class=dl1>мин. 1</th><th class=dl1>макс. 1</th><th class=dl2>макс. 2</th></TR>
 "}
 			var/list/gases = list(
 				"oxygen"         = "O<sub>2</sub>",
 				"carbon dioxide" = "CO<sub>2</sub>",
-				"phoron"         = "Toxin",
-				"other"          = "Other",
+				"phoron"         = "Форон",
+				"other"          = "Прочие",
 			)
 			var/list/tlv
 			for (var/g in gases)
 				output += "<TR><th>[gases[g]]</th>"
 				tlv = current.TLV[g]
 				for(var/i in 1 to 4)
-					output += "<td><A href='byond://?src=\ref[src];alarm=\ref[current];command=set_threshold;env=[g];var=[i]'>[tlv[i] >= 0?tlv[i]:"OFF"]</A></td>"
+					output += "<td><A href='byond://?src=\ref[src];alarm=\ref[current];command=set_threshold;env=[g];var=[i]'>[tlv[i] >= 0?tlv[i]:"выкл."]</A></td>"
 				output += "</TR>"
 
 			tlv = current.TLV["pressure"]
-			output += "<TR><th>Pressure</th>"
+			output += "<TR><th>Давление</th>"
 			for(var/i in 1 to 4)
-				output += "<td><A href='byond://?src=\ref[src];alarm=\ref[current];command=set_threshold;env=pressure;var=[i]'>[tlv[i]>= 0?tlv[i]:"OFF"]</A></td>"
+				output += "<td><A href='byond://?src=\ref[src];alarm=\ref[current];command=set_threshold;env=pressure;var=[i]'>[tlv[i]>= 0?tlv[i]:"выкл."]</A></td>"
 			output += "</TR>"
 
 			tlv = current.TLV["temperature"]
-			output += "<TR><th>Temperature</th>"
+			output += "<TR><th>Температура</th>"
 			for(var/i in 1 to 4)
-				output += "<td><A href='byond://?src=\ref[src];alarm=\ref[current];command=set_threshold;env=temperature;var=[i]'>[tlv[i]>= 0?tlv[i]:"OFF"]</A></td>"
+				output += "<td><A href='byond://?src=\ref[src];alarm=\ref[current];command=set_threshold;env=temperature;var=[i]'>[tlv[i]>= 0?tlv[i]:"выкл."]</A></td>"
 			output += "</TR>"
 			output += "</table>"
 

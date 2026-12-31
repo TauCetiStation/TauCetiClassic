@@ -1,6 +1,6 @@
 /datum/xgm_gas/phoron
 	id = "phoron"
-	name = "Phoron"
+	name = "Форон"
 
 	//Note that this has a significant impact on TTV yield.
 	//Because it is so high, any leftover phoron soaks up a lot of heat and drops the yield pressure.
@@ -19,7 +19,7 @@
 
 /datum/xgm_gas/oxygen
 	id = "oxygen"
-	name = "Oxygen"
+	name = "Кислород"
 	specific_heat = 20	// J/(mol*K)
 	molar_mass = 0.032	// kg/mol
 
@@ -28,21 +28,21 @@
 
 /datum/xgm_gas/nitrogen
 	id = "nitrogen"
-	name = "Nitrogen"
+	name = "Азот"
 	specific_heat = 20	// J/(mol*K)
 	molar_mass = 0.028	// kg/mol
 	knowable = TRUE
 
 /datum/xgm_gas/carbon_dioxide
 	id = "carbon_dioxide"
-	name = "Carbon Dioxide"
+	name = "Углекислый газ"
 	specific_heat = 30	// J/(mol*K)
 	molar_mass = 0.044	// kg/mol
 	knowable = TRUE
 
 /datum/xgm_gas/sleeping_agent
 	id = "sleeping_agent"
-	name = "Nitrous Oxide"
+	name = "Закись азота"
 	specific_heat = 40	// J/(mol*K)
 	molar_mass = 0.044	// kg/mol. N2O
 
@@ -54,7 +54,7 @@
 
 /datum/xgm_gas/hydrogen
 	id = "hydrogen"
-	name = "Hydrogen"
+	name = "Водород"
 
 	specific_heat = 100	// J/(mol*K)
 	molar_mass = 0.002	// kg/mol
@@ -66,17 +66,17 @@
 
 /datum/xgm_gas/hydrogen/deuterium
 	id = "deuterium"
-	name = "Deuterium"
+	name = "Дейтерий"
 	knowable = FALSE
 
 /datum/xgm_gas/hydrogen/tritium
 	id = "tritium"
-	name = "Tritium"
+	name = "Тритий"
 	knowable = FALSE
 
 /datum/xgm_gas/helium
 	id = "helium"
-	name = "Helium"
+	name = "Гелий"
 
 	specific_heat = 80	// J/(mol*K)
 	molar_mass = 0.004	// kg/mol
@@ -85,14 +85,14 @@
 
 /datum/xgm_gas/vapor
 	id = "watervapor"
-	name = "Water Vapor"
+	name = "Водяной пар"
 
 	specific_heat = 30	// J/(mol*K)
 	molar_mass = 0.020	// kg/mol
 
 /datum/xgm_gas/fractol
 	id = "fractol"
-	name = "Fractol"
+	name = "Фрактол"
 	specific_heat = 160	// J/(mol*K)
 	molar_mass = 0.397	// kg/mol hypothetical 149th element, a halogen that for some reason is breathable by everoyne.
 

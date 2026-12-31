@@ -126,9 +126,9 @@ using /obj/effect/datacore/proc/manifest_inject( )
 		return
 
 	for(var/mob/living/silicon/M as anything in silicon_list)
-		var/name = "Unknown"
-		var/is_active = "Inactive"
-		var/rank = "Unknown"
+		var/name = "Неизвестно"
+		var/is_active = "Неактивен"
+		var/rank = "Неизвестно"
 		var/net = null
 		var/prio = 99
 		if((!isAI(M) && !isrobot(M)) || isdrone(M) || istype(M, /mob/living/silicon/robot/syndicate))
@@ -136,7 +136,7 @@ using /obj/effect/datacore/proc/manifest_inject( )
 		name = sanitize(M.name)
 
 		if(M.mind && M.mind.active && !M.is_dead())
-			is_active = "Active"
+			is_active = "Активен"
 		if(isrobot(M))
 			var/mob/living/silicon/robot/R = M
 			rank = sanitize("[R.modtype] [R.braintype]")
@@ -174,20 +174,20 @@ using /obj/effect/datacore/proc/manifest_inject( )
 		.manifest tr.alt td {[monochrome?"border-top-width: 2px":"background-color: #DEF"]}
 	</style></head>
 	<table class="manifest" width='350px'>
-	<tr class='head'><th>Name</th><th>Rank</th><th>Status</th></tr>
+	<tr class='head'><th>Имя</th><th>Должность</th><th>Состояние</th></tr>
 	"}
 	var/even = 0
 	// Formating keyword -> Description
 	var/list/departments_list = list(\
-		"heads" = "Heads",\
-		"centcom" = "Special Department",\
-		"sec" = "Security",\
-		"eng" = "Engineering",\
-		"med" = "Medical",\
-		"sci" = "Science",\
-		"civ" = "Civilian",\
-		"bot" = "Silicon",\
-		"misc" = "Miscellaneous"\
+		"heads" = "Командование",\
+		"centcom" = "Особый отдел",\
+		"sec" = "Служба безопасности",\
+		"eng" = "Инженерный отдел",\
+		"med" = "Медицинский отдел",\
+		"sci" = "Научный отдел",\
+		"civ" = "Гражданский персонал",\
+		"bot" = "Синтетики",\
+		"misc" = "Прочие"\
 	)
 	var/list/inactive_players_namejob = new()
 	// Collect inactive players-jobs if OOC
@@ -203,12 +203,12 @@ using /obj/effect/datacore/proc/manifest_inject( )
 			for(person in PDA_Manifest[dep])
 				dat += "<tr[even ? " class='alt'" : ""]>"
 				dat += "<td>[person["name"]]</td>"
-				dat += "<td>[person["rank"]]</td>"
+				dat += "<td>[SSjob.name_occupations[person["rank"]]?.title_ru || person["rank"]]</td>"
 				// Show real activity player
 				if (OOC)
 					var/namejob = "[person["name"]]/[person["rank"]]"
 					if(namejob in inactive_players_namejob)
-						dat += "<td>Inactive</td>"
+						dat += "<td>Неактивен</td>"
 					else
 						dat += "<td>[person["active"]]</td>"
 				// Show record activity
@@ -218,7 +218,7 @@ using /obj/effect/datacore/proc/manifest_inject( )
 				even = !even
 		even = 0
 	if ((OOC || silicon) && Silicon_Manifest.len)
-		dat += "<tr><th colspan=3>Silicon</th></tr>"
+		dat += "<tr><th colspan=3>Синтетики</th></tr>"
 		for (var/list/D in Silicon_Manifest)
 			if (!istype(D))
 				continue
@@ -235,7 +235,7 @@ using /obj/effect/datacore/proc/manifest_inject( )
 				if (!usr_net || (usr_net != D["net"]))
 					continue
 			dat += "<tr[even ? " class='alt'" : ""]>"
-			dat += "<td>[D["name"]]</td><td>[D["rank"]]</td><td>[D["active"]]</td>"
+			dat += "<td>[D["name"]]</td><td>[SSjob.name_occupations[D["rank"]]?.title_ru || D["rank"]]</td><td>[D["active"]]</td>"
 			dat += "</tr>"
 			even = !even
 	dat += "</table>"
@@ -283,7 +283,7 @@ using /obj/effect/datacore/proc/manifest_inject( )
 		else if(H.job)
 			assignment = H.job
 		else
-			assignment = "Unassigned"
+			assignment = "Без должности"
 
 		var/static/record_id_num = 1001
 		var/id = num2hex(record_id_num++, 6)
@@ -304,8 +304,8 @@ using /obj/effect/datacore/proc/manifest_inject( )
 		G.fields["fingerprint"]	= md5(H.dna.uni_identity)
 		G.fields["insurance_account_number"] = H.mind.get_key_memory(MEM_ACCOUNT_NUMBER)
 		G.fields["insurance_type"] = H.roundstart_insurance
-		G.fields["p_stat"]		= "Active"
-		G.fields["m_stat"]		= "Stable"
+		G.fields["p_stat"]		= "Активен"
+		G.fields["m_stat"]		= "Стабилен"
 		G.fields["sex"]			= H.gender
 		G.fields["species"]		= H.get_species()
 		G.fields["home_system"]	= H.home_system
@@ -317,7 +317,7 @@ using /obj/effect/datacore/proc/manifest_inject( )
 		if(H.gen_record && !jobban_isbanned(H, "Records"))
 			G.fields["notes"] = H.gen_record
 		else
-			G.fields["notes"] = "No notes found."
+			G.fields["notes"] = "Примечаний нет."
 
 		var/acc_number = H.mind.get_key_memory(MEM_ACCOUNT_NUMBER)
 		if(!acc_number)
@@ -333,19 +333,19 @@ using /obj/effect/datacore/proc/manifest_inject( )
 		M.fields["id"]			= id
 		M.fields["name"]		= H.real_name
 		M.fields["b_type"]		= H.dna.b_type
-		M.fields["b_dna"]		= H.dna.unique_enzymes ? H.dna.unique_enzymes : "None"
-		M.fields["mi_dis"]		= "None"
-		M.fields["mi_dis_d"]	= "No minor disabilities have been declared."
-		M.fields["ma_dis"]		= "None"
-		M.fields["ma_dis_d"]	= "No major disabilities have been diagnosed."
-		M.fields["alg"]			= "None"
-		M.fields["alg_d"]		= "No allergies have been detected in this patient."
-		M.fields["cdi"]			= "None"
-		M.fields["cdi_d"]		= "No diseases have been diagnosed at the moment."
+		M.fields["b_dna"]		= H.dna.unique_enzymes ? H.dna.unique_enzymes : "Нет"
+		M.fields["mi_dis"]		= "Нет"
+		M.fields["mi_dis_d"]	= "Лёгкие нарушения не заявлены."
+		M.fields["ma_dis"]		= "Нет"
+		M.fields["ma_dis_d"]	= "Тяжёлые нарушения не выявлены."
+		M.fields["alg"]			= "Нет"
+		M.fields["alg_d"]		= "Аллергии не выявлены."
+		M.fields["cdi"]			= "Нет"
+		M.fields["cdi_d"]		= "На данный момент заболеваний не выявлено."
 		if(H.med_record && !jobban_isbanned(H, "Records"))
 			M.fields["notes"] = H.med_record
 		else
-			M.fields["notes"] = "No notes found."
+			M.fields["notes"] = "Примечаний нет."
 
 		M.fields["auto_created"] = TRUE
 
@@ -355,16 +355,16 @@ using /obj/effect/datacore/proc/manifest_inject( )
 		var/datum/data/record/S = new()
 		S.fields["id"]			= id
 		S.fields["name"]		= H.real_name
-		S.fields["criminal"]	= "None"
-		S.fields["mi_crim"]		= "None"
-		S.fields["mi_crim_d"]	= "No minor crime convictions."
-		S.fields["ma_crim"]		= "None"
-		S.fields["ma_crim_d"]	= "No major crime convictions."
-		S.fields["notes"]		= "No notes."
+		S.fields["criminal"]	= "Нет отметок"
+		S.fields["mi_crim"]		= "Нет"
+		S.fields["mi_crim_d"]	= "Нет судимостей за мелкие правонарушения."
+		S.fields["ma_crim"]		= "Нет"
+		S.fields["ma_crim_d"]	= "Нет судимостей за тяжкие преступления."
+		S.fields["notes"]		= "Примечаний нет."
 		if(H.sec_record && !jobban_isbanned(H, "Records"))
 			S.fields["notes"] = H.sec_record
 		else
-			S.fields["notes"] = "No notes."
+			S.fields["notes"] = "Примечаний нет."
 
 		S.fields["auto_created"] = TRUE
 

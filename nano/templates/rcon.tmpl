@@ -1,12 +1,12 @@
 <table>
-<tr><td>{{:helper.link('Show/Hide SMES readings', 'folder', { 'hide_smes' : 1})}}
-<tr><td>{{:helper.link('Show/Hide SMES controls', 'folder', { 'hide_smes_details' : 1})}}
-<tr><td>{{:helper.link('Show/Hide Breaker readings', 'folder', { 'hide_breakers' : 1})}}
+<tr><td>{{:helper.link('Показать или скрыть показатели СПИН', 'folder', { 'hide_smes' : 1})}}
+<tr><td>{{:helper.link('Показать или скрыть управление СПИН', 'folder', { 'hide_smes_details' : 1})}}
+<tr><td>{{:helper.link('Показать или скрыть выключатели', 'folder', { 'hide_breakers' : 1})}}
 </table>
 {{if data.hide_smes}}
-	<b>SMES readings hidden.</b><br>
+	<b>Показатели СПИН скрыты.</b><br>
 {{else}}
-	<b>Detected SMES units with RCON support:</b><br>
+	<b>СПИН с дистанционным управлением</b><br>
 	{{for data.smes_info}}
 		<div class = "item">
 			<div class="itemLabel">				
@@ -27,32 +27,32 @@
 						</div>
 					{{if !data.hide_smes_details}}
 						<tr><td>
-						Input: {{:value.input_val}}W - {{:value.input_set ? "AUTO" : "OFF"}}
+						Вход: {{:value.input_val}} Вт — {{:value.input_set ? "АВТО" : "ВЫКЛ."}}
 						<td>
 						{{:helper.link('', 'power', { 'smes_in_toggle' : value.RCON_tag})}}
 						{{:helper.link('', 'pencil', { 'smes_in_set' : value.RCON_tag})}}
 						<tr><td>
-						Output: {{:value.output_val}}W - {{:value.output_set ? "ONLINE" : "OFFLINE"}}
+						Выход: {{:value.output_val}} Вт — {{:value.output_set ? "ВКЛ." : "ВЫКЛ."}}
 						<td>
 						{{:helper.link('', 'power', { 'smes_out_toggle' : value.RCON_tag})}}
 						{{:helper.link('', 'pencil', { 'smes_out_set' : value.RCON_tag})}}
 					
 						<tr><td>
-						Output Load:
+						Нагрузка:
 						<td>
-						{{:value.output_load}}W
+						{{:value.output_load}} Вт
 					{{/if}}
 				</table>
 			</div>
 		</div>
 	{{empty}}
-		No connected SMES units detected!<br>
+		Подключённых СПИН нет.<br>
 	{{/for}}
 {{/if}}
 {{if data.hide_breakers}}
-	<b>Breaker readings hidden.</b><br>
+	<b>Состояние выключателей скрыто.</b><br>
 {{else}}
-	<b>Detected Breaker Boxes with RCON support:</b><br>
+	<b>Выключатели с дистанционным управлением</b><br>
 	{{for data.breaker_info}}
 		<div class = "item">
 			<div class="itemLabel">				
@@ -61,13 +61,13 @@
 			<div class="itemContent">
 				<table>
 				<tr><td>
-					{{:value.enabled ? "[<span class='good'>ENABLED</span>]" : "[<span class='bad'>DISABLED</span>]"}}
+					{{:value.enabled ? "[<span class='good'>ВКЛ.</span>]" : "[<span class='bad'>ВЫКЛ.</span>]"}}
 				<td>
 					{{:helper.link('', 'power', {'toggle_breaker' : value.RCON_tag})}}
 				</table>
 			</div>
 		</div>
 	{{empty}}
-		No connected Breaker Boxes detected!
+		Подключённых выключателей нет.
 	{{/for}}
 {{/if}}

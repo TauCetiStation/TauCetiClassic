@@ -1,7 +1,9 @@
 
 /obj/machinery/computer/station_alert
 	name = "Station Alert Console"
-	desc = "Used to access the station's automated alert system."
+	cases = list("консоль станционных тревог", "консоли станционных тревог", "консоли станционных тревог", "консоль станционных тревог", "консолью станционных тревог", "консоли станционных тревог")
+	gender = FEMALE
+	desc = "Показывает сигналы автоматической системы оповещения станции."
 	icon_state = "atmos"
 	light_color = "#e6ffff"
 	circuit = /obj/item/weapon/circuitboard/stationalert
@@ -22,10 +24,18 @@
 		return
 	var/dat = ""
 	dat += {"
-		<td>Mute Mode: </td><td>[muted ? "On" : "Off"]</td>
-		<A href='byond://?src=\ref[src];command=mute'>[muted ? "On" : "Off"]</A><BR><BR>"}
+		Звук [muted ? "выключен" : "включён"].
+		<A href='byond://?src=\ref[src];command=mute'>[muted ? "Включить звук" : "Выключить звук"]</A><BR><BR>"}
 	for (var/cat in src.alarms)
-		dat += text("<B>[]</B><BR>\n", cat)
+		switch(cat)
+			if("Fire")
+				dat += "<B>Пожары</B><BR>\n"
+			if("Atmosphere")
+				dat += "<B>Атмосфера</B><BR>\n"
+			if("Power")
+				dat += "<B>Электропитание</B><BR>\n"
+			else
+				dat += "<B>[cat]</B><BR>\n"
 		var/list/L = src.alarms[cat]
 		if (L.len)
 			for (var/alarm in L)
@@ -34,15 +44,15 @@
 				var/list/sources = alm[3]
 				dat += "<NOBR>"
 				dat += "&bull; "
-				dat += "[A.name]"
+				dat += C_CASE(A, NOMINATIVE_CASE)
 				if (sources.len > 1)
-					dat += text(" - [] sources", sources.len)
+					dat += " — [sources.len] [pluralize_russian(sources.len, "источник", "источника", "источников")]"
 				dat += "</NOBR><BR>\n"
 		else
-			dat += "-- All Systems Nominal<BR>\n"
+			dat += "Все системы в норме.<BR>\n"
 		dat += "<BR>\n"
 
-	var/datum/browser/popup = new(user, "window=alerts", "Current Station Alerts")
+	var/datum/browser/popup = new(user, "window=alerts", "Текущие тревоги на станции")
 	popup.set_content(dat)
 	popup.open()
 

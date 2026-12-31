@@ -1,5 +1,6 @@
 /obj/machinery/recharger
 	name = "recharger"
+	catalog_name = "Зарядное устройство"
 	icon = 'icons/obj/stationobjs.dmi'
 	icon_state = "recharger0"
 	desc = "A charging dock for energy based weaponry."

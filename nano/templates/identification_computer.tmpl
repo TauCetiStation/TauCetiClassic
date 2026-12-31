@@ -1,20 +1,20 @@
 {{if data.printing}}
-  <h5 class='average'>The computer is currently busy.</h5>
+  <h5 class='average'>Консоль занята.</h5>
   <div class='notice'>
-    <center><span class='bad'>Printing...</span></center>
+    <center><span class='bad'>Идёт печать…</span></center>
   </div>
   <p>
-    Thank you for your patience!
+    Пожалуйста, подождите.
   </p>
 {{else}}
-  {{:helper.link('Access Modification', 'home', {'choice' : 'mode', 'mode_target' : 0}, data.mode == 0 ? 'disabled' : null)}}
-  {{:helper.link('Crew Manifest', 'folder-open', {'choice' : 'mode', 'mode_target' : 1}, data.mode == 1 ? 'disabled' : null)}}
-  {{:helper.link('Quotas', 'star', {'choice' : 'mode', 'mode_target' : 2}, data.mode == 2 ? 'disabled' : null)}}
-  {{:helper.link('Print', 'print', {'choice' : 'print'}, (data.mode || data.has_modify) ? null : 'disabled')}}
+  {{:helper.link('Управление доступом', 'home', {'choice' : 'mode', 'mode_target' : 0}, data.mode == 0 ? 'disabled' : null)}}
+  {{:helper.link('Список экипажа', 'folder-open', {'choice' : 'mode', 'mode_target' : 1}, data.mode == 1 ? 'disabled' : null)}}
+  {{:helper.link('Квоты', 'star', {'choice' : 'mode', 'mode_target' : 2}, data.mode == 2 ? 'disabled' : null)}}
+  {{:helper.link('Печать', 'print', {'choice' : 'print'}, (data.mode || data.has_modify) ? null : 'disabled')}}
 
   {{if data.mode == 1}}
     <div class='item'>
-      <h2>Crew Manifest</h2>
+      <h2>Список экипажа</h2>
     </div>
     <div class='item'>
       {{:data.manifest}}
@@ -24,10 +24,10 @@
       {{for data.all_jobs:category:categ_num}}
         <table style='margin-left:30%'><tr><td valign='top'><fieldset style='border: 2px solid {{:category.color}}; display: inline;'><legend align='center' style='color: {{:category.color}}'><b>{{:category.title}}</b></legend>
           {{for data.all_jobs[categ_num].jobs:job}}
-            <div class='item' style='display:block;width:250px;background-color:#40628a;color:#ffffff'>
+            <div class='item' style='display:block;width:330px;background-color:#40628a;color:#ffffff'>
               {{:helper.link('', 'arrowthick-1-n', {'choice' : "up_quota", 'quotajob_name' : job.name}, null, job.quota == 1 ? 'selected' : null, null)}}
               {{:helper.link('', 'arrowthick-1-s', {'choice' : "down_quota", 'quotajob_name' : job.name}, null, job.quota == 2 ? 'selected' : null, null)}}
-              {{:job.name}}
+              {{:job.label}}
             </div>
           {{/for}}
         </fieldset><br></td></tr></table>
@@ -35,16 +35,16 @@
     </div>
   {{else}}
     <div class='item'>
-      <h2>Access Modification</h2>
+      <h2>Управление доступом</h2>
     </div>
 
     {{if !data.authenticated}}
-      <span class='alert'><i>Please insert the IDs into the terminal to proceed.</i></span><br>
+      <span class='alert'><i>Вставьте в консоль ID-карту с правом изменения доступа и карту, которую хотите изменить.</i></span><br>
     {{/if}}
 
     <div class='item'>
       <div class='itemLabel'>
-        Target Identity:
+        Изменяемая карта:
       </div>
       <div class='itemContent'>
         {{:helper.link(data.target_name, 'eject', {'choice' : 'modify'})}}
@@ -52,7 +52,7 @@
     </div>
     <div class='item'>
       <div class='itemLabel'>
-        Authorized Identity:
+        Карта для входа:
       </div>
       <div class='itemContent'>
         {{:helper.link(data.scan_name, 'eject', {'choice' : 'scan'})}}
@@ -80,13 +80,13 @@
         }
         function showAll(){
           var allJobsSlot = document.getElementById('allvalue.jobsslot');
-          allJobsSlot.innerHTML = "<a href='#' onclick='hideAll()'>Hide</a><br>";
+          allJobsSlot.innerHTML = "<a href='#' onclick='hideAll()'>Скрыть</a><br>";
           var allJobs = document.getElementById('all-value.jobs');
           allJobs.style.display = 'block';
         }
         function hideAll(){
           var allJobsSlot = document.getElementById('allvalue.jobsslot');
-          allJobsSlot.innerHTML = "<a href='#' onclick='showAll()'>{{:data.target_rank}}</a>";
+          allJobsSlot.innerHTML = "<a href='#' onclick='showAll()'>{{:data.target_rank_label}}</a>";
           var allJobs = document.getElementById('all-value.jobs');
           allJobs.style.display = 'none';
         }
@@ -94,7 +94,7 @@
 
       {{if data.has_modify}}
         <div class='item'>
-          <h2>Details</h2>
+          <h2>Данные карты</h2>
         </div>
 
         <form name='cardcomp' action='?src={{:data.src}}' method='get'>
@@ -102,11 +102,11 @@
             <div class='itemLabel'>
               <input type='hidden' name='src' value='{{:data.src}}'>
               <input type='hidden' name='choice' value='reg'>
-              Registered Name:
+              Имя владельца:
             </div>
             <div class='itemContent'>
               <input type='text' id='namefield' name='reg' value='{{:data.target_owner}}' onchange='markRed()'>
-              <input type='submit' value='Rename' onclick='markGreen()'>
+              <input type='submit' value='Переименовать' onclick='markGreen()'>
             </div>
           </div>
         </form>
@@ -116,19 +116,19 @@
             <div class='itemLabel'>
               <input type='hidden' name='src' value='{{:data.src}}'>
               <input type='hidden' name='choice' value='account'>
-              Account Number:
+              Номер счёта:
             </div>
             <div class='itemContent'>
               <input type='text' id='accountfield' name='account' value='{{:data.account_number}}' onchange='markAccountRed()'>
-              <input type='submit' value='Modify' onclick='markAccountGreen()'>
+              <input type='submit' value='Изменить' onclick='markAccountGreen()'>
             </div>
           </div>
         </form>
 
 		<div class='item'>
-        	<div class='itemLabel'>Salary:</div>
+          <div class='itemLabel'>Зарплата:</div>
 			{{if data.salary == "not_found"}}
-				<div class="itemContent"><span class="bad">Account not found</span></div>
+				<div class="itemContent"><span class="bad">Счёт не найден</span></div>
         	{{else}}
 				<div class="itemContent"><span class="good">{{:data.salary}}$</span></div>
 			{{/if}}
@@ -136,37 +136,37 @@
 
         <div class='item'>
           <div class='itemLabel'>
-            Terminations:
+            Увольнение:
           </div>
           <div class='itemContent'>
-            {{:helper.link('Terminate ' + data.target_owner, 'gear', {'choice' : 'terminate'}, data.target_rank == "Terminated" ? 'disabled' : null, data.target_rank == "Terminated" ? 'disabled' : 'linkDanger')}}
+            {{:helper.link('Уволить сотрудника — ' + data.target_owner, 'gear', {'choice' : 'terminate'}, data.target_rank == "Уволен" ? 'disabled' : null, data.target_rank == "Уволен" ? 'disabled' : 'linkDanger')}}
           </div>
         </div>
 
         <div class='item'>
-          <h2>Assignment</h2>
+          <h2>Должность</h2>
         </div>
 
         <div class='item'>
           <span id='allvalue.jobsslot'>
-            <a href='#' onclick='showAll()'>{{:data.target_rank}}</a>
+            <a href='#' onclick='showAll()'>{{:data.target_rank_label}}</a>
           </span>
         </div>
         <div class='item'>
           <div id="all-value.jobs" style='display: none;'>
             <table>
               <tr>
-                <th></th><th>Command</th>
+                <th></th><th>Командование</th>
               </tr>
               <tr>
-                <th>Special</th>
+                <th>Особые</th>
                 <td>
-                  {{:helper.link("Captain", '', {'choice' : 'assign', 'assign_target' : 'Captain'}, data.target_rank == 'Captain' ? 'disabled' : null)}}
-                  {{:helper.link("Custom", '', {'choice' : 'assign', 'assign_target' : 'Custom'})}}
+                  {{:helper.link("Капитан", '', {'choice' : 'assign', 'assign_target' : 'Captain'}, data.target_rank == 'Captain' ? 'disabled' : null)}}
+                  {{:helper.link("Своя должность", '', {'choice' : 'assign', 'assign_target' : 'Custom'})}}
                 </td>
               </tr>
               <tr>
-                <th style="color: #FFA500;">Engineering</th>
+                <th style="color: #FFA500;">Инженерия</th>
                 <td>
                   {{for data.engineering_jobs}}
                     {{:helper.link(value.display_name, '', {'choice' : 'assign', 'assign_target' : value.job}, data.target_rank == value.job ? 'disabled' : null)}}
@@ -174,7 +174,7 @@
                 </td>
               </tr>
               <tr>
-                <th style="color: #008000;">Medical</th>
+                <th style="color: #008000;">Медицина</th>
                 <td>
                   {{for data.medical_jobs}}
                     {{:helper.link(value.display_name, '', {'choice' : 'assign', 'assign_target' : value.job}, data.target_rank == value.job ? 'disabled' : null)}}
@@ -182,7 +182,7 @@
                 </td>
               </tr>
               <tr>
-                <th style="color: #800080;">Science</th>
+                <th style="color: #800080;">Наука</th>
                 <td>
                   {{for data.science_jobs}}
                     {{:helper.link(value.display_name, '', {'choice' : 'assign', 'assign_target' : value.job}, data.target_rank == value.job ? 'disabled' : null)}}
@@ -190,7 +190,7 @@
                 </td>
               </tr>
               <tr>
-                <th style="color: #DD0000;">Security</th>
+                <th style="color: #DD0000;">Безопасность</th>
                 <td>
                   {{for data.security_jobs}}
                     {{:helper.link(value.display_name, '', {'choice' : 'assign', 'assign_target' : value.job}, data.target_rank == value.job ? 'disabled' : null)}}
@@ -198,7 +198,7 @@
                 </td>
               </tr>
               <tr>
-                <th style="color: #808080;">Civilian</th>
+                <th style="color: #808080;">Гражданские</th>
                 <td>
                   {{for data.civilian_jobs}}
                     {{if index && index % 6 === 0}}
@@ -210,7 +210,7 @@
               </tr>
               {{if data.centcom_access}}
                 <tr>
-                  <th style="color: #A52A2A;">CentCom</th>
+                  <th style="color: #A52A2A;">Центком</th>
                   <td>
                     {{for data.centcom_jobs}}
                       {{if index % 6 === 0}}
@@ -228,7 +228,7 @@
 
         {{if data.centcom_access}}
           <div class='item'>
-            <h2>Central Command</h2>
+            <h2>Центком</h2>
           </div>
           <div class='item' style='width: 100%'>
             {{for data.all_centcom_access}}
@@ -241,16 +241,16 @@
         <h2>{{:data.station_name}}</h2>
         {{if data.fast_full_access}}
               <h3 style='backgroundColor: #EEBC1D'>
-                {{:helper.link('Grant full station access', '', {'choice' : 'access_full'}, null)}}
+                {{:helper.link('Выдать полный доступ к станции', '', {'choice' : 'access_full'}, null)}}
               </h3>
           {{/if}}
           <div class='item' style='width: 100%'>
             {{for data.regions}}
-              <div style='float: left; width: 180px; min-height: 270px'>
+              <div style='float: left; width: 240px; min-height: 320px'>
                 <div class='average'><b>{{:value.name}}</b>
                 {{if data.fast_modify_region}}
                   <span style='color: #EEBC1D'>
-                    {{:helper.link('Full ' + value.name + ' access', '', {'choice' : 'access_region', 'region_id' : value.id, 'region_allowed': value.region_allowed}, null)}}
+                    {{:helper.link(value.region_allowed ? 'Снять все права' : 'Выдать все права', '', {'choice' : 'access_region', 'region_id' : value.id, 'region_allowed': value.region_allowed}, null)}}
                   </span>
                 {{/if}}
                 </div>

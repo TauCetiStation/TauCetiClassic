@@ -1,5 +1,5 @@
 /obj/item/weapon/paper_bundle
-	name = "paper bundle"
+	name = "пачка документов"
 	gender = PLURAL
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "paper"
@@ -36,7 +36,7 @@
 			pages.Add(O)
 			if(screen == 2)
 				screen = 1
-		to_chat(user, "<span class='notice'>You add \the [I.name] to [(src.name == "paper bundle") ? "the paper bundle" : src.name].</span>")
+		to_chat(user, "<span class='notice'>Вы добавляете «[I.name]» в пачку документов «[src.name]».</span>")
 		qdel(I)
 
 	else
@@ -52,9 +52,9 @@
 
 /obj/item/weapon/paper_bundle/proc/insert_sheet_at(mob/user, index, obj/item/weapon/sheet)
 	if(istype(sheet, /obj/item/weapon/paper))
-		to_chat(user, "<span class='notice'>You add [(sheet.name == "paper") ? "the paper" : sheet.name] to [(src.name == "paper bundle") ? "the paper bundle" : src.name].</span>")
+		to_chat(user, "<span class='notice'>Вы добавляете «[sheet.name]» в пачку документов «[src.name]».</span>")
 	else if(istype(sheet, /obj/item/weapon/photo))
-		to_chat(user, "<span class='notice'>You add [(sheet.name == "photo") ? "the photo" : sheet.name] to [(src.name == "paper bundle") ? "the paper bundle" : src.name].</span>")
+		to_chat(user, "<span class='notice'>Вы добавляете «[sheet.name]» в пачку документов «[src.name]».</span>")
 
 	user.drop_from_inventory(sheet, src)
 
@@ -172,7 +172,7 @@
 		return
 
 	if(loc == usr)
-		name = "[(n_name ? text("[n_name]") : "paper")]"
+		name = "[(n_name ? text("[n_name]") : "пачка документов")]"
 		add_fingerprint(usr)
 
 

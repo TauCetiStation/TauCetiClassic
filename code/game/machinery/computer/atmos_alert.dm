@@ -1,6 +1,8 @@
 /obj/machinery/computer/atmos_alert
 	name = "Atmospheric Alert Computer"
-	desc = "Used to access the station's atmospheric sensors."
+	cases = list("консоль атмосферных тревог", "консоли атмосферных тревог", "консоли атмосферных тревог", "консоль атмосферных тревог", "консолью атмосферных тревог", "консоли атмосферных тревог")
+	gender = FEMALE
+	desc = "Показывает тревоги и предупреждения с датчиков атмосферы станции."
 	circuit = /obj/item/weapon/circuitboard/atmos_alert
 	icon_state = "atmos"
 	light_color = "#e6ffff"
@@ -38,7 +40,7 @@
 /obj/machinery/computer/atmos_alert/ui_interact(mob/user)
 	var/dat = return_text()
 
-	var/datum/browser/popup = new(user, "computer")
+	var/datum/browser/popup = new(user, "computer", C_CASE(src, NOMINATIVE_CASE))
 	popup.set_content(dat)
 	popup.open()
 
@@ -66,22 +68,24 @@
 
 	if(priority_alarms.len)
 		for(var/zone in priority_alarms)
-			priority_text += "<span class='red'><B>[zone]</B></span>  <A href='byond://?src=\ref[src];priority_clear=[ckey(zone)]'>X</A><BR>"
+			var/area/A = get_area_by_name(zone)
+			priority_text += "<span class='red'><B>[A ? C_CASE(A, NOMINATIVE_CASE) : zone]</B></span>  <A href='byond://?src=\ref[src];priority_clear=[ckey(zone)]'>Сбросить</A><BR>"
 	else
-		priority_text = "No priority alerts detected.<BR>"
+		priority_text = "Срочных тревог нет.<BR>"
 
 	if(minor_alarms.len)
 		for(var/zone in minor_alarms)
-			minor_text += "<B>[zone]</B>  <A href='byond://?src=\ref[src];minor_clear=[ckey(zone)]'>X</A><BR>"
+			var/area/A = get_area_by_name(zone)
+			minor_text += "<B>[A ? C_CASE(A, NOMINATIVE_CASE) : zone]</B>  <A href='byond://?src=\ref[src];minor_clear=[ckey(zone)]'>Сбросить</A><BR>"
 	else
-		minor_text = "No minor alerts detected.<BR>"
+		minor_text = "Предупреждений нет.<BR>"
 
-	var/output = {"<B>[name]</B><HR>
-<B>Priority Alerts:</B><BR>
+	var/output = {"<B>[C_CASE(src, NOMINATIVE_CASE)]</B><HR>
+<B>Срочные тревоги</B><BR>
 [priority_text]
 <BR>
 <HR>
-<B>Minor Alerts:</B><BR>
+<B>Предупреждения</B><BR>
 [minor_text]
 <BR>"}
 

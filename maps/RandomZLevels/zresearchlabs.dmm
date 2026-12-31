@@ -202,6 +202,7 @@
 /obj/machinery/cell_charger,
 /obj/machinery/camera{
 	c_tag = "Engineering SMES Room";
+	c_tag_ru = "Зал СПИН инженерного отдела";
 	dir = 4
 	},
 /turf/simulated/floor/plating,
@@ -1699,7 +1700,8 @@
 "eI" = (
 /obj/structure/closet/secure_closet/medical1,
 /obj/machinery/camera{
-	c_tag = "Prison Bedroom"
+	c_tag = "Prison Bedroom";
+	c_tag_ru = "Спальня заключённых"
 	},
 /turf/simulated/floor{
 	icon_state = "white"
@@ -1942,6 +1944,7 @@
 "fn" = (
 /obj/machinery/camera{
 	c_tag = "North Solars";
+	c_tag_ru = "Северные солнечные панели";
 	dir = 8;
 	network = list("Tcomsat")
 	},
@@ -3097,6 +3100,7 @@
 "hT" = (
 /obj/machinery/camera{
 	c_tag = "Mining Dock External";
+	c_tag_ru = "Шахтёрский док, снаружи";
 	dir = 8
 	},
 /obj/effect/decal/turf_decal{
@@ -3324,6 +3328,7 @@
 "ix" = (
 /obj/machinery/camera{
 	c_tag = "Dormitory South";
+	c_tag_ru = "Дормиторий, юг";
 	dir = 4
 	},
 /turf/simulated/floor,
@@ -3623,6 +3628,7 @@
 "jk" = (
 /obj/machinery/camera{
 	c_tag = "Fore Port Solar Control Entrance";
+	c_tag_ru = "Вход к управлению северо-западными панелями";
 	dir = 1;
 	pixel_x = 10
 	},
@@ -3701,6 +3707,7 @@
 "jr" = (
 /obj/machinery/camera{
 	c_tag = "Central Hallway South-West";
+	c_tag_ru = "Центральный коридор, юго-запад";
 	dir = 8
 	},
 /obj/structure/cable{
@@ -3822,6 +3829,7 @@
 "jF" = (
 /obj/machinery/camera{
 	c_tag = "Mining Dock External";
+	c_tag_ru = "Шахтёрский док, снаружи";
 	dir = 8
 	},
 /obj/structure/cable{
@@ -3923,6 +3931,7 @@
 /obj/item/weapon/bedsheet/hos,
 /obj/machinery/camera{
 	c_tag = "Central Hallway South-West";
+	c_tag_ru = "Центральный коридор, юго-запад";
 	dir = 8
 	},
 /turf/simulated/floor,
@@ -4891,6 +4900,7 @@
 "lL" = (
 /obj/machinery/camera{
 	c_tag = "Aft Port Solar Control";
+	c_tag_ru = "Юго-западные панели, управление";
 	dir = 1
 	},
 /obj/structure/cable,
@@ -5978,7 +5988,8 @@
 /obj/item/weapon/wrench,
 /obj/structure/table/reinforced,
 /obj/machinery/camera{
-	c_tag = "Bridge West"
+	c_tag = "Bridge West";
+	c_tag_ru = "Мостик, запад"
 	},
 /obj/item/device/assembly/timer,
 /obj/item/device/assembly/signaler,
@@ -6003,7 +6014,8 @@
 "op" = (
 /obj/structure/table,
 /obj/machinery/camera{
-	c_tag = "Bridge East"
+	c_tag = "Bridge East";
+	c_tag_ru = "Мостик, восток"
 	},
 /obj/item/weapon/storage/fancy/donut_box,
 /turf/simulated/floor{
@@ -7112,6 +7124,7 @@
 "qS" = (
 /obj/machinery/camera{
 	c_tag = "Vault";
+	c_tag_ru = "Хранилище";
 	dir = 4
 	},
 /obj/structure/closet/crate{

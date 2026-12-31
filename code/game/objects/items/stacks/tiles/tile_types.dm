@@ -69,6 +69,7 @@
  */
 /obj/item/stack/tile/carpet
 	name = "carpet"
+	catalog_name = "Ковровая плитка"
 	singular_name = "carpet"
 	desc = "A piece of carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-carpet"
@@ -87,6 +88,7 @@
 
 /obj/item/stack/tile/carpet/black
 	name = "black carpet"
+	catalog_name = "Чёрная ковровая плитка"
 	singular_name = "black carpet"
 	desc = "A piece of black carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-carpet"
@@ -96,6 +98,7 @@
 
 /obj/item/stack/tile/carpet/purple
 	name = "purple carpet"
+	catalog_name = "Фиолетовая ковровая плитка"
 	singular_name = "purple carpet"
 	desc = "A piece of purple carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-carpet"
@@ -105,6 +108,7 @@
 
 /obj/item/stack/tile/carpet/orange
 	name = "orange carpet"
+	catalog_name = "Оранжевая ковровая плитка"
 	singular_name = "orange carpet"
 	desc = "A piece of orange carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-carpet"
@@ -114,6 +118,7 @@
 
 /obj/item/stack/tile/carpet/green
 	name = "green carpet"
+	catalog_name = "Зелёная ковровая плитка"
 	singular_name = "green carpet"
 	desc = "A piece of green carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-carpet"
@@ -123,6 +128,7 @@
 
 /obj/item/stack/tile/carpet/blue
 	name = "blue carpet"
+	catalog_name = "Синяя ковровая плитка"
 	singular_name = "blue carpet"
 	desc = "A piece of blue carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-carpet"
@@ -132,6 +138,7 @@
 
 /obj/item/stack/tile/carpet/blue2
 	name = "blue carpet"
+	catalog_name = "Голубая ковровая плитка"
 	singular_name = "blue carpet"
 	desc = "A piece of blue carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-carpet"
@@ -141,6 +148,7 @@
 
 /obj/item/stack/tile/carpet/red
 	name = "red carpet"
+	catalog_name = "Красная ковровая плитка"
 	singular_name = "red carpet"
 	desc = "A piece of red carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-carpet"
@@ -150,6 +158,7 @@
 
 /obj/item/stack/tile/carpet/cyan
 	name = "cyan carpet"
+	catalog_name = "Бирюзовая ковровая плитка"
 	singular_name = "cyan carpet"
 	desc = "A piece of cyan carpet. It is the same size as a normal floor tile!"
 	icon_state = "tile-carpet"

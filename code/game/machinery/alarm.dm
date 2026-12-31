@@ -116,7 +116,7 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 	alarm_area = get_area(src)
 	area_uid = alarm_area.uid
 	if (name == "alarm")
-		name = "[alarm_area.name] Air Alarm"
+		name = "[C_CASE(alarm_area, NOMINATIVE_CASE)] — датчик атмосферы"
 	if(!wires)
 		wires = new(src)
 
@@ -185,16 +185,16 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 			set_power_use(ACTIVE_POWER_USE)
 			regulating_temperature = 1
 			visible_message(
-				"\The [src] clicks as it starts [environment.temperature > target_temperature ? "cooling" : "heating"] the room.",
-				"You hear a click and a faint electronic hum.")
+				"[src] щёлкает и начинает [environment.temperature > target_temperature ? "охлаждать" : "обогревать"] помещение.",
+				"Вы слышите щелчок и тихое гудение.")
 	else
 		//check for when we should stop adjusting temperature
 		if (!allow_regulate || get_danger_level(target_temperature, TLV["temperature"]) || abs(environment.temperature - target_temperature) <= 0.5)
 			set_power_use(IDLE_POWER_USE)
 			regulating_temperature = 0
 			visible_message(
-				"\The [src] clicks quietly as it stops [environment.temperature > target_temperature ? "cooling" : "heating"] the room.",
-				"You hear a click as a faint electronic humming stops.")
+				"[src] тихо щёлкает и прекращает [environment.temperature > target_temperature ? "охлаждать" : "обогревать"] помещение.",
+				"Раздаётся щелчок, и тихое гудение стихает.")
 
 	if (regulating_temperature)
 		if(target_temperature > T0C + MAX_TEMPERATURE)
@@ -353,10 +353,10 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 /obj/machinery/alarm/proc/register_env_machine(m_id, device_type)
 	var/new_name
 	if (device_type=="AVP")
-		new_name = "[alarm_area.name] Vent Pump #[alarm_area.air_vent_names.len+1]"
+		new_name = "[C_CASE(alarm_area, NOMINATIVE_CASE)] — вентиляционный насос №[alarm_area.air_vent_names.len+1]"
 		alarm_area.air_vent_names[m_id] = new_name
 	else if (device_type=="AScr")
-		new_name = "[alarm_area.name] Air Scrubber #[alarm_area.air_scrub_names.len+1]"
+		new_name = "[C_CASE(alarm_area, NOMINATIVE_CASE)] — воздухоочиститель №[alarm_area.air_scrub_names.len+1]"
 		alarm_area.air_scrub_names[m_id] = new_name
 	else
 		return
@@ -513,16 +513,16 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 	data["has_environment"] = total
 	if(total)
 		var/pressure = environment.return_pressure()
-		environment_data[++environment_data.len] = list("name" = "Pressure", "value" = pressure, "unit" = "kPa", "danger_level" = pressure_dangerlevel)
-		environment_data[++environment_data.len] = list("name" = "Oxygen", "value" = environment.gas["oxygen"] / total * 100, "unit" = "%", "danger_level" = oxygen_dangerlevel)
-		environment_data[++environment_data.len] = list("name" = "Carbon dioxide", "value" = environment.gas["carbon_dioxide"] / total * 100, "unit" = "%", "danger_level" = co2_dangerlevel)
-		environment_data[++environment_data.len] = list("name" = "Toxins", "value" = environment.gas["phoron"] / total * 100, "unit" = "%", "danger_level" = phoron_dangerlevel)
-		environment_data[++environment_data.len] = list("name" = "Temperature", "value" = environment.temperature, "unit" = "K ([round(environment.temperature - T0C, 0.1)]C)", "danger_level" = temperature_dangerlevel)
+		environment_data[++environment_data.len] = list("name" = "Давление", "value" = pressure, "unit" = " кПа", "danger_level" = pressure_dangerlevel)
+		environment_data[++environment_data.len] = list("name" = "Кислород", "value" = environment.gas["oxygen"] / total * 100, "unit" = "%", "danger_level" = oxygen_dangerlevel)
+		environment_data[++environment_data.len] = list("name" = "Углекислый газ", "value" = environment.gas["carbon_dioxide"] / total * 100, "unit" = "%", "danger_level" = co2_dangerlevel)
+		environment_data[++environment_data.len] = list("name" = "Токсины", "value" = environment.gas["phoron"] / total * 100, "unit" = "%", "danger_level" = phoron_dangerlevel)
+		environment_data[++environment_data.len] = list("name" = "Температура", "value" = environment.temperature, "unit" = " К ([round(environment.temperature - T0C, 0.1)] °C)", "danger_level" = temperature_dangerlevel)
 	data["total_danger"] = danger_level
 	data["environment"] = environment_data
 	data["atmos_alarm"] = alarm_area.atmosalm
 	data["fire_alarm"] = alarm_area.fire != null
-	data["target_temperature"] = "[target_temperature - T0C]C"
+	data["target_temperature"] = "[target_temperature - T0C] °C"
 	data["thermoregulation"] = allow_regulate
 
 /obj/machinery/alarm/proc/populate_controls(list/data)
@@ -561,20 +561,20 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 						"panic"     = info["panic"],
 						"filters"   = list()
 					)
-				scrubbers[scrubbers.len]["filters"] += list(list("name" = "Oxygen",         "command" = "o2_scrub",  "val" = info["filter_o2"]))
-				scrubbers[scrubbers.len]["filters"] += list(list("name" = "Nitrogen",       "command" = "n2_scrub",  "val" = info["filter_n2"]))
-				scrubbers[scrubbers.len]["filters"] += list(list("name" = "Carbon Dioxide", "command" = "co2_scrub", "val" = info["filter_co2"]))
-				scrubbers[scrubbers.len]["filters"] += list(list("name" = "Toxin",          "command" = "tox_scrub", "val" = info["filter_phoron"]))
-				scrubbers[scrubbers.len]["filters"] += list(list("name" = "Nitrous Oxide",  "command" = "n2o_scrub", "val" = info["filter_n2o"]))
+				scrubbers[scrubbers.len]["filters"] += list(list("name" = "Кислород",       "command" = "o2_scrub",  "val" = info["filter_o2"]))
+				scrubbers[scrubbers.len]["filters"] += list(list("name" = "Азот",           "command" = "n2_scrub",  "val" = info["filter_n2"]))
+				scrubbers[scrubbers.len]["filters"] += list(list("name" = "Углекислый газ", "command" = "co2_scrub", "val" = info["filter_co2"]))
+				scrubbers[scrubbers.len]["filters"] += list(list("name" = "Форон",          "command" = "tox_scrub", "val" = info["filter_phoron"]))
+				scrubbers[scrubbers.len]["filters"] += list(list("name" = "Закись азота",   "command" = "n2o_scrub", "val" = info["filter_n2o"]))
 			data["scrubbers"] = scrubbers
 		if(AALARM_SCREEN_MODE)
 			var/modes[0]
-			modes[++modes.len] = list("name" = "Filtering - Scrubs out contaminants",           "mode" = AALARM_MODE_SCRUBBING,   "selected" = mode == AALARM_MODE_SCRUBBING,   "danger" = 0)
-			modes[++modes.len] = list("name" = "Replace Air - Siphons out air while replacing", "mode" = AALARM_MODE_REPLACEMENT, "selected" = mode == AALARM_MODE_REPLACEMENT, "danger" = 0)
-			modes[++modes.len] = list("name" = "Panic - Siphons air out of the room",           "mode" = AALARM_MODE_PANIC,       "selected" = mode == AALARM_MODE_PANIC,       "danger" = 1)
-			modes[++modes.len] = list("name" = "Cycle - Siphons air before replacing",          "mode" = AALARM_MODE_CYCLE,       "selected" = mode == AALARM_MODE_CYCLE,       "danger" = 1)
-			modes[++modes.len] = list("name" = "Fill - Shuts off scrubbers and opens vents",    "mode" = AALARM_MODE_FILL,        "selected" = mode == AALARM_MODE_FILL,        "danger" = 0)
-			modes[++modes.len] = list("name" = "Off - Shuts off vents and scrubbers",           "mode" = AALARM_MODE_OFF,         "selected" = mode == AALARM_MODE_OFF,         "danger" = 0)
+			modes[++modes.len] = list("name" = "Очистка — удаление примесей",                       "mode" = AALARM_MODE_SCRUBBING,   "selected" = mode == AALARM_MODE_SCRUBBING,   "danger" = 0)
+			modes[++modes.len] = list("name" = "Замена — одновременная откачка и подача воздуха",   "mode" = AALARM_MODE_REPLACEMENT, "selected" = mode == AALARM_MODE_REPLACEMENT, "danger" = 0)
+			modes[++modes.len] = list("name" = "Аварийная откачка — удаление всего воздуха",        "mode" = AALARM_MODE_PANIC,       "selected" = mode == AALARM_MODE_PANIC,       "danger" = 1)
+			modes[++modes.len] = list("name" = "Цикл — откачка воздуха, затем подача свежего",      "mode" = AALARM_MODE_CYCLE,       "selected" = mode == AALARM_MODE_CYCLE,       "danger" = 1)
+			modes[++modes.len] = list("name" = "Заполнение — подача воздуха без очистки",           "mode" = AALARM_MODE_FILL,        "selected" = mode == AALARM_MODE_FILL,        "danger" = 0)
+			modes[++modes.len] = list("name" = "Отключение вентиляции и очистителей",               "mode" = AALARM_MODE_OFF,         "selected" = mode == AALARM_MODE_OFF,         "danger" = 0)
 			data["modes"] = modes
 			data["mode"] = mode
 		if(AALARM_SCREEN_SENSORS)
@@ -584,8 +584,8 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 			var/list/gas_names = list(
 				"oxygen"         = "O<sub>2</sub>",
 				"carbon dioxide" = "CO<sub>2</sub>",
-				"phoron"         = "Toxin",
-				"other"          = "Other")
+				"phoron"         = "Форон",
+				"other"          = "Прочие")
 			for (var/g in gas_names)
 				thresholds[++thresholds.len] = list("name" = gas_names[g], "settings" = list())
 				selected = TLV[g]
@@ -593,12 +593,12 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 					thresholds[thresholds.len]["settings"] += list(list("env" = g, "val" = i, "selected" = selected[i]))
 
 			selected = TLV["pressure"]
-			thresholds[++thresholds.len] = list("name" = "Pressure", "settings" = list())
+			thresholds[++thresholds.len] = list("name" = "Давление", "settings" = list())
 			for (var/i in 1 to 4)
 				thresholds[thresholds.len]["settings"] += list(list("env" = "pressure", "val" = i, "selected" = selected[i]))
 
 			selected = TLV["temperature"]
-			thresholds[++thresholds.len] = list("name" = "Temperature", "settings" = list())
+			thresholds[++thresholds.len] = list("name" = "Температура", "settings" = list())
 			for (var/i in 1 to 4)
 				thresholds[thresholds.len]["settings"] += list(list("env" = "temperature", "val" = i, "selected" = selected[i]))
 
@@ -609,7 +609,7 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 		return STATUS_CLOSE
 
 	if(aidisabled && isAI(user))
-		to_chat(user, "<span class='warning'>AI control for \the [src] interface has been disabled.</span>")
+		to_chat(user, "<span class='warning'>Управление датчиком атмосферы через ИИ отключено.</span>")
 		return STATUS_CLOSE
 
 	. = shorted ? STATUS_DISABLED : STATUS_INTERACTIVE
@@ -645,12 +645,12 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 		var/list/selected = TLV["temperature"]
 		var/max_temperature = min(selected[3] - T0C-1, MAX_TEMPERATURE) // (-/+ 1) required because it won't heat/cool, if (target_temperature == TLV)
 		var/min_temperature = max(selected[2] - T0C+1, MIN_TEMPERATURE)
-		var/input_temperature = input("What temperature would you like the system to mantain? (Capped between [min_temperature] and [max_temperature]C)", "Thermostat Controls", target_temperature - T0C) as num|null
+		var/input_temperature = input("Какую температуру поддерживать? Укажите значение от [min_temperature] до [max_temperature] °C.", "Настройка термостата", target_temperature - T0C) as num|null
 		if(!can_still_interact_with(usr))
 			return
 		if(isnum(input_temperature))
 			if(input_temperature > max_temperature || input_temperature < min_temperature)
-				to_chat(usr, "Temperature must be between [min_temperature]C and [max_temperature]C")
+				to_chat(usr, "Температура должна быть в пределах от [min_temperature] до [max_temperature] °C.")
 			else
 				target_temperature = input_temperature + T0C
 		return FALSE
@@ -666,7 +666,7 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 			switch(href_list["command"])
 
 				if("set_external_pressure")
-					var/input_pressure = input("What pressure you like the system to mantain?", "Pressure Controls") as num|null
+					var/input_pressure = input("Какое давление поддерживать (кПа)?", "Настройка давления") as num|null
 					if(!can_still_interact_with(usr))
 						return
 					if(isnum(input_pressure))
@@ -678,7 +678,7 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 					return FALSE
 
 				if("set_internal_pressure")
-					var/input_pressure = input("What pressure you like the system to mantain?", "Pressure Controls") as num|null
+					var/input_pressure = input("Какое давление поддерживать (кПа)?", "Настройка давления") as num|null
 					if(!can_still_interact_with(usr))
 						return
 					if(isnum(input_pressure))
@@ -713,8 +713,9 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 					var/env = href_list["env"]
 					var/threshold = text2num(href_list["var"])
 					var/list/selected = TLV[env]
-					var/list/thresholds = list("lower bound", "low warning", "high warning", "upper bound")
-					var/newval = input("Enter [thresholds[threshold]] for [env]", "Alarm triggers", selected[threshold]) as null|num
+					var/bound = threshold <= 2 ? "нижний" : "верхний"
+					var/level = threshold == 1 || threshold == 4 ? "аварийный порог" : "порог предупреждения"
+					var/newval = input("Укажите [bound] [level] в [env == "temperature" ? "К" : "кПа"]. Для отключения введите отрицательное число.", "Пороги срабатывания", selected[threshold]) as null|num
 					if(!can_still_interact_with(usr))
 						return
 					if (isnull(newval))
@@ -810,7 +811,7 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 		send_signal(device_id, list("power"= 1, "checks"= "default", "set_external_pressure"= ONE_ATMOSPHERE * 10) )
 
 /obj/machinery/alarm/attack_alien(mob/living/carbon/xenomorph/humanoid/user)
-	to_chat(user, "You don't want to break these things");
+	to_chat(user, "Вам не хочется это ломать.");
 	return
 
 /obj/machinery/alarm/attackby(obj/item/W, mob/user)
@@ -821,12 +822,12 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 		if(2)
 			if(isscrewing(W))  // Opening that Air Alarm up.
 				wiresexposed = !wiresexposed
-				to_chat(user, "The wires have been [wiresexposed ? "exposed" : "unexposed"]")
+				to_chat(user, "Вы [wiresexposed ? "открываете" : "закрываете"] панель с проводами.")
 				update_icon()
 				return
 
 			if (iscutter(W) && wiresexposed && wires.is_all_cut())
-				user.visible_message("<span class='warning'>[user] has cut the wires inside \the [src]!</span>", "You have cut the wires inside \the [src].")
+				user.visible_message("<span class='warning'>[user] перерезает провода в датчике атмосферы!</span>", "Вы перерезаете провода в датчике атмосферы.")
 				playsound(src, 'sound/items/Wirecutter.ogg', VOL_EFFECTS_MASTER)
 				new /obj/item/stack/cable_coil/random(loc, 5)
 				buildstage = 1
@@ -835,15 +836,15 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 
 			if (istype(W, /obj/item/weapon/card/id) || istype(W, /obj/item/device/pda))// trying to unlock the interface with an ID card
 				if(stat & (NOPOWER|BROKEN))
-					to_chat(user, "It does nothing")
+					to_chat(user, "Ничего не происходит.")
 					return
 				else
 					if(allowed(usr) && !wires.is_index_cut(AALARM_WIRE_IDSCAN))
 						locked = !locked
-						to_chat(user, "<span class='notice'>You [ locked ? "lock" : "unlock"] the Air Alarm interface.</span>")
+						to_chat(user, "<span class='notice'>Вы [locked ? "блокируете" : "разблокируете"] панель датчика атмосферы.</span>")
 						updateUsrDialog()
 					else
-						to_chat(user, "<span class='warning'>Access denied.</span>")
+						to_chat(user, "<span class='warning'>Доступ запрещён.</span>")
 
 			if(wiresexposed && is_wire_tool(W))
 				wires.interact(user)
@@ -853,10 +854,10 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 			if(iscoil(W))
 				var/obj/item/stack/cable_coil/coil = W
 				if(!coil.use(5))
-					to_chat(user, "<span class='warning'>You need 5 pieces of cable to do wire \the [src].</span>")
+					to_chat(user, "<span class='warning'>Для подключения датчика атмосферы нужно 5 отрезков кабеля.</span>")
 					return
 
-				to_chat(user, "You wire \the [src]!")
+				to_chat(user, "Вы подключаете датчик атмосферы.")
 
 				buildstage = 2
 				update_icon()
@@ -867,9 +868,9 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 			else if(isprying(W))
 				if(user.is_busy())
 					return
-				to_chat(user, "You start prying out the circuit.")
+				to_chat(user, "Вы начинаете поддевать плату.")
 				if(W.use_tool(src, user, 20, volume = 50, quality = QUALITY_PRYING))
-					to_chat(user, "You pry out the circuit!")
+					to_chat(user, "Вы вынимаете плату.")
 					var/obj/item/weapon/airalarm_electronics/circuit = new /obj/item/weapon/airalarm_electronics()
 					circuit.loc = user.loc
 					buildstage = 0
@@ -877,14 +878,14 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 				return
 		if(0)
 			if(istype(W, /obj/item/weapon/airalarm_electronics))
-				to_chat(user, "You insert the circuit!")
+				to_chat(user, "Вы вставляете плату.")
 				qdel(W)
 				buildstage = 1
 				update_icon()
 				return
 
 			else if(iswrenching(W))
-				to_chat(user, "You remove the fire alarm assembly from the wall!")
+				to_chat(user, "Вы снимаете со стены корпус датчика атмосферы.")
 				playsound(src, 'sound/items/Ratchet.ogg', VOL_EFFECTS_MASTER)
 				deconstruct(TRUE)
 
@@ -914,19 +915,21 @@ ADD_TO_GLOBAL_LIST(/obj/machinery/alarm, air_alarms)
 /obj/machinery/alarm/examine(mob/user)
 	..()
 	if (buildstage < 2)
-		to_chat(user, "It is not wired.")
+		to_chat(user, "Проводка не подключена.")
 	if (buildstage < 1)
-		to_chat(user, "The circuit is missing.")
+		to_chat(user, "Плата отсутствует.")
 /*
 AIR ALARM CIRCUIT
 Just a object used in constructing air alarms
 */
 /obj/item/weapon/airalarm_electronics
 	name = "air alarm electronics"
+	cases = list("плата датчика атмосферы", "платы датчика атмосферы", "плате датчика атмосферы", "плату датчика атмосферы", "платой датчика атмосферы", "плате датчика атмосферы")
+	gender = FEMALE
 	icon = 'icons/obj/doors/door_electronics.dmi'
 	icon_state = "airalarm_electronics"
 	item_state_world = "airalarm_electronics_w"
-	desc = "Looks like a circuit. Probably is."
+	desc = "Похоже на плату. Наверное, так и есть."
 	w_class = SIZE_TINY
 	m_amt = 50
 	g_amt = 50
@@ -939,7 +942,9 @@ Code shamelessly copied from apc_frame
 */
 /obj/item/alarm_frame
 	name = "air alarm frame"
-	desc = "Used for building Air Alarms"
+	cases = list("корпус датчика атмосферы", "корпуса датчика атмосферы", "корпусу датчика атмосферы", "корпус датчика атмосферы", "корпусом датчика атмосферы", "корпусе датчика атмосферы")
+	gender = MALE
+	desc = "Нужен для сборки датчика атмосферы."
 	icon = 'icons/obj/monitors.dmi'
 	icon_state = "alarm_bitem"
 	flags = CONDUCT
@@ -963,14 +968,14 @@ Code shamelessly copied from apc_frame
 	var/turf/loc = get_turf_loc(usr)
 	var/area/A = loc.loc
 	if (!isfloorturf(loc))
-		to_chat(usr, "<span class='warning'>Air Alarm cannot be placed on this spot.</span>")
+		to_chat(usr, "<span class='warning'>Здесь нельзя установить датчик атмосферы.</span>")
 		return
 	if (A.requires_power == 0 || A.name == "Space")
-		to_chat(usr, "<span class='warning'>Air Alarm cannot be placed in this area.</span>")
+		to_chat(usr, "<span class='warning'>В этой зоне нельзя установить датчик атмосферы.</span>")
 		return
 
 	if(gotwallitem(loc, ndir))
-		to_chat(usr, "<span class='warning'>There's already an item on this wall!</span>")
+		to_chat(usr, "<span class='warning'>На этой стене уже что-то есть!</span>")
 		return
 
 	new /obj/machinery/alarm(loc, ndir, 1)
@@ -981,7 +986,9 @@ FIRE ALARM
 */
 /obj/machinery/firealarm
 	name = "Fire Alarm"
-	desc = "<i>\"Pull this in case of emergency\"</i>. Thus, keep pulling it forever."
+	cases = list("пожарная сигнализация", "пожарной сигнализации", "пожарной сигнализации", "пожарную сигнализацию", "пожарной сигнализацией", "пожарной сигнализации")
+	gender = FEMALE
+	desc = "<i>«В экстренной ситуации потяните за рычаг».</i> На этой станции его можно и не отпускать."
 	icon = 'icons/obj/monitors.dmi'
 	icon_state = "fire0"
 	light_color = LIGHT_COLOR_WHITE
@@ -1064,11 +1071,11 @@ FIRE ALARM
 				if (ispulsing(W))
 					detecting = !detecting
 					if (detecting)
-						user.visible_message("<span class='warning'>[user] has reconnected [src]'s detecting unit!</span>", "You have reconnected [src]'s detecting unit.")
+						user.visible_message("<span class='warning'>[user] снова подключает пожарный датчик!</span>", "Вы снова подключаете пожарный датчик.")
 					else
-						user.visible_message("<span class='warning'>[user] has disconnected [src]'s detecting unit!</span>", "You have disconnected [src]'s detecting unit.")
+						user.visible_message("<span class='warning'>[user] отключает пожарный датчик!</span>", "Вы отключаете пожарный датчик.")
 				else if (iscutter(W))
-					user.visible_message("<span class='warning'>[user] has cut the wires inside \the [src]!</span>", "You have cut the wires inside \the [src].")
+					user.visible_message("<span class='warning'>[user] перерезает провода в пожарной сигнализации!</span>", "Вы перерезаете провода в пожарной сигнализации.")
 					new /obj/item/stack/cable_coil/random(loc, 5)
 					playsound(src, 'sound/items/Wirecutter.ogg', VOL_EFFECTS_MASTER)
 					buildstage = 1
@@ -1077,17 +1084,17 @@ FIRE ALARM
 				if(iscoil(W))
 					var/obj/item/stack/cable_coil/coil = W
 					if(!coil.use(5))
-						to_chat(user, "<span class='warning'>You need 5 pieces of cable to do wire \the [src].</span>")
+						to_chat(user, "<span class='warning'>Для подключения пожарной сигнализации нужно 5 отрезков кабеля.</span>")
 						return
 
 					buildstage = 2
-					to_chat(user, "You wire \the [src]!")
+					to_chat(user, "Вы подключаете пожарную сигнализацию.")
 					update_icon()
 
 				else if(isprying(W))
-					to_chat(user, "You start prying out the circuit.")
+					to_chat(user, "Вы начинаете поддевать плату.")
 					if(W.use_tool(src, user, 20, volume = 50, quality = QUALITY_PRYING))
-						to_chat(user, "You pry out the circuit!")
+						to_chat(user, "Вы вынимаете плату.")
 						var/obj/item/weapon/firealarm_electronics/circuit = new /obj/item/weapon/firealarm_electronics()
 						circuit.loc = user.loc
 						buildstage = 0
@@ -1095,7 +1102,7 @@ FIRE ALARM
 
 			if(0)
 				if(istype(W, /obj/item/weapon/firealarm_electronics))
-					to_chat(user, "You insert the circuit!")
+					to_chat(user, "Вы вставляете плату.")
 					qdel(W)
 					buildstage = 1
 					update_icon()
@@ -1103,7 +1110,7 @@ FIRE ALARM
 				else if(iswrenching(W))
 					if(user.is_busy())
 						return
-					to_chat(user, "You remove the fire alarm assembly from the wall!")
+					to_chat(user, "Вы снимаете со стены корпус пожарной сигнализации.")
 					var/obj/item/firealarm_frame/frame = new /obj/item/firealarm_frame()
 					frame.loc = user.loc
 					playsound(src, 'sound/items/Ratchet.ogg', VOL_EFFECTS_MASTER)
@@ -1156,35 +1163,35 @@ FIRE ALARM
 	var/d2
 	if (ishuman(user) || issilicon(user) || isobserver(user))
 		if (A.fire)
-			d1 = text("<A href='byond://?src=\ref[];reset=1'>Reset - Lockdown</A>", src)
+			d1 = text("<A href='byond://?src=\ref[];reset=1'>Снять блокировку</A>", src)
 		else
-			d1 = text("<A href='byond://?src=\ref[];alarm=1'>Alarm - Lockdown</A>", src)
+			d1 = text("<A href='byond://?src=\ref[];alarm=1'>Объявить тревогу и заблокировать отсек</A>", src)
 		if (timing)
-			d2 = text("<A href='byond://?src=\ref[];time=0'>Stop Time Lock</A>", src)
+			d2 = text("<A href='byond://?src=\ref[];time=0'>Остановить таймер</A>", src)
 		else
-			d2 = text("<A href='byond://?src=\ref[];time=1'>Initiate Time Lock</A>", src)
+			d2 = text("<A href='byond://?src=\ref[];time=1'>Запустить таймер</A>", src)
 		var/second = round(time) % 60
 		var/minute = (round(time) - second) / 60
-		var/dat = "[d1]\n<HR><b>The current alert level is: [code_name_eng[security_level]]</b><br><br>\nTimer System: [d2]<BR>\nTime Left: [(minute ? "[minute]:" : null)][second] <A href='byond://?src=\ref[src];tp=-30'>-</A> <A href='byond://?src=\ref[src];tp=-1'>-</A> <A href='byond://?src=\ref[src];tp=1'>+</A> <A href='byond://?src=\ref[src];tp=30'>+</A>\n"
+		var/dat = "[d1]\n<HR><b>Уровень тревоги: [code_name_ru[security_level]]</b><br><br>\nТаймер: [d2]<BR>\nОсталось: [(minute ? "[minute]:" : null)][second] <A href='byond://?src=\ref[src];tp=-30'>-</A> <A href='byond://?src=\ref[src];tp=-1'>-</A> <A href='byond://?src=\ref[src];tp=1'>+</A> <A href='byond://?src=\ref[src];tp=30'>+</A>\n"
 
-		var/datum/browser/popup = new(user, "window=firealarm", src.name)
+		var/datum/browser/popup = new(user, "window=firealarm", C_CASE(src, NOMINATIVE_CASE))
 		popup.set_content(dat)
 		popup.open()
 
 	else
 		if (A.fire)
-			d1 = text("<A href='byond://?src=\ref[];reset=1'>[]</A>", src, stars("Reset - Lockdown"))
+			d1 = text("<A href='byond://?src=\ref[];reset=1'>[]</A>", src, stars("Снять блокировку"))
 		else
-			d1 = text("<A href='byond://?src=\ref[];alarm=1'>[]</A>", src, stars("Alarm - Lockdown"))
+			d1 = text("<A href='byond://?src=\ref[];alarm=1'>[]</A>", src, stars("Объявить тревогу и заблокировать отсек"))
 		if (timing)
-			d2 = text("<A href='byond://?src=\ref[];time=0'>[]</A>", src, stars("Stop Time Lock"))
+			d2 = text("<A href='byond://?src=\ref[];time=0'>[]</A>", src, stars("Остановить таймер"))
 		else
-			d2 = text("<A href='byond://?src=\ref[];time=1'>[]</A>", src, stars("Initiate Time Lock"))
+			d2 = text("<A href='byond://?src=\ref[];time=1'>[]</A>", src, stars("Запустить таймер"))
 		var/second = round(time) % 60
 		var/minute = (round(time) - second) / 60
-		var/dat = "[d1]\n<HR><b>The current alert level is: [stars(code_name_eng[security_level])]</b><br><br>\nTimer System: [d2]<BR>\nTime Left: [(minute ? text("[]:", minute) : null)][second] <A href='byond://?src=\ref[src];tp=-30'>-</A> <A href='byond://?src=\ref[src];tp=-1'>-</A> <A href='byond://?src=\ref[src];tp=1'>+</A> <A href='byond://?src=\ref[src];tp=30'>+</A>\n"
+		var/dat = "[d1]\n<HR><b>Уровень тревоги: [stars(code_name_ru[security_level])]</b><br><br>\nТаймер: [d2]<BR>\nОсталось: [(minute ? text("[]:", minute) : null)][second] <A href='byond://?src=\ref[src];tp=-30'>-</A> <A href='byond://?src=\ref[src];tp=-1'>-</A> <A href='byond://?src=\ref[src];tp=1'>+</A> <A href='byond://?src=\ref[src];tp=30'>+</A>\n"
 
-		var/datum/browser/popup = new(user, "window=firealarm", stars(src.name))
+		var/datum/browser/popup = new(user, "window=firealarm", stars(C_CASE(src, NOMINATIVE_CASE)))
 		popup.set_content(dat)
 		popup.open()
 
@@ -1259,7 +1266,7 @@ FIRE ALARM
 			to_chat(user, "Маленький индикатор указывает на [msg] уровень тревоги.")
 		if("delta")
 			msg = "<font color='purple'><b>дельта</b></font>"
-			to_chat(user, "Маленький индикатор указывает об активированном коде [msg].")
+			to_chat(user, "Маленький индикатор показывает, что действует код [msg].")
 
 
 /obj/machinery/firealarm/atom_init(mapload, dir, building)
@@ -1291,10 +1298,12 @@ Just a object used in constructing fire alarms
 */
 /obj/item/weapon/firealarm_electronics
 	name = "fire alarm electronics"
+	cases = list("плата пожарной сигнализации", "платы пожарной сигнализации", "плате пожарной сигнализации", "плату пожарной сигнализации", "платой пожарной сигнализации", "плате пожарной сигнализации")
+	gender = FEMALE
 	icon = 'icons/obj/doors/door_electronics.dmi'
 	icon_state = "firealarm_electronics"
 	item_state_world = "firealarm_electronics_w"
-	desc = "A circuit. It has a label on it, it says \"Can handle heat levels up to 40 degrees celsius!\""
+	desc = "Плата с наклейкой «Выдерживает нагрев до 40 °C!»"
 	w_class = SIZE_TINY
 	m_amt = 50
 	g_amt = 50
@@ -1307,7 +1316,9 @@ Code shamelessly copied from apc_frame
 */
 /obj/item/firealarm_frame
 	name = "fire alarm frame"
-	desc = "Used for building Fire Alarms."
+	cases = list("корпус пожарной сигнализации", "корпуса пожарной сигнализации", "корпусу пожарной сигнализации", "корпус пожарной сигнализации", "корпусом пожарной сигнализации", "корпусе пожарной сигнализации")
+	gender = MALE
+	desc = "Нужен для сборки пожарной сигнализации."
 	icon = 'icons/obj/monitors.dmi'
 	icon_state = "fire_bitem"
 	flags = CONDUCT
@@ -1331,14 +1342,14 @@ Code shamelessly copied from apc_frame
 	var/turf/loc = get_turf_loc(usr)
 	var/area/A = get_area(src)
 	if (!isfloorturf(loc))
-		to_chat(usr, "<span class='warning'>Fire Alarm cannot be placed on this spot.</span>")
+		to_chat(usr, "<span class='warning'>Здесь нельзя установить пожарную сигнализацию.</span>")
 		return
 	if (A.requires_power == 0 || A.name == "Space")
-		to_chat(usr, "<span class='warning'>Fire Alarm cannot be placed in this area.</span>")
+		to_chat(usr, "<span class='warning'>В этой зоне нельзя установить пожарную сигнализацию.</span>")
 		return
 
 	if(gotwallitem(loc, ndir))
-		to_chat(usr, "<span class='warning'>There's already an item on this wall!</span>")
+		to_chat(usr, "<span class='warning'>На этой стене уже что-то есть!</span>")
 		return
 
 	new /obj/machinery/firealarm(loc, ndir, 1)

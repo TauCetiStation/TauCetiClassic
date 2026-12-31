@@ -4,6 +4,7 @@ Growing it to term with nothing injected will grab a ghost from the observers. *
 // Dionaea cavas
 /obj/item/seeds/replicapod
 	name = "pack of dionaea-replicant seeds"
+	catalog_name = "Семена дионеи-репликанта"
 	desc = "These seeds grow into 'Podmen', try adding a bit of blood."
 	icon_state = "seed-replicapod"
 	species = "replicapod"

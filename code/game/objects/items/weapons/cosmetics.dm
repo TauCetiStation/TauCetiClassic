@@ -24,6 +24,7 @@
 
 /obj/item/weapon/lipstick/random
 	name = "lipstick"
+	catalog_name = "Губная помада"
 
 /obj/item/weapon/lipstick/random/atom_init()
 	. = ..()
@@ -93,6 +94,7 @@
 
 /obj/item/weapon/razor
 	name = "electric razor"
+	catalog_name = "Электробритва"
 	desc = "The latest and greatest power razor born from the science of shaving."
 	icon = 'icons/obj/items.dmi'
 	icon_state = "razor"
@@ -192,6 +194,7 @@
 
 /obj/item/weapon/scissors
 	name = "scissors"
+	catalog_name = "Ножницы"
 	desc = "These can cut hair."
 	icon = 'icons/obj/items.dmi'
 	icon_state = "scissors"

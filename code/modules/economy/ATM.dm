@@ -17,7 +17,9 @@ log transactions
 
 /obj/machinery/atm
 	name = "NanoTrasen Automatic Teller Machine"
-	desc = "For all your monetary needs!"
+	cases = list("банкомат NanoTrasen", "банкомата NanoTrasen", "банкомату NanoTrasen", "банкомат NanoTrasen", "банкоматом NanoTrasen", "банкомате NanoTrasen")
+	gender = MALE
+	desc = "Все банковские услуги в одном месте!"
 	icon = 'icons/obj/terminals.dmi'
 	icon_state = "atm"
 	light_color = LIGHT_COLOR_WHITE
@@ -89,9 +91,9 @@ log transactions
 	//create a transaction log entry
 	var/datum/transaction/T = new()
 	T.target_name = authenticated_account.owner_name
-	T.purpose = "Credit deposit"
+	T.purpose = "Пополнение счёта"
 	if(stock_string)
-		T.purpose += ". Stock deposit: [stock_string]"
+		T.purpose += ". Зачисление акций: [stock_string]"
 
 	T.amount = money_sum
 	T.source_terminal = machine_id
@@ -99,7 +101,7 @@ log transactions
 	T.time = worldtime2text()
 	authenticated_account.transaction_log.Add(T)
 
-	to_chat(user, "<span class='info'>You insert [I] into [src].</span>")
+	to_chat(user, "<span class='info'>Вы вставляете [CASE(I, ACCUSATIVE_CASE)] в банкомат.</span>")
 	attack_hand(user)
 	qdel(I)
 
@@ -107,7 +109,7 @@ log transactions
 	if(istype(I, /obj/item/weapon/card))
 		if(emagged > 0)
 			//prevent inserting id into an emagged ATM
-			to_chat(user, "<span class='warning'>[bicon(src)] CARD READER ERROR. This system has been compromised!</span>")
+			to_chat(user, "<span class='warning'>[bicon(src)] Ошибка считывателя карт. Система взломана!</span>")
 			return
 
 		var/obj/item/weapon/card/id/idcard = I
@@ -125,7 +127,7 @@ log transactions
 	if(istype(I, /obj/item/weapon/spacecash))
 		var/obj/item/weapon/spacecash/SC = I
 		if((money_stock + SC.worth) > money_stock_max)
-			tgui_alert(usr, "Sorry, the ATM cash storage is full and can only hold $[money_stock_max]")
+			tgui_alert(usr, "В банкомате не хватает места. Вместимость кассеты — $[money_stock_max].")
 			return
 
 		money_stock += SC.worth
@@ -162,63 +164,64 @@ log transactions
 	//we don't want to grief people by locking their id in an emagged ATM
 	release_held_id(user)
 	//display a message to the user
-	var/response = pick("Initiating withdraw. Have a nice day!", "CRITICAL ERROR: Activating cash chamber panic siphon.","PIN Code accepted! Emptying account balance.", "Jackpot!")
-	to_chat(user, "<span class='warning'>[bicon(src)] The [src] beeps: \"[response]\"</span>")
+	var/response = pick("Выдаём деньги. Хорошего дня!", "Критическая ошибка! Включена аварийная выгрузка наличных.","ПИН-код принят! Снимаем все средства со счёта.", "Джекпот!")
+	to_chat(user, "<span class='warning'>[bicon(src)] Банкомат издаёт звуковой сигнал. «[response]»</span>")
 	return TRUE
 
 /obj/machinery/atm/attack_ai(mob/user)
 	if(IsAdminGhost(user))
 		return ..()
-	to_chat(user, "<span class='red'>[bicon(src)] Artificial unit recognized. Artificial units do not currently receive monetary compensation, as per NanoTrasen regulation #1005.</span>")
+	to_chat(user, "<span class='red'>[bicon(src)] Обнаружен синтетик. Согласно положению NanoTrasen №1005 синтетикам не начисляется зарплата.</span>")
 
 /obj/machinery/atm/ui_interact(mob/user)
 	if(isobserver(user))
-		to_chat(user, "[src]'s UI has no support for observer, ask coder team to implement it.")
+		to_chat(user, "В режиме наблюдателя интерфейс банкомата недоступен.")
 		return
 
 	//js replicated from obj/machinery/computer/card
 	var/dat = ""
-	dat += "For all your monetary needs!<br>"
-	dat += "<i>This terminal is</i> [machine_id]. <i>Report this code when contacting NanoTrasen IT Support</i><br/>"
+	dat += "Все банковские услуги в одном месте!<br>"
+	dat += "<i>Номер терминала</i> [machine_id]. <i>При обращении в техподдержку NanoTrasen сообщите этот номер.</i><br/>"
 
 	if(emagged > 0)
-		dat += "Card: <span style='color: red;'>LOCKED</span><br><br><span style='color: red;'>Unauthorized terminal access detected! This ATM has been locked. Please contact NanoTrasen IT Support.</span>"
+		dat += "Карта: <span style='color: red;'>ЗАБЛОКИРОВАНО</span><br><br><span style='color: red;'>Обнаружена попытка несанкционированного доступа. Банкомат заблокирован. Обратитесь в техподдержку NanoTrasen.</span>"
 	else
-		dat += "Card: <a href='byond://?src=\ref[src];choice=insert_card'>[held_card ? held_card.name : "------"]</a><br><br>"
+		var/obj/item/weapon/card/id/card = held_card
+		dat += "Карта: <a href='byond://?src=\ref[src];choice=insert_card'>[istype(card) ? card.name : (held_card ? held_card.name : "Вставить карту")]</a><br><br>"
 
 		if(ticks_left_locked_down > 0)
-			dat += "<span class='alert'>Maximum number of pin attempts exceeded! Access to this ATM has been temporarily disabled.</span>"
+			dat += "<span class='alert'>Слишком много попыток ввода ПИН-кода. Банкомат временно заблокирован.</span>"
 		else if(authenticated_account)
 			if(authenticated_account.suspended)
-				dat += "<span class='warning'><b>Access to this account has been suspended, and the funds within frozen.</b></span>"
+				dat += "<span class='warning'><b>Доступ к счёту приостановлен. Средства заморожены.</b></span>"
 			else
 				switch(view_screen)
 					if(CHANGE_SECURITY_LEVEL)
-						dat += "Select a new security level for this account:<br><hr>"
-						var/text = "Zero - Either the account number or card is required to access this account. EFTPOS transactions will require a card and ask for a pin, but not verify the pin is correct."
+						dat += "Выберите уровень защиты счёта.<br><hr>"
+						var/text = "Уровень 0. Для входа достаточно номера счёта или карты. Платёжный терминал потребует карту и запросит ПИН-код без проверки."
 						if(authenticated_account.security_level != 0)
 							text = "<A href='byond://?src=\ref[src];choice=change_security_level;new_security_level=0'>[text]</a>"
 						dat += "[text]<hr>"
-						text = "One - An account number and pin must be manually entered to access this account and process transactions."
+						text = "Уровень 1. Для входа и проведения операций вручную введите номер счёта и ПИН-код."
 						if(authenticated_account.security_level != 1)
 							text = "<A href='byond://?src=\ref[src];choice=change_security_level;new_security_level=1'>[text]</a>"
 						dat += "[text]<hr>"
-						text = "Two - In addition to account number and pin, a card is required to access this account and process transactions."
+						text = "Уровень 2. Для входа и проведения операций нужны карта, номер счёта и ПИН-код."
 						if(authenticated_account.security_level != 2)
 							text = "<A href='byond://?src=\ref[src];choice=change_security_level;new_security_level=2'>[text]</a>"
 						dat += "[text]<hr><br>"
-						dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=0'>Back</a>"
+						dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=0'>Назад</a>"
 					if(VIEW_TRANSACTION_LOGS)
-						dat += "<b>Transaction logs</b><br>"
-						dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=0'>Back</a>"
+						dat += "<b>История операций</b><br>"
+						dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=0'>Назад</a>"
 						dat += "<table border=1 style='width:100%'>"
 						dat += "<tr>"
-						dat += "<td><b>Date</b></td>"
-						dat += "<td><b>Time</b></td>"
-						dat += "<td><b>Target</b></td>"
-						dat += "<td><b>Purpose</b></td>"
-						dat += "<td><b>Value</b></td>"
-						dat += "<td><b>Source terminal ID</b></td>"
+						dat += "<td><b>Дата</b></td>"
+						dat += "<td><b>Время</b></td>"
+						dat += "<td><b>Получатель</b></td>"
+						dat += "<td><b>Назначение</b></td>"
+						dat += "<td><b>Сумма</b></td>"
+						dat += "<td><b>№ терминала</b></td>"
 						dat += "</tr>"
 						for(var/datum/transaction/T in authenticated_account.transaction_log)
 							dat += "<tr>"
@@ -230,94 +233,94 @@ log transactions
 							dat += "<td>[T.source_terminal]</td>"
 							dat += "</tr>"
 						dat += "</table>"
-						dat += "<A href='byond://?src=\ref[src];choice=print_transaction'>Print</a><br>"
+						dat += "<A href='byond://?src=\ref[src];choice=print_transaction'>Распечатать</a><br>"
 					if(TRANSFER_FUNDS)
-						dat += "<b>Account balance:</b> $[authenticated_account.money]<br>"
-						dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=0'>Back</a><br><br>"
+						dat += "<b>Баланс счёта:</b> $[authenticated_account.money]<br>"
+						dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=0'>Назад</a><br><br>"
 						dat += "<form name='transfer' action='?src=\ref[src]' method='get'>"
 						dat += "<input type='hidden' name='src' value='\ref[src]'>"
 						dat += "<input type='hidden' name='choice' value='transfer'>"
-						dat += "Target account number: <input type='text' name='target_acc_number' value='' style='width:200px; background-color:white;'><br>"
-						dat += "Funds to transfer: <input type='text' name='funds_amount' value='' style='width:200px; background-color:white;'><br>"
+						dat += "Номер счёта получателя: <input type='text' name='target_acc_number' value='' style='width:200px; background-color:white;'><br>"
+						dat += "Сумма перевода: <input type='text' name='funds_amount' value='' style='width:200px; background-color:white;'><br>"
 						if(authenticated_account.stocks)
-							dat += "Stock type to transfer: <input type='text' name='stock_type' value='' style='width:100px; background-color:white;'> Amount: <input type='text' name='stock_amount' value='' style='width:100px; background-color:white;'><br>"
-						dat += "Transaction purpose: <input type='text' name='purpose' value='Funds transfer' style='width:200px; background-color:white;'><br>"
-						dat += "<input type='submit' value='Transfer funds'><br>"
+							dat += "Код акций для перевода: <input type='text' name='stock_type' value='' style='width:100px; background-color:white;'> Количество: <input type='text' name='stock_amount' value='' style='width:100px; background-color:white;'><br>"
+						dat += "Назначение платежа: <input type='text' name='purpose' value='Перевод средств' style='width:200px; background-color:white;'><br>"
+						dat += "<input type='submit' value='Перевести'><br>"
 						dat += "</form>"
 					if(INSURANCE_MANAGEMENT)
 						var/datum/data/record/R = find_record("insurance_account_number", authenticated_account.account_number, data_core.general)
 						if(R)
-							dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=0'>Back</a><br>"
-							dat += "<A href='byond://?src=\ref[src]'>Refresh</a><br><br>"
-							dat += "<b>Account balance:</b> $[authenticated_account.money]<br>"
-							dat += "<b>Medical record id:</b> [R.fields["id"]]<br>"
-							dat += "<b>Medical record owner name:</b> [R.fields["name"]]<br>"
-							dat += "<b>Insurance type|price:</b> [R.fields["insurance_type"]]|$[SSeconomy.insurance_prices[R.fields["insurance_type"]]]<br>"
-							dat += "<b>Pref. insurance type|price:</b> [authenticated_account.owner_preferred_insurance_type]|$[SSeconomy.insurance_prices[authenticated_account.owner_preferred_insurance_type]]<br>"
+							dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=0'>Назад</a><br>"
+							dat += "<A href='byond://?src=\ref[src]'>Обновить</a><br><br>"
+							dat += "<b>Баланс счёта:</b> $[authenticated_account.money]<br>"
+							dat += "<b>Номер медкарты:</b> [R.fields["id"]]<br>"
+							dat += "<b>Владелец медкарты:</b> [R.fields["name"]]<br>"
+							dat += "<b>Текущая страховка:</b> [R.fields["insurance_type"]] — $[SSeconomy.insurance_prices[R.fields["insurance_type"]]]<br>"
+							dat += "<b>Предпочтительная страховка:</b> [authenticated_account.owner_preferred_insurance_type] — $[SSeconomy.insurance_prices[authenticated_account.owner_preferred_insurance_type]]<br>"
 
-							dat += "<b>Max. insurance payment:</b> $[authenticated_account.owner_max_insurance_payment]"
+							dat += "<b>Лимит страхового взноса:</b> $[authenticated_account.owner_max_insurance_payment]"
 							dat += "<form name='change_max_insurance_payment' action='?src=\ref[src]' method='get'>"
 							dat += "<input type='hidden' name='src' value='\ref[src]'>"
 							dat += "<input type='hidden' name='choice' value='change_max_insurance_payment'>"
-							dat += "<input type='text' name='new_max_insurance_payment' value='[authenticated_account.owner_max_insurance_payment]' style='width:150px; background-color:white;'><input type='submit' value='Change max insurance payment'>"
+							dat += "<input type='text' name='new_max_insurance_payment' value='[authenticated_account.owner_max_insurance_payment]' style='width:150px; background-color:white;'><input type='submit' value='Изменить лимит'>"
 							dat += "</form><br><br>"
 
 
 							var/time_addition = round((SSeconomy.endtime - world.timeofday) / 600) * 10
 
 							for(var/insurance_type in SSeconomy.insurance_quality_decreasing)
-								dat += "<b>Insurance type|price:</b> [insurance_type]|$[SSeconomy.insurance_prices[insurance_type]]<br>"
+								dat += "<b>Тариф:</b> [insurance_type] — $[SSeconomy.insurance_prices[insurance_type]]<br>"
 								var/insurance_price = SSeconomy.insurance_prices[insurance_type]
 								var/insurance_price_with_time_addition // An additional $10 for every remaining minute before payday
 								if(insurance_price != 0)
 									insurance_price_with_time_addition = insurance_price + time_addition
 								else
 									insurance_price_with_time_addition = 0
-								dat += "<A href='byond://?src=\ref[src];choice=change_insurance_immediately;insurance_type=[insurance_type];price_shown_to_client=[insurance_price]'>Change immediately ($[insurance_price_with_time_addition])</a> "
-								dat += "<A href='byond://?src=\ref[src];choice=change_preferred_insurance;insurance_type=[insurance_type];price_shown_to_client=[insurance_price]]'>Make a preferrence</a><br><br>"
+								dat += "<A href='byond://?src=\ref[src];choice=change_insurance_immediately;insurance_type=[url_encode(insurance_type)];price_shown_to_client=[insurance_price]'>Сменить сейчас ($[insurance_price_with_time_addition])</a> "
+								dat += "<A href='byond://?src=\ref[src];choice=change_preferred_insurance;insurance_type=[url_encode(insurance_type)];price_shown_to_client=[insurance_price]]'>Выбрать по умолчанию</a><br><br>"
 						else
-							dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=0'>Back</a><br><br>"
-							dat += "Error, this money account is not connected to your medical record, please check this info and try again.<br>"
+							dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=0'>Назад</a><br><br>"
+							dat += "Счёт не привязан к вашей медкарте. Проверьте данные и попробуйте ещё раз.<br>"
 
 					else
-						dat += "Welcome, <b>[authenticated_account.owner_name].</b><br/>"
-						dat += "<b>Account balance:</b> $[authenticated_account.money]"
-						dat += "<br><b>Stock of money in ATM:</b> $[money_stock]"
+						dat += "Добро пожаловать, <b>[authenticated_account.owner_name]</b>!<br/>"
+						dat += "<b>Баланс счёта:</b> $[authenticated_account.money]"
+						dat += "<br><b>Наличные в банкомате:</b> $[money_stock]"
 						dat += "<form name='withdrawal' action='?src=\ref[src]' method='get'>"
 						dat += "<input type='hidden' name='src' value='\ref[src]'>"
 						dat += "<input type='hidden' name='choice' value='withdrawal'>"
-						dat += "<input type='text' name='funds_amount' value='' style='width:200px; background-color:white;'><input type='submit' value='Withdraw funds'>"
+						dat += "<input type='text' name='funds_amount' value='' style='width:200px; background-color:white;'><input type='submit' value='Снять деньги'>"
 						dat += "</form>"
 						if(authenticated_account.stocks)
-							dat += "<b>Total dividend payouts:</b> [authenticated_account.total_dividend_payouts]$<br>"
-							dat += "List of owned <b>stocks:</b><br>"
+							dat += "<b>Выплачено дивидендов:</b> [authenticated_account.total_dividend_payouts]$<br>"
+							dat += "<b>Ваши акции:</b><br>"
 							for(var/department in authenticated_account.stocks)
 								var/ownership_percentage = authenticated_account.stocks[department] / SSeconomy.total_department_stocks[department]
 								var/dividend_payout = round(1000.0 * SSeconomy.department_dividends[department] * ownership_percentage, 0.1)
 								if(dividend_payout < 0.1)
 									dividend_payout = 0.0
-								dat += "* <b>[department]:</b> [authenticated_account.stocks[department]]/[SSeconomy.total_department_stocks[department]]. Dividend rate: [round(SSeconomy.department_dividends[department] * 100)]%. 15 minute dividend payout per 1000$: [dividend_payout]$.<br>"
+								dat += "* <b>[department == "Cargo" ? "Снабжение (Cargo)" : (department == "Medical" ? "Медицина (Medical)" : department)]:</b> [authenticated_account.stocks[department]]/[SSeconomy.total_department_stocks[department]]. Ставка дивидендов: [round(SSeconomy.department_dividends[department] * 100)]%. Дивиденды за 15 минут на каждые 1000 $: [dividend_payout]$.<br>"
 							dat += "<form name='withdrawal_stocks' action='?src=\ref[src]' method='get'>"
 							dat += "<input type='hidden' name='src' value='\ref[src]'>"
 							dat += "<input type='hidden' name='choice' value='withdrawal_stocks'>"
-							dat += "Type: <input type='text' name='stock_type' value='' style='width:100px; background-color:white;'> Amount: <input type='text' name='stock_amount' value='' style='width:100px; background-color:white;'>&nbsp;<input type='submit' value='Withdraw stock'>"
+							dat += "Код акций: <input type='text' name='stock_type' value='' style='width:100px; background-color:white;'> Количество: <input type='text' name='stock_amount' value='' style='width:100px; background-color:white;'>&nbsp;<input type='submit' value='Вывести акции'>"
 							dat += "</form>"
-						dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=1'>Change account security level</a><br>"
-						dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=2'>Make transfer</a><br>"
-						dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=3'>View transaction log</a><br>"
-						dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=4'>Insurance management</a><br>"
-						dat += "<A href='byond://?src=\ref[src];choice=balance_statement'>Print balance statement</a><br>"
-						dat += "<A href='byond://?src=\ref[src];choice=logout'>Logout</a><br>"
+						dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=1'>Изменить уровень защиты счёта</a><br>"
+						dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=2'>Перевести средства или акции</a><br>"
+						dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=3'>История операций</a><br>"
+						dat += "<A href='byond://?src=\ref[src];choice=view_screen;view_screen=4'>Управление страховкой</a><br>"
+						dat += "<A href='byond://?src=\ref[src];choice=balance_statement'>Распечатать выписку</a><br>"
+						dat += "<A href='byond://?src=\ref[src];choice=logout'>Выйти</a><br>"
 		else
 			dat += "<form name='atm_auth' action='?src=\ref[src]' method='get'>"
 			dat += "<input type='hidden' name='src' value='\ref[src]'>"
 			dat += "<input type='hidden' name='choice' value='attempt_auth'>"
-			dat += "<b>Account:</b> <input type='text' id='account_num' name='account_num' style='width:250px; background-color:white;'><br>"
-			dat += "<b>PIN:</b> <input type='text' id='account_pin' name='account_pin' style='width:250px; background-color:white;'><br>"
-			dat += "<input type='submit' value='Submit'><br>"
+			dat += "<b>Номер счёта:</b> <input type='text' id='account_num' name='account_num' style='width:250px; background-color:white;'><br>"
+			dat += "<b>ПИН-код:</b> <input type='text' id='account_pin' name='account_pin' style='width:250px; background-color:white;'><br>"
+			dat += "<input type='submit' value='Войти'><br>"
 			dat += "</form>"
 
-	var/datum/browser/popup = new(user, "atm", "NanoTrasen Automatic Teller Machine", 550, 650)
+	var/datum/browser/popup = new(user, "atm", C_CASE(src, NOMINATIVE_CASE), 650, 680)
 	popup.set_content(dat)
 	popup.open()
 
@@ -326,14 +329,14 @@ log transactions
 
 /obj/machinery/atm/proc/transfer_money(target_account, transfer_amount, transfer_purpose)
 	if(transfer_amount > authenticated_account.money)
-		to_chat(usr, "[bicon(src)]<span class='warning'>You don't have enough funds to do that!</span>")
+		to_chat(usr, "[bicon(src)]<span class='warning'>Недостаточно средств!</span>")
 		return FALSE
 
 	if(!charge_to_account(target_account, authenticated_account.owner_name, transfer_purpose, machine_id, transfer_amount))
-		to_chat(usr, "[bicon(src)]<span class='warning'>Funds transfer failed.</span>")
+		to_chat(usr, "[bicon(src)]<span class='warning'>Не удалось выполнить перевод.</span>")
 		return FALSE
 
-	to_chat(usr, "[bicon(src)]<span class='info'>Funds transfer successful.</span>")
+	to_chat(usr, "[bicon(src)]<span class='info'>Перевод выполнен.</span>")
 	authenticated_account.adjust_money(-transfer_amount)
 
 	//create an entry in the account transaction log
@@ -349,20 +352,20 @@ log transactions
 
 /obj/machinery/atm/proc/transfer_stocks(target_account, stock_type, transfer_amount, transfer_purpose)
 	if(!authenticated_account.stocks)
-		to_chat(usr, "[bicon(src)]<span class='warning'>No stocks on this account!</span>")
+		to_chat(usr, "[bicon(src)]<span class='warning'>На счёте нет акций!</span>")
 		return FALSE
 	if(!authenticated_account.stocks[stock_type])
-		to_chat(usr, "[bicon(src)]<span class='warning'>No stock of type [stock_type] on this account!</span>")
+		to_chat(usr, "[bicon(src)]<span class='warning'>На счёте нет акций с кодом «[stock_type]»!</span>")
 		return FALSE
 	if(transfer_amount > authenticated_account.stocks[stock_type])
-		to_chat(usr, "[bicon(src)]<span class='warning'>You don't have enough [stock_type] stock to do that!</span>")
+		to_chat(usr, "[bicon(src)]<span class='warning'>Недостаточно акций с кодом «[stock_type]»!</span>")
 		return FALSE
 
 	if(!transfer_stock_to_account(target_account, authenticated_account.owner_name, transfer_purpose, machine_id, stock_type, transfer_amount))
-		to_chat(usr, "[bicon(src)]<span class='warning'>Funds transfer failed.</span>")
+		to_chat(usr, "[bicon(src)]<span class='warning'>Не удалось выполнить перевод.</span>")
 		return FALSE
 
-	to_chat(usr, "[bicon(src)]<span class='info'>Funds transfer successful.</span>")
+	to_chat(usr, "[bicon(src)]<span class='info'>Перевод выполнен.</span>")
 	authenticated_account.adjust_stock(stock_type, -transfer_amount)
 
 	//create an entry in the account transaction log
@@ -405,7 +408,7 @@ log transactions
 					show_invalid_amount_message = TRUE
 
 				if(show_invalid_amount_message)
-					tgui_alert(usr, "That is not a valid amount.")
+					tgui_alert(usr, "Укажите допустимую сумму или количество.")
 
 			if("view_screen")
 				view_screen = text2num(href_list["view_screen"])
@@ -427,7 +430,7 @@ log transactions
 
 					var/datum/money_account/MA = get_account(tried_account_num)
 					if(!MA)
-						to_chat(usr, "[bicon(src)]<span class='warning'>Unable to find your money account!</span>")
+						to_chat(usr, "[bicon(src)]<span class='warning'>Не удалось найти ваш счёт!</span>")
 						return
 
 					var/security_level_passed = held_card && held_card.associated_account_number == tried_account_num ? ACCOUNT_SECURITY_LEVEL_MAXIMUM : ACCOUNT_SECURITY_LEVEL_STANDARD
@@ -451,17 +454,17 @@ log transactions
 								if(failed_account)
 									var/datum/transaction/T = new()
 									T.target_name = failed_account.owner_name
-									T.purpose = "Unauthorised login attempt"
+									T.purpose = "Попытка несанкционированного входа"
 									T.source_terminal = machine_id
 									T.date = current_date_string
 									T.time = worldtime2text()
 									failed_account.transaction_log.Add(T)
 							else
-								to_chat(usr, "<span class='warning'>[bicon(src)] Incorrect pin/account combination entered, [max_pin_attempts - number_incorrect_tries] attempts remaining.</span>")
+								to_chat(usr, "<span class='warning'>[bicon(src)] Неверный номер счёта или ПИН-код. Осталось попыток — [max_pin_attempts - number_incorrect_tries].</span>")
 								previous_account_number = tried_account_num
 								playsound(src, 'sound/machines/buzz-sigh.ogg', VOL_EFFECTS_MASTER)
 						else
-							to_chat(usr, "<span class='warning'>[bicon(src)] incorrect pin/account combination entered.</span>")
+							to_chat(usr, "<span class='warning'>[bicon(src)] Неверный номер счёта или ПИН-код.</span>")
 							number_incorrect_tries = 0
 					else
 						playsound(src, 'sound/machines/twobeep.ogg', VOL_EFFECTS_MASTER)
@@ -471,27 +474,28 @@ log transactions
 						//create a transaction log entry
 						var/datum/transaction/T = new()
 						T.target_name = authenticated_account.owner_name
-						T.purpose = "Remote terminal access"
+						T.purpose = "Вход через удалённый терминал"
 						T.source_terminal = machine_id
 						T.date = current_date_string
 						T.time = worldtime2text()
 						authenticated_account.transaction_log.Add(T)
 
-						to_chat(usr, "<span class='notice'>[bicon(src)] Access granted. Welcome user '[authenticated_account.owner_name].'</span>")
+						to_chat(usr, "<span class='notice'>[bicon(src)] Доступ разрешён. Добро пожаловать, [authenticated_account.owner_name]!</span>")
 						pin_visible_until = world.time + 2 SECONDS
 
 					previous_account_number = tried_account_num
 			if("withdrawal")
 				var/amount = max(text2num(href_list["funds_amount"]),0)
 				if(amount <= 0)
-					tgui_alert(usr, "That is not a valid amount.")
+					tgui_alert(usr, "Укажите допустимую сумму или количество.")
 				else if(authenticated_account && amount > 0)
-					var/response = tgui_alert(usr.client, "In what way would you like to recieve your money?", "Choose money format", list("Chip", "Cash"))
+					var/card_option = "Платёжная карта"
+					var/response = tgui_alert(usr.client, "Как вы хотите получить деньги?", "Выдача средств", list(card_option, "Наличные"))
 					if(authenticated_account)
 						if(amount <= authenticated_account.money)
 							authenticated_account.adjust_money(-amount)
 							playsound(src, 'sound/machines/chime.ogg', VOL_EFFECTS_MASTER)
-							if(response == "Chip")
+							if(response == card_option)
 								spawn_ewallet(amount, null, src.loc)
 							else
 								print_money_stock(amount)
@@ -500,14 +504,14 @@ log transactions
 							//create an entry in the account transaction log
 							var/datum/transaction/T = new()
 							T.target_name = authenticated_account.owner_name
-							T.purpose = "Credit withdrawal"
+							T.purpose = "Снятие средств"
 							T.amount = "[-amount]"
 							T.source_terminal = machine_id
 							T.date = current_date_string
 							T.time = worldtime2text()
 							authenticated_account.transaction_log.Add(T)
 						else
-							to_chat(usr, "[bicon(src)]<span class='warning'>You don't have enough funds to do that!</span>")
+							to_chat(usr, "[bicon(src)]<span class='warning'>Недостаточно средств!</span>")
 
 			if("change_insurance_immediately")
 				if(!authenticated_account)
@@ -529,24 +533,24 @@ log transactions
 					return
 
 				if(price_shown_to_client != insurance_price)
-					tgui_alert(usr, "Price of this insurance was changed. Press \"Refresh\" and try again.")
+					tgui_alert(usr, "Стоимость страховки изменилась. Нажмите «Обновить» и попробуйте ещё раз.")
 					return
 				if(authenticated_account.money < insurance_price_with_addition)
-					tgui_alert(usr, "You don't have enough money.")
+					tgui_alert(usr, "Недостаточно средств.")
 					return
 
 				var/datum/data/record/R = find_record("insurance_account_number", authenticated_account.account_number, data_core.general)
 				if(!R)
-					tgui_alert(usr, "Sorry, but your money account is not connected to your medical record, please check this information and try again.")
+					tgui_alert(usr, "Счёт не привязан к вашей медкарте. Проверьте данные и попробуйте ещё раз.")
 					return
 				R.fields["insurance_type"] = insurance_type
 
 				authenticated_account.owner_preferred_insurance_type = insurance_type
 				authenticated_account.owner_max_insurance_payment = max(insurance_price_with_addition, authenticated_account.owner_max_insurance_payment)
 				if(insurance_price_with_addition > 0)
-					charge_to_account(authenticated_account.account_number, "Medical", "[insurance_type] Insurance payment", "NT Insurance", -insurance_price_with_addition)
+					charge_to_account(authenticated_account.account_number, "Medical", "Страховой взнос по тарифу «[insurance_type]»", "Страхование NanoTrasen", -insurance_price_with_addition)
 					var/med_account_number = global.department_accounts["Medical"].account_number
-					charge_to_account(med_account_number, med_account_number,"[insurance_type] Insurance payment", "NT Insurance", insurance_price_with_addition)
+					charge_to_account(med_account_number, med_account_number,"Страховой взнос по тарифу «[insurance_type]»", "Страхование NanoTrasen", insurance_price_with_addition)
 
 			if("change_preferred_insurance")
 				if(!authenticated_account)
@@ -563,7 +567,7 @@ log transactions
 					return
 
 				if(price_shown_to_client != insurance_price)
-					tgui_alert(usr, "Price of this insurance was changed. Press \"Refresh\" and try again.")
+					tgui_alert(usr, "Стоимость страховки изменилась. Нажмите «Обновить» и попробуйте ещё раз.")
 					return
 
 				authenticated_account.owner_preferred_insurance_type = insurance_type
@@ -578,7 +582,7 @@ log transactions
 					return
 
 				if(new_max_payment < 0 || new_max_payment > MAX_INSURANCE_PRICE)
-					tgui_alert(usr, "You can only set it in range from 0 to [MAX_INSURANCE_PRICE]")
+					tgui_alert(usr, "Укажите сумму от 0 до [MAX_INSURANCE_PRICE].")
 					return
 
 				authenticated_account.owner_max_insurance_payment = new_max_payment
@@ -586,17 +590,17 @@ log transactions
 			if("withdrawal_stocks")
 				var/stock_amount = max(text2num(href_list["stock_amount"]),0)
 				if(stock_amount <= 0)
-					tgui_alert(usr, "That is not a valid amount.")
+					tgui_alert(usr, "Укажите допустимую сумму или количество.")
 					return
 
 				var/stock_type = href_list["stock_type"]
 				if(!authenticated_account.stocks)
 					return
 				if(!authenticated_account.stocks[stock_type])
-					tgui_alert(usr, "No stock of type [stock_type] on this account.")
+					tgui_alert(usr, "На счёте нет акций с кодом «[stock_type]».")
 					return
 				if(authenticated_account.stocks[stock_type] < stock_amount)
-					to_chat(usr, "[bicon(src)]<span class='warning'>You don't have enough [stock_type] stock to do that!</span>")
+					to_chat(usr, "[bicon(src)]<span class='warning'>Недостаточно акций с кодом «[stock_type]»!</span>")
 					return
 
 				playsound(src, 'sound/machines/chime.ogg', VOL_EFFECTS_MASTER)
@@ -606,7 +610,7 @@ log transactions
 				//create an entry in the account transaction log
 				var/datum/transaction/T = new()
 				T.target_name = authenticated_account.owner_name
-				T.purpose = "Stock withdrawal - [stock_type]: [stock_amount]"
+				T.purpose = "Вывод акций «[stock_type]»: [stock_amount]"
 				T.amount = "0"
 				T.source_terminal = machine_id
 				T.date = current_date_string
@@ -616,20 +620,20 @@ log transactions
 			if("balance_statement")
 				if(authenticated_account)
 					var/obj/item/weapon/paper/R = new(src.loc)
-					R.name = "Account balance: [authenticated_account.owner_name]"
-					R.info = "<b>NT Automated Teller Account Statement</b><br><br>"
-					R.info += "<i>Account holder:</i> [authenticated_account.owner_name]<br>"
-					R.info += "<i>Account number:</i> [authenticated_account.account_number]<br>"
-					R.info += "<i>Balance:</i> $[authenticated_account.money]<br>"
+					R.name = "Баланс счёта: [authenticated_account.owner_name]"
+					R.info = "<b>Выписка по счёту NanoTrasen</b><br><br>"
+					R.info += "<i>Владелец счёта:</i> [authenticated_account.owner_name]<br>"
+					R.info += "<i>Номер счёта:</i> [authenticated_account.account_number]<br>"
+					R.info += "<i>Баланс:</i> $[authenticated_account.money]<br>"
 					if(authenticated_account.stocks)
-						R.info += "<i>Owned stocks:</i> [get_stocks_string(authenticated_account.stocks)]<br>"
-					R.info += "<i>Date and time:</i> [worldtime2text()], [current_date_string]<br><br>"
-					R.info += "<i>Service terminal ID:</i> [machine_id]<br>"
+						R.info += "<i>Акции:</i> [get_stocks_string(authenticated_account.stocks)]<br>"
+					R.info += "<i>Дата и время:</i> [worldtime2text()], [current_date_string]<br><br>"
+					R.info += "<i>Номер терминала:</i> [machine_id]<br>"
 					R.update_icon()
 
 					//stamp the paper
 					var/obj/item/weapon/stamp/centcomm/S = new
-					S.stamp_paper(R, "Automatic Teller Machine")
+					S.stamp_paper(R, "Банкомат")
 
 				if(prob(50))
 					playsound(src, 'sound/items/polaroid1.ogg', VOL_EFFECTS_MASTER)
@@ -638,20 +642,20 @@ log transactions
 			if ("print_transaction")
 				if(authenticated_account)
 					var/obj/item/weapon/paper/R = new(src.loc)
-					R.name = "Transaction logs: [authenticated_account.owner_name]"
-					R.info = "<b>Transaction logs</b><br>"
-					R.info += "<i>Account holder:</i> [authenticated_account.owner_name]<br>"
-					R.info += "<i>Account number:</i> [authenticated_account.account_number]<br>"
-					R.info += "<i>Date and time:</i> [worldtime2text()], [current_date_string]<br><br>"
-					R.info += "<i>Service terminal ID:</i> [machine_id]<br>"
+					R.name = "История операций: [authenticated_account.owner_name]"
+					R.info = "<b>История операций</b><br>"
+					R.info += "<i>Владелец счёта:</i> [authenticated_account.owner_name]<br>"
+					R.info += "<i>Номер счёта:</i> [authenticated_account.account_number]<br>"
+					R.info += "<i>Дата и время:</i> [worldtime2text()], [current_date_string]<br><br>"
+					R.info += "<i>Номер терминала:</i> [machine_id]<br>"
 					R.info += "<table border=1 style='width:100%'>"
 					R.info += "<tr>"
-					R.info += "<td><b>Date</b></td>"
-					R.info += "<td><b>Time</b></td>"
-					R.info += "<td><b>Target</b></td>"
-					R.info += "<td><b>Purpose</b></td>"
-					R.info += "<td><b>Value</b></td>"
-					R.info += "<td><b>Source terminal ID</b></td>"
+					R.info += "<td><b>Дата</b></td>"
+					R.info += "<td><b>Время</b></td>"
+					R.info += "<td><b>Получатель</b></td>"
+					R.info += "<td><b>Назначение</b></td>"
+					R.info += "<td><b>Сумма</b></td>"
+					R.info += "<td><b>№ терминала</b></td>"
 					R.info += "</tr>"
 					for(var/datum/transaction/T in authenticated_account.transaction_log)
 						R.info += "<tr>"
@@ -667,7 +671,7 @@ log transactions
 
 					//stamp the paper
 					var/obj/item/weapon/stamp/centcomm/S = new
-					S.stamp_paper(R, "Automatic Teller Machine")
+					S.stamp_paper(R, "Банкомат")
 
 				if(prob(50))
 					playsound(src, 'sound/items/polaroid1.ogg', VOL_EFFECTS_MASTER)
@@ -678,7 +682,7 @@ log transactions
 				if(!held_card)
 					//this might happen if the user had the browser window open when somebody emagged it
 					if(emagged > 0)
-						to_chat(usr, "<span class='warning'>[bicon(src)] The ATM card reader rejected your ID because this machine has been sabotaged!</span>")
+						to_chat(usr, "<span class='warning'>[bicon(src)] Банкомат повреждён. Считыватель отклонил вашу ID-карту!</span>")
 					else
 						var/obj/item/I = usr.get_active_hand()
 						if (istype(I, /obj/item/weapon/card/id))
@@ -709,12 +713,12 @@ log transactions
 			if(I)
 				authenticated_account = attempt_account_access(I.associated_account_number)
 				if(authenticated_account)
-					to_chat(human_user, "<span class='notice'>[bicon(src)] Access granted. Welcome user '[authenticated_account.owner_name].'</span>")
+					to_chat(human_user, "<span class='notice'>[bicon(src)] Доступ разрешён. Добро пожаловать, [authenticated_account.owner_name]!</span>")
 
 					//create a transaction log entry
 					var/datum/transaction/T = new()
 					T.target_name = authenticated_account.owner_name
-					T.purpose = "Remote terminal access"
+					T.purpose = "Вход через удалённый терминал"
 					T.source_terminal = machine_id
 					T.date = current_date_string
 					T.time = worldtime2text()
@@ -737,11 +741,11 @@ log transactions
 	var/obj/item/weapon/ewallet/E = new /obj/item/weapon/ewallet(loc)
 
 	if(sum > 0.0)
-		charge_to_account(E.account_number, "E-Transaction", "Cash withdrawal", machine_id, sum)
+		charge_to_account(E.account_number, "E-Transaction", "Снятие наличных", machine_id, sum)
 
 	if(stocks)
 		for(var/department in stocks)
-			transfer_stock_to_account(E.account_number, "E-Transaction", "Cash withdrawal", machine_id, department, stocks[department])
+			transfer_stock_to_account(E.account_number, "E-Transaction", "Снятие наличных", machine_id, department, stocks[department])
 
 	E.issuer_name = authenticated_account.owner_name
 	E.issuer_account_number = authenticated_account.account_number
@@ -751,10 +755,10 @@ log transactions
 		if(money_stock)
 			sum = money_stock
 			money_stock = 0
-			tgui_alert(usr, "ATM doesn't have enough funds to give the full amount of money!")
+			tgui_alert(usr, "В банкомате не хватает наличных для выдачи всей суммы!")
 			spawn_money(sum, src.loc)
 		else
-			tgui_alert(usr, "ATM doesn't have enough funds to do that!")
+			tgui_alert(usr, "В банкомате не хватает наличных!")
 			return
 	else
 		money_stock -= sum
@@ -773,6 +777,6 @@ log transactions
 	if(pin_visible_until < world.time)
 		return
 	if(held_card && prob(50))
-		to_chat(user, "Вам удаётся подглядеть пин-код: <span class='notice'>[MA.remote_access_pin]</span>.")
+		to_chat(user, "Вам удаётся подглядеть ПИН-код: <span class='notice'>[MA.remote_access_pin]</span>.")
 
 	pin_visible_until = 0

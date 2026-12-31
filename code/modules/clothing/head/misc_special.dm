@@ -13,6 +13,7 @@
  */
 /obj/item/clothing/head/welding
 	name = "welding helmet"
+	catalog_name = "Сварочная маска"
 	desc = "A head-mounted face cover designed to protect the wearer completely from space-arc eye."
 	icon_state = "welding"
 	flags = (HEADCOVERSEYES | HEADCOVERSMOUTH)

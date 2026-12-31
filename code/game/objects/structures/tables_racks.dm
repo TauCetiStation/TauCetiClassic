@@ -768,6 +768,7 @@
 
 /obj/structure/table/reinforced/stall/movable
 	name = "stall cart"
+	catalog_name = "Магнитная тележка"
 	cases = list("магнитная тележка", "магнитной тележки", "магнитной тележке", "магнитную тележку", "магнитной тележкой", "магнитной тележке")
 	desc = "Тележка, оснащенная магнитным захватом."
 	gender = FEMALE

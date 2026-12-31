@@ -1,6 +1,8 @@
 /datum/job
 	// The name of the job, used for preferences, bans and more. Make sure you know what you're doing before changing this.
 	var/title
+	/// Displayed on ID cards and crew records. Keep title for bans and saved preferences.
+	var/title_ru
 	// Departments this job is belongs to
 	var/list/departments
 

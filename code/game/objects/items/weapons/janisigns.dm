@@ -1,5 +1,6 @@
 /obj/item/weapon/holosign_creator
 	name = "holographic sign projector"
+	catalog_name = "Проектор голографических знаков"
 	desc = "A handy-dandy hologaphic projector that displays a janitorial sign."
 	icon = 'icons/obj/janitor.dmi'
 	icon_state = "signmaker"
@@ -54,6 +55,7 @@
 /obj/item/weapon/caution
 	desc = "Caution! Wet Floor!"
 	name = "wet floor sign"
+	catalog_name = "Табличка «Мокрый пол»"
 	icon = 'icons/obj/janitor.dmi'
 	icon_state = "caution"
 	force = 1

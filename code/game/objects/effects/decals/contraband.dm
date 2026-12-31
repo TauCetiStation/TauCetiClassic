@@ -13,11 +13,13 @@
 
 /obj/item/weapon/poster/contraband
 	name = "contraband poster"
+	catalog_name = "Контрабандный плакат"
 	icon_state = "rolled_poster"
 	random_basetype = /obj/structure/sign/poster/contraband
 
 /obj/item/weapon/poster/legit
 	name = "motivational poster"
+	catalog_name = "Мотивационный плакат"
 	icon_state = "rolled_legit"
 	random_basetype = /obj/structure/sign/poster/official
 

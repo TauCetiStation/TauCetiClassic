@@ -164,6 +164,7 @@
 
 /obj/item/weapon/gun/projectile/automatic/l13
 	name = "security submachine gun"
+	catalog_name = "Пистолет-пулемёт СБ"
 	desc = "Индивидуальное оружие самообороны 'L13', предназначенное для контртеррористических операций. Использует .38 калибр."
 	icon_state = "l13"
 	item_state = "l13"

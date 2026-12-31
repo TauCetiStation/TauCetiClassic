@@ -147,6 +147,7 @@
 
 /obj/item/clothing/under/rank/medical/green
 	name = "medical scrubs"
+	catalog_name = "Зелёная медицинская форма"
 	desc = "It's made of a special fiber that provides minor protection against biohazards. This one is in dark green."
 	icon_state = "scrubsgreen"
 	item_state = "scrubsgreen"

@@ -33,6 +33,7 @@
 
 /obj/machinery/portable_atmospherics/canister/sleeping_agent
 	name = "Canister: \[N2O\]"
+	catalog_name = "Канистра с закисью азота (N2O)"
 	icon_state = "redws"
 	canister_color = "redws"
 	gas_type = "sleeping_agent"
@@ -44,6 +45,7 @@
 
 /obj/machinery/portable_atmospherics/canister/nitrogen
 	name = "Canister: \[N2\]"
+	catalog_name = "Канистра с азотом (N2)"
 	icon_state = "red"
 	canister_color = "red"
 	gas_type = "nitrogen"
@@ -54,6 +56,7 @@
 
 /obj/machinery/portable_atmospherics/canister/oxygen
 	name = "Canister: \[O2\]"
+	catalog_name = "Канистра с кислородом (O2)"
 	icon_state = "blue"
 	canister_color = "blue"
 	gas_type = "oxygen"
@@ -82,6 +85,7 @@
 
 /obj/machinery/portable_atmospherics/canister/air // this one uses its own create_gas() proc.
 	name = "Canister \[Air\]"
+	catalog_name = "Канистра с воздухом"
 	icon_state = "grey"
 	canister_color = "grey"
 

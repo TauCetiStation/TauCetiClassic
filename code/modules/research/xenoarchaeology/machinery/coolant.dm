@@ -14,6 +14,7 @@
 
 /obj/structure/reagent_dispensers/coolanttank
 	name = "coolant tank"
+	catalog_name = "Бак с хладагентом"
 	desc = "A tank of industrial coolant."
 	icon = 'icons/obj/xenoarchaeology/machinery.dmi'
 	icon_state = "coolanttank"

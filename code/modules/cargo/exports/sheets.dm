@@ -3,7 +3,7 @@
 //
 
 /datum/export/stack
-	unit_name = "sheet"
+	unit_name = "лист"
 
 /datum/export/stack/get_cost(O)
 	return round(..(O))
@@ -26,47 +26,47 @@
 // Monkey hide. Cheap.
 /datum/export/stack/skin/monkey
 	cost = 30
-	unit_name = "monkey hide"
+	unit_name = "обезьянья шкура"
 	export_types = list(/obj/item/stack/sheet/animalhide/monkey)
 
 // Human skin. Illegal
 /datum/export/stack/skin/human
 	cost = 400
 	contraband = 1
-	unit_name = "piece"
-	message = "of human skin"
+	unit_name = "кусок"
+	message = "человеческой кожи"
 	export_types = list(/obj/item/stack/sheet/animalhide/human)
 
 // Goliath hide. Expensive.
 /datum/export/stack/skin/goliath_hide
 	cost = 500
-	unit_name = "goliath hide"
+	unit_name = "шкура голиафа"
 	export_types = list(/obj/item/asteroid/goliath_hide)
 
 // Cat hide. Just in case Dusty is catsploding again.
 /datum/export/stack/skin/cat
 	cost = 400
 	contraband = 1
-	unit_name = "cat hide"
+	unit_name = "кошачья шкура"
 	export_types = list(/obj/item/stack/sheet/animalhide/cat)
 
 // Corgi hide. You monster.
 /datum/export/stack/skin/corgi
 	cost = 500
 	contraband = 1
-	unit_name = "corgi hide"
+	unit_name = "шкура корги"
 	export_types = list(/obj/item/stack/sheet/animalhide/corgi)
 
 // Lizard hide. Very expensive.
 /datum/export/stack/skin/lizard
 	cost = 1000
-	unit_name = "lizard hide"
+	unit_name = "шкура ящерицы"
 	export_types = list(/obj/item/stack/sheet/animalhide/lizard)
 
 // Alien hide. Extremely expensive.
 /datum/export/stack/skin/xeno
 	cost = 3000
-	unit_name = "alien hide"
+	unit_name = "шкура ксеноморфа"
 	export_types = list(/obj/item/stack/sheet/animalhide/xeno)
 
 
@@ -75,55 +75,55 @@
 // Metal. Common building material.
 /datum/export/stack/metal
 	cost = 1
-	message = "of metal"
+	message = "металла"
 	export_types = list(/obj/item/stack/sheet/metal)
 
 // Glass. Common building material.
 /datum/export/stack/glass
 	cost = 1
-	message = "of glass"
+	message = "стекла"
 	export_types = list(/obj/item/stack/sheet/glass)
 
 // Plasteel. Lightweight, strong and contains some plasma too.
 /datum/export/stack/plasteel
 	cost = 17
-	message = "of plasteel"
+	message = "пластали"
 	export_types = list(/obj/item/stack/sheet/plasteel)
 
 // Reinforced Glass. Common building material. 1 glass + 0.5 metal
 /datum/export/stack/rglass
 	cost = 1.5
-	message = "of reinforced glass"
+	message = "армированного стекла"
 	export_types = list(/obj/item/stack/sheet/rglass)
 
 // Wood. Quite expensive in the grim and dark future.
 /datum/export/stack/wood
 	cost = 15
-	unit_name = "wood plank"
+	unit_name = "доска"
 	export_types = list(/obj/item/stack/sheet/wood)
 
 /datum/export/stack/carpet
 	cost = 10
-	unit_name = "carpet"
+	unit_name = "ковровая плитка"
 	export_types = list(/obj/item/stack/tile/carpet)
 
 // Cardboard. Cheap.
 /datum/export/stack/cardboard
 	cost = 0.2
-	message = "of cardboard"
+	message = "картона"
 	export_types = list(/obj/item/stack/sheet/cardboard)
 
 // Sandstone. Literally dirt cheap.
 /datum/export/stack/sandstone
 	cost = 0.2
-	unit_name = "block"
-	message = "of sandstone"
+	unit_name = "блок"
+	message = "песчаника"
 	export_types = list(/obj/item/stack/sheet/mineral/sandstone)
 
 // Cable.
 /datum/export/stack/cable
 	cost = 0.1
-	unit_name = "cable piece"
+	unit_name = "отрезок кабеля"
 	export_types = list(/obj/item/stack/cable_coil)
 
 /datum/export/stack/cable/get_amount(obj/O)
@@ -135,19 +135,19 @@
 /datum/export/stack/bananium
 	cost = 1000
 	export_types = list(/obj/item/stack/sheet/mineral/clown)
-	message = "of bananium"
+	message = "бананиума"
 
 // Diamonds. Rare and expensive.
 /datum/export/stack/diamond
 	cost = 500
 	export_types = list(/obj/item/stack/sheet/mineral/diamond)
-	message = "of diamonds"
+	message = "алмазов"
 
 // Phoron. The oil of future. The reason why you are here.
 /datum/export/stack/phoron
 	cost = 70
 	export_types = list(/obj/item/stack/sheet/mineral/phoron)
-	message = "of phoron"
+	message = "форона"
 
 /datum/export/stack/phoron/get_cost(obj/O, contr = 0, emag = 0)
 	. = ..(O)
@@ -158,39 +158,39 @@
 /datum/export/stack/scrap
 	cost = 35
 	export_types = list(/obj/item/stack/sheet/refined_scrap)
-	message = "of scrap"
+	message = "переработанного лома"
 
 // Uranium. Still useful for both power generation and nuclear annihilation.
 /datum/export/stack/uranium
 	cost = 80
 	export_types = list(/obj/item/stack/sheet/mineral/uranium)
-	message = "of uranium"
+	message = "урана"
 
 // Gold. Used in electronics and corrosion-resistant plating.
 /datum/export/stack/gold
 	cost = 50
 	export_types = list(/obj/item/stack/sheet/mineral/gold)
-	message = "of gold"
+	message = "золота"
 
 // Silver.
 /datum/export/stack/silver
 	cost = 20
 	export_types = list(/obj/item/stack/sheet/mineral/silver)
-	message = "of silver"
+	message = "серебра"
 
 // Plastic.
 /datum/export/stack/plastic
 	cost = 4
 	export_types = list(/obj/item/stack/sheet/mineral/plastic)
-	message = "of plastic"
+	message = "пластика"
 
 // Platinum.
 /datum/export/stack/platinum
 	cost = 200
-	message = "of platinum"
+	message = "платины"
 	export_types = list(/obj/item/stack/sheet/mineral/platinum)
 
 /datum/export/stack/nanopaste
 	cost = 16
-	message = "of nanopaste"
+	message = "нанопасты"
 	export_types = list(/obj/item/stack/nanopaste)

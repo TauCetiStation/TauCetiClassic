@@ -48,6 +48,7 @@
 
 /obj/item/clothing/gloves/latex
 	name = "latex gloves"
+	catalog_name = "Латексные перчатки"
 	desc = "Sterile latex gloves."
 	icon_state = "latex"
 	item_state = "lgloves"
@@ -66,6 +67,7 @@
 /obj/item/clothing/gloves/botanic_leather
 	desc = "These leather gloves protect against thorns, barbs, prickles, spikes and other harmful objects of floral origin."
 	name = "botanist's leather gloves"
+	catalog_name = "Кожаные перчатки ботаника"
 	icon_state = "leather"
 	item_state = "ggloves"
 	permeability_coefficient = 0.9

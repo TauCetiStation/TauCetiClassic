@@ -8,7 +8,9 @@
 
 /obj/machinery/computer/security
 	name = "security camera monitor"
-	desc = "Used to access the various cameras on the station."
+	cases = list("монитор камер видеонаблюдения", "монитора камер видеонаблюдения", "монитору камер видеонаблюдения", "монитор камер видеонаблюдения", "монитором камер видеонаблюдения", "мониторе камер видеонаблюдения")
+	gender = MALE
+	desc = "Показывает изображение с камер наблюдения на станции."
 	icon_state = "cameras"
 	state_broken_preset = "securityb"
 	state_nopower_preset = "security0"
@@ -75,7 +77,7 @@
 			playsound(src, 'sound/machines/terminal_on.ogg', VOL_EFFECTS_MASTER, 25, FALSE)
 			use_power(active_power_usage)
 
-		ui = new(user, src, "CameraConsole", name)
+		ui = new(user, src, "CameraConsole", C_CASE(src, NOMINATIVE_CASE))
 		ui.open()
 		cam_screen.show_to(user.client)
 
@@ -229,6 +231,7 @@
 /obj/machinery/computer/security/proc/serialize_camera(obj/machinery/camera/camera)
 	return list(
 		name = camera.c_tag,
+		label = camera.c_tag_ru || camera.c_tag,
 		x = camera.x,
 		y = camera.y,
 		z = camera.z,
@@ -271,7 +274,8 @@
 
 /obj/machinery/computer/security/telescreen
 	name = "Telescreen"
-	desc = "Used for watching an empty arena."
+	cases = list("телеэкран", "телеэкрана", "телеэкрану", "телеэкран", "телеэкраном", "телеэкране")
+	desc = "Показывает пустую арену."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "telescreen"
 	state_broken_preset = null
@@ -290,7 +294,8 @@
 
 /obj/machinery/computer/security/telescreen/entertainment
 	name = "entertainment monitor"
-	desc = "Damn, why do they never have anything interesting on these things?"
+	cases = list("монитор развлекательного канала", "монитора развлекательного канала", "монитору развлекательного канала", "монитор развлекательного канала", "монитором развлекательного канала", "мониторе развлекательного канала")
+	desc = "Да почему здесь вечно нечего смотреть?"
 	icon = 'icons/obj/status_display.dmi'
 	icon_state = "entertainment"
 	state_broken_preset = null
@@ -310,7 +315,7 @@
 
 /obj/machinery/computer/security/wooden_tv
 	name = "security camera monitor"
-	desc = "An old TV hooked into the stations camera network."
+	desc = "Старый телевизор, подключённый к сети камер станции."
 	icon_state = "security_det"
 	state_broken_preset = null
 	state_nopower_preset = null
@@ -319,7 +324,7 @@
 
 /obj/machinery/computer/security/wooden_tv/miami
 	name = "security camera monitor"
-	desc = "An old TV hooked into the stations camera network."
+	desc = "Старый телевизор, подключённый к сети камер станции."
 	icon_state = "security_det_miami"
 	state_broken_preset = null
 	state_nopower_preset = null
@@ -328,14 +333,16 @@
 
 /obj/machinery/computer/security/mining
 	name = "outpost camera monitor"
-	desc = "Used to access the various cameras on the outpost."
+	cases = list("монитор камер шахтёрской станции", "монитора камер шахтёрской станции", "монитору камер шахтёрской станции", "монитор камер шахтёрской станции", "монитором камер шахтёрской станции", "мониторе камер шахтёрской станции")
+	desc = "Показывает изображение с камер на шахтёрской станции."
 	icon_state = "miningcameras"
 	network = list("MINE")
 	circuit = /obj/item/weapon/circuitboard/security/mining
 
 /obj/machinery/computer/security/engineering
 	name = "alarms monitoring cameras"
-	desc = "Used to monitor fires and breaches."
+	cases = list("монитор аварийных камер", "монитора аварийных камер", "монитору аварийных камер", "монитор аварийных камер", "монитором аварийных камер", "мониторе аварийных камер")
+	desc = "Помогает обнаруживать пожары и пробоины в корпусе."
 	icon_state = "engineeringcameras"
 	state_broken_preset = "powerb"
 	state_nopower_preset = "power0"
@@ -345,13 +352,15 @@
 
 /obj/machinery/computer/security/engineering/drone
 	name = "drone monitoring cameras"
-	desc = "Used to monitor drones and engineering borgs."
+	cases = list("монитор камер дронов", "монитора камер дронов", "монитору камер дронов", "монитор камер дронов", "монитором камер дронов", "мониторе камер дронов")
+	desc = "Показывает изображение с камер дронов и инженерных киборгов."
 	network = list("Engineering Robots")
 	circuit = /obj/item/weapon/circuitboard/security/engineering/drone
 
 /obj/machinery/computer/security/nuclear
 	name = "head mounted camera monitor"
-	desc = "Used to access the built-in cameras in helmets."
+	cases = list("монитор нашлемных камер", "монитора нашлемных камер", "монитору нашлемных камер", "монитор нашлемных камер", "монитором нашлемных камер", "мониторе нашлемных камер")
+	desc = "Показывает изображение с камер, встроенных в шлемы."
 	icon_state = "syndicam"
 	state_broken_preset = "tcbossb"
 	state_nopower_preset = "tcboss0"
@@ -361,13 +370,15 @@
 
 /obj/machinery/computer/security/nuclear/shiv
 	name = "pilot camera monitor"
-	desc = "Console used by fighter pilot to monitor the battlefield."
+	cases = list("монитор пилота", "монитора пилота", "монитору пилота", "монитор пилота", "монитором пилота", "мониторе пилота")
+	desc = "Позволяет пилоту истребителя наблюдать за полем боя."
 	network = list("shiv")
 	circuit = /obj/item/weapon/circuitboard/security/nuclear/shiv
 
 /obj/machinery/computer/security/abductor_ag
 	name = "agent observation monitor"
-	desc = "Used to access the cameras in agent helmet."
+	cases = list("монитор наблюдения за агентом", "монитора наблюдения за агентом", "монитору наблюдения за агентом", "монитор наблюдения за агентом", "монитором наблюдения за агентом", "мониторе наблюдения за агентом")
+	desc = "Показывает изображение с камеры в шлеме агента."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "camera"
 	state_broken_preset = null
@@ -379,14 +390,15 @@
 
 /obj/machinery/computer/security/abductor_ag/attack_hand(mob/user)
 	if(network.len < 1)
-		to_chat(user, "<span class='notice'>Monitor network doesn't established. Activate helmet at first.</span>")
+		to_chat(user, "<span class='notice'>Нет связи с камерой. Сначала активируйте шлем.</span>")
 		return
 	else
 		..()
 
 /obj/machinery/computer/security/abductor_hu
 	name = "human observation monitor"
-	desc = "Shows how subjects are living."
+	cases = list("монитор наблюдения за людьми", "монитора наблюдения за людьми", "монитору наблюдения за людьми", "монитор наблюдения за людьми", "монитором наблюдения за людьми", "мониторе наблюдения за людьми")
+	desc = "Показывает, как живут подопытные."
 	icon = 'icons/obj/abductor.dmi'
 	icon_state = "camera_alt"
 	state_broken_preset = null
@@ -397,7 +409,8 @@
 
 /obj/machinery/computer/security/bodycam
 	name = "bodycam monitoring computer"
-	desc = "Used to access the security body cameras."
+	cases = list("компьютер просмотра нагрудных камер", "компьютера просмотра нагрудных камер", "компьютеру просмотра нагрудных камер", "компьютер просмотра нагрудных камер", "компьютером просмотра нагрудных камер", "компьютере просмотра нагрудных камер")
+	desc = "Показывает изображение с нагрудных камер сотрудников службы безопасности."
 	icon_state = "laptop_security"
 	state_broken_preset = "laptopb"
 	state_nopower_preset = "laptop0"

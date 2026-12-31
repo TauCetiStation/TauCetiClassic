@@ -1,5 +1,6 @@
 /obj/machinery/computer/camera_advanced/abductor
 	name = "Human Observation Console"
+	cases = list("консоль наблюдения за людьми", "консоли наблюдения за людьми", "консоли наблюдения за людьми", "консоль наблюдения за людьми", "консолью наблюдения за людьми", "консоли наблюдения за людьми")
 	networks = list("SS13", "abductor")
 	var/obj/machinery/abductor/console/console
 	var/team = 0

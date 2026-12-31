@@ -1,5 +1,6 @@
 /obj/item/clothing/suit/storage/labcoat
 	name = "labcoat"
+	catalog_name = "Лабораторный халат"
 	desc = "A suit that protects against minor chemical spills."
 	icon_state = "labcoat"
 	item_state = "labcoat"
@@ -75,6 +76,7 @@
 
 /obj/item/clothing/suit/storage/labcoat/mad
 	name = "The Mad's labcoat"
+	catalog_name = "Халат безумного учёного"
 	desc = "It makes you look capable of konking someone on the noggin and shooting them into space."
 	icon_state = "labgreen"
 	item_state = "labgreen"

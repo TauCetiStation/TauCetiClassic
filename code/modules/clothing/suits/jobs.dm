@@ -5,6 +5,7 @@
 //Botonist
 /obj/item/clothing/suit/apron
 	name = "apron"
+	catalog_name = "Фартук"
 	desc = "A basic blue apron."
 	icon_state = "apron"
 	item_state = "overalls"
@@ -38,6 +39,7 @@
 
 /obj/item/clothing/suit/hooded/skhima
 	name = "Skhima Suit"
+	catalog_name = "Схима"
 	desc = "That's an ancient religion robe Skhima, decorated with white runes and symbols. Commonly weared by monks."
 	icon_state = "skhima"
 	item_state = "skhima"
@@ -55,6 +57,7 @@
 
 /obj/item/clothing/suit/hooded/nun
 	name = "nun robe"
+	catalog_name = "Одеяние монахини"
 	desc = "A religion female suit commonly weared by monastery sisters."
 	icon_state = "nun"
 	item_state = "nun"
@@ -91,6 +94,7 @@
 //Chef
 /obj/item/clothing/suit/chef
 	name = "chef's apron"
+	catalog_name = "Поварской фартук"
 	desc = "An apron used by a high class chef."
 	icon_state = "chef"
 	item_state = "chef"
@@ -122,6 +126,7 @@
 //Chef
 /obj/item/clothing/suit/chef_classic
 	name = "A classic chef's apron"
+	catalog_name = "Классический поварской фартук"
 	desc = "A basic, dull, white chef's apron."
 	icon_state = "apronchef"
 	item_state = "apronchef"
@@ -190,6 +195,7 @@
 //Engineering
 /obj/item/clothing/suit/storage/hazardvest
 	name = "hazard vest"
+	catalog_name = "Сигнальный жилет"
 	desc = "A high-visibility vest used in work zones."
 	icon_state = "hazard_orange"
 	item_state = "hazard_orange"
@@ -209,6 +215,7 @@
 //Lawyer
 /obj/item/clothing/suit/storage/lawyer/bluejacket
 	name = "blue suit jacket"
+	catalog_name = "Синий пиджак"
 	desc = "A snappy dress jacket."
 	icon_state = "suitjacket_blue_open"
 	item_state = "suitjacket_blue_open"
@@ -217,6 +224,7 @@
 
 /obj/item/clothing/suit/storage/lawyer/purpjacket
 	name = "purple suit jacket"
+	catalog_name = "Фиолетовый пиджак"
 	desc = "A snappy dress jacket."
 	icon_state = "suitjacket_purp"
 	item_state = "suitjacket_purp"
@@ -283,6 +291,7 @@
 //Mime
 /obj/item/clothing/suit/suspenders
 	name = "suspenders"
+	catalog_name = "Подтяжки"
 	desc = "They suspend the illusion of the mime's play."
 	icon = 'icons/obj/clothing/belts.dmi'
 	icon_state = "suspenders"

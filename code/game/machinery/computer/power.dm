@@ -2,7 +2,9 @@
 // for the moment, just report the status of all APCs in the same powernet
 /obj/machinery/computer/monitor
 	name = "Power Monitoring Console"
-	desc = "It monitors power levels across the station."
+	cases = list("консоль контроля электросети", "консоли контроля электросети", "консоли контроля электросети", "консоль контроля электросети", "консолью контроля электросети", "консоли контроля электросети")
+	gender = FEMALE
+	desc = "Показывает нагрузку на электросеть станции и состояние контроллеров питания."
 	icon = 'icons/obj/computer.dmi'
 	icon_state = "power"
 	light_color = "#ffcc33"
@@ -46,10 +48,10 @@
 
 	var/t = "<TT>"
 
-	t += "<BR><HR><A href='byond://?src=\ref[src];update=1'>Refresh</A>"
+	t += "<BR><HR><A href='byond://?src=\ref[src];update=1'>Обновить</A>"
 
 	if(!powernet)
-		t += "<span class='warning'>No connection</span>"
+		t += "<span class='warning'>Нет связи с электросетью</span>"
 	else
 
 		var/list/L = list()
@@ -63,35 +65,35 @@
 		var/lighting_cons = 0
 		var/environment_cons = 0
 		if(L.len > 0)
-			apcs += "<tr> <th>Area</th> <th>Eqp.</th> <th>Lgt.</th> <th>Env.</th>"
-			apcs += "<th style='text-align: center'>Load</th> <th style='text-align: right'>Cell </th> <th> - </th> </tr>"
+			apcs += "<tr> <th>Помещение</th> <th>Оборуд.</th> <th>Свет</th> <th>Среда</th>"
+			apcs += "<th style='text-align: center'>Нагрузка, Вт</th> <th style='text-align: right'>Заряд</th> <th>Батарея</th> </tr>"
 
-			var/list/S = list("Off", "A-Off", "On", "A-On")
-			var/list/chg = list("<span style='color: red'>N</span>", "<span style='color: orange'>C</span>", "<span style='color: green'>F</span>")
+			var/list/S = list("Выкл.", "Авто-выкл.", "Вкл.", "Авто-вкл.")
+			var/list/chg = list("<span style='color: red'>Не заряжается</span>", "<span style='color: orange'>Заряжается</span>", "<span style='color: green'>Заряжена</span>")
 
 			for(var/obj/machinery/power/apc/A in L)
 				apcs += "<tr> <td>"
-				apcs += copytext("\The [A.area]", 1, 30)
+				apcs += A.area ? C_CASE(A.area, NOMINATIVE_CASE) : "Неизвестно"
 				apcs += "</td> <td>[S[A.equipment + 1]]</td> <td>[S[A.lighting + 1]]</td> <td>[S[A.environ + 1]]</td>"
 				apcs += "<td style='text-align: right'>[round(A.lastused_total)]</td> <td style='text-align: right'>"
 
 				if(A.cell)
 					apcs += "[round(A.cell.percent())]%</td> <td> [chg[A.charging + 1]] </td> </tr>"
 				else
-					apcs += "N/C</td> <td>   </td> </tr>"
+					apcs += "—</td> <td>Нет батареи</td> </tr>"
 
 				equipment_cons += A.lastused_equip
 				lighting_cons += A.lastused_light
 				environment_cons += A.lastused_environ
 
-		t += "<PRE>Total power: [DisplayPower(powernet.viewavail)]<BR>Total load:  [DisplayPower(powernet.viewload)]<BR></PRE>"
-		t += "<PRE>Equipment: [DisplayPower(equipment_cons)]; Lighting: [DisplayPower(lighting_cons)]; Environment: [DisplayPower(environment_cons)]<BR></PRE>"
+		t += "<PRE>Доступная мощность: [DisplayPower(powernet.viewavail)]<BR>Общая нагрузка: [DisplayPower(powernet.viewload)]<BR></PRE>"
+		t += "<PRE>Оборудование: [DisplayPower(equipment_cons)]<BR>Освещение: [DisplayPower(lighting_cons)]<BR>Среда: [DisplayPower(environment_cons)]<BR></PRE>"
 		t += "<FONT SIZE=-1><TABLE style='border-collapse: separate; border: 0px solid transparent; border-spacing: 0 0px; width: 100%'>"
 		t += apcs
 
 		t += "</TABLE></FONT></TT>"
 
-	var/datum/browser/popup = new(user, "powcomp", "Power Monitoring", 470, 900)
+	var/datum/browser/popup = new(user, "powcomp", "Контроль электросети", 780, 900)
 	popup.set_content(t)
 	popup.open()
 

@@ -11,7 +11,9 @@ var/global/list/GPS_list = list()
 
 /obj/item/device/gps
 	name = "global positioning system"
-	desc = "Helping lost spacemen find their way through the planets since 2016."
+	cases = list("GPS-навигатор", "GPS-навигатора", "GPS-навигатору", "GPS-навигатор", "GPS-навигатором", "GPS-навигаторе")
+	gender = MALE
+	desc = "С 2016 года помогает заблудившимся космонавтам найти дорогу на незнакомых планетах."
 	icon = 'icons/obj/telescience.dmi'
 	icon_state = "gps-com"
 	w_class = SIZE_TINY
@@ -33,7 +35,7 @@ var/global/list/GPS_list = list()
 /obj/item/device/gps/atom_init()
 	. = ..()
 	GPS_list.Add(src)
-	name = "global positioning system ([gpstag])"
+	name = "[C_CASE(src, NOMINATIVE_CASE)] ([gpstag])"
 	update_icon()
 
 /obj/item/device/gps/Destroy()
@@ -57,15 +59,15 @@ var/global/list/GPS_list = list()
 		return
 
 	if(emped)
-		to_chat(user, "<span class='warning'>It's busted!</span>")
+		to_chat(user, "<span class='warning'>Навигатор временно не работает!</span>")
 		return
 
 	tracking = !tracking
 	update_icon()
 	if(tracking)
-		to_chat(user, "[src] is now tracking, and visible to other GPS devices.")
+		to_chat(user, "[name] включён. Другие навигаторы видят его сигнал.")
 	else
-		to_chat(user, "[src] is no longer tracking, or visible to other GPS devices.")
+		to_chat(user, "[name] выключен. Другие навигаторы больше не видят его сигнал.")
 	SStgui.update_uis(src)
 
 /obj/item/device/gps/tgui_data(mob/user)
@@ -81,7 +83,8 @@ var/global/list/GPS_list = list()
 	if(!tracking)
 		return data
 	var/turf/T = get_turf(src)
-	data["area"] = get_area(src)
+	var/area/current_area = get_area(src)
+	data["area"] = current_area ? C_CASE(current_area, NOMINATIVE_CASE) : null
 	data["position"] = POS_VECTOR(T)
 
 	// Saved location
@@ -103,7 +106,8 @@ var/global/list/GPS_list = list()
 
 		var/list/signal = list("tag" = G.gpstag, "area" = null, "position" = null)
 		if(!G.emped)
-			signal["area"] = get_area(G)
+			var/area/signal_area = get_area(G)
+			signal["area"] = signal_area ? C_CASE(signal_area, NOMINATIVE_CASE) : null
 			signal["position"] = POS_VECTOR(GT)
 		signals += list(signal)
 	data["signals"] = signals
@@ -132,7 +136,7 @@ var/global/list/GPS_list = list()
 			if(!length(newtag) || gpstag == newtag)
 				return
 			gpstag = newtag
-			name = "global positioning system ([gpstag])"
+			name = "[C_CASE(src, NOMINATIVE_CASE)] ([gpstag])"
 		if("toggle")
 			AltClick(usr)
 			return FALSE
@@ -167,23 +171,22 @@ var/global/list/GPS_list = list()
 
 /obj/item/device/gps/cyborg
 	gpstag = "BORG0"
-	desc = "A mining cyborg internal positioning system. Used as a recovery beacon for damaged cyborg assets, or a collaboration tool for mining teams."
+	desc = "Встроенный навигатор шахтёрского киборга. Помогает шахтёрам найти друг друга и служит маяком для поиска повреждённых киборгов."
 	flags = NODROP
 
 /obj/item/device/gps/internal
 	icon_state = null
 	flags = ABSTRACT
 	local = TRUE
-	gpstag = "Eerie Signal"
-	desc = "Report to a coder immediately."
+	gpstag = "Зловещий сигнал"
+	desc = "Если вы видите этот предмет, сообщите разработчикам."
 	invisibility = INVISIBILITY_MAXIMUM
 
 /obj/item/device/gps/visible_debug
 	name = "visible GPS"
+	cases = list("отладочный GPS-навигатор", "отладочного GPS-навигатора", "отладочному GPS-навигатору", "отладочный GPS-навигатор", "отладочным GPS-навигатором", "отладочном GPS-навигаторе")
 	gpstag = "ADMIN"
-	desc = "This admin-spawn GPS unit leaves the coordinates visible \
-		on any turf that it passes over, for debugging. Especially useful \
-		for marking the area around the transition edges."
+	desc = "Навигатор для администраторов. Отмечает координаты пройденных клеток и помогает проверять границы переходов между уровнями."
 	var/list/turf/tagged
 
 /obj/item/device/gps/visible_debug/atom_init()

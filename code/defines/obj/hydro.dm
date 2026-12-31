@@ -2,6 +2,7 @@
 
 /obj/item/device/plant_analyzer
 	name = "plant analyzer"
+	catalog_name = "Анализатор растений"
 	cases = list("анализатор растений", "анализатора растений", "анализатору растений", "анализатор растений", "анализатором растений", "анализаторе растений")
 	desc = "Ручной сканер, который показывает состояние растений."
 	icon = 'icons/obj/device.dmi'
@@ -148,6 +149,7 @@
 
 /obj/item/seeds/chiliseed
 	name = "pack of chili seeds"
+	catalog_name = "Семена перца чили"
 	cases = list("семена перца чили", "семян перца чили", "семенам перца чили", "семена перца чили", "семенами перца чили", "семенах перца чили")
 	desc = "Из этих семян вырастает перец чили. ОСТРО! ЖЖЕТ!"
 	icon_state = "seed-chili"
@@ -186,6 +188,7 @@
 
 /obj/item/seeds/grapeseed
 	name = "pack of grape seeds"
+	catalog_name = "Семена винограда"
 	cases = list("семена винограда", "семян винограда", "семенам винограда", "семена винограда", "семенами винограда", "семенах винограда")
 	desc = "Из этих семян вырастают виноградные лозы."
 	icon_state = "seed-grapes"
@@ -339,6 +342,7 @@
 
 /obj/item/seeds/berryseed
 	name = "pack of berry seeds"
+	catalog_name = "Семена ягод"
 	cases = list("семена ягод", "семян ягод", "семенам ягод", "семена ягод", "семенами ягод", "семенах ягод")
 	desc = "Из этих семян вырастают кусты ягод."
 	icon_state = "seed-berry"
@@ -376,6 +380,7 @@
 
 /obj/item/seeds/bananaseed
 	name = "pack of banana seeds"
+	catalog_name = "Семена банана"
 	cases = list("семена банана", "семян банана", "семенам банана", "семена банана", "семенами банана", "семенах банана")
 	desc = "Из этих семян вырастает банановое дерево."
 	icon_state = "seed-banana"
@@ -463,6 +468,7 @@
 
 /obj/item/seeds/eggplantseed
 	name = "pack of eggplant seeds"
+	catalog_name = "Семена баклажана"
 	cases = list("семена баклажана", "семян баклажана", "семенам баклажана", "семена баклажана", "семенами баклажана", "семенах баклажана")
 	desc = "Из этих семян вырастают округлые плоды, похожие на большие яйца."
 	icon_state = "seed-eggplant"
@@ -482,6 +488,7 @@
 
 /obj/item/seeds/eggyseed
 	name = "pack of eggplant seeds"
+	catalog_name = "Семена яичного растения"
 	cases = list("семена баклажана", "семян баклажана", "семенам баклажана", "семена баклажана", "семенами баклажана", "семенах баклажана")
 	desc = "Из этих семян вырастают округлые плоды, похожие на большие яйца."
 	icon_state = "seed-eggy"
@@ -499,6 +506,7 @@
 
 /obj/item/seeds/bloodtomatoseed
 	name = "pack of blood-tomato seeds"
+	catalog_name = "Семена кровавого помидора"
 	cases = list("семена кровавого помидора", "семян кровавого помидора", "семенам кровавого помидора", "семена кровавого помидора", "семенами кровавого помидора", "семенах кровавого помидора")
 	desc = "Из этих семян вырастает кровавый помидор."
 	icon_state = "seed-bloodtomato"
@@ -517,6 +525,7 @@
 
 /obj/item/seeds/tomatoseed
 	name = "pack of tomato seeds"
+	catalog_name = "Семена помидора"
 	cases = list("семена помидора", "семян помидора", "семенам помидора", "семена помидора", "семенами помидора", "семенах помидора")
 	desc = "Из этих семян вырастает помидор."
 	icon_state = "seed-tomato"
@@ -592,6 +601,7 @@
 
 /obj/item/seeds/cornseed
 	name = "pack of corn seeds"
+	catalog_name = "Семена кукурузы"
 	cases = list("семена кукурузы", "семян кукурузы", "семенам кукурузы", "семена кукурузы", "семенами кукурузы", "семенах кукурузы")
 	desc = "Если есть сырой - может скукурузить!"
 	icon_state = "seed-corn"
@@ -652,6 +662,7 @@
 
 /obj/item/seeds/potatoseed
 	name = "pack of potato seeds"
+	catalog_name = "Семена картофеля"
 	cases = list("семена картофеля", "семян картофеля", "семенам картофеля", "семена картофеля", "семенами картофеля", "семенах картофеля")
 	desc = "Вари! Толки! Туши! Но для начала посади в грядку."
 	icon_state = "seed-potato"
@@ -689,6 +700,7 @@
 
 /obj/item/seeds/soyaseed
 	name = "pack of soybean seeds"
+	catalog_name = "Семена соевых бобов"
 	cases = list("семена соевых бобов", "семян соевых бобов", "семенам соевых бобов", "семена соевых бобов", "семенами соевых бобов", "семенах соевых бобов")
 	desc = "Из этих семян вырастают соевые бобы."
 	icon_state = "seed-soybean"
@@ -725,6 +737,7 @@
 
 /obj/item/seeds/wheatseed
 	name = "pack of wheat seeds"
+	catalog_name = "Семена пшеницы"
 	cases = list("семена пшеницы", "семян пшеницы", "семенам пшеницы", "семена пшеницы", "семенами пшеницы", "семенах пшеницы")
 	desc = "Они могут вырасти в сорняки, а могут и нет."
 	icon_state = "seed-wheat"
@@ -750,6 +763,7 @@
 
 /obj/item/seeds/riceseed
 	name = "pack of rice seeds"
+	catalog_name = "Семена риса"
 	cases = list("семена риса", "семян риса", "семенам риса", "семена риса", "семенами риса", "семенах риса")
 	desc = "Из этих семян вырастает рисовый стебель."
 	icon_state = "seed-rice"
@@ -768,6 +782,7 @@
 
 /obj/item/seeds/carrotseed
 	name = "pack of carrot seeds"
+	catalog_name = "Семена моркови"
 	cases = list("семена моркови", "семян моркови", "семенам моркови", "семена моркови", "семенами моркови", "семенах моркови")
 	desc = "Из этих семян вырастает морковь."
 	icon_state = "seed-carrot"
@@ -787,6 +802,7 @@
 
 /obj/item/seeds/reishimycelium
 	name = "pack of reishi mycelium"
+	catalog_name = "Мицелий рейши"
 	cases = list("мицелий рейши", "мицелия рейши", "мицелию рейши", "мицелий рейши", "мицелием рейши", "мицелие рейши")
 	desc = "Из этого мицелия вырастает что-то расслабляющее."
 	icon_state = "mycelium-reishi"
@@ -806,6 +822,7 @@
 
 /obj/item/seeds/amanitamycelium
 	name = "pack of fly amanita mycelium"
+	catalog_name = "Мицелий мухомора"
 	cases = list("мицелий мухомора", "мицелия мухомора", "мицелию мухомора", "мицелий мухомора", "мицелием мухомора", "мицелие мухомора")
 	desc = "Из этого мицелия вырастает нечто ужасное."
 	icon_state = "mycelium-amanita"
@@ -845,6 +862,7 @@
 
 /obj/item/seeds/libertymycelium
 	name = "pack of liberty-cap mycelium"
+	catalog_name = "Мицелий грибов псилоцибе"
 	cases = list("мицелий грибов псилоцибе", "мицелия грибов псилоцибе", "мицелию грибов псилоцибе", "мицелий грибов псилоцибе", "мицелием грибов псилоцибе", "мицелии грибов псилоцибе")
 	desc = "Из этого мицелия вырастают грозди грибов псилоцибе."
 	icon_state = "mycelium-liberty"
@@ -882,6 +900,7 @@
 
 /obj/item/seeds/chantermycelium
 	name = "pack of chanterelle mycelium"
+	catalog_name = "Мицелий лисичек"
 	cases = list("мицелий лисичек", "мицелия лисичек", "мицелию лисичек", "мицелий лисичек", "мицелием лисичек", "мицелие лисичек")
 	desc = "Из этого мицелия вырастают грибы-лисички."
 	icon_state = "mycelium-chanter"
@@ -946,6 +965,7 @@
 
 /obj/item/seeds/plumpmycelium
 	name = "pack of plump-helmet mycelium"
+	catalog_name = "Мицелий толстошлемника"
 	cases = list("мицелий толстошлемника", "мицелия толстошлемника", "мицелию толстошлемника", "мицелий толстошлемника", "мицелием толстошлемника", "мицелие толстошлемника")
 	desc = "Из этого мицелия вырастают шлемы... вроде бы."
 	icon_state = "mycelium-plump"
@@ -985,6 +1005,7 @@
 
 /obj/item/seeds/nettleseed
 	name = "pack of nettle seeds"
+	catalog_name = "Семена крапивы"
 	cases = list("семена крапивы", "семян крапивы", "семенам крапивы", "семена крапивы", "семенами крапивы", "семенах крапивы")
 	desc = "Из этих семян вырастает крапива."
 	icon_state = "seed-nettle"
@@ -1040,6 +1061,7 @@
 
 /obj/item/seeds/harebell
 	name = "pack of harebell seeds"
+	catalog_name = "Семена колокольчика"
 	cases = list("семена колокольчика", "семян колокольчика", "семенам колокольчика", "семена колокольчика", "семенами колокольчика", "семенах колокольчика")
 	desc = "Из этих семян вырастают милые маленькие цветочки."
 	icon_state = "seed-harebell"
@@ -1058,6 +1080,7 @@
 
 /obj/item/seeds/sunflowerseed
 	name = "pack of sunflower seeds"
+	catalog_name = "Семена подсолнуха"
 	cases = list("семена подсолнуха", "семян подсолнуха", "семенам подсолнуха", "семена подсолнуха", "семенами подсолнуха", "семенах подсолнуха")
 	desc = "Из этих семян вырастают подсолнухи."
 	icon_state = "seed-sunflower"
@@ -1094,6 +1117,7 @@
 
 /obj/item/seeds/appleseed
 	name = "pack of apple seeds"
+	catalog_name = "Семена яблок"
 	cases = list("семена яблок", "семян яблок", "семенам яблок", "семена яблок", "семенами яблок", "семенах яблок")
 	desc = "Из этих семян вырастает яблоня."
 	icon_state = "seed-apple"
@@ -1258,6 +1282,7 @@
 
 /obj/item/seeds/sugarcaneseed
 	name = "pack of sugarcane seeds"
+	catalog_name = "Семена сахарного тростника"
 	cases = list("семена сахарного тростника", "семян сахарного тростника", "семенам сахарного тростника", "семена сахарного тростника", "семенами сахарного тростника", "семенах сахарного тростника")
 	desc = "Из этих семян вырастает сахарный тростник."
 	icon_state = "seed-sugarcane"
@@ -1359,6 +1384,7 @@
 
 /obj/item/seeds/limeseed
 	name = "pack of lime seeds"
+	catalog_name = "Семена лайма"
 	cases = list("семена лайма", "семян лайма", "семенам лайма", "семена лайма", "семенами лайма", "семенах лайма")
 	desc = "Эти семена очень кислые."
 	icon_state = "seed-lime"
@@ -1377,6 +1403,7 @@
 
 /obj/item/seeds/lemonseed
 	name = "pack of lemon seeds"
+	catalog_name = "Семена лимона"
 	cases = list("семена лимона", "семян лимона", "семенам лимона", "семена лимона", "семенами лимона", "семенах лимона")
 	desc = "Эти семена кислые."
 	icon_state = "seed-lemon"
@@ -1414,6 +1441,7 @@
 
 /obj/item/seeds/orangeseed
 	name = "pack of orange seed"
+	catalog_name = "Семена апельсина"
 	cases = list("семена апельсина", "семян апельсина", "семенам апельсина", "семена апельсина", "семенами апельсина", "семенах апельсина")
 	desc = "Эти семена кислые."
 	icon_state = "seed-orange"
@@ -1510,6 +1538,7 @@
 
 /obj/item/seeds/grassseed
 	name = "pack of grass seeds"
+	catalog_name = "Семена газона"
 	cases = list("семена газона", "семян газона", "семенам газона", "семена газона", "семенами газона", "семенах газона")
 	desc = "Из этих семян вырастает газон. Не топтаться!"
 	icon_state = "seed-grass"
@@ -1828,6 +1857,7 @@
 
 /obj/item/weapon/minihoe // -- Numbers
 	name = "mini hoe"
+	catalog_name = "Мини-мотыга"
 	cases = list("мини мотыга", "мини мотыги", "мини мотыге", "мини мотыга", "мини мотыгой", "мини мотыге")
 	desc = "Используется, чтобы пропалывать сорняки или чесать спинку."
 	icon = 'icons/obj/weapons.dmi'

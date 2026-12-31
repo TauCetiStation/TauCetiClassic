@@ -1,6 +1,7 @@
 
 /obj/machinery/power/generator
 	name = "thermoelectric generator"
+	catalog_name = "Термоэлектрический генератор"
 	desc = "Generator able to produce power using difference of temperatures in nearby circulators."
 	icon = 'icons/obj/machines/power/thermoelectric.dmi'
 	icon_state = "teg-unassembled"

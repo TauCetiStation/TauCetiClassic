@@ -38,6 +38,9 @@
 		)
 
 
+/obj/item/weapon/storage/belt/utility/full
+	catalog_name = "Пояс с инструментами"
+
 /obj/item/weapon/storage/belt/utility/full/atom_init()
 	. = ..()
 	new /obj/item/weapon/screwdriver(src)

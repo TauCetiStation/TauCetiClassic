@@ -92,6 +92,7 @@
 
 /obj/item/roller
 	name = "roller bed"
+	catalog_name = "Медицинская каталка"
 	desc = "A collapsed roller bed that can be carried around."
 	icon = 'icons/obj/rollerbed.dmi'
 	icon_state = "folded"

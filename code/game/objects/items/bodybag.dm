@@ -74,6 +74,7 @@
 
 /obj/item/bodybag/cryobag
 	name = "stasis bag"
+	catalog_name = "Стазисный мешок"
 	desc = "A folded, non-reusable bag designed to prevent additional damage to an occupant at the cost of genetic damage."
 	icon = 'icons/obj/cryobag.dmi'
 	icon_state = "bodybag_folded"

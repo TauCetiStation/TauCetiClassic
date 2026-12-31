@@ -8,7 +8,7 @@ Used In File(s): \code\modules\nano\modules\alarm_monitor.dm
 	<H2><span class="itemLabelWidest">{{:value.category}}</span></H2>
 	{{for value.alarms :alarmValue:alarmIndex}}
 		{{if alarmValue.origin_lost}}
-			{{:alarmValue.name}} <span class='notice'>Alarm Origin Lost</span><br>
+			{{:alarmValue.name}} <span class='notice'>Связь с местом тревоги потеряна</span><br>
 		{{else}}
 			{{:alarmValue.name}}<br>
 		{{/if}}
@@ -18,7 +18,7 @@ Used In File(s): \code\modules\nano\modules\alarm_monitor.dm
 					<div class="itemContent" style="width: 100%;">	
 						{{for alarmValue.cameras :cameraValue:cameraIndex}}
 							{{if cameraValue.deact}}
-								{{:helper.link(cameraValue.name + " (deactivated)", '', {}, 'inactive')}}
+								{{:helper.link(cameraValue.name + " (отключена)", '', {}, 'inactive')}}
 							{{else}}
 								{{:helper.link(cameraValue.name, '', {'switchTo' : cameraValue.camera})}}
 							{{/if}}
@@ -27,12 +27,12 @@ Used In File(s): \code\modules\nano\modules\alarm_monitor.dm
 				{{/if}}
 				{{if alarmValue.lost_sources != ""}}
 					<div class="itemContent" style="width: 100%;">
-							<H4><span class='notice'>Lost Alarm Sources: {{:alarmValue.lost_sources}}</span></H4>
+							<H4><span class='notice'>Потеряна связь с датчиками: {{:alarmValue.lost_sources}}</span></H4>
 					</div>
 				{{/if}}
 			</div>
 		{{/if}}
 	{{empty}}	
-		<span class="white">--All Systems Nominal</span>
+		<span class="white">Все системы в норме.</span>
 	{{/for}}
 {{/for}}

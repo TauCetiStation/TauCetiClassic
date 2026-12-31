@@ -8,6 +8,7 @@
 
 /obj/machinery/bot/mulebot
 	name = "Mulebot"
+	catalog_name = "Грузовой робот MULE"
 	desc = "A Multiple Utility Load Effector bot."
 	icon_state = "mulebot0"
 	density = TRUE

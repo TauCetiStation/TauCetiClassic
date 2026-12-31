@@ -1151,6 +1151,7 @@
 //Security
 /obj/item/clothing/head/helmet/space/rig/security
 	name = "security hardsuit helmet"
+	catalog_name = "Шлем скафандра СБ"
 	desc = "A special helmet designed for work in a hazardous, low pressure environment. Has an additional layer of armor."
 	icon_state = "rig0-sec"
 	item_state = "sec_helm"
@@ -1160,6 +1161,7 @@
 /obj/item/clothing/suit/space/rig/security
 	icon_state = "rig-sec"
 	name = "security hardsuit"
+	catalog_name = "Скафандр СБ"
 	desc = "A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor."
 	item_state = "sec_hardsuit"
 	armor = list(melee = 45, bullet = 30, laser = 30, energy = 30, bomb = 65, bio = 100, rad = 10)
@@ -1215,6 +1217,7 @@
 /obj/item/clothing/head/helmet/space/rig/atmos
 	desc = "A special helmet designed for work in a hazardous, low pressure environments. Has improved thermal protection and minor radiation shielding."
 	name = "atmospherics hardsuit helmet"
+	catalog_name = "Шлем скафандра атмосферного техника"
 	icon_state = "rig0-atmos"
 	item_state = "atmos_helm"
 	rig_variant = "atmos"
@@ -1225,6 +1228,7 @@
 	desc = "A special suit that protects against hazardous, low pressure environments. Has improved thermal protection and minor radiation shielding."
 	icon_state = "rig-atmos"
 	name = "atmos hardsuit"
+	catalog_name = "Скафандр атмосферного техника"
 	item_state = "atmos_hardsuit"
 	armor = list(melee = 40, bullet = 5, laser = 10,energy = 5, bomb = 65, bio = 100, rad = 50)
 	max_heat_protection_temperature = FIRESUIT_MAX_HEAT_PROTECTION_TEMPERATURE

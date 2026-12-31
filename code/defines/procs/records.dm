@@ -1,21 +1,21 @@
 /proc/CreateGeneralRecord()
 	var/datum/data/record/G = new /datum/data/record()
-	G.fields["name"] = "New Record"
+	G.fields["name"] = "Новая запись"
 	G.fields["id"] = add_zero(num2hex(rand(1, 1.6777215E7), 6), 6)
-	G.fields["rank"] = "Unassigned"
-	G.fields["real_rank"] = "Unassigned"
+	G.fields["rank"] = "Без должности"
+	G.fields["real_rank"] = "Без должности"
 	G.fields["sex"] = "Male"
-	G.fields["age"] = "Unknown"
-	G.fields["fingerprint"] = "Unknown"
-	G.fields["insurance_account_number"] = "Unknown"
-	G.fields["insurance_type"] = "Unknown"
-	G.fields["p_stat"] = "Active"
-	G.fields["m_stat"] = "Stable"
+	G.fields["age"] = "Неизвестно"
+	G.fields["fingerprint"] = "Неизвестно"
+	G.fields["insurance_account_number"] = "Неизвестно"
+	G.fields["insurance_type"] = "Неизвестно"
+	G.fields["p_stat"] = "Активен"
+	G.fields["m_stat"] = "Стабилен"
 	G.fields["species"] = HUMAN
-	G.fields["home_system"]	= "Unknown"
-	G.fields["citizenship"]	= "Unknown"
-	G.fields["faction"]		= "Unknown"
-	G.fields["religion"]	= "Unknown"
+	G.fields["home_system"]	= "Неизвестно"
+	G.fields["citizenship"]	= "Неизвестно"
+	G.fields["faction"]		= "Неизвестно"
+	G.fields["religion"]	= "Неизвестно"
 	G.fields["photo_f"] = new /icon()
 	G.fields["photo_s"] = new /icon()
 	PDA_Manifest.Cut()
@@ -27,12 +27,12 @@
 	R.fields["name"] = name
 	R.fields["id"] = id
 	R.name = text("Security Record #[id]")
-	R.fields["criminal"] = "None"
-	R.fields["mi_crim"] = "None"
-	R.fields["mi_crim_d"] = "No minor crime convictions."
-	R.fields["ma_crim"] = "None"
-	R.fields["ma_crim_d"] = "No major crime convictions."
-	R.fields["notes"] = "No notes."
+	R.fields["criminal"] = "Нет отметок"
+	R.fields["mi_crim"] = "Нет"
+	R.fields["mi_crim_d"] = "Нет судимостей за мелкие правонарушения."
+	R.fields["ma_crim"] = "Нет"
+	R.fields["ma_crim_d"] = "Нет судимостей за тяжкие преступления."
+	R.fields["notes"] = "Примечаний нет."
 	data_core.security += R
 	return R
 
@@ -63,7 +63,7 @@
 	var/record_name = null
 	for(var/datum/data/record/E in data_core.general)
 		if(E.fields["name"] == target_name)
-			record_name = "[E.fields["name"]] ([E.fields["rank"]]) ID=[E.fields["id"]]"
+			record_name = "[E.fields["name"]] ([SSjob.name_occupations[E.fields["rank"]]?.title_ru || E.fields["rank"]]) ID=[E.fields["id"]]"
 			possible_records[record_name] = E.fields["id"]
 	if(!possible_records.len)
 		return null
@@ -75,14 +75,15 @@
 	else
 		return possible_records[record_name]
 
-/proc/add_record(user, datum/data/record/R, message, name = "Unknown")
+/proc/add_record(user, datum/data/record/R, message, name = "Неизвестно")
 	var/counter = 1
 	while(R.fields[text("com_[]", counter)])
 		counter++
 	if(user)
 		if(ishuman(user))
 			var/mob/living/carbon/human/U = user
-			name = "[U.get_authentification_name()] ([U.get_assignment()])"
+			var/assignment = U.get_assignment()
+			name = "[U.get_authentification_name()] ([SSjob.name_occupations[assignment]?.title_ru || assignment])"
 		if(isrobot(user))
 			var/mob/living/silicon/robot/U = user
 			name = "[U.name] ([U.modtype] [U.braintype])"
@@ -91,8 +92,8 @@
 			name = "[U.name]"
 		if(istype(user, /obj/item/weapon/card/id))
 			var/obj/item/weapon/card/id/U = user
-			name = "[U.registered_name] ([U.assignment])"
-	R.fields[text("com_[counter]")] = text("<b>Made by [name] on [worldtime2text()], [time2text(world.realtime, "DD/MM")]/[game_year]:</b> <BR>[message]")
+			name = "[U.registered_name] ([SSjob.name_occupations[U.assignment]?.title_ru || U.assignment])"
+	R.fields[text("com_[counter]")] = text("<b>Автор — [name], [worldtime2text()], [time2text(world.realtime, "DD/MM")]/[game_year]:</b> <BR>[message]")
 
 /* The function changes the criminal status in the database. Used by securityHUD or machinery
  * Arguments:
@@ -115,8 +116,8 @@
 	if(!S)
 		to_chat(user, "<span class='warning'>Человек с таким именем не найден в базе данных службы безопасности.</span>")
 		return
-	var/criminal_status = input(user, "Укажите новый уголовный статус для этого человека.", "Уголовный статус", S.fields["criminal"]) in list("None", "*Arrest*", "Incarcerated", "Paroled", "Released", "Cancel")
-	if(criminal_status == "Cancel")
+	var/criminal_status = input(user, "Выберите новый уголовный статус.", "Уголовный статус", S.fields["criminal"]) in list("Нет отметок", "*Арестовать*", "Под стражей", "Условно освобождён", "Освобождён", "Отмена")
+	if(!criminal_status || criminal_status == "Отмена")
 		return
 	if(criminal_status == S.fields["criminal"]) //if nothing has changed
 		return
@@ -125,7 +126,7 @@
 		if(user.incapacitated() || ((!user.Adjacent(source) || !isliving(user)) && !issilicon(user)))
 			return
 	S.fields["criminal"] = criminal_status
-	add_record(author, S, "Уголовный статус статус был изменен на <b>[criminal_status]</b><BR><b>Причина:</b> [reason]")
+	add_record(author, S, "Новый уголовный статус — <b>[criminal_status]</b><BR><b>Причина:</b> [reason]")
 	for(var/mob/living/carbon/human/H in global.human_list)
 		if(H.real_name == target_name)
 			H.sec_hud_set_security_status()

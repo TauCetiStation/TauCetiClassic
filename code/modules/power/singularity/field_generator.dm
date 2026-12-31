@@ -23,6 +23,7 @@ field_generator power level display
 
 /obj/machinery/field_generator
 	name = "Field Generator"
+	catalog_name = "Генератор поля"
 	desc = "A large thermal battery that projects a high amount of energy when powered."
 	icon = 'icons/obj/machines/field_generator.dmi'
 	icon_state = "Field_Gen"

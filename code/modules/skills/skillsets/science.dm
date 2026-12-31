@@ -27,7 +27,7 @@
 		/datum/skill/combat_mech = SKILL_LEVEL_NOVICE
 	)
 /datum/skillset/scientist/phoron
-	name = "Phoron Researcher"
+	name = "Исследователь форона"
 	initial_skills = list(
 		/datum/skill/research = SKILL_LEVEL_PRO,
 		/datum/skill/atmospherics = SKILL_LEVEL_PRO,
@@ -50,7 +50,7 @@
 	)
 
 /datum/skillset/roboticist/bio
-	name = "Biomechanical Engineer"
+	name = "Инженер-биомеханик"
 	initial_skills = list(
 		/datum/skill/research = SKILL_LEVEL_PRO,
 		/datum/skill/surgery = SKILL_LEVEL_PRO,
@@ -62,7 +62,7 @@
 	)
 
 /datum/skillset/roboticist/mecha
-	name = "Mechatronic Engineer"
+	name = "Инженер-мехатроник"
 	initial_skills = list(
 		/datum/skill/research = SKILL_LEVEL_PRO,
 		/datum/skill/surgery = SKILL_LEVEL_NOVICE,

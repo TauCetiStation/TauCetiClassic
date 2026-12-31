@@ -6,6 +6,7 @@
 
 /datum/job/captain
 	title = JOB_CAPTAIN
+	title_ru = "Капитан"
 	departments = list(DEP_COMMAND)
 	order = CREW_INTEND_HEADS(1)
 	total_positions = 1

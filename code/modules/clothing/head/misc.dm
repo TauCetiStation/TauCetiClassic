@@ -36,6 +36,7 @@
 
 /obj/item/clothing/head/that
 	name = "top-hat"
+	catalog_name = "Цилиндр"
 	desc = "It's an amish looking hat."
 	icon_state = "tophat"
 	item_state = "that"
@@ -179,6 +180,7 @@
 
 /obj/item/clothing/head/bowler
 	name = "bowler-hat"
+	catalog_name = "Котелок"
 	desc = "Gentleman, elite aboard!"
 	icon_state = "bowler"
 	item_state = "bowler"

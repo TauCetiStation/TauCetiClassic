@@ -1,5 +1,6 @@
 /obj/item/weapon/gun/energy/gun
 	name = "energy gun"
+	catalog_name = "Энергетическое ружьё"
 	desc = "Стандартный энергетический пистолет с двумя режимами работы: оглушающим и летальным."
 	icon_state = "energytac"
 	item_state = null	//so the human update icon uses the icon_state instead.
@@ -34,6 +35,7 @@
 
 /obj/item/weapon/gun/energy/gun/nuclear
 	name = "Advanced Energy Gun"
+	catalog_name = "Усовершенствованное энергетическое ружьё"
 	desc = "Энергетическое оружие с экспериментальным миниатюрным реактором."
 	icon = 'icons/obj/gun.dmi'
 	icon_state = "nucgun"

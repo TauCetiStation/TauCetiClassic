@@ -1,5 +1,6 @@
 /obj/machinery/power/tesla_coil
 	name = "tesla coil"
+	catalog_name = "Катушка Теслы"
 	desc = "For the union!"
 	icon = 'icons/obj/tesla_engine/tesla_coil.dmi'
 	icon_state = "coil"
@@ -53,6 +54,7 @@
 
 /obj/machinery/power/grounding_rod
 	name = "Grounding Rod"
+	catalog_name = "Заземляющий стержень"
 	desc = "Keep an area from being fried from Edison's Bane."
 	icon = 'icons/obj/tesla_engine/tesla_coil.dmi'
 	icon_state = "grounding_rod"

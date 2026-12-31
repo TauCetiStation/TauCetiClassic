@@ -146,6 +146,7 @@ for reference:
 
 /obj/machinery/deployable/barrier
 	name = "deployable barrier"
+	catalog_name = "Раскладной барьер"
 	desc = "A deployable barrier. Swipe your ID card to lock/unlock it."
 	icon = 'icons/obj/objects.dmi'
 	anchored = FALSE

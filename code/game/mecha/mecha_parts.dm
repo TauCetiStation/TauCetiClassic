@@ -342,11 +342,13 @@
 
 /obj/item/weapon/circuitboard/mecha/ripley/peripherals
 	name = "Circuit board (Ripley Peripherals Control module)"
+	catalog_name = "Плата периферии «Рипли»"
 	icon_state = "mcontroller"
 	item_state_world = "mcontroller_w"
 
 /obj/item/weapon/circuitboard/mecha/ripley/main
 	name = "Circuit board (Ripley Central Control module)"
+	catalog_name = "Центральная плата «Рипли»"
 	icon_state = "mainboard"
 	item_state_world = "mainboard_w"
 
@@ -447,11 +449,13 @@
 
 /obj/item/weapon/circuitboard/mecha/odysseus/peripherals
 	name = "Circuit board (Odysseus Peripherals Control module)"
+	catalog_name = "Плата периферии «Одиссея»"
 	icon_state = "mcontroller"
 	item_state_world = "mcontroller_w"
 
 /obj/item/weapon/circuitboard/mecha/odysseus/main
 	name = "Circuit board (Odysseus Central Control module)"
+	catalog_name = "Центральная плата «Одиссея»"
 	icon_state = "mainboard"
 	item_state_world = "mainboard_w"
 

@@ -1,7 +1,7 @@
 // Sell tech levels
 /datum/export/tech
 	cost = 100
-	unit_name = "technology data disk"
+	unit_name = "диск с данными о технологиях"
 	export_types = list(/obj/item/weapon/disk/tech_disk)
 	var/list/techLevels = list()
 

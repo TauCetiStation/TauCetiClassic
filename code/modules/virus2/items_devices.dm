@@ -45,6 +45,7 @@
 
 /obj/item/weapon/virusdish/random
 	name = "virus sample"
+	catalog_name = "Образец вируса"
 
 /obj/item/weapon/virusdish/random/atom_init()
 	. = ..()

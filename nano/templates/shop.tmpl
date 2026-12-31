@@ -1,13 +1,13 @@
 
 	<div class="item">
 		<div class="itemLabelNarrow">
-			 <b>Functions</b>:
+			 <b>Действия</b>:
         </div>
         <div class="itemContent">
-			{{if data.mode != 1}} {{:helper.link('Return', 'arrowreturn-1-w', {'choice' : "Return"}, null, 'fixedLeft')}} {{/if}}
+			{{if data.mode != 1}} {{:helper.link('Назад', 'arrowreturn-1-w', {'choice' : "Return"}, null, 'fixedLeft')}} {{/if}}
 		</div>
 		<div class="itemLabelNarrow">
-			<b>Station Time</b>:
+			<b>Время станции</b>:
 		</div>
 		<div class="itemContent">
 			<span class="average" style="display:flex">{{:data.stationTime}}&emsp;[ {{:data.securityLevel}} ]</span>
@@ -17,10 +17,10 @@
 	{{if data.mode == 1}} <!-- Online Shop -->
 		<center><H2><span class="cargo">ГрузТорг</span></H2> <small><I>Также в КПК!</I></small></center>
 		{{if data.no_cargonauts}}
-			<div class="notice">На смене нет активных грузчиков. Никто не сможет обработать ваш заказ.</div>
+			<div class="notice">На смене нет сотрудников снабжения. Некому обработать ваш заказ.</div>
 		{{/if}}
-		<span class="fxdLft"><b>Баланс кошелька отдела:</b> <span class="good">{{:data.money}}$</span></span>
-		{{:helper.link('<span class="good">Корзина заказов</span>(<span class="bad">'+data.shopping_cart_amount+'</span>)', 'cart', {'choice' : "Shop_Shopping_Cart"}, null, 'floatRight')}}
+		<span class="fxdLft"><b>На счёте отдела:</b> <span class="good">{{:data.money}}</span></span>
+		{{:helper.link('<span class="good">Корзина</span> (<span class="bad">'+data.shopping_cart_amount+'</span>)', 'cart', {'choice' : "Shop_Shopping_Cart"}, null, 'floatRight')}}
 		<div class="item">
 			<table class="shop" style="width: 100%;"><tbody>
 			<tr><th colspan="7" class="cargo" style="padding: 5px; font-size: medium;">Каталог</th></tr>
@@ -37,14 +37,14 @@
 				<tr><td rowspan="2">{{:value.icon}}<br></td>
 				<td><B>Цена: </B><span class="good"><SMALL><I>{{:value.price}}$</I></SMALL></span></td>
 				<td><B>Продавец: </B><SMALL><I>{{:value.seller}}</I></SMALL></td>
-				<td>{{:helper.link('Заказ', 'tag', {'choice' : "Shop_Order", 'order_item' : value.number}, null, 'floatRight')}}</td></tr>
+				<td>{{:helper.link('Заказать', 'tag', {'choice' : "Shop_Order", 'order_item' : value.number}, null, 'floatRight')}}</td></tr>
 				<tr><td colspan="3"><SMALL><I>{{:value.description}}</I></SMALL><br></td></tr>
 			{{/if}}
 		{{empty}}
 			<tr><td><center><H4>Нет новинок</H4></center></td></tr>
         {{/for}}
 		</tbody></table></center>
-		<center><H3><span class="cargo">Заказы и Предложения</span></H3></center>
+		<center><H3><span class="cargo">Заказы и предложения</span></H3></center>
 		{{:helper.link('Добавить новый запрос', 'plusthick', {'choice' : "Shop_Add_Order_or_Offer"}, null, 'fixedLeftWider')}}<br>
 		<div class="item">
 			{{for data.orders_and_offers}}
@@ -61,10 +61,10 @@
 	{{else data.mode == 11}} <!-- Online Shop Item -->
         <center><H2><span class="cargo">ГрузТорг</span></H2> <small><I>Также в КПК!</I></small></center>
 		{{if data.no_cargonauts}}
-			<div class="notice">На смене нет активных грузчиков. Никто не сможет обработать ваш заказ.</div>
+			<div class="notice">На смене нет сотрудников снабжения. Некому обработать ваш заказ.</div>
 		{{/if}}
-		<span class="fxdLft"><b>Баланс кошелька отдела:</b> <span class="good">{{:data.money}}$</span></span>
-		{{:helper.link('<span class="good">Корзина заказов</span>(<span class="bad">'+data.shopping_cart_amount+'</span>)', 'cart', {'choice' : "Shop_Shopping_Cart"}, null, 'floatRight')}}
+		<span class="fxdLft"><b>На счёте отдела:</b> <span class="good">{{:data.money}}</span></span>
+		{{:helper.link('<span class="good">Корзина</span> (<span class="bad">'+data.shopping_cart_amount+'</span>)', 'cart', {'choice' : "Shop_Shopping_Cart"}, null, 'floatRight')}}
 		<div class="item">
 			<table class="shop" style="width: 100%;"><tbody>
 			<tr><th colspan="7" class="cargo" style="padding: 5px; font-size: medium;">Каталог</th></tr>
@@ -87,10 +87,10 @@
 				<tr><td rowspan="2">{{:value.icon}}<br></td>
 				<td><B>Цена: </B><span class="good"><SMALL><I>{{:value.price}}$</I></SMALL></span></td>
 				<td><B>Продавец: </B><SMALL><I>{{:value.seller}}</I></SMALL></td>
-				<td>{{:helper.link('Заказ', 'tag', {'choice' : "Shop_Order", 'order_item' : value.number}, null, 'floatRight')}}</td></tr>
+				<td>{{:helper.link('Заказать', 'tag', {'choice' : "Shop_Order", 'order_item' : value.number}, null, 'floatRight')}}</td></tr>
 				<tr><td colspan="3"><SMALL><I>{{:value.description}}</I></SMALL><br></td></tr>
 		{{empty}}
-			<tr><td><center><H4>Нет предметов в наличии</H4></center></td></tr>
+			<tr><td><center><H4>Нет товаров в наличии</H4></center></td></tr>
         {{/for}}
 		</tbody></table></center>
 		<center><table class="shop" style="width: 100%;"><tbody>
@@ -100,25 +100,25 @@
 	{{else data.mode == 12}} <!-- Online Shop Cart -->
         <center><H2><span class="cargo">ГрузТорг</span></H2> <small><I>Также в КПК!</I></small></center>
 		{{if data.no_cargonauts}}
-			<div class="notice">На смене нет активных грузчиков. Никто не сможет обработать ваш заказ.</div>
+			<div class="notice">На смене нет сотрудников снабжения. Некому обработать ваш заказ.</div>
 		{{/if}}
-		<span class="fxdLft"><b>Баланс кошелька отдела:</b> <span class="good">{{:data.money}}$</span></span>
-		{{:helper.link('<span class="good">Корзина заказов</span>(<span class="bad">'+data.shopping_cart_amount+'</span>)', 'cart', {'choice' : "Shop_Shopping_Cart"}, null, 'floatRight')}}
+		<span class="fxdLft"><b>На счёте отдела:</b> <span class="good">{{:data.money}}</span></span>
+		{{:helper.link('<span class="good">Корзина</span> (<span class="bad">'+data.shopping_cart_amount+'</span>)', 'cart', {'choice' : "Shop_Shopping_Cart"}, null, 'floatRight')}}
 		<center><table class="shop" style="width: 100%;"><tbody>
-		<tr><th colspan="5" class="cargo" style="padding: 5px; font-size: medium;">Корзина заказов:</th></tr>
+		<tr><th colspan="5" class="cargo" style="padding: 5px; font-size: medium;">Корзина</th></tr>
 		{{for data.shopping_cart}}
 			{{if !value.delivered}}
 				<tr><th colspan="5" class="cargo">{{:value.name}}  №{{:value.number}}</th></tr>
 				<tr><td rowspan="2">{{:value.icon}}<br></td>
 				<td><B>Цена: </B><span class="good"><SMALL><I>{{:value.price}}$</I></SMALL></span></td>
 				<td><B>Продавец: </B><SMALL><I>{{:value.seller}}</I></SMALL></td>
-                <td><B>Локация: </B>{{:value.area}}</td>
-				<td>{{:helper.link('Доставлено', 'check', {'choice' : "Shop_Mark_As_Delivered", 'delivered_item' : value.number}, null, 'floatRight')}}</td></tr>
+                <td><B>Где находится: </B>{{:value.area}}</td>
+				<td>{{:helper.link('Подтвердить доставку', 'check', {'choice' : "Shop_Mark_As_Delivered", 'delivered_item' : value.number}, null, 'floatRight')}}</td></tr>
 				<tr><td colspan="4"><SMALL><I>{{:value.description}}</I></SMALL><br></td></tr>
 
 			{{/if}}
 		{{empty}}
-			<tr><td><center><H4>Нет предметов в корзине</H4></center></td></tr>
+			<tr><td><center><H4>Корзина пуста</H4></center></td></tr>
         {{/for}}
 		</tbody></table></center>
     {{/if}}

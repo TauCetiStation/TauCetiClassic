@@ -191,6 +191,7 @@
 
 /obj/item/weapon/packageWrap
 	name = "package wrapper"
+	catalog_name = "Упаковочная бумага"
 	cases = list("упаковочная бумага", "упаковочной бумаги", "упаковочной бумаге", "упаковочную бумагу", "упаковочной бумагой", "упаковочной бумаге")
 	icon = 'icons/obj/items.dmi'
 	icon_state = "deliveryPaper"
@@ -303,6 +304,7 @@
 
 /obj/item/weapon/packageWrap/present
 	name = "holiday package wrapper"
+	catalog_name = "Подарочная бумага"
 	cases = list("подарочная бумага", "подарочной бумаги", "подарочной бумаге", "подарочную бумагу", "подарочной бумагой", "подарочной бумаге")
 	icon_state = "wrap_paper"
 
@@ -311,6 +313,7 @@
 
 /obj/item/device/tagger
 	name = "tagger"
+	catalog_name = "Маркиратор посылок"
 	desc = "Используется для наклейки меток, ценников и бирок."
 	icon = 'icons/obj/bureaucracy.dmi'
 	icon_state = "labeler_shop"

@@ -10,7 +10,7 @@
 		H.equip_or_collect(new /obj/item/toy/balloon/arrest(H), SLOT_IN_BACKPACK)
 
 /datum/outfit/job/assistant/lawyer
-	name = OUTFIT_JOB_NAME("Lawyer")
+	name = OUTFIT_JOB_NAME("Юрист")
 
 	uniform = /obj/item/clothing/under/lawyer/bluesuit
 	suit = /obj/item/clothing/suit/storage/lawyer/bluejacket
@@ -19,7 +19,7 @@
 	l_hand = /obj/item/weapon/storage/briefcase
 
 /datum/outfit/job/assistant/private_eye
-	name = OUTFIT_JOB_NAME("Private Eye")
+	name = OUTFIT_JOB_NAME("Частный детектив")
 
 	uniform = /obj/item/clothing/under/color/black
 	shoes = /obj/item/clothing/shoes/boots
@@ -27,7 +27,7 @@
 	l_pocket = /obj/item/weapon/lighter/zippo
 
 /datum/outfit/job/assistant/journalist
-	name = OUTFIT_JOB_NAME("Journalist")
+	name = OUTFIT_JOB_NAME("Журналист")
 
 	uniform = /obj/item/clothing/under/lawyer/red
 	shoes = /obj/item/clothing/shoes/black
@@ -37,25 +37,25 @@
 	backpack_contents = list(/obj/item/device/camera)
 
 /datum/outfit/job/assistant/test_subject
-	name = OUTFIT_JOB_NAME("Test Subject")
+	name = OUTFIT_JOB_NAME("Подопытный")
 
 	uniform = /obj/item/clothing/under/test_subject
 	shoes = /obj/item/clothing/shoes/black
 
 /datum/outfit/job/assistant/waiter
-	name = OUTFIT_JOB_NAME("Waiter")
+	name = OUTFIT_JOB_NAME("Официант")
 
 	uniform = /obj/item/clothing/under/waiter
 	shoes = /obj/item/clothing/shoes/black
 
 /datum/outfit/job/assistant/vice_officer
-	name = OUTFIT_JOB_NAME("Vice Officer")
+	name = OUTFIT_JOB_NAME("Офицер полиции нравов")
 
 	uniform = /obj/item/clothing/under/rank/vice
 	shoes = /obj/item/clothing/shoes/black
 
 /datum/outfit/job/assistant/paranormal_investigator
-	name = OUTFIT_JOB_NAME("Paranormal Investigator")
+	name = OUTFIT_JOB_NAME("Исследователь паранормальных явлений")
 
 	uniform = /obj/item/clothing/under/indiana
 	shoes = /obj/item/clothing/shoes/brown

@@ -1,5 +1,6 @@
 /obj/item/device/assembly/timer
 	name = "timer"
+	catalog_name = "Таймер"
 	desc = "Used to time things. Works well with contraptions which has to count down. Tick tock."
 	icon_state = "timer"
 	m_amt = 500

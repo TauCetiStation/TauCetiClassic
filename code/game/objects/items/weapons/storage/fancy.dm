@@ -75,6 +75,7 @@
 	icon_state = "eggbox"
 	icon_type = "egg"
 	name = "egg box"
+	catalog_name = "Коробка яиц"
 	storage_slots = 12
 	can_hold = list(/obj/item/weapon/reagent_containers/food/snacks/egg)
 
@@ -203,6 +204,7 @@
 
 /obj/item/weapon/storage/fancy/crayons
 	name = "box of crayons"
+	catalog_name = "Коробка мелков"
 	desc = "A box of crayons for all your rune drawing needs."
 	icon = 'icons/obj/crayons.dmi'
 	icon_state = "crayonbox_preview"
@@ -347,6 +349,7 @@
 
 /obj/item/weapon/storage/fancy/cigarettes/dromedaryco
 	name = "DromedaryCo packet"
+	catalog_name = "Пачка сигарет DromedaryCo"
 	desc = "A packet of six imported DromedaryCo cancer sticks. A label on the packaging reads, \"Wouldn't a slow death make a change?\""
 	icon_state = "Dpacket"
 	item_state = "Dpacket"

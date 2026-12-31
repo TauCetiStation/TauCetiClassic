@@ -1,5 +1,6 @@
 /obj/item/weapon/clipboard
 	name = "Clipboard"
+	catalog_name = "Планшет для бумаг"
 	icon = 'icons/obj/bureaucracy.dmi'
 	hitsound = list('sound/items/misc/folder-slap.ogg')
 	icon_state = "clipboard"

@@ -202,6 +202,7 @@
 ADD_TO_GLOBAL_LIST(/obj/structure/reagent_dispensers/watertank, watertank_list)
 /obj/structure/reagent_dispensers/watertank
 	name = "watertank"
+	catalog_name = "Бак с водой"
 	desc = "A watertank."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "watertank"
@@ -215,6 +216,7 @@ ADD_TO_GLOBAL_LIST(/obj/structure/reagent_dispensers/watertank, watertank_list)
 
 /obj/structure/reagent_dispensers/aqueous_foam_tank
 	name = "AFFF tank"
+	catalog_name = "Бак с противопожарной пеной AFFF"
 	desc = "A tank containing Aqueous Film Forming Foam(AFFF)."
 	icon_state = "affftank"
 
@@ -229,6 +231,7 @@ ADD_TO_GLOBAL_LIST(/obj/structure/reagent_dispensers/watertank, watertank_list)
 ADD_TO_GLOBAL_LIST(/obj/structure/reagent_dispensers/fueltank, fueltank_list)
 /obj/structure/reagent_dispensers/fueltank
 	name = "fueltank"
+	catalog_name = "Бак с топливом"
 	desc = "A fueltank."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "weldtank"
@@ -360,6 +363,7 @@ ADD_TO_GLOBAL_LIST(/obj/structure/reagent_dispensers/fueltank, fueltank_list)
 
 /obj/structure/reagent_dispensers/kvasstank
 	name = "KBAC"
+	catalog_name = "Бочка кваса"
 	desc = "A cool refreshing drink with a taste of socialism."
 	icon = 'icons/obj/objects.dmi'
 	icon_state = "kvasstank"

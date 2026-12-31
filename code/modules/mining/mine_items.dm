@@ -153,6 +153,7 @@ var/global/mining_shuttle_location = 0 // 0 = station 13, 1 = mining station
 /******************************Lantern*******************************/
 /obj/item/device/flashlight/lantern
 	name = "lantern"
+	catalog_name = "Фонарь"
 	icon_state = "lantern"
 	item_state = "lantern"
 	desc = "A mining lantern."
@@ -420,6 +421,7 @@ var/global/mining_shuttle_location = 0 // 0 = station 13, 1 = mining station
 
 /obj/item/weapon/pickaxe/drill/jackhammer
 	name = "sonic jackhammer"
+	catalog_name = "Звуковой отбойный молоток"
 	icon_state = "jackhammer"
 	item_state = "jackhammer"
 	toolspeed = 0.8 // Drills 3 tiles in front of user
@@ -457,6 +459,7 @@ var/global/mining_shuttle_location = 0 // 0 = station 13, 1 = mining station
 /*****************************Explosives********************************/
 /obj/item/weapon/mining_charge
 	name = "mining explosives"
+	catalog_name = "Шахтёрская взрывчатка"
 	cases = list("шахтерская взрывчатка","шахтерской взрывчатки","шахтерской взрывчатке","шахтерскую взрывчатку","шахтерской взрывчаткой","шахтерской взрывчатке")
 	desc = "Применяется для шахтерских взрывных работ. Используя её, не забывайте о технике безопасности"
 	gender = PLURAL
@@ -684,6 +687,7 @@ var/global/mining_shuttle_location = 0 // 0 = station 13, 1 = mining station
 
 /obj/item/weapon/gun/energy/laser/cutter
 	name = "plasma cutter"
+	catalog_name = "Плазменный резак"
 	icon_state = "plasmacutter"
 	item_state = "plasmacutter"
 	force = 15

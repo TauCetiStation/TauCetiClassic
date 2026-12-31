@@ -175,6 +175,7 @@
 
 /obj/item/ammo_box/magazine/glock
 	name = "magazine (9mm)"
+	catalog_name = "Магазин 9 мм"
 	cases = list("магазин (9мм)", "магазина (9мм)", "магазину (9мм)", "магазин (9мм)", "магазином (9 мм)", "магазине (9мм)")
 	icon_state = "glock_mag"
 	origin_tech = "combat=2"
@@ -186,6 +187,7 @@
 
 /obj/item/ammo_box/magazine/glock/rubber
 	name = "magazine (9mm rubber)"
+	catalog_name = "Магазин 9 мм с резиновыми пулями"
 	cases = list("магазин (Резина 9мм)", "магазина (Резина 9мм)", "магазину (Резина 9мм)", "магазин (Резина 9мм)", "магазином (Резина 9мм)", "магазине (Резина 9мм)")
 	icon_state = "glock_mag_rubber"
 	ammo_type = /obj/item/ammo_casing/c9mmr
@@ -356,6 +358,7 @@
 
 /obj/item/ammo_box/magazine/l13
 	name = "magazine (.38 rubber)"
+	catalog_name = "Магазин .38 с резиновыми пулями"
 	cases = list("магазин (.38 Резина)", "магазина (.38 Резина)", "магазину (.38 Резина)", "магазин (.38 Резина)", "магазином (.38 Резина)", "магазине (.38 Резина)")
 	icon_state = "l13_mag_rubber"
 	origin_tech = "combat=1"
@@ -367,6 +370,7 @@
 
 /obj/item/ammo_box/magazine/l13/lethal
 	name = "magazine (.38)"
+	catalog_name = "Магазин .38"
 	cases = list("магазин (.38)", "магазина (.38)", "магазину (.38)", "магазин (.38)", "магазином (.38)", "магазине (.38)")
 	origin_tech = "combat=2"
 	icon_state = "l13_mag"

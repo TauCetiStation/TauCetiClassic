@@ -29,20 +29,20 @@ export const CardPay = (props, context) => {
     let numtext = numbers.toString();
     switch (mode) {
       case 'Mode_EnterPin':
-        result_text += 'PIN:' + (numbers ? numtext : '-');
+        result_text += 'ПИН:' + (numbers ? numtext : '-');
         for (let excess = 1; excess <= 4 - numtext.length; excess++) {
           result_text += '-';
         }
         break;
       case 'Mode_Account':
-        result_text += 'N°' + (numbers ? numtext : '-');
+        result_text += '№' + (numbers ? numtext : '-');
         for (let excess = 1; excess <= 6 - numtext.length; excess++) {
           result_text += '-';
         }
         break;
       case 'Mode_Refund':
       case 'Mode_Pay':
-        result_text += 'N°' + (numbers ? numtext : '-');
+        result_text += '№' + (numbers ? numtext : '-');
         for (let excess = 1; excess <= 6 - numtext.length; excess++) {
           result_text += '-';
         }
@@ -113,7 +113,7 @@ export const CardPay = (props, context) => {
           textColor="#333344"
           fontSize={0.85}
           bold={1}>
-          сброс
+          Сброс
           <Button
             position="absolute"
             top="15px"

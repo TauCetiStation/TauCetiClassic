@@ -1,6 +1,8 @@
 /obj/machinery/computer/camera_advanced
 	name = "advanced camera console"
-	desc = "Used to access the various cameras on the station."
+	cases = list("усовершенствованная консоль видеонаблюдения", "усовершенствованной консоли видеонаблюдения", "усовершенствованной консоли видеонаблюдения", "усовершенствованную консоль видеонаблюдения", "усовершенствованной консолью видеонаблюдения", "усовершенствованной консоли видеонаблюдения")
+	gender = FEMALE
+	desc = "Позволяет осматривать станцию через сеть камер наблюдения."
 	icon_state = "cameras"
 
 	circuit = /obj/item/weapon/circuitboard/camera_advanced
@@ -88,7 +90,7 @@
 		var/camera_location
 		var/turf/myturf = get_turf(src)
 		if(z_lock.len && !(myturf.z in z_lock))
-			to_chat(user, "<span class='warning'>ERROR: system unable to access local camera network.</span>")
+			to_chat(user, "<span class='warning'>Ошибка доступа к местной сети камер.</span>")
 		else
 			camera_location = myturf
 
@@ -105,7 +107,7 @@
 
 /obj/machinery/computer/camera_advanced/attack_hand(mob/user)
 	if(current_user)
-		to_chat(user, "<span class='warning'>The console is already in use!</span>")
+		to_chat(user, "<span class='warning'>Консоль уже занята!</span>")
 		return
 	..()
 
@@ -173,7 +175,7 @@
 	..()
 
 /datum/action/camera_off
-	name = "End Camera View"
+	name = "Завершить просмотр"
 	button_icon = 'icons/hud/actions.dmi'
 	button_icon_state = "camera_off"
 	action_type = AB_INNATE
@@ -187,7 +189,7 @@
 	console.remove_eye_control(owner)
 
 /datum/action/camera_jump
-	name = "Jump To Camera"
+	name = "Перейти к камере"
 	button_icon = 'icons/hud/actions.dmi'
 	button_icon_state = "camera_jump"
 	action_type = AB_INNATE
@@ -214,9 +216,10 @@
 		if (length(netcam.network & origin.networks))
 			if (remote_eye.allowed_area_type != null && !istype(get_area(netcam), remote_eye.allowed_area_type))
 				continue
-			T["[netcam.c_tag][netcam.can_use() ? null : " (Deactivated)"]"] = netcam
+			var/label = netcam.c_tag_ru ? "[netcam.c_tag_ru] ([netcam.c_tag])" : netcam.c_tag
+			T["[label][netcam.can_use() ? null : " (отключена)"]"] = netcam
 
-	var/camera = input("Choose which camera you want to view", "Cameras") as null|anything in T
+	var/camera = input("Выберите камеру для просмотра", "Камеры") as null|anything in T
 	var/obj/machinery/camera/final = T[camera]
 	if(final)
 		remote_eye.setLoc(get_turf(final))

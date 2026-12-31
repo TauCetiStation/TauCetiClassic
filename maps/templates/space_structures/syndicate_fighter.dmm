@@ -92,6 +92,7 @@
 "k" = (
 /obj/machinery/camera/emp_proof{
 	c_tag = "Front";
+	c_tag_ru = "Передняя часть";
 	dir = 4;
 	name = "military-grade camera";
 	network = list("shiv");

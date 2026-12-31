@@ -12,6 +12,8 @@
 	integrity_failure = 0.2
 	var/list/network = list("SS13")
 	var/c_tag = null
+	/// Optional display label. Never used for camera lookups.
+	var/c_tag_ru
 	var/c_tag_order = 999
 	var/status = 1
 	anchored = TRUE

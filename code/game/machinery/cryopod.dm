@@ -345,7 +345,7 @@ var/global/list/frozen_items = list()
 	to_chat(M, "<span class='notice'><b>If you ghost, log out or close your client now, your character will shortly be permanently removed from the round.</b></span>")
 	occupant = M
 	time_entered = world.time
-	set_med_status("*SSD*")
+	set_med_status("*ССД*")
 	update_icon()
 
 /obj/machinery/cryopod/proc/set_med_status(mes)
@@ -425,7 +425,7 @@ var/global/list/frozen_items = list()
 		add_fingerprint(user)
 
 /obj/machinery/cryopod/proc/go_out()
-	set_med_status("Active")
+	set_med_status("Активен")
 	open_machine()
 
 //Attacks/effects.

@@ -282,6 +282,7 @@
 
 /obj/item/device/radio/headset/headset_cargo
 	name = "supply radio headset"
+	catalog_name = "Гарнитура отдела снабжения"
 	desc = "A headset used by the QM and his slaves. To access the supply channel, use :u."
 	icon_state = "cargo_headset"
 	ks2type = /obj/item/device/encryptionkey/headset_cargo

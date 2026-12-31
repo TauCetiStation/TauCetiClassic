@@ -33,6 +33,7 @@
 
 /obj/machinery/power/supermatter
 	name = "Supermatter"
+	catalog_name = "Ядро суперматерии"
 	desc = "A strangely translucent and iridescent crystal. <span class='warning'>You get headaches just from looking at it.</span>"
 	icon = 'icons/obj/supermatter.dmi'
 	icon_state = "darkmatter"

@@ -6,6 +6,8 @@
 
 /obj/item/device/cardpay
 	name = "Card pay device"
+	cases = list("платёжный терминал", "платёжного терминала", "платёжному терминалу", "платёжный терминал", "платёжным терминалом", "платёжном терминале")
+	gender = MALE
 	desc = "Совершайте покупки простым движением карты."
 	icon = 'icons/obj/device.dmi'
 	icon_state = "card-pay-idle"
@@ -61,7 +63,7 @@
 				set_account()
 
 	else if(istype(I, /obj/item/device/pda) && I.GetID())
-		visible_message("<span class='info'>[usr] прикладывает кпк к терминалу.</span>")
+		visible_message("<span class='info'>[usr] прикладывает КПК к терминалу.</span>")
 		user.SetNextMove(CLICK_CD_INTERACT)
 		var/obj/item/weapon/card/id/Card = I.GetID()
 		switch(mode)
@@ -108,7 +110,7 @@
 /obj/item/device/cardpay/tgui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "CardPay", "Терминал")
+		ui = new(user, src, "CardPay", C_CASE(src, NOMINATIVE_CASE))
 		ui.open()
 
 /obj/item/device/cardpay/tgui_data(mob/user)
@@ -187,14 +189,14 @@
 				pay_amount = 0
 				update_holoprice(clear = TRUE)
 				changemode(CARDPAY_IDLEMODE)
-				visible_message("[bicon(src)] [name] <span class='warning'>Отмена транзакции.</span>")
+				visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Отмена транзакции.</span>")
 				playsound(src, 'sound/machines/quite_beep.ogg', VOL_EFFECTS_MASTER)
 				flick("[basic_icon_state]-error", src)
 
 		if(CARDPAY_ACCOUNTMODE)
 			if(!display_numbers)
 				changemode(CARDPAY_IDLEMODE)
-				visible_message("[bicon(src)] [name] <span class='warning'>Отмена ввода счёта.</span>")
+				visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Отмена ввода счёта.</span>")
 				playsound(src, 'sound/machines/quite_beep.ogg', VOL_EFFECTS_MASTER)
 				flick("[basic_icon_state]-error", src)
 
@@ -202,7 +204,7 @@
 			if(!display_numbers)
 				update_holoprice(clear = TRUE)
 				changemode(CARDPAY_IDLEMODE)
-				visible_message("[bicon(src)] [name] <span class='warning'>Отмена ввода пинкода.</span>")
+				visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Отмена ввода ПИН-кода.</span>")
 				playsound(src, 'sound/machines/quite_beep.ogg', VOL_EFFECTS_MASTER)
 				flick("[basic_icon_state]-error", src)
 
@@ -214,12 +216,12 @@
 			if(!display_numbers)
 				return
 			if(!linked_account)
-				visible_message("[bicon(src)] [name] <span class='warning'>Нет подключённого счёта.</span>")
+				visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Нет подключённого счёта.</span>")
 				flick("[basic_icon_state]-error", src)
 				return
 			var/datum/money_account/Acc = get_account(linked_account)
 			if(!Acc || Acc.suspended)
-				visible_message("[bicon(src)] [name] <span class='warning'>Подключённый счёт заблокирован.</span>")
+				visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Подключённый счёт заблокирован.</span>")
 				flick("[basic_icon_state]-error", src)
 				return
 			pay_amount = display_numbers
@@ -243,12 +245,12 @@
 				if(CARDPAY_PAYMODE)
 					var/datum/money_account/Acc = get_account(ram_account)
 					if(!Acc || Acc.suspended)
-						visible_message("[bicon(src)] [name] <span class='warning'>Счёта не существует.</span>")
+						visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Счёта не существует.</span>")
 						flick("[basic_icon_state]-error", src)
 						return
 					Acc = attempt_account_access(ram_account, display_numbers, 2)
 					if(!Acc)
-						visible_message("[bicon(src)] [name] <span class='warning'>Невозможно оплатить с этого счёта.</span>")
+						visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Невозможно оплатить с этого счёта.</span>")
 						flick("[basic_icon_state]-error", src)
 						return
 					make_transaction(Acc, pay_amount)
@@ -256,7 +258,7 @@
 				if(CARDPAY_ACCOUNTMODE)
 					var/datum/money_account/Acc = get_account(linked_account)
 					if(!Acc || Acc.suspended)
-						visible_message("[bicon(src)] [name] <span class='warning'>Счёта не существует.</span>")
+						visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Счёта не существует.</span>")
 						flick("[basic_icon_state]-error", src)
 						linked_account = 0
 						reset_anything()
@@ -265,7 +267,7 @@
 						linked_account = 0
 						changemode(CARDPAY_ACCOUNTMODE)
 					else
-						visible_message("[bicon(src)] [name] <span class='warning'>Неверный пинкод.</span>")
+						visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Неверный ПИН-код.</span>")
 						flick("[basic_icon_state]-error", src)
 
 				else
@@ -275,11 +277,11 @@
 /obj/item/device/cardpay/proc/set_account()
 	var/datum/money_account/Acc = get_account(display_numbers)
 	if(!Acc || Acc.suspended)
-		visible_message("[bicon(src)] [name] <span class='warning'>Счёта не существует.</span>")
+		visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Счёта не существует.</span>")
 		flick("[basic_icon_state]-error", src)
 		return
 	linked_account = display_numbers
-	visible_message("[bicon(src)] [name] <span class='notice'>Счёт подключён.</span>")
+	visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='notice'>Счёт подключён.</span>")
 	flick("[basic_icon_state]-complete", src)
 	playsound(src, 'sound/machines/chime.ogg', VOL_EFFECTS_MASTER)
 	changemode(CARDPAY_IDLEMODE)
@@ -287,7 +289,7 @@
 /obj/item/device/cardpay/proc/pay_with_account()
 	var/datum/money_account/Acc = get_account(display_numbers)
 	if(!Acc || Acc.suspended)
-		visible_message("[bicon(src)] [name] <span class='warning'>Счёт заблокирован.</span>")
+		visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Счёт заблокирован.</span>")
 		flick("[basic_icon_state]-error", src)
 		return
 
@@ -310,7 +312,7 @@
 				return
 			var/datum/money_account/Acc = get_account(linked_account)
 			if(!Acc || Acc.suspended)
-				visible_message("[bicon(src)] [name] <span class='warning'>Подключённого счёта не существует. Введите новый счёт.</span>")
+				visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Подключённого счёта не существует. Введите новый счёт.</span>")
 				linked_account = 0
 				return
 			if(Acc.security_level > 0)
@@ -349,18 +351,18 @@
 
 /obj/item/device/cardpay/proc/make_transaction(datum/money_account/Acc, amount)
 	if(amount > Acc.money)
-		visible_message("[bicon(src)] [name] <span class='warning'>Недостаточно средств!</span>")
+		visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Недостаточно средств!</span>")
 		flick("[basic_icon_state]-error", src)
 		return
 
 	icon_state = "[basic_icon_state]-idle"
-	visible_message("[bicon(src)] [name] <span class='notice'>Оплата прошла успешно.</span>")
+	visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='notice'>Оплата прошла успешно.</span>")
 	flick("[basic_icon_state]-complete", src)
 	playsound(src, 'sound/machines/quite_beep.ogg', VOL_EFFECTS_MASTER)
 
 	var/datum/money_account/D = get_account(linked_account)
-	charge_to_account(Acc.account_number, "Терминал оплаты [D.owner_name] ([D.account_number])", "Оплата", src.name, -amount)
-	charge_to_account(linked_account, "Терминал оплаты [D.owner_name] ([D.account_number])", "Прибыль", src.name, amount)
+	charge_to_account(Acc.account_number, "Терминал оплаты [D.owner_name] ([D.account_number])", "Оплата", C_CASE(src, NOMINATIVE_CASE), -amount)
+	charge_to_account(linked_account, "Терминал оплаты [D.owner_name] ([D.account_number])", "Прибыль", C_CASE(src, NOMINATIVE_CASE), amount)
 
 	if(reset)
 		pay_amount = 0
@@ -372,17 +374,17 @@
 /obj/item/device/cardpay/proc/make_refund(datum/money_account/Acc, amount)
 	var/datum/money_account/D = get_account(linked_account)
 	if(amount > D.money)
-		visible_message("[bicon(src)] [name] <span class='warning'>Недостаточно средств!</span>")
+		visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Недостаточно средств!</span>")
 		flick("[basic_icon_state]-error", src)
 		return
 
 	icon_state = "[basic_icon_state]-idle"
-	visible_message("[bicon(src)] [name] <span class='notice'>Возврат средств прошёл успешно.</span>")
+	visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='notice'>Возврат средств прошёл успешно.</span>")
 	flick("[basic_icon_state]-complete", src)
 	playsound(src, 'sound/machines/quite_beep.ogg', VOL_EFFECTS_MASTER)
 
-	charge_to_account(Acc.account_number, "Терминал оплаты [D.owner_name] ([D.account_number])", "Возврат", src.name, amount)
-	charge_to_account(linked_account, "Терминал оплаты [D.owner_name] ([D.account_number])", "Возврат", src.name, -amount)
+	charge_to_account(Acc.account_number, "Терминал оплаты [D.owner_name] ([D.account_number])", "Возврат", C_CASE(src, NOMINATIVE_CASE), amount)
+	charge_to_account(linked_account, "Терминал оплаты [D.owner_name] ([D.account_number])", "Возврат", C_CASE(src, NOMINATIVE_CASE), -amount)
 
 	if(reset)
 		pay_amount = 0
@@ -409,7 +411,9 @@
 
 /obj/item/device/cardpay/casino
 	name = "caps dealer"
-	desc = "Обменник денег на фишки и наоборот."
+	catalog_name = "Терминал обмена фишек"
+	cases = list("обменник фишек", "обменника фишек", "обменнику фишек", "обменник фишек", "обменником фишек", "обменнике фишек")
+	desc = "Обменивает кредиты на фишки казино и обратно."
 
 	icon = 'icons/obj/casino.dmi'
 	icon_state = "caps_dealer-idle"
@@ -451,18 +455,18 @@
 
 /obj/item/device/cardpay/casino/make_transaction(datum/money_account/Acc, amount)
 	if(amount > Acc.money)
-		visible_message("[bicon(src)] [name] <span class='warning'>Недостаточно средств!</span>")
+		visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='warning'>Недостаточно средств!</span>")
 		flick("[basic_icon_state]-error", src)
 		return
 
 	icon_state = "[basic_icon_state]-idle"
-	visible_message("[bicon(src)] [name] <span class='notice'>Оплата прошла успешно.</span>")
+	visible_message("[bicon(src)] [C_CASE(src, NOMINATIVE_CASE)] <span class='notice'>Оплата прошла успешно.</span>")
 	flick("[basic_icon_state]-complete", src)
 	playsound(src, 'sound/machines/quite_beep.ogg', VOL_EFFECTS_MASTER)
 
 	var/datum/money_account/D = get_account(linked_account)
-	charge_to_account(Acc.account_number, "Обменник фишек [D.owner_name] ([D.account_number])", "Оплата", src.name, -amount)
-	charge_to_account(linked_account, "Обменник фишек [D.owner_name] ([D.account_number])", "Прибыль", src.name, amount)
+	charge_to_account(Acc.account_number, "Обменник фишек [D.owner_name] ([D.account_number])", "Оплата", C_CASE(src, NOMINATIVE_CASE), -amount)
+	charge_to_account(linked_account, "Обменник фишек [D.owner_name] ([D.account_number])", "Прибыль", C_CASE(src, NOMINATIVE_CASE), amount)
 
 	new /obj/item/toy/caps(get_turf(src), amount)
 

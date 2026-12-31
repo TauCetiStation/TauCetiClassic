@@ -78,6 +78,7 @@ ADD_TO_GLOBAL_LIST(/obj/structure/particle_accelerator, particle_accelerator_lis
 
 /obj/structure/particle_accelerator/end_cap
 	name = "Alpha Particle Generation Array"
+	catalog_name = "Генератор альфа-частиц"
 	desc_holder = "This is where Alpha particles are generated from \[REDACTED\]"
 	icon_state = "end_cap"
 	reference = "end_cap"

@@ -151,7 +151,7 @@ var/global/list/list/landmarks_list = list() // assoc list of all landmarks crea
 	icon_state = "Assistant"
 
 /obj/effect/landmark/start/assistant/waiter
-	name = "Waiter"
+	name = "Официант"
 
 //Civilians
 /obj/effect/landmark/start/captain

@@ -1,6 +1,7 @@
 //Shiba-Inu!
 /mob/living/simple_animal/shiba
 	name = "Shiba Inu"
+	catalog_name = "Сиба-ину"
 	real_name = "shiba inu"
 	desc = "Это маленькая, подвижная, симпатичная собачка."
 	icon_state = "shiba"

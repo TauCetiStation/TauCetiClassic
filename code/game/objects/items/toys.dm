@@ -126,6 +126,7 @@
  */
 /obj/item/toy/spinningtoy
 	name = "Gravitational Singularity"
+	catalog_name = "Игрушечная сингулярность"
 	desc = "A gravitational singularity."
 	icon = 'icons/obj/singularity.dmi'
 	icon_state = "singularity_s11"
@@ -359,6 +360,7 @@
 
 /obj/item/toy/crossbow
 	name = "foam dart crossbow"
+	catalog_name = "Игрушечный арбалет"
 	desc = "Оружие, любимое многими гиперактивными детьми. Возрастной рейтинг 8+."
 	icon = 'icons/obj/gun.dmi'
 	icon_state = "crossbow"
@@ -470,6 +472,7 @@
  */
 /obj/item/toy/sword
 	name = "toy sword"
+	catalog_name = "Игрушечный меч"
 	desc = "A cheap, plastic replica of an energy sword. Realistic sounds! Ages 8 and up."
 	icon = 'icons/obj/weapons.dmi'
 	icon_state = "sword0"
@@ -557,6 +560,7 @@
 
 /obj/item/toy/dualsword
 	name = "double-bladed energy sword"
+	catalog_name = "Игрушечный двуклинковый энергомеч"
 	desc = "Handle with care."
 	icon = 'icons/obj/weapons.dmi'
 	icon_state = "dualsaber0"
@@ -834,6 +838,7 @@
 
 /obj/item/toy/katana
 	name = "replica katana"
+	catalog_name = "Копия катаны"
 	desc = "Woefully underpowered in D20."
 	icon = 'icons/obj/weapons.dmi'
 	icon_state = "katana"
@@ -1091,6 +1096,7 @@ Owl & Griffin toys
 */
 /obj/item/toy/owl
 	name = "owl action figure"
+	catalog_name = "Фигурка совы"
 	desc = "An action figure modeled after 'The Owl', defender of justice."
 	icon = 'icons/obj/toy.dmi'
 	icon_state = "owlprize"
@@ -1110,6 +1116,7 @@ Owl & Griffin toys
 
 /obj/item/toy/griffin
 	name = "griffin action figure"
+	catalog_name = "Фигурка грифона"
 	desc = "An action figure modeled after 'The Griffin', criminal mastermind."
 	icon = 'icons/obj/toy.dmi'
 	icon_state = "griffinprize"
@@ -1132,6 +1139,7 @@ Owl & Griffin toys
  */
 /obj/item/toy/nuke
 	name = "Nuclear Fission Explosive toy"
+	catalog_name = "Игрушечная ядерная бомба"
 	desc = "A plastic model of a Nuclear Fission Explosive."
 	icon = 'icons/obj/toy.dmi'
 	icon_state = "nuketoyidle"
@@ -1176,6 +1184,7 @@ Owl & Griffin toys
  */
 /obj/item/toy/minimeteor
 	name = "Mini-Meteor"
+	catalog_name = "Мини-метеорит"
 	desc = "Relive the excitement of a meteor shower! SweetMeat-eor. Co is not responsible for any injuries, headaches or hearing loss caused by Mini-Meteor?"
 	icon = 'icons/obj/toy.dmi'
 	icon_state = "minimeteor"
@@ -1197,6 +1206,7 @@ Owl & Griffin toys
 
 /obj/item/toy/cards
 	name = "deck of cards"
+	catalog_name = "Колода карт"
 	desc = "A deck of space-grade playing cards."
 	icon = 'icons/obj/cards.dmi'
 	icon_state = "deck"
@@ -1674,6 +1684,7 @@ Owl & Griffin toys
 
 /obj/item/toy/carpplushie
 	name = "space carp plushie"
+	catalog_name = "Плюшевый космический карп"
 	desc = "An adorable stuffed toy that resembles a space carp."
 	icon = 'icons/obj/toy.dmi'
 	icon_state = "carpplushie"

@@ -78,6 +78,7 @@
 	init_type = /obj/item/weapon/implant/uplink
 
 /obj/item/weapon/implanter/willpower
+	catalog_name = "Имплантер с волевым нейроингибитором"
 	init_type = /obj/item/weapon/implant/willpower
 
 /obj/item/weapon/implanter/exile

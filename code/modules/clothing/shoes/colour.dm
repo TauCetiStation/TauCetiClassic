@@ -1,5 +1,6 @@
 /obj/item/clothing/shoes/black
 	name = "black shoes"
+	catalog_name = "Чёрные туфли"
 	icon_state = "black"
 	item_state = "bl_shoes"
 	desc = "A pair of black shoes."
@@ -54,6 +55,7 @@
 
 /obj/item/clothing/shoes/leather
 	name = "leather shoes"
+	catalog_name = "Кожаные туфли"
 	desc = "A sturdy pair of leather shoes."
 	icon_state = "leather"
 

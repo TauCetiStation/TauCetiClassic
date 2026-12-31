@@ -12,6 +12,7 @@
 
 /obj/item/weapon/reagent_containers/glass/rag
 	name = "damp rag"
+	catalog_name = "Влажная тряпка"
 	desc = "For cleaning up messes, you suppose."
 	w_class = SIZE_MINUSCULE
 	icon = 'icons/obj/toy.dmi'

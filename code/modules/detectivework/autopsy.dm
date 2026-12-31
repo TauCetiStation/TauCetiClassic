@@ -1,5 +1,6 @@
 /obj/item/weapon/autopsy_scanner
 	name = "autopsy scanner"
+	catalog_name = "Сканер для вскрытия"
 	desc = "Extracts information on wounds."
 	icon = 'icons/obj/autopsy_scanner.dmi'
 	icon_state = "autopsy_main"

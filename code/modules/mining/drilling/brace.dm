@@ -1,5 +1,6 @@
 /obj/machinery/mining/brace
 	name = "mining drill brace"
+	catalog_name = "Опора буровой установки"
 	desc = "A machinery brace for an industrial drill. It looks easily two feet thick."
 	icon_state = "mining_brace"
 	var/obj/machinery/mining/drill/connected

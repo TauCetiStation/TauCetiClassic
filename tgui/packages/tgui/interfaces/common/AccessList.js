@@ -72,19 +72,19 @@ export const AccessList = (props, context) => {
 
   return (
     <Section
-      title="Access"
+      title="Права доступа"
       flexGrow={sectionFlexGrow}
       buttons={
         <>
           <Button
             icon="check-double"
-            content="Select All"
+            content="Выбрать всё"
             color="good"
             onClick={() => grantAll()}
           />
           <Button
             icon="undo"
-            content="Deselect All"
+            content="Снять всё"
             color="bad"
             onClick={() => denyAll()}
           />
@@ -118,7 +118,7 @@ export const AccessList = (props, context) => {
               <Button
                 fluid
                 icon="check"
-                content="Select Region"
+                content="Выбрать раздел"
                 color="good"
                 onClick={() => grantDep(selectedAccess.regid)}
               />
@@ -127,7 +127,7 @@ export const AccessList = (props, context) => {
               <Button
                 fluid
                 icon="times"
-                content="Deselect Region"
+                content="Снять выбор"
                 color="bad"
                 onClick={() => denyDep(selectedAccess.regid)}
               />
@@ -136,7 +136,7 @@ export const AccessList = (props, context) => {
           {!!usedByRcd && (
             <Box my={1.5}>
               <LabeledList>
-                <LabeledList.Item label="Require">
+                <LabeledList.Item label="Требовать">
                   {rcdButtons}
                 </LabeledList.Item>
               </LabeledList>
