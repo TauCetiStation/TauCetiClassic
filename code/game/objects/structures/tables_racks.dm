@@ -503,13 +503,50 @@
 	desc = "Стандартный металлический каркас стола, обтянутый изумительно вычурной тканью с рисунком."
 	gender = MALE
 	icon = 'icons/obj/smooth_structures/fancy_table.dmi'
-	canSmoothWith = list(/obj/structure/table/woodentable/fancy, /obj/structure/table/woodentable/fancy/black)
+	canSmoothWith = list(
+		/obj/structure/table/woodentable/fancy,
+		/obj/structure/table/woodentable/fancy/black,
+		/obj/structure/table/woodentable/fancy/blackred,
+		/obj/structure/table/woodentable/fancy/monochrome,
+		/obj/structure/table/woodentable/fancy/cyan,
+		/obj/structure/table/woodentable/fancy/green,
+		/obj/structure/table/woodentable/fancy/orange,
+		/obj/structure/table/woodentable/fancy/purple,
+		/obj/structure/table/woodentable/fancy/blue)
 	parts = /obj/item/weapon/table_parts/wood/fancy
 	flipable = FALSE
 
 /obj/structure/table/woodentable/fancy/black
 	icon = 'icons/obj/smooth_structures/fancy_black_table.dmi'
 	parts = /obj/item/weapon/table_parts/wood/fancy/black
+
+/obj/structure/table/woodentable/fancy/blackred
+	icon = 'icons/obj/smooth_structures/fancy_blackred_table.dmi'
+	parts = /obj/item/weapon/table_parts/wood/fancy/blackred
+
+/obj/structure/table/woodentable/fancy/monochrome
+	icon = 'icons/obj/smooth_structures/fancy_monochrome_table.dmi'
+	parts = /obj/item/weapon/table_parts/wood/fancy/monochrome
+
+/obj/structure/table/woodentable/fancy/blue
+	icon = 'icons/obj/smooth_structures/fancy_blue_table.dmi'
+	parts = /obj/item/weapon/table_parts/wood/fancy/blue
+
+/obj/structure/table/woodentable/fancy/cyan
+	icon = 'icons/obj/smooth_structures/fancy_cyan_table.dmi'
+	parts = /obj/item/weapon/table_parts/wood/fancy/cyan
+
+/obj/structure/table/woodentable/fancy/green
+	icon = 'icons/obj/smooth_structures/fancy_green_table.dmi'
+	parts = /obj/item/weapon/table_parts/wood/fancy/green
+
+/obj/structure/table/woodentable/fancy/orange
+	icon = 'icons/obj/smooth_structures/fancy_orange_table.dmi'
+	parts = /obj/item/weapon/table_parts/wood/fancy/orange
+
+/obj/structure/table/woodentable/fancy/purple
+	icon = 'icons/obj/smooth_structures/fancy_purple_table.dmi'
+	parts = /obj/item/weapon/table_parts/wood/fancy/purple
 
 /*
  * Reinforced tables
