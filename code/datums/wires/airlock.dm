@@ -51,7 +51,7 @@ var/global/const/AIRLOCK_WIRE_UNRES_SIDE    = 4096
 	if(.)
 		return
 	var/obj/item/I = usr.get_active_hand()
-  if(action == "buffer" && I)
+	if(action == "buffer" && I)
 		if(I.get_quality(QUALITY_PULSING))
 			var/obj/item/device/multitool/MT = I
 			if(holder in MT.doors_buffer)
