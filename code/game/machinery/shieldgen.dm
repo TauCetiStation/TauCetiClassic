@@ -344,7 +344,7 @@
 		CF.loc = T
 		CF.set_dir(field_dir)
 
-/obj/machinery/shieldwallgen/attackby(obj/item/I, mob/user)
+/obj/machinery/power/shieldwallgen/attackby(obj/item/I, mob/user)
 	if(I.get_quality(QUALITY_WRENCHING))
 		if(active)
 			to_chat(user, "Turn off the field generator first.")
