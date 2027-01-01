@@ -50,11 +50,12 @@ var/global/const/AIRLOCK_WIRE_UNRES_SIDE    = 4096
 	. = ..()
 	if(.)
 		return
-	if(action == "buffer")
-		var/obj/item/I = usr.get_active_hand()
+	var/obj/item/I = usr.get_active_hand()
+  if(action == "buffer" && I)
 		if(I.get_quality(QUALITY_PULSING))
 			var/obj/item/device/multitool/MT = I
 			if(holder in MT.doors_buffer)
+
 				to_chat(usr, "<span class='warning'>This <i>door</i> is already in the buffer!</span>")
 			else if(MT.doors_buffer.len >= MT.buffer_limit)
 				to_chat(usr, "<span class='warning'>The multitool's buffer is full!</span>")
@@ -64,6 +65,7 @@ var/global/const/AIRLOCK_WIRE_UNRES_SIDE    = 4096
 			. = TRUE
 		else
 			to_chat(usr, "<span class='warning'>You need a multitool!</span>")
+
 	if(.)
 		holder.add_fingerprint(usr)
 
